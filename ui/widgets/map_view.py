@@ -29,6 +29,7 @@ from __future__ import annotations
 
 import logging
 import math
+import time
 import os
 from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
@@ -46,6 +47,8 @@ TOKEN_MIN_RADIUS = 8       # минимальный радиус в окне (ч
 PULSE_AMPLITUDE = 0.10     # «дыхание» активного жетона: ±10% радиуса
 PULSE_PERIOD_MS = 1500     # полный цикл пульсации
 PULSE_FRAME_MS = 45        # кадр анимации (~22 кадра в секунду)
+FLASH_FRAME_MS = 45        # §98: кадр вспышки пройденной точки
+FLASH_SECONDS = 3.0        # §98: сколько «горит» пройденная точка
 RESIZE_DEBOUNCE_MS = 90    # задержка перерисовки при изменении размера
 TOOLTIP_DELAY_MS = 220     # задержка перед показом подсказки
 SS = 3                     # супер-сэмплинг для сглаживания жетонов
@@ -317,6 +320,11 @@ class MapView(ctk.CTkFrame):
         self._pulse_job = None
         self._phase = 0.0
         self._hover_id: Optional[str] = None   # жетон под курсором
+        # §98: вспышка пройденной точки («зелёное пламя» 3 с)
+        self._flash_id = ""
+        self._flash_until = 0.0
+        self._flash_phase = 0.0
+        self._flash_job = None
         self._resize_job = None
         self._last_size = (0, 0)
 
@@ -668,6 +676,68 @@ class MapView(ctk.CTkFrame):
             self.canvas.itemconfigure(token["item"], image=photo)
         except Exception:
             pass
+
+    # ---------- вспышка пройденной точки (§98) ----------
+    def flash_token(self, point_id: str, seconds: float = 3.0) -> bool:
+        """Вспышка «зелёное пламя» на точке, которую только что прошли.
+
+        Запрос ученика 30.11.2026: когда блок пройден и карта открывается
+        сама, точка должна вспыхнуть зелёным на 3 секунды, а потом вернуться
+        в обычное «пройдено». Состояние НЕ меняется: вспышка — только рисунок,
+        после неё жетон снова красится тем же цветом, что и раньше.
+        """
+        point_id = str(point_id or "")
+        if not point_id:
+            return False
+        # точка может быть в другой локации — показываем именно её
+        try:
+            loc_id = self.map.location_of(point_id)
+            if loc_id and loc_id != self.location_id:
+                self.set_location(loc_id)
+        except Exception as exc:                     # noqa: BLE001
+            _log.warning("Карта: локацию для вспышки не переключил (%s)", exc)
+        if not any(t["id"] == point_id for t in self._tokens):
+            return False
+        self._flash_stop()
+        self._flash_id = point_id
+        self._flash_until = time.monotonic() + max(0.5, float(seconds))
+        self._flash_phase = 0.0
+        self._flash_tick()
+        return True
+
+    def _flash_stop(self) -> None:
+        """Снять вспышку, если она висела (иначе два таймера на один жетон)."""
+        if self._flash_job is not None:
+            try:
+                self.after_cancel(self._flash_job)
+            except Exception:                        # noqa: BLE001
+                pass
+            self._flash_job = None
+        if self._flash_id:
+            pid, self._flash_id = self._flash_id, ""
+            state = self._states.get(pid) or COMPLETED
+            self._paint_token(pid, scaled_radius(TOKEN_RADIUS, self._scale), state)
+
+    def _flash_tick(self) -> None:
+        """Кадр вспышки: жетон «горит» ярче и крупнее, к концу затухает."""
+        self._flash_job = None
+        pid = self._flash_id
+        if not pid or not self._active:
+            self._flash_stop()
+            return
+        left = self._flash_until - time.monotonic()
+        if left <= 0:
+            self._flash_stop()
+            return
+        # пламя дышит ЧАЩЕ пульсации активной точки, к концу амплитуда падает
+        self._flash_phase += 0.55
+        fade = min(1.0, left / 1.2)
+        k = 1.0 + 0.45 * abs(math.sin(self._flash_phase)) * fade
+        base = scaled_radius(TOKEN_RADIUS, self._scale)
+        radius = max(TOKEN_MIN_RADIUS, int(round(base * k)))
+        # UNLOCKED = яркий зелёный; _paint_token сам включает свечение
+        self._paint_token(pid, radius, UNLOCKED)
+        self._flash_job = self.after(FLASH_FRAME_MS, self._flash_tick)
 
     def _late_draw(self) -> None:
         """Повторная отрисовка после показа вкладки (см. set_active)."""

@@ -2020,6 +2020,7 @@ class EnglishTeacherApp:
         if getattr(session, "is_scene", False):
             # сцена: фото-задание после неё не даём — пилот идёт без модели
             print("🎬 Сцена закрыта: фото-задание пропущено")
+            self._schedule_nav_after_lesson(session, block_done)
             return
         # §94 (25.11.2026): на A0 фото — ОДНО за блок, в конце блока.
         # Иначе 45 уроков Пустыни = 45 заданий «опиши фото». Решение ученика:
@@ -2047,8 +2048,95 @@ class EnglishTeacherApp:
                 last_of_block = bool(block_done)
             if not last_of_block:
                 print("📷 Фото: A0 — одно за блок, урок не последний, пропуск (§94)")
+                self._schedule_nav_after_lesson(session, block_done)
                 return
+        # фото будет — переход отложим до ответа на него (иначе окно
+        # блока закроет картинку, которую ученик ещё не видел)
+        self._schedule_nav_after_lesson(session, block_done, delay=0)
         self._wait_for_speech(self._start_picture_task)
+
+    # ---------- переход после урока (§98) ----------
+    def _schedule_nav_after_lesson(self, session, block_done="", delay=1600):
+        """Запомнить, куда вести ученика после урока (запрос 30.11.2026).
+
+        Правило ученика: урок кончился — сами открываем СПИСОК УРОКОВ блока,
+        а если блок пройден — КАРТУ с вспышкой на точке. delay=0 значит
+        «решит вызывающий»: когда после итога идёт фото-задание, переход
+        ждёт ответа на него (см. _picture_reply).
+        """
+        try:
+            point_id = str(getattr(session, "point_id", "") or "")
+            lesson_id = str(getattr(session, "lesson_id", "") or "")
+            if not point_id:
+                return False
+            self._nav_pending = {"point": point_id, "lesson": lesson_id,
+                                 "block_done": bool(block_done)}
+            if delay:
+                self.window.after(int(delay), self._apply_nav_pending)
+            return True
+        except Exception as exc:                     # noqa: BLE001
+            print("⚠️ Переход после урока не запланирован: %s" % exc)
+            return False
+
+    def _apply_nav_pending(self):
+        """Открыть список уроков блока; блок пройден → карта + вспышка."""
+        nav = getattr(self, "_nav_pending", None)
+        self._nav_pending = None
+        if not nav:
+            return
+        # ученик уже начал другой урок — мешать не будем
+        if self.lesson.is_active:
+            return
+        point_id = nav["point"]
+        lesson_id = nav["lesson"]
+        profile = self._active_profile()
+        done = bool(nav.get("block_done"))
+        try:
+            done = (self.progress_map.get_point_state(point_id, profile)
+                    == progress_map.COMPLETED)
+        except Exception:                            # noqa: BLE001
+            pass
+        if done:
+            print("🧭 Блок пройден: открываю карту, вспышка на %s" % point_id)
+            self._show_map_with_flash(point_id)
+            return
+        print("🧭 Урок закрыт: открываю список уроков блока %s" % point_id)
+        try:
+            point = self.progress_map.get_point(point_id) or {}
+            location_id = self.progress_map.location_of(point_id)
+            location_title = (self.progress_map.get_location(location_id)
+                              or {}).get("title") or ""
+        except Exception:                            # noqa: BLE001
+            point, location_title = {}, ""
+        chosen = None
+        try:
+            chosen = BlockPanel.ask(
+                self.window, self.palette, point, location_title,
+                exams=profile_store.exam_badges(profile),
+                states=self._block_lesson_states(point, profile),
+                flash=lesson_id)
+        except Exception as exc:                     # noqa: BLE001
+            print("⚠️ Список уроков после занятия не открылся: %s" % exc)
+        if chosen == VOCAB_RESULT:
+            self.review_vocabulary()
+        elif chosen and chosen != lesson_id:
+            self.start_lesson(chosen, point_id)
+
+    def _show_map_with_flash(self, point_id):
+        """Вкладка «Карта» + вспышка пройденной точки (§98)."""
+        try:
+            self.tabs.set("Карта")
+        except Exception as exc:                     # noqa: BLE001
+            print("⚠️ Вкладка «Карта» не открылась: %s" % exc)
+        try:
+            map_view = getattr(self, "map_view", None)
+            if map_view is None:
+                return
+            # вкладка показывается с задержкой — вспышку даём после отрисовки
+            self.window.after(300, lambda: map_view.flash_token(
+                point_id, getattr(config, "MAP_FLASH_SECONDS", 3.0)))
+        except Exception as exc:                     # noqa: BLE001
+            print("⚠️ Вспышка на карте не запустилась: %s" % exc)
 
     # ---------- задание с картинкой ----------
     def _clear_picture_task(self):
@@ -2189,6 +2277,9 @@ class EnglishTeacherApp:
             # Грамматику смотрим ВДОГОНКУ и не наказываем за неё: задание уже
             # засчитано, исправленный вариант придёт отдельной репликой (§42).
             self._start_picture_check(text)
+            # §98: если переход после урока ждал ответа на фото — самое время
+            if getattr(self, "_nav_pending", None):
+                self.window.after(1200, self._apply_nav_pending)
             return True
         self.add_message(self.teacher_name, self._picture_hint(result))
         return True

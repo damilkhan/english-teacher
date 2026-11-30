@@ -119,13 +119,33 @@ def lesson_rows(point: Optional[Dict[str, Any]]) -> List[tuple]:
     return [(it["id"], it["title"], it["kind"]) for it in lesson_items(point)]
 
 
+def _mix_color(one: str, two: str, k: float) -> str:
+    """Смешать два цвета #RRGGBB: k=0 → one, k=1 → two (§98)."""
+    def parts(value):
+        text = str(value or "").lstrip("#")
+        if len(text) != 6:
+            return (0, 0, 0)
+        try:
+            return tuple(int(text[i:i + 2], 16) for i in (0, 2, 4))
+        except ValueError:
+            return (0, 0, 0)
+
+    k = max(0.0, min(1.0, float(k)))
+    first, second = parts(one), parts(two)
+    mixed = [int(round(a + (b - a) * k)) for a, b in zip(first, second)]
+    return "#%02X%02X%02X" % tuple(mixed)
+
+
 class BlockPanel(ctk.CTkToplevel):
     """Модальное окно блока: заголовок + список уроков с кнопками запуска."""
 
     def __init__(self, parent, palette, point=None, location_title="",
-                 exams=None, states=None):
+                 exams=None, states=None, flash=""):
         super().__init__(parent)
         self.palette = palette
+        # §98: id урока, который надо «вспыхнуть» при открытии (ученик
+        # только что его прошёл, а окно открылось само).
+        self._flash_id = str(flash or "")
         self.point = point or {}
         # баллы экзаменов {id урока: плашка} — из profile_store.exam_badges
         self.exams = dict(exams or {})
@@ -254,6 +274,36 @@ class BlockPanel(ctk.CTkToplevel):
                                  font=theme.FONT_UI, text_color=p["text"])
         title_lbl.pack(side="left", padx=(2, 0))
 
+        if self._flash_id and item["id"] == self._flash_id:
+            self._flash_row(row, p)
+
+    # -----------------------------------------------------
+    def _flash_row(self, row, p) -> None:
+        """Вспышка пройденной строки урока (§98).
+
+        Запрос ученика 30.11.2026: урок кончился — список уроков открывается
+        сам, и пройденная строка «загорается». Цвет плавно уходит от
+        зелёного «пройдено» к обычному фону: состояние не меняется, это
+        только рисунок. Окно закроют — анимация тихо остановится.
+        """
+        done = p.get("map_done") or "#2E9E63"
+        base = p.get("surface") or p.get("window") or "#1A1E2A"
+        steps = 16
+        frame = 70                      # мс на кадр, всего ~1,1 с
+
+        def step(index=0):
+            if self._closed:
+                return
+            k = min(1.0, index / float(steps))
+            try:
+                row.configure(fg_color=_mix_color(done, base, k))
+            except Exception:           # окно закрыли — не падаем
+                return
+            if index < steps:
+                self.after(frame, lambda: step(index + 1))
+
+        step()
+
     # -----------------------------------------------------
     def _loop_bar(self, parent, p) -> None:
         """Бар усвоения напротив урока-петли: процент + метка порога (§80).
@@ -325,14 +375,14 @@ class BlockPanel(ctk.CTkToplevel):
     # -----------------------------------------------------
     @classmethod
     def ask(cls, parent, palette, point=None, location_title="",
-            exams=None, states=None):
+            exams=None, states=None, flash=""):
         """Показать окно и дождаться закрытия.
 
         Возвращает id выбранного урока, VOCAB_RESULT (нажали «Повторить
         слова») или None (окно закрыли).
         """
         panel = cls(parent, palette, point=point, location_title=location_title,
-                    exams=exams, states=states)
+                    exams=exams, states=states, flash=flash)
         try:
             parent.wait_window(panel)
         except Exception:
