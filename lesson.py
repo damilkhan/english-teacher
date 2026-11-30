@@ -486,6 +486,19 @@ def lesson_words(lesson: Any) -> Set[str]:
     return out
 
 
+def _same_short_word(one: Any, two: Any) -> bool:
+    """ok / okay — ОДНО слово в уроке (§97).
+
+    Нужно для правила «слово ученика есть в материале»: «OK» в уроке и
+    «okay» в ответе — это вариация записи, а не другое слово. Короткие
+    обрубки («a», «is») сюда не пускаем: от двух букв.
+    """
+    first, second = str(one or "").lower(), str(two or "").lower()
+    if len(first) < 2 or len(second) < 2:
+        return False
+    return first.startswith(second) or second.startswith(first)
+
+
 def is_word_miss(err: Any, known: Optional[Set[str]] = None) -> bool:
     """Это промах по СЛОВУ, а не по форме? known — слова материала урока.
 
@@ -512,6 +525,21 @@ def is_word_miss(err: Any, known: Optional[Set[str]] = None) -> bool:
         known = {str(w).lower() for w in known}
         if not all(w in known for w in want):
             return False
+        # 30.11.2026 (§97): СЛОВО УЧЕНИКА ТОЖЕ ЕСТЬ В УРОКЕ — не промах.
+        # Живой урок 1.3: вопрос «Is Tom fine or OK?», ученик ответил
+        # «tom is okay», Аналитик сказал «ответ по вопросу — да». Бот всё
+        # равно «исправил» okay -> fine и попросил повторить. Но OK стоит в
+        # самом вопросе и в словах урока — ученик выбрал ВТОРОЙ вариант из
+        # тех, что предложил материал. Это не нехватка слова.
+        # Сравниваем и короткие пары (ok / okay): одно — начало другого.
+        # ⚠️ Берём СЫРЫЕ слова, а не _meaning_words: «okay» и «ok» лежат в
+        # _FILLERS, и фильтр вставок выбросил бы как раз живой случай.
+        for word in re.findall(r"[a-z']+", str(wrong).lower()):
+            if word in _HINT_STOP:
+                continue
+            if word in known or any(_same_short_word(word, item)
+                                    for item in known):
+                return False
     return True
 
 

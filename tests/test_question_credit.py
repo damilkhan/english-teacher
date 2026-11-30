@@ -479,6 +479,26 @@ check("артикль — не слово",
 check("пустая правка не считается",
       not lesson.is_word_miss({"correct": "", "rule": "word_choice"}, KNOWN), "?")
 
+# §97 (30.11.2026): СЛОВО УЧЕНИКА ЕСТЬ В УРОКЕ — НЕ ПРОМАХ.
+# Живой урок 1.3 (28.11): вопрос «Is Tom fine or OK?», ученик ответил
+# «tom is okay», Аналитик подтвердил «ответ по вопросу — да». Бот всё равно
+# «исправил» okay -> fine и попросил повторить: задание 2/7 ушло в «ждём
+# повтор», а в конце урока две фразы прозвучали по второму разу.
+OK_LESSON = {"words": ["fine", "OK", "thanks"],
+             "ask": ["Is Tom fine or OK?"]}
+OK_KNOWN = lesson.lesson_words(OK_LESSON)
+check("в материале есть и fine, и ok",
+      "fine" in OK_KNOWN and "ok" in OK_KNOWN, sorted(OK_KNOWN))
+check("okay -> fine на вопросе «fine or OK» — НЕ промах",
+      not lesson.is_word_miss(err("fine", "word_choice", "okay"), OK_KNOWN), "?")
+check("ok -> fine тоже не промах",
+      not lesson.is_word_miss(err("fine", "word_choice", "ok"), OK_KNOWN), "?")
+check("чужое слово из урока не прощается молча (bad)",
+      lesson.is_word_miss(err("fine", "word_choice", "bad"), OK_KNOWN), "?")
+check("word_misses по живому случаю пуст",
+      lesson.word_misses([err("fine", "word_choice", "okay")], OK_LESSON) == [],
+      lesson.word_misses([err("fine", "word_choice", "okay")], OK_LESSON))
+
 misses = lesson.word_misses(
     [err("cheap", "word_choice", "incheap"),
      err("take", "verb_form", "took")], LESSON_WORDS)
