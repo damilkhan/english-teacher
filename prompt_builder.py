@@ -283,6 +283,36 @@ building, job, weekend or plans. If the student asks what something in the
 situation means, answer in ONE short line using the situation itself.
 """
 
+STORY_TEMPLATE = """
+\n\U0001F3A7 THE STORY FOR THIS LESSON (the application gives it — you do NOT
+invent your own story and you do NOT ask the student questions about his
+life). Tell it in THESE words, in 3-4 short replies, then ask him to retell
+what he heard in Russian or in English:\n{story}
+\nDo NOT ask about his family, work, food or morning. The lesson is
+listening: only the story above and the retelling.\n"""
+
+
+def _story_block(lesson):
+    """Блок «готовый рассказ урока-аудирования» (§97.2).
+
+    Пусто, если у урока нет поля story — тогда промпт прежний байт-в-байт.
+    Живой урок Пустыни 1.5 (28.11.2026): тип listening обещал историю «про
+    встречу у двери», а модель начала допрашивать ученика про завтрак, кофе
+    и работу — 11 реплик. Идея одна, а вышло другое: рассказ сочиняла она
+    сама и по теме не удержалась.
+    """
+    if not isinstance(lesson, dict):
+        return ""
+    lines = []
+    for row in (lesson.get("story") or ()):
+        text = str(row.get("en") if isinstance(row, dict) else row).strip()
+        if text:
+            lines.append("- %s" % text)
+    if not lines:
+        return ""
+    return STORY_TEMPLATE.format(story="\r\n".join(lines))
+
+
 def _scene_block(lesson):
     """Блок «готовый материал урока»: сцена и вопросы по ней (§86).
 
@@ -497,9 +527,12 @@ def _lesson_block(lesson):
     # §86: сцена урока стоит ПОСЛЕДНЕЙ — она сильнее строки «дай
     # следующее задание»: вопросы берутся только из неё.
     scene_block = _scene_block(lesson if isinstance(lesson, dict) else None)
-    return LESSON_BLOCK_TEMPLATE.format(title=title, topic=topic or title,
-                                        task_line=task_line,
-                                        task_cycle=task_cycle) + scene_block
+    # §97.2: урок-аудирование — готовый рассказ и запрет допрашивать ученика
+    story_block = _story_block(lesson if isinstance(lesson, dict) else None)
+    return (LESSON_BLOCK_TEMPLATE.format(title=title, topic=topic or title,
+                                         task_line=task_line,
+                                         task_cycle=task_cycle)
+            + scene_block + story_block)
 
 
 def _task_cycle_block(lesson):

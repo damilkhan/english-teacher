@@ -78,8 +78,20 @@ def _parse_file(path):
                 phrases.append({"ru": ru, "en": en,
                                 "rule": str(row.get("rule") or "").strip().lower(),
                                 "why": str(row.get("why") or "").strip()})
-        if not scene and not ask:
-            continue        # без сцены и вопросов урок идёт как раньше
+        # §97.2 (30.11.2026): урок-аудирование (тип listening). Материал даёт
+        # ГОТОВЫЙ текст рассказа: живой урок 1.5 обещал историю «про встречу
+        # у двери», а модель вместо рассказа начала допрашивать ученика про
+        # завтрак и работу. Идея одна, а вышло другое — нестыковка.
+        story = []
+        for line in (item.get("story") or ()):
+            if isinstance(line, dict):
+                text = str(line.get("en") or "").strip()
+            else:
+                text = str(line or "").strip()
+            if text:
+                story.append(text)
+        if not scene and not ask and not story:
+            continue        # ни сцены, ни вопросов, ни рассказа — как раньше
         out[str(lesson_id)] = {
             "topic": str(item.get("topic") or "").strip(),
             "title": str(item.get("title") or "").strip(),
@@ -88,6 +100,7 @@ def _parse_file(path):
             "scene": scene,
             "ask": ask,
             "phrases": phrases,
+            "story": story,
             "picture": str(item.get("picture") or "").strip(),
         }
     return out

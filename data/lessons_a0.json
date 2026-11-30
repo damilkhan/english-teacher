@@ -260,6 +260,29 @@
         "Is it morning or evening?"
       ]
     },
+    "1.5": {
+      "topic": "Saying Hi",
+      "title": "Listening: At the door",
+      "words": [
+        "door",
+        "hello",
+        "how are you",
+        "fine",
+        "thanks",
+        "come in"
+      ],
+      "story": [
+        "It is morning. Anna is at home.",
+        "The door opens. Tom is at the door.",
+        "Tom says: Hello, Anna! How are you?",
+        "Anna says: I am fine, thanks. And you?",
+        "Tom says: I am OK, thanks.",
+        "Anna says: Come in, please!",
+        "Tom says: Thank you!"
+      ],
+      "ask": [],
+      "phrases": []
+    },
     "2.1": {
       "topic": "The Alphabet & Spelling",
       "title": "A, B, C…",

@@ -1659,6 +1659,13 @@ class EnglishTeacherApp:
             lesson_payload["ask_done"] = 0
             # §90.1: слова темы — фильтр «промах по слову или выдумка модели»
             lesson_payload["words"] = material.get("words")
+        # §97.2 (30.11.2026): урок-аудирование идёт по ГОТОВОМУ рассказу из
+        # материала. Без него модель сочиняла свою «историю» и уходила в
+        # допрос про завтрак и работу (живой урок 1.5).
+        story_lines = list((material or {}).get("story") or ())
+        if story_lines:
+            lesson_payload["story"] = story_lines
+            print("🎧 Рассказ урока: %d фраз из материала" % len(story_lines))
         self._lesson_payload = dict(lesson_payload)
         try:
             self.chat.set_lesson(lesson_payload)

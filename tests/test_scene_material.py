@@ -406,6 +406,31 @@ check("вопрос КАПСОМ не теряет слова",
       sm.norm_question("WHICH PHONE did Ann take"))
 check("имя в середине (Ann) остаётся", "ann" in
       sm.norm_question("Which phone did Ann take?"))
+print("20) §97.2: урок-аудирование идёт по ГОТОВОМУ рассказу")
+# Живой урок 1.5 (28.11.2026): тип listening обещал историю «про встречу у
+# двери», а модель начала допрашивать ученика про завтрак, кофе и работу.
+import lesson_material
+import prompt_builder
+lesson_material.load(force=True)
+story_mat = lesson_material.get("1.5") or {}
+check("у 1.5 есть рассказ", bool(story_mat.get("story")),
+      len(story_mat.get("story") or []))
+check("рассказ из 5-7 фраз", 5 <= len(story_mat.get("story") or []) <= 7,
+      len(story_mat.get("story") or []))
+check("сцены у 1.5 нет (иначе станет обычным уроком по сцене)",
+      not story_mat.get("scene"))
+check("заданий у 1.5 ноль (урок идёт пересказом)",
+      lesson_material.tasks_count("1.5") == 0,
+      lesson_material.tasks_count("1.5"))
+block = prompt_builder._story_block(story_mat)
+check("блок рассказа попал в промпт", bool(block) and "Anna is at home" in block)
+check("в блоке запрет допрашивать ученика",
+      "do not ask" in block.lower(), block.lower()[-200:])
+check("у урока без рассказа блока нет (промпт байт-в-байт)",
+      prompt_builder._story_block(lesson_material.get("1.1")) == "")
+check("урок 1.1 не сломан: сцена на месте",
+      len((lesson_material.get("1.1") or {}).get("scene") or []) == 5)
+
 print("")
 if FAILS:
     print("ПРОВАЛЕНО: %d" % len(FAILS))
