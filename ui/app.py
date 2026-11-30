@@ -4010,7 +4010,15 @@ class EnglishTeacherApp:
         # его всегда имеет.
         form_silent = getattr(self, "_form_silent", None)
         silent = bool(form_silent(session)) if form_silent is not None else False
-        if state != lesson_mod.ANSWER_UNCLEAR and silent:
+        # §97.1 (30.11.2026): если Аналитик ПОДТВЕРДИЛ «ответ по вопросу»,
+        # состояние unclear его не отменяет. Живой урок 1.4: на «When does
+        # Anna see Tom again?» ученик сказал «tomorrow», §89 — «да», а в логе
+        # «состояние=unclear -> ждём повтор». Один разбор себе противоречил.
+        # Шум («ok», «hmm») сюда не попадает: §93 его не пускает заранее.
+        confirmed = result.get("question_ok") is True
+        if confirmed and state == lesson_mod.ANSWER_UNCLEAR:
+            print("✅ §97.1: unclear, но вопрос подтвердил ответ — засчитываю")
+        if (state != lesson_mod.ANSWER_UNCLEAR or confirmed) and silent:
             wrong = [str(i.get("wrong")) for i in errors
                      if isinstance(i, dict) and i.get("wrong")]
             fix = [str(i.get("correct")) for i in errors
@@ -4029,7 +4037,8 @@ class EnglishTeacherApp:
                       % ", ".join("%s -> %s" % (m["wrong"], m["correct"])
                                   for m in missed))
             return self._credit_task(session, text, marked=False)
-        no_errors = not errors and state != lesson_mod.ANSWER_UNCLEAR
+        no_errors = (not errors
+                     and (state != lesson_mod.ANSWER_UNCLEAR or confirmed))
         try:
             target_ok = session.target_repeated(text)
         except Exception as exc:

@@ -725,6 +725,40 @@ def looks_like_answer(said: Any) -> bool:
     return any(word not in FILLER_WORDS for word in words)
 
 
+# §97.1 (30.11.2026): одиночные слова, которые ответом по заданию НЕ бывают.
+# Отличие от NOISE_WORDS: тут ещё вежливость («bye», «thanks»). А «no»,
+# «yes», «hi», «hello», «fine» остаются ПРОВЕРЯЕМЫМИ: на A0 «no» —
+# законный ответ на «Does Anna ask Tom about his day?» (живой урок 1.3).
+_CHECK_SKIP = frozenset(NOISE_WORDS | {"thanks", "thank", "please",
+                                    "bye", "goodbye", "sir", "madam"})
+
+
+def answer_needs_check(said: Any) -> bool:
+    """Стоит ли спрашивать модель, ответил ли ученик по заданию (§97.1).
+
+    Живой урок Пустыни 1.1 (28.11.2026): вопрос «Who says hello first?»,
+    ученик сказал «tom» — верно. Вопрос даже НЕ ПРОВЕРЯЛСЯ: в
+    ``chat_controller._question_check`` стояла старая защита §76
+    (``looks_like_answer``, нужно ДВА слова), она возвращала False, и
+    ``question_ok`` оставался пустым. Дальше §93 засчитать не мог: ему
+    нечего подтверждать. Итог — «Не ответ по заданию» на верном ответе.
+
+    Правило: длинную реплику проверяем как раньше. Короткую — ТОЖЕ, если
+    это не чистый шум: «ok», «hmm» вопросом не проверяются (робот 24.11
+    поймал зачёт за «ok»). Мусор отсеет сама модель: она отвечает «нет».
+    """
+    if looks_like_answer(said):
+        return True
+    words = [w for w in _flat(said).split() if w]
+    if not words or len(words) > 3:
+        return False
+    if all(word in NOISE_WORDS for word in words):
+        return False
+    if all(word in _CHECK_SKIP for word in words):
+        return False
+    return any(len(word) >= 2 and word.isalpha() for word in words)
+
+
 def answer_or_confirmed(said: Any, question_ok: Any = None) -> bool:
     """Ответ по заданию? Короткий ответ тоже, если Аналитик подтвердил.
 

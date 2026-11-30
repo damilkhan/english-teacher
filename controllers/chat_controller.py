@@ -686,8 +686,12 @@ class ChatController:
         """
         if not getattr(config, "LESSON_QUESTION_CHECK", True):
             return {}
-        if not lesson_mod.looks_like_answer(user_text):
-            return {}          # «bye», «да, спасибо» — это не ответ по заданию
+        # §97.1 (30.11.2026): короткий ответ ТОЖЕ проверяем. На A0 верный
+        # ответ — одно слово («tom», «three», «morning»), а старая защита §76
+        # требовала ДВА и возвращала пустой question_ok: вопрос не проверялся
+        # вовсе, и верный ответ получал «Не ответ по заданию».
+        if not lesson_mod.answer_needs_check(user_text):
+            return {}          # «ok», «hmm» — это не ответ по заданию
         if str(analysis.get("move_type") or "").strip().upper() == "Q":
             return {}          # уточняющий вопрос ученика — не ответ (§81/§85)
         question = self._asked_question(lesson)

@@ -76,6 +76,41 @@ def main():
     check("None вместо реплики — не зачёт",
           lesson.answer_or_confirmed(None, None) is False)
 
+    print("\n[5] §97.1: короткий ответ ДОХОДИТ до проверки вопроса")
+    # Живой урок 1.1 (28.11.2026): «Who says hello first?» -> «tom».
+    # question_ok оставался ПУСТЫМ, потому что _question_check стоял за
+    # старой защитой §76 (два слова) — §93 нечего было подтверждать, и
+    # верный ответ получал «Не ответ по заданию».
+    check("«tom» — вопрос надо СПРОСИТЬ у модели",
+          lesson.answer_needs_check("tom") is True)
+    check("«three» — спросить", lesson.answer_needs_check("three") is True)
+    check("«morning» — спросить", lesson.answer_needs_check("morning") is True)
+    check("два слова — как раньше, спросить",
+          lesson.answer_needs_check("yes, morning") is True)
+    check("длинная реплика — тоже спросить",
+          lesson.answer_needs_check("the man is tom") is True)
+    # шум вопросом не проверяем: робот 24.11 ловил зачёт за «ok»
+    check("«ok» — НЕ проверяем", lesson.answer_needs_check("ok") is False)
+    check("«hmm» — НЕ проверяем", lesson.answer_needs_check("hmm") is False)
+    check("«ok, hmm» — НЕ проверяем",
+          lesson.answer_needs_check("ok, hmm") is False)
+    check("пустая реплика — НЕ проверяем",
+          lesson.answer_needs_check("") is False)
+    check("None — НЕ проверяем", lesson.answer_needs_check(None) is False)
+    check("«no» — это ответ на вопрос (МОДЕЛЬ решит)",
+          lesson.answer_needs_check("no") is True)
+    check("«yes» — тоже ответ (МОДЕЛЬ решит)",
+          lesson.answer_needs_check("yes") is True)
+    check("«hello» — может быть ответом («что сказал Том?»)",
+          lesson.answer_needs_check("hello") is True)
+    # вежливость ответом не считается — тест test_question_credit поймал,
+    # что сюда попал «bye» и уходил на проверку модели
+    check("«bye» — НЕ проверяем", lesson.answer_needs_check("bye") is False)
+    check("«thanks» — НЕ проверяем",
+          lesson.answer_needs_check("thanks") is False)
+    check("«goodbye» — НЕ проверяем",
+          lesson.answer_needs_check("goodbye") is False)
+
     print("\n" + "=" * 60)
     if FAILED:
         print("ПРОВАЛЕНО: %d → %s" % (len(FAILED), FAILED))
