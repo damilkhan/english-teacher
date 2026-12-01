@@ -107,6 +107,21 @@ check("asked_tasks разобраны", tasks["asked_tasks"] == ["i bought a hat
                                                         "i pay with a card"])
 
 
+
+print("[11] рассказ урока: вопрос в кавычках — не «повтор вопроса»")
+STORY_LINE = 'Tom says, "Hello, Anna! How are you?"'
+check("вопрос персонажа не считается вопросом учителя",
+      rc.question_of(STORY_LINE) == "", rc.question_of(STORY_LINE))
+ctx_story = rc.build_context(None, "What is the story?", "en")
+check("строка рассказа не режется как повтор",
+      "same_question" not in rc.check(STORY_LINE, ctx_story),
+      rc.check(STORY_LINE, ctx_story))
+check("обычный вопрос учителя по-прежнему виден",
+      rc.question_of("Good. How are you?") != "",
+      rc.question_of("Good. How are you?"))
+check("кавычки-ёлочки тоже убираются",
+      rc.question_of("Tom says: «How are you?»") == "",
+      rc.question_of("Tom says: «How are you?»"))
 print()
 if FAILS:
     print("ПРОВАЛОВ: %d -> %s" % (len(FAILS), "; ".join(FAILS)))
