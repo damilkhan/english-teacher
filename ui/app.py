@@ -56,6 +56,7 @@ import translate
 import translate_task
 import lesson_material
 import settings_store
+import stt_context
 import stt_engine
 import theme
 import tts
@@ -1694,6 +1695,8 @@ class EnglishTeacherApp:
         except Exception:
             pass
         self._story_context = bool(data.get("story"))   # урок-аудирование
+        # §101 (01.12.2026): рассказ из материала произносим САМИ один раз
+        self._story_narrated = False
         # ЭКЗАМЕН: своя сессия со баллом (10 вопросов, 0/1/2 за ответ).
         # Балл по ходу ученику не показываем — только в конце.
         self._exam = (exam_mod.ExamSession(session.lesson_id, session.point_id)
@@ -2454,6 +2457,7 @@ class EnglishTeacherApp:
         self._scene_chips_off()         # конструктор прячется вместе с уроком
         self._server_task = None        # занятие закрыто — ожидание сервера не нужно
         self._story_context = False     # рассказ был частью урока
+        self._story_narrated = False    # §101: рассказ снова не сказан
         self._exam = None               # экзамен закрыт вместе с занятием
         self._exam_pending = []
         self._lesson_payload = None     # §36: словарь урока больше не нужен
@@ -5117,6 +5121,43 @@ class EnglishTeacherApp:
         except Exception:
             pass
 
+    def _story_narration(self, response):
+        """Текст рассказа урока-аудирования — когда модель его не сказала.
+
+        Живой урок 1.5 (01.12.2026): «I will tell you a short story» — и
+        тишина. Ученик выпытывал: «what is the story?», «where is your story?»,
+        «and what I should to do with it». Рассказ лежит в материале урока,
+        поэтому говорим его САМИ, сразу после объявления, и сразу просим
+        пересказ. Пустая строка — рассказ уже прозвучал (модель успела)
+        или его нет вовсе.
+        """
+        payload = getattr(self, "_lesson_payload", None) or {}
+        lines = [" ".join(str(item).split())
+                 for item in (payload.get("story") or ())]
+        lines = [line for line in lines if line]
+        if not lines or getattr(self, "_story_narrated", False):
+            return ""
+        heard = set(re.findall(r"[a-z']+", str(response or "").lower()))
+        told = 0
+        for line in lines:
+            head = re.findall(r"[a-z']+", line.lower())[:4]
+            same = sum(1 for word in head if word in heard)
+            if head and same >= min(3, len(head)):
+                told += 1
+        self._story_narrated = True
+        if told >= 2:
+            print("🎧 Рассказ уже в ответе модели — свой не говорим")
+            return ""
+        print("🎧 Говорю рассказ сам: %d фраз из материала" % len(lines))
+        try:
+            self.add_message(self.teacher_name,
+                             "🎧 Слушай рассказ — потом расскажи его сам"
+                             " (по-английски или по-русски).")
+        except Exception:
+            pass
+        ask = "\n\nNow tell me this story back, please — in English or in Russian."
+        return "\n\n".join(lines) + ask
+
     def _on_response(self, user_text, response):
         """Ответ получен: озвучиваем, гасим эквалайзер, готовим повтор.
 
@@ -5143,6 +5184,12 @@ class EnglishTeacherApp:
             else:
                 self.lesson.credit_finished()
 
+        # §101 (01.12.2026): урок-аудирование. Модель объявила «сейчас
+        # расскажу историю» и замолчала: ученик выпытывал рассказ вопросами.
+        # Сказал «сейчас» — рассказываем СРАЗУ и САМИ: текст есть в материале.
+        narration = self._story_narration(response)
+        if narration:
+            response = ((response + "\n\n") if response else "") + narration
         # «актёрская игра»: настроение её собственного текста
         self._start_mood_play(response)
         # «конец рассказа» — ТОЛЬКО в контексте рассказа (не любой длинный ответ)
@@ -5431,6 +5478,11 @@ class EnglishTeacherApp:
         self._character_state("listening" if recording else "idle")
 
     def _on_recognized(self, text, lang):
+        # 🔴 01.12.2026 (жалоба ученика): «я произношу правильно, а он
+        # не распознаёт имена Том и Анна». Подсказки Whisper тут уже стояли и
+        # не спасли: «dam», «doom» — настоящие английские слова. Правим
+        # УСЛЫШАННОЕ по контексту урока (stt_context).
+        text = self._fix_stt_by_context(text)
         self._hide_quick()          # сказал голосом — стартовые кнопки ушли
         self.current_lang = lang
         self.chat.set_language(lang)
@@ -5456,6 +5508,43 @@ class EnglishTeacherApp:
             return
         self.add_message("Вы (голос)", text)
         self._handle_text(text)
+
+    def _fix_stt_by_context(self, text):
+        """Пост-правка распознавания по контексту УРОКА (01.12.2026).
+
+        Правило ученика: «мой голосовой ввод сравнивался бы с контекстом
+        текста урока — если я говорю Tom, значит это Tom, а не Dam».
+        Имена берём из сцены, вопросов и рассказа; слова — из материала.
+        Служебные слова (him, me, the) не трогаем никогда, иначе «him»
+        превращалось бы в «Tom». Вне урока текста не трогаем вовсе.
+        """
+        value = str(text or "")
+        if not value.strip():
+            return value
+        try:
+            session = self.lesson.current() if self.lesson else None
+        except Exception:
+            session = None
+        if session is None or not getattr(session, "is_active", False):
+            return value
+        try:
+            material = self._material_of(session.lesson_id) or {}
+        except Exception as exc:
+            print("⚠️ Контекст урока для STT не прочитался: %s" % exc)
+            return value
+        if not material:
+            return value
+        # вопрос, который прозвучал сейчас, — у контроллера (там же §71)
+        try:
+            question = str(getattr(self.chat, "_last_question", "") or "")
+        except Exception:
+            question = ""
+        names, words = stt_context.collect(material, question)
+        fixed, fixes = stt_context.fix(value, names, words, question)
+        if fixes:
+            print("🔧 Контекст урока: %s"
+                  % ", ".join("%s -> %s" % pair for pair in fixes))
+        return fixed
 
     def _voice_draft(self, text):
         """Показать распознанное В ПОЛЕ, а не отправлять вслепую (§67).
