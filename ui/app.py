@@ -2062,8 +2062,28 @@ class EnglishTeacherApp:
         self._schedule_nav_after_lesson(session, block_done, delay=0)
         self._wait_for_speech(self._start_picture_task)
 
+    def _is_last_lesson_of_block(self, session):
+        """Последний ли урок блока по ПЛАНУ (решение ученика 01.12.2026).
+
+        На карту ведём ТОЛЬКО после ПОСЛЕДНЕГО урока блока. Если ученик
+        перепроходит урок в середине блока, открываем список уроков —
+        даже когда блок по прогрессу был пройден раньше.
+        None — определить не удалось (тогда решает прогресс).
+        """
+        try:
+            rows = self.progress_map.lessons_of(session.point_id)
+            ids = [str((row or {}).get("id") or "") for row in rows]
+            ids = [i for i in ids if i]
+            if not ids:
+                return None
+            return ids[-1] == str(session.lesson_id)
+        except Exception as exc:                     # noqa: BLE001
+            print("⚠️ Последний урок блока не определён: %s" % exc)
+            return None
+
     # ---------- переход после урока (§98) ----------
-    def _schedule_nav_after_lesson(self, session, block_done="", delay=1600):
+    def _schedule_nav_after_lesson(self, session, block_done="", delay=1600,
+                                   last_of_block=None):
         """Запомнить, куда вести ученика после урока (запрос 30.11.2026).
 
         Правило ученика: урок кончился — сами открываем СПИСОК УРОКОВ блока,
@@ -2076,8 +2096,11 @@ class EnglishTeacherApp:
             lesson_id = str(getattr(session, "lesson_id", "") or "")
             if not point_id:
                 return False
+            if last_of_block is None:
+                last_of_block = self._is_last_lesson_of_block(session)
             self._nav_pending = {"point": point_id, "lesson": lesson_id,
-                                 "block_done": bool(block_done)}
+                                 "block_done": bool(block_done),
+                                 "last_of_block": last_of_block}
             if delay:
                 self.window.after(int(delay), self._apply_nav_pending)
             return True
@@ -2097,12 +2120,18 @@ class EnglishTeacherApp:
         point_id = nav["point"]
         lesson_id = nav["lesson"]
         profile = self._active_profile()
-        done = bool(nav.get("block_done"))
-        try:
-            done = (self.progress_map.get_point_state(point_id, profile)
-                    == progress_map.COMPLETED)
-        except Exception:                            # noqa: BLE001
-            pass
+        # 🔴 01.12.2026 (жалоба ученика): на карту ведём ТОЛЬКО после
+        # ПОСЛЕДНЕГО урока блока. Раньше решало состояние точки, а оно
+        # бывает «пройдено» и тогда, когда ученик перепроходит урок в
+        # середине блока: после 1.1 открывалась карта вместо списка уроков.
+        done = nav.get("last_of_block")
+        if done is None:
+            done = bool(nav.get("block_done"))
+            try:
+                done = (self.progress_map.get_point_state(point_id, profile)
+                        == progress_map.COMPLETED)
+            except Exception:                        # noqa: BLE001
+                pass
         if done:
             print("🧭 Блок пройден: открываю карту, вспышка на %s" % point_id)
             self._show_map_with_flash(point_id)
@@ -3948,10 +3977,26 @@ class EnglishTeacherApp:
         if not getattr(config, "LESSON_ASK_PHASE_SILENT", True):
             return False
         try:
-            return self._material_ask_left(session) > 0
+            if self._material_ask_left(session) > 0:
+                return True
         except Exception as exc:
             print("⚠️ Часть урока не определилась: %s" % exc)
             return False
+        # 🔴 01.12.2026 (живой урок 1.1): счётчик «сколько вопросов осталось»
+        # уходит на один вперёд — зачёт за ПРЕДЫДУЩИЙ ответ ставится уже
+        # после того, как прозвучал следующий вопрос. Из-за этого верный
+        # ответ «anna said hello» терял защиту §90: «said -> say» красили
+        # красным и задание уходило в «ждём повтор». Поэтому смотрим ещё и
+        # ФАЗУ: пока идёт часть «вопросы по сцене», форма не правится.
+        try:
+            ask = (self._material_of(session.lesson_id) or {}).get("ask") or []
+            done = int(getattr(session, "tasks_done", 0) or 0)
+            if (str(getattr(session, "task_phase", "") or "")
+                    == lesson_mod.TASK_ASK and done < len(ask)):
+                return True
+        except Exception as exc:
+            print("⚠️ Фаза урока не определилась: %s" % exc)
+        return False
 
     def _task_from_analysis(self, result):
         """Вариант Б: разбор Аналитика решает, сдано ли задание (§36).
@@ -5251,6 +5296,23 @@ class EnglishTeacherApp:
         text = getattr(self, "_last_student_text", "") or ""
         if not text.strip():
             return 0
+        # 🔴 01.12.2026 (живой урок 1.1): в части «вопросы по сцене» форма
+        # НЕ правится (§90, вариант Б) — значит и КРАСНЫМ её красить нельзя.
+        # Ученик видел подсветку на верном ответе «tom said hello»
+        # («said -> say»). Промах по СЛОВУ красить можно: это нехватка
+        # слова, а не форма.
+        # getattr: у заглушек в тестах этого метода нет (§85).
+        form_silent = getattr(self, "_form_silent", None)
+        if form_silent is not None and form_silent(session):
+            payload = getattr(self, "_lesson_payload", None)
+            keep = [item for item in errors
+                    if isinstance(item, dict)
+                    and lesson_mod.word_misses([item], payload)]
+            print("🖍️ Вопросы по сцене: крашу только промахи по СЛОВУ"
+                  " (%d из %d)" % (len(keep), len(errors)))
+            errors = keep
+            if not errors:
+                return 0
         try:
             # with_rule=True: вместе с куском отдаём правило ошибки (§79),
             # чтобы клик по красному открыл карточку правила.
