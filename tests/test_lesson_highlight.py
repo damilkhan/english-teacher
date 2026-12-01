@@ -143,6 +143,34 @@ def test_regex_guard():
           L.corrects_on_the_fly("whatever") is True)
     check("listening молчит", L.corrects_on_the_fly("listening") is False)
 
+def add_form_silent(app, silent):
+    """Подставляем «идёт часть вопросы по сцене» (без Tk и без данных)."""
+    app._form_silent = lambda session: silent
+    return app
+
+
+def test_scene_ask_no_red():
+    print("\n[7] Вопросы по сцене: красным НЕ красим (§90 + 01.12.2026)")
+    # Живой урок 1.1: «tom said hello» — верный ответ, а слово «said»
+    # покрасили красным («said -> say»). Форму в этой части не правим,
+    # значит и подсвечивать нечего.
+    app = add_form_silent(make_app("speaking"), True)
+    app._lesson_payload = {"words": ["hello", "hi"], "ask": ["Who says hello first?"]}
+    done = app._highlight_mistakes(result(SHOES))
+    check("ошибка формы не покрашена", done == 0, done)
+    check("mark_message не звали", not app.chat_view.painted, app.chat_view.painted)
+    # промах по СЛОВУ красить можно: это не форма, а нехватка слова
+    app2 = add_form_silent(make_app("speaking", text="the telephone is red"), True)
+    app2._lesson_payload = {"words": ["phone"], "ask": ["What colour is it?"]}
+    word_err = [{"type": "word", "wrong": "telephone", "correct": "phone",
+                 "rule": "word_choice"}]
+    done2 = app2._highlight_mistakes(result(word_err))
+    check("промах по слову покрашен", done2 == 1, done2)
+    # вне части «вопросы по сцене» всё как раньше
+    app3 = add_form_silent(make_app("speaking"), False)
+    check("вне части вопросов форма красится",
+          app3._highlight_mistakes(result(SHOES)) == 1)
+
 
 def main():
     print("=" * 60)
@@ -154,6 +182,7 @@ def main():
     test_exam_silent()
     test_quiet_cases()
     test_regex_guard()
+    test_scene_ask_no_red()
     print("\n" + "=" * 60)
     if FAILED:
         print("ПРОВАЛЕНО: %d" % len(FAILED))
