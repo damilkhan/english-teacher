@@ -171,8 +171,20 @@ def scene_text(lesson_id):
 
 
 def tasks_count(lesson_id):
-    """Сколько заданий в уроке: вопросы по сцене + фразы на перевод."""
-    return len(ask(lesson_id)) + len(phrases(lesson_id))
+    """Сколько заданий в уроке: вопросы по сцене + фразы на перевод.
+
+    Урок-аудирование (есть `story`, нет сцены и фраз) — ОДНО задание:
+    пересказ. Решение ученика 01.12.2026 (вариант Б): «рассказал — задание
+    сдано». Без этого у 1.5 было НОЛЬ заданий, `🏁 Все задания сданы` не
+    наступало никогда, и урок кончался без итога и без фото (Б1-20).
+    """
+    count = len(ask(lesson_id)) + len(phrases(lesson_id))
+    if count:
+        return count
+    material = get(lesson_id) or {}
+    if material.get("story") and not material.get("scene"):
+        return 1
+    return 0
 
 
 def covered_lessons():

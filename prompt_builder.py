@@ -289,7 +289,7 @@ invent your own story and you do NOT ask the student questions about his
 life). Tell it in THESE words, in 3-4 short replies, then ask him to retell
 what he heard in Russian or in English:\n{story}
 \nDo NOT ask about his family, work, food or morning. The lesson is
-listening: only the story above and the retelling.\n"""
+listening: only the story above and the retelling.\nThe RETOLD story IS the\nonly task of this lesson (task 1 of 1). When the student retells it, praise\nhim in ONE short line and do NOT ask anything else and do NOT start a new\nstory: the lesson ends by itself.\n"""
 
 
 def _story_block(lesson):
@@ -546,6 +546,12 @@ def _task_cycle_block(lesson):
     следующее нужно дать прямо в этой реплике.
     """
     if not isinstance(lesson, dict):
+        return ""
+    # §102 (01.12.2026): урок-аудирование. Задание у него ОДНО — пересказ,
+    # и ведёт его блок рассказа. Общий блок заданий («Task 1 of 1 is the LAST
+    # task...») на первом же ответе велел бы хвалить и ЗАМОЛЧАТЬ — до рассказа
+    # дело не дошло бы. Поэтому здесь молчим.
+    if lesson.get("story") and not lesson.get("ask"):
         return ""
     try:
         total = int(lesson.get("tasks_total") or 0)

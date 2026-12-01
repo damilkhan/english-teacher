@@ -419,9 +419,14 @@ check("рассказ из 5-7 фраз", 5 <= len(story_mat.get("story") or [])
       len(story_mat.get("story") or []))
 check("сцены у 1.5 нет (иначе станет обычным уроком по сцене)",
       not story_mat.get("scene"))
-check("заданий у 1.5 ноль (урок идёт пересказом)",
-      lesson_material.tasks_count("1.5") == 0,
+# §102 (01.12.2026, решение ученика «Б»): задание у 1.5 — ПЕРЕСКАЗ.
+# С нулём заданий урок не мог закончиться никогда (Б1-20).
+check("у 1.5 ровно одно задание — пересказ",
+      lesson_material.tasks_count("1.5") == 1,
       lesson_material.tasks_count("1.5"))
+check("у урока со сценой и фразами счёт прежний (1.1 = 7)",
+      lesson_material.tasks_count("1.1") == 7,
+      lesson_material.tasks_count("1.1"))
 block = prompt_builder._story_block(story_mat)
 check("блок рассказа попал в промпт", bool(block) and "Anna is at home" in block)
 check("в блоке запрет допрашивать ученика",

@@ -1697,6 +1697,7 @@ class EnglishTeacherApp:
         self._story_context = bool(data.get("story"))   # урок-аудирование
         # §101 (01.12.2026): рассказ из материала произносим САМИ один раз
         self._story_narrated = False
+        self._story_heard = set()      # §102: слова пересказа за весь урок
         # ЭКЗАМЕН: своя сессия со баллом (10 вопросов, 0/1/2 за ответ).
         # Балл по ходу ученику не показываем — только в конце.
         self._exam = (exam_mod.ExamSession(session.lesson_id, session.point_id)
@@ -2458,6 +2459,7 @@ class EnglishTeacherApp:
         self._server_task = None        # занятие закрыто — ожидание сервера не нужно
         self._story_context = False     # рассказ был частью урока
         self._story_narrated = False    # §101: рассказ снова не сказан
+        self._story_heard = set()       # §102: пересказ начинается заново
         self._exam = None               # экзамен закрыт вместе с занятием
         self._exam_pending = []
         self._lesson_payload = None     # §36: словарь урока больше не нужен
@@ -3867,6 +3869,70 @@ class EnglishTeacherApp:
         if not matched:
             return False
         return self._credit_task(session, text, marked=False)
+
+    # Служебные слова рассказа: их назовёт кто угодно, за пересказ не считаем.
+    # Список УЖЕ, чем stt_context.PROTECTED: там защита от подмены слов
+    # именами (door, hello, morning), а для пересказа это как раз СОДЕРЖАНИЕ
+    # рассказа — именно их ученик и должен назвать.
+    STORY_STOP = frozenset("""
+        a an the is am are was were be been at in on of to for with from by
+        and or but not no yes do does did so if then than too very as about
+        i you he she it we they me him her us them my your his its our their
+        this that these those there here what who where when why how which
+        can could will would shall should may might must have has had
+        """.split())
+
+    @classmethod
+    def _story_words(cls, lines):
+        """Слова рассказа, которые ученик должен назвать в пересказе."""
+        out = set()
+        for line in lines:
+            for word in re.findall(r"[a-z']+", str(line).lower()):
+                if len(word) < 3 or word in cls.STORY_STOP:
+                    continue
+                out.add(word)
+        return out
+
+    def _credit_story_retelling(self, text):
+        """§102: урок-аудирование закрывается ПЕРЕСКАЗОМ.
+
+        Решение ученика 01.12.2026 (вариант Б). Раньше у 1.5 было ноль
+        заданий: `🏁 Все задания сданы` не наступало никогда, урок шёл
+        бесконечно, ни итога, ни фото (Б1-20). Теперь задание одно —
+        пересказ, и его засчитывает ПРИЛОЖЕНИЕ (без модели): берём слова
+        рассказа и смотрим, сколько из них ученик назвал. Считаем НАКОПИТЕЛЬНО
+        за урок: пересказ на A0 идёт двумя-тремя короткими репликами.
+
+        Вопрос («what is the story?») не засчитываем: пересказ — не вопрос.
+        """
+        session = self.lesson.current()
+        if session is None or not getattr(session, "is_active", False):
+            return False
+        if not getattr(session, "has_tasks", False):
+            return False
+        if getattr(session, "tasks_done", 0) > 0:
+            return False                    # задание уже сдано
+        payload = getattr(self, "_lesson_payload", None) or {}
+        lines = [str(item) for item in (payload.get("story") or ())
+                 if str(item).strip()]
+        if not lines:
+            return False
+        said = str(text or "").strip()
+        if not said or said.endswith("?"):
+            return False                    # это вопрос, а не пересказ
+        words = self._story_words(lines)
+        heard = getattr(self, "_story_heard", None)
+        if heard is None:
+            heard = set()
+        heard |= set(word for word in re.findall(r"[a-z']+", said.lower())
+                     if word in words)
+        self._story_heard = heard
+        need = max(3, min(len(words), (len(words) + 3) // 4))
+        print("🎧 Пересказ: слов рассказа %d из %d (нужно %d)"
+              % (len(heard), len(words), need))
+        if len(heard) < need:
+            return False
+        return self._credit_task(session, said, marked=False)
 
     def _credit_task(self, session, text="", marked=False):
         """Засчитать задание: полоса, промпт, а последнее — закрыть урок."""
@@ -5959,6 +6025,9 @@ class EnglishTeacherApp:
         # §36 (вариант В): ученик повторил исправление — задание сдано ДО
         # ответа учителя, поэтому он сразу даёт следующее в той же реплике.
         self._credit_task_by_text(text)
+        # §102 (01.12.2026): урок-аудирование — задание ОДНО, пересказ.
+        # Решение ученика: «рассказал — задание сдано».
+        self._credit_story_retelling(text)
         # §86 (17.11.2026): вопросы по сцене кончились — дальше фразы на
         # перевод, их даёт приложение. Модель не зовём: она бы выдала ещё
         # одно «задание» по теме, а урок уже перешёл к фразам.
@@ -5994,7 +6063,11 @@ class EnglishTeacherApp:
         Вопрос в конце урока не нужен никому: отвечать на него уже нельзя,
         урок закрыт. Похвала короткая, счётчики покажет итог урока.
         """
-        line = "🎉 That's the last task — well done!"
+        if getattr(self, "_story_context", False):
+            # §102: у урока-аудирования единственное задание — пересказ
+            line = "🎉 Good retelling — thank you! That was the whole story."
+        else:
+            line = "🎉 That's the last task — well done!"
         print("🏁 Урок закрыт этой репликой: модель не зовём")
         try:
             self.add_message(self.teacher_name, line)
