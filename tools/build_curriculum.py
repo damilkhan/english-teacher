@@ -38,39 +38,18 @@ POINTS_FALLBACK = [(252, 676), (235, 530), (637, 623), (910, 646), (1024, 542),
 
 
 # =========================================================
-# §108 (02.12.2026): ФОТО-УРОК — картинка ПРИВЯЗАНА к уроку, а название
-# описывает то, что на ней ДЕЙСТВИТЕЛЬНО видно.
+# §109 (03.12.2026, решение ученика): НАЗВАНИЕ ФОТО-УРОКА — ТЕМА УРОКА,
+# А НЕ СОДЕРЖАНИЕ КАРТИНКИ.
 #
-# Живая жалоба ученика: урок называется «Photo: Saying Hi», а на фото —
-# двое мужчин жмут руки между флагами (дипломатический протокол). Для A0
-# «Hello / Hi» это мимо: и слова другие, и связь не читается.
-# Поэтому: (1) ключ картинки лежит В ПЛАНЕ, а не выбирается случайно при
-# запуске; (2) название = описание этой картинки, сверенное ГЛАЗАМИ модели
-# (`logs/_probe_look_all.py`), — название и картинка не разойдутся никогда.
-# =========================================================
-PICTURE_TITLES = {
-    "a0/breakfast-table": "Photo: breakfast on a plate",
-    "a0/classroom": "Photo: my classroom",
-    "a0/family-photo": "Photo: a family walk",
-    "a0/market-stall": "Photo: a market with fruit",
-    "a0/people-greeting": "Photo: two men shake hands",
-    "a1/autumn-park": "Photo: an autumn park",
-    "a1/bicycle-street": "Photo: a bicycle by the sea",
-    "a1/clothes-rack": "Photo: shirts on a rack",
-    "a1/forest-path": "Photo: a path in the forest",
-    "a1/house-outside": "Photo: two houses",
-    "a1/river-bridge": "Photo: a small bridge",
-    "a2/bus-stop": "Photo: a tram at the stop",
-    "a2/cafe-inside": "Photo: inside a cafe",
-    "a2/city-street": "Photo: a wet city street",
-    "a2/football-field": "Photo: players on the field",
-    "a2/mountain-village": "Photo: huts in the mountains",
-    "a2/night-market": "Photo: food stalls at night",
-    "a2/phones-shop": "Photo: a phone and prices",
-    "a2/railway-station": "Photo: a train at the station",
-    "a2/seashore": "Photo: blue chairs on the beach",
-    "a2/store-inside": "Photo: brushes on a shelf",
-}
+# Дословно: «не надо давать названия по содержанию фото! это является
+# подсказкой, нужно писать на английском что это за урок, то есть какая
+# это тема урока!».
+#
+# Было (§108): название = описание картинки («Photo: two men shake hands»).
+# Это готовый ответ: ученику оставалось повторить его, а не рассказать, что
+# он видит. Теперь название — ТЕМА блока по-английски («Photo: Saying Hi»).
+# Ключ картинки (поле picture) остаётся в плане: привязка картинки к уроку —
+# отдельное дело, и от названия она больше не зависит.
 
 LEVEL_ORDER = ("A0", "A1", "A2", "B1", "B2", "C1", "C2")
 
@@ -183,9 +162,9 @@ def point(number, title, lessons, prefix="", layout=None, check=True,
     key = _picture_for_block(level, title, pictures or {}, used if used is not None else {})
     photo = {"id": "%s%d.%d" % (prefix, number, next_no),
              "code": "%d.%d" % (number, next_no),
-             # §108: название описывает КАРТИНКУ, а не блок. Картинка
-             # привязана ключом, поэтому название не может разойтись с фото.
-             "title": PICTURE_TITLES.get(key) or ("Photo: " + title),
+             # §109: название — ТЕМА урока по-английски, а не описание
+             # картинки: описание было подсказкой.
+             "title": "Photo: " + title,
              "type": "photo"}
     if key:
         photo["picture"] = key

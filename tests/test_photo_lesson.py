@@ -1,24 +1,24 @@
 # -*- coding: utf-8 -*-
 # =========================================================
-# TESTS/TEST_PHOTO_LESSON.PY — фото = отдельный урок блока (§107/§108)
+# TESTS/TEST_PHOTO_LESSON.PY — фото = отдельный урок блока (§107/§109)
 # =========================================================
 #   python tests\test_photo_lesson.py
 #
 # Решения ученика:
 #   02.12.2026 (§107) — «фото отдельным уроком 1.6 и так во всех блоках»;
-#   02.12.2026 (§108) — «давать названия уроков согласно их теме, а не от
-#   балды».
+#   03.12.2026 (§109) — «не надо давать названия по содержанию фото! это
+#   является подсказкой, нужно писать на английском что это за урок, то есть
+#   какая это тема урока!».
 #
-# Живая жалоба: урок назывался «Photo: Saying Hi», а на фото — двое мужчин
-# жмут руки между флагами. Связи с «Hello / Hi» нет.
-# Теперь: картинка ПРИВЯЗАНА в плане (поле picture), а название описывает
-# именно её и сверено глазами модели (logs/_look_all.txt).
+# Поэтому: картинка ПРИВЯЗАНА в плане (поле picture), а название — ТЕМА
+# блока по-английски («Photo: Saying Hi»), а не описание того, что видно на
+# фото («Photo: two men shake hands») — описание было готовой подсказкой.
 #
 # Проверяем:
-#   1) в КАЖДОМ блоке есть урок типа «photo», и он последний;
+#   1) в КАЖДОМ блоке есть урок типа «photo»;
 #   2) у Пустыни он 1.6 … 9.7, id старых уроков не сдвинуты;
-#   3) у фото-урока есть ключ картинки и название из таблицы названий;
-#   4) название совпадает с тем, что на картинке (сверка по описаниям);
+#   3) у фото-урока есть ключ картинки из каталога;
+#   4) название = «Photo: » + ТЕМА блока, по-английски, и не описывает фото;
 #   5) картинки не повторяются «по алфавиту», а разнесены по блокам;
 #   6) тип «photo»: голос + текст, одно задание;
 #   7) зачёт фото закрывает урок, модель не зовётся.
@@ -63,32 +63,9 @@ def all_blocks():
             yield loc_id, point
 
 
-# То, что ДЕЙСТВИТЕЛЬНО на картинках — описания получила сама модель
-# (mmproj), logs/_probe_look_all.py. Ключевые слова названия должны реально
-# встречаться в описании: иначе название врёт про картинку.
-SEEN = {
-    "a0/breakfast-table": "fried egg and bacon on toast on a plate",
-    "a0/classroom": "bright classroom with desks, whiteboard, bookshelves",
-    "a0/family-photo": "three people walk across a wooden boardwalk, trees",
-    "a0/market-stall": "street market vendors display fresh produce on stalls",
-    "a0/people-greeting": "two men shake hands between flags",
-    "a1/autumn-park": "red tree stands in a large overcast park",
-    "a1/bicycle-street": "black mountain bike parked on a stone wall, ocean",
-    "a1/clothes-rack": "colorful shirts hang on a rack with a price tag",
-    "a1/forest-path": "sunlight through trees onto a dirt path",
-    "a1/house-outside": "two-story houses with blue and yellow facades",
-    "a1/river-bridge": "a small bridge crosses a dry earthen area",
-    "a2/bus-stop": "a white and blue tram waits under a station roof",
-    "a2/cafe-inside": "bright modern cafe interior with wooden counter",
-    "a2/city-street": "people walk under umbrellas on a wet city street",
-    "a2/football-field": "football players march onto a green field",
-    "a2/mountain-village": "huts surround large rocks on a dry hilly landscape",
-    "a2/night-market": "night street scene with brightly lit food stalls",
-    "a2/phones-shop": "a motorola smartphone and price tags are displayed",
-    "a2/railway-station": "a blue and yellow train sits on tracks at a station",
-    "a2/seashore": "beach with rows of blue chairs under a cloudy sky",
-    "a2/store-inside": "colorful brush handles displayed on a shelf",
-}
+# §109: сверять название с описанием картинки БОЛЬШЕ НЕ НАДО — название теперь
+# про ТЕМУ урока, а не про фото. Описания картинок глазами модели остались в
+# logs/_look_all.txt: по ним привязаны ключи (поле picture в плане).
 
 # слово из названия → должно быть в описании картинки
 TITLE_MUST = {
@@ -145,9 +122,9 @@ old = ["1.1", "1.2", "1.3", "1.4", "1.5", "2.1", "2.5", "9.6"]
 check("старые уроки Пустыни на месте",
       not [i for i in old if not PM.get_lesson(i)])
 
-print("=== [3] картинка привязана, название из таблицы ===")
+print("=== [3] картинка привязана ключом ===")
 catalog = picture_task.load_catalog()
-no_key, bad_title, unknown = [], [], []
+no_key, unknown, bad_prefix = [], [], []
 for _loc, point in blocks:
     photo = PM.lessons_of(point["id"])[-1]
     key = str(photo.get("picture") or "")
@@ -157,35 +134,38 @@ for _loc, point in blocks:
         continue
     if key not in catalog:
         unknown.append((photo.get("id"), key))
-        continue
-    if not title.startswith("Photo: ") or title == "Photo: " + point["block_title"]:
-        bad_title.append((photo.get("id"), title))
+    if not title.startswith("Photo: "):
+        bad_prefix.append((photo.get("id"), title))
 check("у каждого фото-урока есть ключ картинки", not no_key, no_key[:5])
 check("ключ есть в каталоге картинок", not unknown, unknown[:5])
-check("название НЕ копирует название блока", not bad_title, bad_title[:5])
-check("название начинается с «Photo: »",
-      all(str((PM.lessons_of(p["id"])[-1] or {}).get("title")).startswith(
-          "Photo: ") for _l, p in blocks))
+check("название начинается с «Photo: »", not bad_prefix, bad_prefix[:5])
 
-print("=== [4] название не врёт про картинку ===")
-liars = []
+print("=== [4] §109: название = ТЕМА блока, а не описание фото ===")
+not_topic, cyrillic, photo_words = [], [], []
+# слова, которые описывают КАРТИНКУ, а не тему урока (так было в §108)
+PICTURE_WORDS = ("shake", "hands", "tram", "brush", "huts", "chairs",
+                 "bacon", "egg", "bike", "shirts", "umbrellas", "flags")
 for _loc, point in blocks:
     photo = PM.lessons_of(point["id"])[-1]
-    key = str(photo.get("picture") or "")
-    title = str(photo.get("title") or "").lower()
-    seen = SEEN.get(key, "")
-    if not seen:
-        continue
-    words = [w.strip(":,.").lower() for w in title.replace("Photo:", "").split()]
-    for word in words:
-        must = TITLE_MUST.get(word)
-        if must and must not in seen:
-            liars.append((photo.get("id"), title, word, must, seen))
-check("каждое слово названия есть на картинке", not liars, liars[:3])
-check("в таблице описаний все ключи, что в плане",
-      not [k for _l, p in blocks
-           for k in [str((PM.lessons_of(p["id"])[-1] or {}).get("picture"))]
-           if k and k not in SEEN])
+    title = str(photo.get("title") or "")
+    topic = str(point.get("block_title") or "")
+    if title != "Photo: " + topic:
+        not_topic.append((photo.get("id"), title, topic))
+    if any((chr(0x410) <= ch <= chr(0x44F)) for ch in title):
+        cyrillic.append((photo.get("id"), title))
+    low = title.lower()
+    hit = [w for w in PICTURE_WORDS if w in low]
+    if hit:
+        photo_words.append((photo.get("id"), title, hit))
+check("название = «Photo: » + тема блока", not not_topic, not_topic[:3])
+check("название по-английски (кириллицы нет)", not cyrillic, cyrillic[:3])
+check("в названии НЕТ описания картинки", not photo_words, photo_words[:3])
+# одинаковых названий в одной локации быть не должно: иначе не отличить
+for loc_id in ("desert", "forest", "city"):
+    titles = [str((PM.lessons_of(p["id"])[-1] or {}).get("title"))
+              for p in PM.points_of(loc_id)]
+    check("%s: названия фото-уроков не повторяются" % loc_id,
+          len(set(titles)) == len(titles), titles)
 
 print("=== [5] картинки разнесены, а не «первая по алфавиту» ===")
 for loc_id in ("desert", "city", "forest"):
