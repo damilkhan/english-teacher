@@ -135,7 +135,9 @@ def test_curriculum():
     locations = data["locations"]
     lessons = sum(len(p["lessons"]) for loc in locations for p in loc["points"])
     check("13 локаций", len(locations) == 13, len(locations))
-    check("468 уроков", lessons == 468, lessons)
+    # §111: проверки убраны, зато в каждом блоке фото и петля
+    check("599 уроков (478 − проверки + 117 фото + 117 петель)",
+          lessons == 599, lessons)
     texts = []
     for loc in locations:
         for pt in loc["points"]:

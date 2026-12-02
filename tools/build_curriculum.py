@@ -131,27 +131,19 @@ def point(number, title, lessons, prefix="", layout=None, check=True,
         "block_title": title,
         "lessons": [],
     }
-    for i, (name, ltype) in enumerate(lessons, start=1):
+    # §111 (03.12.2026, решение ученика): ПЕТЛЯ «Работа над ошибками» —
+    # в КАЖДОМ блоке и ПОСЛЕДНИМ уроком: это ворота на следующий блок.
+    # Экзаменов (тип "check") больше НЕТ: проверка, объявленная в списке
+    # уроков («Проверка: …» у Пустыни), просто выкидывается — её место в
+    # конце блока займёт петля.
+    row = [(name, ltype) for name, ltype in lessons if ltype != "check"]
+    for i, (name, ltype) in enumerate(row, start=1):
         out["lessons"].append({
             # id УНИКАЛЕН ВО ВСЕМ ПЛАНЕ (иначе повтор «1.1» в разных
             # локациях съедался как дубликат), code — то, что видит ученик
             "id": "%s%d.%d" % (prefix, number, i),
             "code": "%d.%d" % (number, i),
             "title": name, "type": ltype})
-    # §80: ПИЛОТ петли — 4-й урок БЛОКА 4 города: «работа над ошибками»
-    # вместо экзамена. Остальные 33 блока пока с экзаменом: менять сразу
-    # всё — после живой проверки пилота.
-    is_loop = (prefix.rstrip("/") == "city" and number == 4)
-    # 24.11.2026 (решение ученика): ПРОВЕРКА СТОИТ НЕ В КАЖДОМ БЛОКЕ, а после
-    # каждого ВТОРОГО. Поэтому список уроков может уже содержать проверку —
-    # тогда второй раз её не добавляем. Так же задаётся «Пустыня»: у неё
-    # 5 уроков в блоке (4 обучающих + проверка через блок).
-    if check and not any(t == "check" for _, t in lessons):
-        out["lessons"].append({"id": "%s%d.4" % (prefix, number),
-                               "code": "%d.4" % number,
-                               "title": ("Работа над ошибками" if is_loop
-                                         else "Проверка: " + title),
-                               "type": "loop" if is_loop else "check"})
     # §107 (решение ученика 02.12.2026): ФОТО — ОТДЕЛЬНЫЙ УРОК в каждом
     # блоке (у Пустыни это 1.6). Раньше задание «опиши фото» приезжало
     # хвостом к последнему уроку блока и мешало: и урок не заканчивался
@@ -169,6 +161,14 @@ def point(number, title, lessons, prefix="", layout=None, check=True,
     if key:
         photo["picture"] = key
     out["lessons"].append(photo)
+    # §111: ПЕТЛЯ — последний урок блока (после фото: вариант А, выбран
+    # учеником 03.12.2026). Номер — следующий свободный, id старых уроков
+    # не сдвигаются без нужды.
+    loop_no = len(out["lessons"]) + 1
+    out["lessons"].append({"id": "%s%d.%d" % (prefix, number, loop_no),
+                           "code": "%d.%d" % (number, loop_no),
+                           "title": "Работа над ошибками",
+                           "type": "loop"})
     return out
 
 

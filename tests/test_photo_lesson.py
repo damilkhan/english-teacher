@@ -63,6 +63,14 @@ def all_blocks():
             yield loc_id, point
 
 
+def photo_of(point):
+    """Урок-фото блока (§111: он ПЕРЕД петлёй, последняя — петля)."""
+    for row in PM.lessons_of(point["id"]):
+        if str((row or {}).get("type")) == "photo":
+            return row
+    return {}
+
+
 # §109: сверять название с описанием картинки БОЛЬШЕ НЕ НАДО — название теперь
 # про ТЕМУ урока, а не про фото. Описания картинок глазами модели остались в
 # logs/_look_all.txt: по ним привязаны ключи (поле picture в плане).
@@ -96,7 +104,7 @@ TITLE_MUST = {
 }
 
 
-print("=== [1] фото-урок в КАЖДОМ блоке и он последний ===")
+print("=== [1] фото-урок в КАЖДОМ блоке, петля — последняя (§111) ===")
 blocks = list(all_blocks())
 no_photo = [p["id"] for _l, p in blocks
             if "photo" not in [str((r or {}).get("type"))
@@ -104,21 +112,29 @@ no_photo = [p["id"] for _l, p in blocks
 check("во всех %d блоках есть фото-урок" % len(blocks), not no_photo,
       no_photo[:5])
 bad_last = [p["id"] for _l, p in blocks
-            if str(PM.lessons_of(p["id"])[-1].get("type")) != "photo"]
-check("фото — последний урок каждого блока", not bad_last, bad_last[:5])
+            if str((PM.lessons_of(p["id"])[-1] or {}).get("type")) != "loop"]
+check("петля — последний урок каждого блока", not bad_last, bad_last[:5])
+bad_before = [p["id"] for _l, p in blocks
+              if str((PM.lessons_of(p["id"])[-2] or {}).get("type"))
+              != "photo"]
+check("фото — предпоследний урок (перед петлёй)", not bad_before,
+      bad_before[:5])
 
-print("=== [2] у Пустыни 1.6, старые id не сдвинуты ===")
+print("=== [2] у Пустыни фото 1.6, петля 1.7, старые id не сдвинуты ===")
 desert = PM.lessons_of("point_1")
-check("блок 1: … 1.5, 1.6",
-      [str((r or {}).get("id")) for r in desert][-2:] == ["1.5", "1.6"],
+check("блок 1: … 1.5, 1.6 (фото), 1.7 (петля)",
+      [str((r or {}).get("id")) for r in desert][-3:] == ["1.5", "1.6", "1.7"],
       [str((r or {}).get("id")) for r in desert])
-check("номер на экране — 1.6",
-      str((desert[-1] or {}).get("code")) == "1.6")
+check("номер фото на экране — 1.6",
+      str(photo_of(PM.get_point("point_1")).get("code")) == "1.6",
+      str(photo_of(PM.get_point("point_1")).get("code")))
+check("номер петли на экране — 1.7",
+      str((desert[-1] or {}).get("code")) == "1.7")
 block9 = PM.lessons_of("point_9")
-check("блок 9 (с проверкой): фото — 9.7",
-      str((block9[-1] or {}).get("code")) == "9.7",
+check("блок 9: фото — 9.6, петля — 9.7",
+      [str((r or {}).get("code")) for r in block9][-2:] == ["9.6", "9.7"],
       [str((r or {}).get("code")) for r in block9])
-old = ["1.1", "1.2", "1.3", "1.4", "1.5", "2.1", "2.5", "9.6"]
+old = ["1.1", "1.2", "1.3", "1.4", "1.5", "2.1", "2.4", "9.5"]
 check("старые уроки Пустыни на месте",
       not [i for i in old if not PM.get_lesson(i)])
 
@@ -126,7 +142,7 @@ print("=== [3] картинка привязана ключом ===")
 catalog = picture_task.load_catalog()
 no_key, unknown, bad_prefix = [], [], []
 for _loc, point in blocks:
-    photo = PM.lessons_of(point["id"])[-1]
+    photo = photo_of(point)
     key = str(photo.get("picture") or "")
     title = str(photo.get("title") or "")
     if not key:
@@ -146,7 +162,7 @@ not_topic, cyrillic, photo_words = [], [], []
 PICTURE_WORDS = ("shake", "hands", "tram", "brush", "huts", "chairs",
                  "bacon", "egg", "bike", "shirts", "umbrellas", "flags")
 for _loc, point in blocks:
-    photo = PM.lessons_of(point["id"])[-1]
+    photo = photo_of(point)
     title = str(photo.get("title") or "")
     topic = str(point.get("block_title") or "")
     if title != "Photo: " + topic:
@@ -162,22 +178,22 @@ check("название по-английски (кириллицы нет)", no
 check("в названии НЕТ описания картинки", not photo_words, photo_words[:3])
 # одинаковых названий в одной локации быть не должно: иначе не отличить
 for loc_id in ("desert", "forest", "city"):
-    titles = [str((PM.lessons_of(p["id"])[-1] or {}).get("title"))
+    titles = [str((photo_of(p) or {}).get("title"))
               for p in PM.points_of(loc_id)]
     check("%s: названия фото-уроков не повторяются" % loc_id,
           len(set(titles)) == len(titles), titles)
 
 print("=== [5] картинки разнесены, а не «первая по алфавиту» ===")
 for loc_id in ("desert", "city", "forest"):
-    keys = [str((PM.lessons_of(p["id"])[-1] or {}).get("picture") or "")
+    keys = [str((photo_of(p) or {}).get("picture") or "")
             for p in PM.points_of(loc_id)]
     check("%s: разные картинки (>= 5 из 9)" % loc_id,
           len(set(keys)) >= 5, keys)
-desert_keys = [str((PM.lessons_of(p["id"])[-1] or {}).get("picture") or "")
+desert_keys = [str((photo_of(p) or {}).get("picture") or "")
                for p in PM.points_of("desert")]
 check("в Пустыне картинки одного уровня A0",
       all(k.startswith("a0/") for k in desert_keys), desert_keys)
-city_keys = [str((PM.lessons_of(p["id"])[-1] or {}).get("picture") or "")
+city_keys = [str((photo_of(p) or {}).get("picture") or "")
              for p in PM.points_of("city")]
 check("в городе (A2) картинки уровня A2, не A0",
       all(k.startswith("a2/") for k in city_keys), city_keys)

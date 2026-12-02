@@ -15,11 +15,23 @@
 """
 
 import gaps
+import profile_store
 import stats_store
 
 # Порог прохождения (метка на прогрессе). 80 % — правило можно закрыть не
 # до конца: одна незакрытая «серия» из трёх не мешает пройти точку.
 PASS_PERCENT = 80
+
+# §111 (03.12.2026). Решение ученика: «Петля должна быть на каждой карте,
+# пусть будет в конце каждого блока как проверка на готовность пройти на
+# новый уровень. Часть процента не пройденной петли (а у нас это 20%) должно
+# прибавляться к следующей петле следующего блока.»
+#
+# Поэтому порог — не всегда 80: недобор прошлой петли прибавляется к нему
+# (80 → 100, максимум 100). Перенос ОДИН на ученика и живёт в профиле
+# (`loop_carry`), потому что петля одна на ученика (§80), а в блоках —
+# контрольные точки на том же наборе правил.
+CARRY_FIELD = "loop_carry"
 
 # Сколько правил тянет одна сессия. «Сколько необходимо» — но не больше трёх
 # за заход: с шестью правилами до 80 % за одно занятие не дойти, а растягивать
@@ -59,9 +71,53 @@ def rule_percent(rule, state=None, need=None):
     return max(1, min(100, int(round(100.0 * min(streak, need) / need))))
 
 
+def carry(profile=None):
+    """§111: сколько процентов не добрано в ПРОШЛОЙ петле (0…100).
+
+    profile можно передать готовым — тогда функция чистая (для тестов).
+    """
+    if profile is None:
+        try:
+            return int(profile_store.loop_carry())
+        except Exception:
+            return 0
+    try:
+        value = int((profile or {}).get(CARRY_FIELD) or 0)
+    except (TypeError, ValueError):
+        value = 0
+    return max(0, min(100, value))
+
+
+def required(extra=None):
+    """Порог ЭТОЙ петли: 80 % + перенос, но не больше 100 (нельзя > 100)."""
+    if extra is None:
+        extra = carry()
+    return max(1, min(100, int(PASS_PERCENT) + int(extra or 0)))
+
+
+def remember(percent, pass_percent=None):
+    """Записать новый перенос после петли: недобор уйдёт в следующую петлю.
+
+    Порог взят (percent >= порога) → перенос 0: долг закрыт.
+    Пункты кончились раньше → в профиль ляжет разница, и порог следующей
+    петли станет выше — это и просил ученик.
+    """
+    edge = required() if pass_percent is None else int(pass_percent)
+    try:
+        left = max(0, min(100, edge - int(percent or 0)))
+    except (TypeError, ValueError):
+        left = int(edge)
+    try:
+        profile_store.set_loop_carry(left)
+    except Exception:
+        pass
+    return left
+
+
 def progress(rows=None, state=None, buckets=None, limit=MAX_RULES,
-             pass_percent=None, need=None):
-    """Сколько усвоено: {"percent", "pass", "rules", "has_rules", "pass_percent"}.
+             pass_percent=None, need=None, extra=None):
+    """Сколько усвоено: {"percent", "pass", "rules", "has_rules", "pass_percent",
+    "carry"}. Порог — 80 + перенос прошлой петли (§111).
 
     rows — записи ошибок (None → читаем базу), state — drill_state
     ({правило: {"streak", "mastered_at"}}). Оба можно передать готовыми:
@@ -72,7 +128,13 @@ def progress(rows=None, state=None, buckets=None, limit=MAX_RULES,
     if state is None:
         state = stats_store.drill_state()
     items = session_rules(rows, limit=limit) if buckets is None else list(buckets)
-    pass_percent = int(PASS_PERCENT if pass_percent is None else pass_percent)
+    # §111: порог = 80 + перенос прошлой петли. Явный pass_percent главнее.
+    if pass_percent is None:
+        extra = carry() if extra is None else int(extra)
+        pass_percent = required(extra)
+    pass_percent = int(pass_percent)
+    if extra is None:
+        extra = max(0, pass_percent - int(PASS_PERCENT))
     out_rules = []
     total = 0
     for bucket in items:
@@ -88,11 +150,11 @@ def progress(rows=None, state=None, buckets=None, limit=MAX_RULES,
     if not out_rules:
         # Отрабатывать нечего — точку считаем пройденной, а не «нулём».
         return {"percent": 100, "pass": True, "rules": [], "has_rules": False,
-                "pass_percent": pass_percent}
+                "pass_percent": pass_percent, "carry": int(extra or 0)}
     percent = int(round(float(total) / len(out_rules)))
     return {"percent": percent, "pass": percent >= pass_percent,
             "rules": out_rules, "has_rules": True,
-            "pass_percent": pass_percent}
+            "pass_percent": pass_percent, "carry": int(extra or 0)}
 
 
 def color(percent, pass_percent=None):

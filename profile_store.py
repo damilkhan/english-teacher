@@ -55,6 +55,9 @@ EMPTY_PROFILE = {
     "weak_topics": [],
     "completed_lessons": [],   # id пройденных уроков карты (progress_map)
     "pictures_used": [],       # ключи показанных фото задания «опиши фото»
+    # §111 (03.12.2026): перенос процента петли. Недобранный процент
+    # прошлой петли прибавляется к порогу следующей (решение ученика).
+    "loop_carry": 0,
 }
 
 
@@ -114,6 +117,7 @@ def default_profile():
         "vocab_last_session": None,   # дата последнего захода повторения слов
         "exams": {},             # итоги экзаменов: {id урока: {score,passed}}
         "pictures_used": [],     # ключи показанных фото (круг по 9 картинкам)
+        "loop_carry": 0,         # §111: перенос процента в следующую петлю
     }
 
 
@@ -636,6 +640,34 @@ def mark_picture_shown(key, user_id=None):
     keep = max(4, int(getattr(config, "PICTURE_ROTATE_KEEP", 12)))
     profile["pictures_used"] = used[-keep:]
     _write(profile, progress_path(user_id))
+
+def loop_carry(user_id=None):
+    """§111: перенос процента петли — сколько не добрано в прошлый раз.
+
+    Решение ученика (03.12.2026): «Часть процента не пройденной петли (а у
+    нас это 20%) должно прибавляться к следующей петле следующего блока».
+    Хранится ОДНО число на ученика: петля одна на ученика, а в каждом блоке —
+    контрольная точка на том же наборе правил (§80).
+    """
+    profile = load(user_id)
+    try:
+        value = int(profile.get("loop_carry") or 0)
+    except (TypeError, ValueError):
+        value = 0
+    return max(0, min(100, value))
+
+
+def set_loop_carry(value, user_id=None):
+    """Записать перенос. НЕ трогает счётчик занятий и дату урока (не save())."""
+    try:
+        value = max(0, min(100, int(value or 0)))
+    except (TypeError, ValueError):
+        value = 0
+    profile = load(user_id)
+    if int(profile.get("loop_carry") or 0) != value:
+        profile["loop_carry"] = value
+        _write(profile, progress_path(user_id))
+    return value
     return profile["pictures_used"]
 
 def _write(profile, path=None):

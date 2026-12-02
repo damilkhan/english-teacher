@@ -3408,12 +3408,21 @@ class EnglishTeacherApp:
             return False
         print("🔁 Петля: правила %s, пунктов %d"
               % (", ".join(session.loop_rules), len(items)))
+        # §111: порог = 80 % + перенос прошлой петли. Если прошлая петля
+        # не добрала — здесь порог выше, и ученик видит цифру сразу.
+        try:
+            edge = loop_progress.required()
+            extra = loop_progress.carry()
+        except Exception:
+            edge, extra = loop_progress.PASS_PERCENT, 0
+        if extra:
+            print("🔁 Петля: перенос %d %% → порог %d %%" % (extra, edge))
         self.add_message(self.teacher_name,
                          "🔁 Работа над ошибками. Сегодня — только то, что не "
                          "получалось: %s.\nПунктов: %d, порог — %d %%."
                          % (", ".join(gaps.RULE_RU.get(r, r)
                                        for r in session.loop_rules),
-                            len(items), loop_progress.PASS_PERCENT))
+                            len(items), edge))
         self._loop_ask(session)
         return True
 
@@ -3439,6 +3448,18 @@ class EnglishTeacherApp:
             pass
         return True
 
+    def _loop_remember(self, percent, pass_percent=None):
+        """§111: записать перенос недобора в следующую петлю.
+
+        Отдельный метод — чтобы тесты могли подменить запись в профиль и не
+        трогали живые данные (как _continue_after_drill у дрилла).
+        """
+        try:
+            return loop_progress.remember(percent, pass_percent)
+        except Exception as exc:
+            print("⚠️ Перенос петли не записался: %s" % exc)
+            return 0
+
     def _loop_finish(self, session, state):
         """Порог взят: урок закрывается СРАЗУ, остальные пункты не нужны."""
         state = state or {}
@@ -3449,6 +3470,8 @@ class EnglishTeacherApp:
                          "больше не пробел." % (percent, edge))
         print("🏁 Петля пройдена: %d %% (порог %d), пунктов сделано %d из %d"
               % (percent, edge, session.tasks_done, session.tasks_total))
+        # §111: порог взят — долг закрыт, перенос обнуляется.
+        self._loop_remember(percent, edge)
         try:
             # Итог урока не должен врать «сдано 4 из 9»: план сокращён до
             # сделанного — цель достигнута, лишние пункты не нужны.
@@ -3465,6 +3488,16 @@ class EnglishTeacherApp:
                          "🏁 Пункты кончились, а порог ещё не взят — "
                          "вернёмся к этому правилу в следующий раз.")
         print("🔁 Петля: материал кончился, порог не взят")
+        # §111: недобор уйдёт в перенос — следующая петля спросит больше.
+        try:
+            state = loop_progress.progress() or {}
+            left = self._loop_remember(state.get("percent"),
+                                       state.get("pass_percent"))
+            print("🔁 Петля: недобрано %d %% → перенос в следующую (%d %% из %d)"
+                  % (left, int(state.get("percent") or 0),
+                     int(state.get("pass_percent") or 0)))
+        except Exception as exc:
+            print("⚠️ Перенос петли не записался: %s" % exc)
         try:
             session.finish()
             self._close_lesson_after_credit()

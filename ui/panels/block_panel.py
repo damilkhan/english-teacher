@@ -311,9 +311,16 @@ class BlockPanel(ctk.CTkToplevel):
         Цвет — спектр красный → зелёный (loop_progress.color): 0 % красный,
         половина порога жёлтый, порог и выше зелёный. Метка — белая
         риска на месте порога (80 %): видно, сколько осталось.
+
+        §111: порог бывает ВЫШЕ 80 — если прошлая петля не добрала процент,
+        он переносится сюда (80 → 100). Подпись показывает разложение
+        «100 (80+20)», иначе цифра выглядела бы ошибкой.
         """
         state = self.loop_state or {}
-        box = ctk.CTkFrame(parent, fg_color="transparent", width=104,
+        # §111: если есть перенос, подпись длиннее — место под неё шире.
+        extra = int(state.get("carry") or 0) if state else 0
+        width = 104 + (24 if extra else 0)
+        box = ctk.CTkFrame(parent, fg_color="transparent", width=width,
                            height=28)
         box.pack(side="right", padx=(8, 0))
         box.pack_propagate(False)
@@ -324,14 +331,18 @@ class BlockPanel(ctk.CTkToplevel):
         percent = max(0, min(100, int(state.get("percent") or 0)))
         edge = int(state.get("pass_percent") or loop_progress.PASS_PERCENT)
         color = loop_progress.to_hex(loop_progress.color(percent, edge))
-        bar = ctk.CTkProgressBar(box, width=104, height=8, corner_radius=4,
+        bar = ctk.CTkProgressBar(box, width=width - 2, height=8, corner_radius=4,
                                  progress_color=color,
                                  fg_color=p["surface"])
         bar.set(percent / 100.0)
         bar.pack(side="bottom")
         mark = ctk.CTkFrame(box, width=2, height=10, fg_color=p["text"])
         mark.place(relx=edge / 100.0, y=15)
-        text = "%d %% · %d" % (percent, edge)
+        if extra:
+            text = "%d %% · %d (%d+%d)" % (percent, edge,
+                                          int(loop_progress.PASS_PERCENT), extra)
+        else:
+            text = "%d %% · %d" % (percent, edge)
         ctk.CTkLabel(box, text=text, font=theme.FONT_SMALL,
                      text_color=p["muted"]).pack(side="top")
 

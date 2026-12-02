@@ -159,6 +159,7 @@ class FakeApp(object):
         self.closed = 0
         self._meaning_busy = False
         self.noted = []
+        self.remembered = []
 
     def add_message(self, sender, text, **kw):
         self.messages.append(str(text))
@@ -186,6 +187,11 @@ class FakeApp(object):
         # §110: слив правок в итог; здесь он только отмечается
         self.noted.append(stage or "?")
         return 1
+
+    def _loop_remember(self, percent, pass_percent=None):
+        # §111: перенос процента — в тесте только запоминаем вызов
+        self.remembered.append((percent, pass_percent))
+        return 0
 
     def _close_lesson_after_credit(self):
         self.closed += 1
@@ -273,6 +279,9 @@ def test_answer():
         check("план сокращён до сделанного (итог не врёт)",
               session.tasks_total == session.tasks_done,
               (session.tasks_total, session.tasks_done))
+        # §111: порог взят -> перенос обнулён (percent, порог этой петли)
+        check("перенос записан с порогом этой петли",
+              app.remembered == [(100, 80)], app.remembered)
     finally:
         loop_progress.session_rules = original_rules
         loop_progress.progress = original_progress
@@ -341,6 +350,25 @@ def test_bar():
           "loop_progress.color(percent, edge)" in src)
 
 
+
+def test_exhausted():
+    title("[8] Пункты кончились, порог не взят -> недобор в перенос (§111)")
+    app = _app()
+    original_progress = loop_progress.progress
+    loop_progress.progress = lambda *a, **k: {"percent": 40, "pass": False,
+                                               "pass_percent": 80,
+                                               "rules": []}
+    try:
+        session = app.lesson.session
+        app._loop_exhausted(session)
+        check("перенос = (40, порог 80)", app.remembered == [(40, 80)],
+              app.remembered)
+        check("сказали честно", any("порог ещё не взят" in m
+                                     for m in app.messages), app.messages[-1:])
+        check("урок закрыт", session.finished is True)
+    finally:
+        loop_progress.progress = original_progress
+
 def main():
     _bind()
     test_material()
@@ -349,6 +377,7 @@ def main():
     test_answer()
     test_miss()
     test_bar()
+    test_exhausted()
     print("")
     if FAILED:
         print("❌ ПРОВАЛЕНО: %d" % len(FAILED))

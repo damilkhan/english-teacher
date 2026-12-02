@@ -11,7 +11,8 @@
 #   2) процент одного правила (серия из 3 → 100 %);
 #   3) процент точки и прохождение порога 80 %;
 #   4) «пробелов нет» → 100 %, точка пройдена (а не ноль);
-#   5) цвет бара: красный → жёлтый → зелёный, выше порога не темнеет.
+#   5) цвет бара: красный → жёлтый → зелёный, выше порога не темнеет;
+#   6) §111: перенос недобранного процента в следующую петлю (80 → 100).
 # =========================================================
 
 import os
@@ -79,29 +80,29 @@ def test_rule_percent():
 
 def test_progress():
     print("\n[3] Процент точки")
-    empty = lp.progress(rows=ROWS, state={})
+    empty = lp.progress(extra=0, rows=ROWS, state={})
     check("ничего не усвоено -> 0", empty["percent"] == 0, empty)
     check("порог не пройден", empty["pass"] is False, empty)
     check("три правила в отчёте", len(empty["rules"]) == 3, empty["rules"])
     check("порог в ответе", empty["pass_percent"] == lp.PASS_PERCENT, empty)
 
-    half = lp.progress(rows=ROWS, state={"word_choice": {"streak": 3},
+    half = lp.progress(extra=0, rows=ROWS, state={"word_choice": {"streak": 3},
                                          "verb_form": {"streak": 3}})
     check("2 из 3 усвоено -> 67", half["percent"] == 67, half)
     check("67 < 80 — не пройдено", half["pass"] is False, half)
 
-    done = lp.progress(rows=ROWS, state={"word_choice": {"streak": 3},
+    done = lp.progress(extra=0, rows=ROWS, state={"word_choice": {"streak": 3},
                                          "verb_form": {"streak": 3},
                                          "article": {"streak": 3}})
     check("всё усвоено -> 100", done["percent"] == 100, done)
     check("100 >= 80 — пройдено", done["pass"] is True, done)
 
-    near = lp.progress(rows=ROWS, state={"word_choice": {"streak": 3},
+    near = lp.progress(extra=0, rows=ROWS, state={"word_choice": {"streak": 3},
                                          "verb_form": {"streak": 3},
                                          "article": {"streak": 2}})
     check("3+3+2 -> 89 — пройдено", near["percent"] == 89 and near["pass"], near)
 
-    weak = lp.progress(rows=ROWS, state={"word_choice": {"streak": 3},
+    weak = lp.progress(extra=0, rows=ROWS, state={"word_choice": {"streak": 3},
                                          "verb_form": {"streak": 2},
                                          "article": {"streak": 1}})
     check("3+2+1 -> 67 — не пройдено",
@@ -110,7 +111,7 @@ def test_progress():
 
 def test_no_gaps():
     print("\n[4] Пробелов нет")
-    none = lp.progress(rows=make_rows("plural", 1), state={})
+    none = lp.progress(extra=0, rows=make_rows("plural", 1), state={})
     check("100 %, а не 0", none["percent"] == 100, none)
     check("точка пройдена", none["pass"] is True, none)
     check("флаг «нечего отрабатывать»", none["has_rules"] is False, none)
@@ -129,12 +130,51 @@ def test_color():
     check("мусор в цвете не ломает", lp.to_hex(None) == "#000000", lp.to_hex(None))
 
 
+def test_carry():
+    print("\n[6] Перенос процента в следующую петлю (§111)")
+    check("по умолчанию порог 80", lp.required(0) == 80)
+    check("перенос 5 -> порог 85", lp.required(5) == 85)
+    check("перенос 20 -> порог 100", lp.required(20) == 100)
+    check("выше 100 порог не бывает", lp.required(60) == 100)
+    check("пустой профиль -> перенос 0", lp.carry({}) == 0)
+    check("перенос читается из профиля", lp.carry({"loop_carry": 15}) == 15)
+    check("мусор в переносе -> 0", lp.carry({"loop_carry": "abc"}) == 0)
+    check("перенос не больше 100", lp.carry({"loop_carry": 500}) == 100)
+
+    state = {"word_choice": {"streak": 3}, "verb_form": {"streak": 3},
+             "article": {"streak": 2}}                 # 89 %
+    plain = lp.progress(extra=0, rows=ROWS, state=state)
+    check("89 % при пороге 80 — пройдено",
+          plain["percent"] == 89 and plain["pass"], plain)
+    strict = lp.progress(extra=20, rows=ROWS, state=state)
+    check("89 % при пороге 100 — НЕ пройдено",
+          strict["percent"] == 89 and not strict["pass"], strict)
+    check("порог в отчёте — 100", strict["pass_percent"] == 100, strict)
+    check("перенос в отчёте", strict.get("carry") == 20, strict)
+
+    saved = []
+    original = lp.profile_store.set_loop_carry
+    lp.profile_store.set_loop_carry = (
+        lambda value, user_id=None: (saved.append(value) or value))
+    try:
+        check("сделано 60 при пороге 80 -> перенос 20",
+              lp.remember(60, 80) == 20)
+        check("порог взят -> перенос 0", lp.remember(100, 80) == 0)
+        check("сделано 30 при пороге 100 -> перенос 70",
+              lp.remember(30, 100) == 70)
+        check("порог по умолчанию берётся с переносом",
+              lp.remember(80) == 0)
+    finally:
+        lp.profile_store.set_loop_carry = original
+    check("всё записано в профиль", saved == [20, 0, 70, 0], saved)
+
 def main():
     test_session_rules()
     test_rule_percent()
     test_progress()
     test_no_gaps()
     test_color()
+    test_carry()
     print("\n" + "=" * 60)
     if FAILED:
         print("ПРОВАЛЕНО: %d" % len(FAILED))

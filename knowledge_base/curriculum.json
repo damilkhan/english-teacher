@@ -56,6 +56,12 @@
               "title": "Photo: Saying Hi",
               "type": "photo",
               "picture": "a0/people-greeting"
+            },
+            {
+              "id": "1.7",
+              "code": "1.7",
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -95,15 +101,15 @@
             {
               "id": "2.5",
               "code": "2.5",
-              "title": "Проверка: Saying Hi + Alphabet",
-              "type": "check"
+              "title": "Photo: The Alphabet & Spelling",
+              "type": "photo",
+              "picture": "a0/breakfast-table"
             },
             {
               "id": "2.6",
               "code": "2.6",
-              "title": "Photo: The Alphabet & Spelling",
-              "type": "photo",
-              "picture": "a0/breakfast-table"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -152,6 +158,12 @@
               "title": "Photo: Introducing Yourself",
               "type": "photo",
               "picture": "a0/classroom"
+            },
+            {
+              "id": "3.7",
+              "code": "3.7",
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -191,15 +203,15 @@
             {
               "id": "4.5",
               "code": "4.5",
-              "title": "Проверка: Alphabet + Numbers",
-              "type": "check"
+              "title": "Photo: Numbers, Age & Phone",
+              "type": "photo",
+              "picture": "a0/family-photo"
             },
             {
               "id": "4.6",
               "code": "4.6",
-              "title": "Photo: Numbers, Age & Phone",
-              "type": "photo",
-              "picture": "a0/family-photo"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -248,6 +260,12 @@
               "title": "Photo: Colors & Objects",
               "type": "photo",
               "picture": "a0/market-stall"
+            },
+            {
+              "id": "5.7",
+              "code": "5.7",
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -287,15 +305,15 @@
             {
               "id": "6.5",
               "code": "6.5",
-              "title": "Проверка: Objects + Where?",
-              "type": "check"
+              "title": "Photo: Where Is It?",
+              "type": "photo",
+              "picture": "a0/breakfast-table"
             },
             {
               "id": "6.6",
               "code": "6.6",
-              "title": "Photo: Where Is It?",
-              "type": "photo",
-              "picture": "a0/breakfast-table"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -344,6 +362,12 @@
               "title": "Photo: Family & People",
               "type": "photo",
               "picture": "a0/family-photo"
+            },
+            {
+              "id": "7.7",
+              "code": "7.7",
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -383,15 +407,15 @@
             {
               "id": "8.5",
               "code": "8.5",
-              "title": "Проверка: Family + Days",
-              "type": "check"
+              "title": "Photo: Days & Time",
+              "type": "photo",
+              "picture": "a0/classroom"
             },
             {
               "id": "8.6",
               "code": "8.6",
-              "title": "Photo: Days & Time",
-              "type": "photo",
-              "picture": "a0/classroom"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -437,15 +461,15 @@
             {
               "id": "9.6",
               "code": "9.6",
-              "title": "Итоговая проверка: Пустыня",
-              "type": "check"
+              "title": "Photo: Likes & My Day",
+              "type": "photo",
+              "picture": "a0/market-stall"
             },
             {
               "id": "9.7",
               "code": "9.7",
-              "title": "Photo: Likes & My Day",
-              "type": "photo",
-              "picture": "a0/market-stall"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         }
@@ -491,15 +515,15 @@
             {
               "id": "forest/1.4",
               "code": "1.4",
-              "title": "Проверка: Daily Routine",
-              "type": "check"
+              "title": "Photo: Daily Routine",
+              "type": "photo",
+              "picture": "a1/autumn-park"
             },
             {
               "id": "forest/1.5",
               "code": "1.5",
-              "title": "Photo: Daily Routine",
-              "type": "photo",
-              "picture": "a1/autumn-park"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -533,15 +557,15 @@
             {
               "id": "forest/2.4",
               "code": "2.4",
-              "title": "Проверка: Food & Drinks",
-              "type": "check"
+              "title": "Photo: Food & Drinks",
+              "type": "photo",
+              "picture": "a1/bicycle-street"
             },
             {
               "id": "forest/2.5",
               "code": "2.5",
-              "title": "Photo: Food & Drinks",
-              "type": "photo",
-              "picture": "a1/bicycle-street"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -575,15 +599,15 @@
             {
               "id": "forest/3.4",
               "code": "3.4",
-              "title": "Проверка: At the Store",
-              "type": "check"
+              "title": "Photo: At the Store",
+              "type": "photo",
+              "picture": "a1/clothes-rack"
             },
             {
               "id": "forest/3.5",
               "code": "3.5",
-              "title": "Photo: At the Store",
-              "type": "photo",
-              "picture": "a1/clothes-rack"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -617,15 +641,15 @@
             {
               "id": "forest/4.4",
               "code": "4.4",
-              "title": "Проверка: Clothes",
-              "type": "check"
+              "title": "Photo: Clothes",
+              "type": "photo",
+              "picture": "a1/clothes-rack"
             },
             {
               "id": "forest/4.5",
               "code": "4.5",
-              "title": "Photo: Clothes",
-              "type": "photo",
-              "picture": "a1/clothes-rack"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -659,15 +683,15 @@
             {
               "id": "forest/5.4",
               "code": "5.4",
-              "title": "Проверка: House & Rooms",
-              "type": "check"
+              "title": "Photo: House & Rooms",
+              "type": "photo",
+              "picture": "a1/house-outside"
             },
             {
               "id": "forest/5.5",
               "code": "5.5",
-              "title": "Photo: House & Rooms",
-              "type": "photo",
-              "picture": "a1/house-outside"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -701,15 +725,15 @@
             {
               "id": "forest/6.4",
               "code": "6.4",
-              "title": "Проверка: Weather & Seasons",
-              "type": "check"
+              "title": "Photo: Weather & Seasons",
+              "type": "photo",
+              "picture": "a1/autumn-park"
             },
             {
               "id": "forest/6.5",
               "code": "6.5",
-              "title": "Photo: Weather & Seasons",
-              "type": "photo",
-              "picture": "a1/autumn-park"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -743,15 +767,15 @@
             {
               "id": "forest/7.4",
               "code": "7.4",
-              "title": "Проверка: Hobbies & Free Time",
-              "type": "check"
+              "title": "Photo: Hobbies & Free Time",
+              "type": "photo",
+              "picture": "a1/forest-path"
             },
             {
               "id": "forest/7.5",
               "code": "7.5",
-              "title": "Photo: Hobbies & Free Time",
-              "type": "photo",
-              "picture": "a1/forest-path"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -785,15 +809,15 @@
             {
               "id": "forest/8.4",
               "code": "8.4",
-              "title": "Проверка: Transport",
-              "type": "check"
+              "title": "Photo: Transport",
+              "type": "photo",
+              "picture": "a1/bicycle-street"
             },
             {
               "id": "forest/8.5",
               "code": "8.5",
-              "title": "Photo: Transport",
-              "type": "photo",
-              "picture": "a1/bicycle-street"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -827,15 +851,15 @@
             {
               "id": "forest/9.4",
               "code": "9.4",
-              "title": "Проверка: My Weekend (Past Simple)",
-              "type": "check"
+              "title": "Photo: My Weekend (Past Simple)",
+              "type": "photo",
+              "picture": "a1/river-bridge"
             },
             {
               "id": "forest/9.5",
               "code": "9.5",
-              "title": "Photo: My Weekend (Past Simple)",
-              "type": "photo",
-              "picture": "a1/river-bridge"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         }
@@ -881,15 +905,15 @@
             {
               "id": "river/1.4",
               "code": "1.4",
-              "title": "Проверка: Directions & Places",
-              "type": "check"
+              "title": "Photo: Directions & Places",
+              "type": "photo",
+              "picture": "a1/autumn-park"
             },
             {
               "id": "river/1.5",
               "code": "1.5",
-              "title": "Photo: Directions & Places",
-              "type": "photo",
-              "picture": "a1/autumn-park"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -923,15 +947,15 @@
             {
               "id": "river/2.4",
               "code": "2.4",
-              "title": "Проверка: Health & Doctor",
-              "type": "check"
+              "title": "Photo: Health & Doctor",
+              "type": "photo",
+              "picture": "a1/bicycle-street"
             },
             {
               "id": "river/2.5",
               "code": "2.5",
-              "title": "Photo: Health & Doctor",
-              "type": "photo",
-              "picture": "a1/bicycle-street"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -965,15 +989,15 @@
             {
               "id": "river/3.4",
               "code": "3.4",
-              "title": "Проверка: Phone Calls",
-              "type": "check"
+              "title": "Photo: Phone Calls",
+              "type": "photo",
+              "picture": "a1/clothes-rack"
             },
             {
               "id": "river/3.5",
               "code": "3.5",
-              "title": "Photo: Phone Calls",
-              "type": "photo",
-              "picture": "a1/clothes-rack"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -1007,15 +1031,15 @@
             {
               "id": "river/4.4",
               "code": "4.4",
-              "title": "Проверка: Invitations & Plans",
-              "type": "check"
+              "title": "Photo: Invitations & Plans",
+              "type": "photo",
+              "picture": "a1/forest-path"
             },
             {
               "id": "river/4.5",
               "code": "4.5",
-              "title": "Photo: Invitations & Plans",
-              "type": "photo",
-              "picture": "a1/forest-path"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -1049,15 +1073,15 @@
             {
               "id": "river/5.4",
               "code": "5.4",
-              "title": "Проверка: Feelings & Opinions",
-              "type": "check"
+              "title": "Photo: Feelings & Opinions",
+              "type": "photo",
+              "picture": "a1/house-outside"
             },
             {
               "id": "river/5.5",
               "code": "5.5",
-              "title": "Photo: Feelings & Opinions",
-              "type": "photo",
-              "picture": "a1/house-outside"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -1091,15 +1115,15 @@
             {
               "id": "river/6.4",
               "code": "6.4",
-              "title": "Проверка: Describing People",
-              "type": "check"
+              "title": "Photo: Describing People",
+              "type": "photo",
+              "picture": "a1/river-bridge"
             },
             {
               "id": "river/6.5",
               "code": "6.5",
-              "title": "Photo: Describing People",
-              "type": "photo",
-              "picture": "a1/river-bridge"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -1133,15 +1157,15 @@
             {
               "id": "river/7.4",
               "code": "7.4",
-              "title": "Проверка: School & Studies",
-              "type": "check"
+              "title": "Photo: School & Studies",
+              "type": "photo",
+              "picture": "a1/autumn-park"
             },
             {
               "id": "river/7.5",
               "code": "7.5",
-              "title": "Photo: School & Studies",
-              "type": "photo",
-              "picture": "a1/autumn-park"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -1175,15 +1199,15 @@
             {
               "id": "river/8.4",
               "code": "8.4",
-              "title": "Проверка: Vacation & Trips",
-              "type": "check"
+              "title": "Photo: Vacation & Trips",
+              "type": "photo",
+              "picture": "a1/bicycle-street"
             },
             {
               "id": "river/8.5",
               "code": "8.5",
-              "title": "Photo: Vacation & Trips",
-              "type": "photo",
-              "picture": "a1/bicycle-street"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -1217,15 +1241,15 @@
             {
               "id": "river/9.4",
               "code": "9.4",
-              "title": "Проверка: Future Plans",
-              "type": "check"
+              "title": "Photo: Future Plans",
+              "type": "photo",
+              "picture": "a1/clothes-rack"
             },
             {
               "id": "river/9.5",
               "code": "9.5",
-              "title": "Photo: Future Plans",
-              "type": "photo",
-              "picture": "a1/clothes-rack"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         }
@@ -1271,15 +1295,15 @@
             {
               "id": "city/1.4",
               "code": "1.4",
-              "title": "Проверка: Making Arrangements",
-              "type": "check"
+              "title": "Photo: Making Arrangements",
+              "type": "photo",
+              "picture": "a2/bus-stop"
             },
             {
               "id": "city/1.5",
               "code": "1.5",
-              "title": "Photo: Making Arrangements",
-              "type": "photo",
-              "picture": "a2/bus-stop"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -1313,15 +1337,15 @@
             {
               "id": "city/2.4",
               "code": "2.4",
-              "title": "Проверка: At the Restaurant",
-              "type": "check"
+              "title": "Photo: At the Restaurant",
+              "type": "photo",
+              "picture": "a2/cafe-inside"
             },
             {
               "id": "city/2.5",
               "code": "2.5",
-              "title": "Photo: At the Restaurant",
-              "type": "photo",
-              "picture": "a2/cafe-inside"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -1355,15 +1379,15 @@
             {
               "id": "city/3.4",
               "code": "3.4",
-              "title": "Проверка: Shopping & Money",
-              "type": "check"
+              "title": "Photo: Shopping & Money",
+              "type": "photo",
+              "picture": "a2/city-street"
             },
             {
               "id": "city/3.5",
               "code": "3.5",
-              "title": "Photo: Shopping & Money",
-              "type": "photo",
-              "picture": "a2/city-street"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -1397,15 +1421,15 @@
             {
               "id": "city/4.4",
               "code": "4.4",
-              "title": "Работа над ошибками",
-              "type": "loop"
+              "title": "Photo: Comparing Things",
+              "type": "photo",
+              "picture": "a2/football-field"
             },
             {
               "id": "city/4.5",
               "code": "4.5",
-              "title": "Photo: Comparing Things",
-              "type": "photo",
-              "picture": "a2/football-field"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -1439,15 +1463,15 @@
             {
               "id": "city/5.4",
               "code": "5.4",
-              "title": "Проверка: Experiences (Present Perfect)",
-              "type": "check"
+              "title": "Photo: Experiences (Present Perfect)",
+              "type": "photo",
+              "picture": "a2/mountain-village"
             },
             {
               "id": "city/5.5",
               "code": "5.5",
-              "title": "Photo: Experiences (Present Perfect)",
-              "type": "photo",
-              "picture": "a2/mountain-village"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -1481,15 +1505,15 @@
             {
               "id": "city/6.4",
               "code": "6.4",
-              "title": "Проверка: Rules & Obligations",
-              "type": "check"
+              "title": "Photo: Rules & Obligations",
+              "type": "photo",
+              "picture": "a2/night-market"
             },
             {
               "id": "city/6.5",
               "code": "6.5",
-              "title": "Photo: Rules & Obligations",
-              "type": "photo",
-              "picture": "a2/night-market"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -1523,15 +1547,15 @@
             {
               "id": "city/7.4",
               "code": "7.4",
-              "title": "Проверка: Technology",
-              "type": "check"
+              "title": "Photo: Technology",
+              "type": "photo",
+              "picture": "a2/phones-shop"
             },
             {
               "id": "city/7.5",
               "code": "7.5",
-              "title": "Photo: Technology",
-              "type": "photo",
-              "picture": "a2/phones-shop"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -1565,15 +1589,15 @@
             {
               "id": "city/8.4",
               "code": "8.4",
-              "title": "Проверка: Work & Jobs",
-              "type": "check"
+              "title": "Photo: Work & Jobs",
+              "type": "photo",
+              "picture": "a2/railway-station"
             },
             {
               "id": "city/8.5",
               "code": "8.5",
-              "title": "Photo: Work & Jobs",
-              "type": "photo",
-              "picture": "a2/railway-station"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -1607,15 +1631,15 @@
             {
               "id": "city/9.4",
               "code": "9.4",
-              "title": "Проверка: Telling a Story (Past Continuous)",
-              "type": "check"
+              "title": "Photo: Telling a Story (Past Continuous)",
+              "type": "photo",
+              "picture": "a2/seashore"
             },
             {
               "id": "city/9.5",
               "code": "9.5",
-              "title": "Photo: Telling a Story (Past Continuous)",
-              "type": "photo",
-              "picture": "a2/seashore"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         }
@@ -1661,15 +1685,15 @@
             {
               "id": "mountain/1.4",
               "code": "1.4",
-              "title": "Проверка: Travel & Booking",
-              "type": "check"
+              "title": "Photo: Travel & Booking",
+              "type": "photo",
+              "picture": "a2/bus-stop"
             },
             {
               "id": "mountain/1.5",
               "code": "1.5",
-              "title": "Photo: Travel & Booking",
-              "type": "photo",
-              "picture": "a2/bus-stop"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -1703,15 +1727,15 @@
             {
               "id": "mountain/2.4",
               "code": "2.4",
-              "title": "Проверка: Problems & Complaints",
-              "type": "check"
+              "title": "Photo: Problems & Complaints",
+              "type": "photo",
+              "picture": "a2/cafe-inside"
             },
             {
               "id": "mountain/2.5",
               "code": "2.5",
-              "title": "Photo: Problems & Complaints",
-              "type": "photo",
-              "picture": "a2/cafe-inside"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -1745,15 +1769,15 @@
             {
               "id": "mountain/3.4",
               "code": "3.4",
-              "title": "Проверка: Advice & Suggestions",
-              "type": "check"
+              "title": "Photo: Advice & Suggestions",
+              "type": "photo",
+              "picture": "a2/city-street"
             },
             {
               "id": "mountain/3.5",
               "code": "3.5",
-              "title": "Photo: Advice & Suggestions",
-              "type": "photo",
-              "picture": "a2/city-street"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -1787,15 +1811,15 @@
             {
               "id": "mountain/4.4",
               "code": "4.4",
-              "title": "Проверка: Possibility",
-              "type": "check"
+              "title": "Photo: Possibility",
+              "type": "photo",
+              "picture": "a2/football-field"
             },
             {
               "id": "mountain/4.5",
               "code": "4.5",
-              "title": "Photo: Possibility",
-              "type": "photo",
-              "picture": "a2/football-field"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -1829,15 +1853,15 @@
             {
               "id": "mountain/5.4",
               "code": "5.4",
-              "title": "Проверка: Preferences",
-              "type": "check"
+              "title": "Photo: Preferences",
+              "type": "photo",
+              "picture": "a2/mountain-village"
             },
             {
               "id": "mountain/5.5",
               "code": "5.5",
-              "title": "Photo: Preferences",
-              "type": "photo",
-              "picture": "a2/mountain-village"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -1871,15 +1895,15 @@
             {
               "id": "mountain/6.4",
               "code": "6.4",
-              "title": "Проверка: Describing Places",
-              "type": "check"
+              "title": "Photo: Describing Places",
+              "type": "photo",
+              "picture": "a2/mountain-village"
             },
             {
               "id": "mountain/6.5",
               "code": "6.5",
-              "title": "Photo: Describing Places",
-              "type": "photo",
-              "picture": "a2/mountain-village"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -1913,15 +1937,15 @@
             {
               "id": "mountain/7.4",
               "code": "7.4",
-              "title": "Проверка: Sport & Fitness",
-              "type": "check"
+              "title": "Photo: Sport & Fitness",
+              "type": "photo",
+              "picture": "a2/football-field"
             },
             {
               "id": "mountain/7.5",
               "code": "7.5",
-              "title": "Photo: Sport & Fitness",
-              "type": "photo",
-              "picture": "a2/football-field"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -1955,15 +1979,15 @@
             {
               "id": "mountain/8.4",
               "code": "8.4",
-              "title": "Проверка: Media & Entertainment",
-              "type": "check"
+              "title": "Photo: Media & Entertainment",
+              "type": "photo",
+              "picture": "a2/night-market"
             },
             {
               "id": "mountain/8.5",
               "code": "8.5",
-              "title": "Photo: Media & Entertainment",
-              "type": "photo",
-              "picture": "a2/night-market"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -1997,15 +2021,15 @@
             {
               "id": "mountain/9.4",
               "code": "9.4",
-              "title": "Проверка: First Conditional",
-              "type": "check"
+              "title": "Photo: First Conditional",
+              "type": "photo",
+              "picture": "a2/phones-shop"
             },
             {
               "id": "mountain/9.5",
               "code": "9.5",
-              "title": "Photo: First Conditional",
-              "type": "photo",
-              "picture": "a2/phones-shop"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         }
@@ -2051,15 +2075,15 @@
             {
               "id": "coast/1.4",
               "code": "1.4",
-              "title": "Проверка: Ambitions & Dreams",
-              "type": "check"
+              "title": "Photo: Ambitions & Dreams",
+              "type": "photo",
+              "picture": "a2/bus-stop"
             },
             {
               "id": "coast/1.5",
               "code": "1.5",
-              "title": "Photo: Ambitions & Dreams",
-              "type": "photo",
-              "picture": "a2/bus-stop"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -2093,15 +2117,15 @@
             {
               "id": "coast/2.4",
               "code": "2.4",
-              "title": "Проверка: Relationships",
-              "type": "check"
+              "title": "Photo: Relationships",
+              "type": "photo",
+              "picture": "a2/cafe-inside"
             },
             {
               "id": "coast/2.5",
               "code": "2.5",
-              "title": "Photo: Relationships",
-              "type": "photo",
-              "picture": "a2/cafe-inside"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -2135,15 +2159,15 @@
             {
               "id": "coast/3.4",
               "code": "3.4",
-              "title": "Проверка: Environment",
-              "type": "check"
+              "title": "Photo: Environment",
+              "type": "photo",
+              "picture": "a2/city-street"
             },
             {
               "id": "coast/3.5",
               "code": "3.5",
-              "title": "Photo: Environment",
-              "type": "photo",
-              "picture": "a2/city-street"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -2177,15 +2201,15 @@
             {
               "id": "coast/4.4",
               "code": "4.4",
-              "title": "Проверка: News & Current Events",
-              "type": "check"
+              "title": "Photo: News & Current Events",
+              "type": "photo",
+              "picture": "a2/football-field"
             },
             {
               "id": "coast/4.5",
               "code": "4.5",
-              "title": "Photo: News & Current Events",
-              "type": "photo",
-              "picture": "a2/football-field"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -2219,15 +2243,15 @@
             {
               "id": "coast/5.4",
               "code": "5.4",
-              "title": "Проверка: Past Habits (used to)",
-              "type": "check"
+              "title": "Photo: Past Habits (used to)",
+              "type": "photo",
+              "picture": "a2/mountain-village"
             },
             {
               "id": "coast/5.5",
               "code": "5.5",
-              "title": "Photo: Past Habits (used to)",
-              "type": "photo",
-              "picture": "a2/mountain-village"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -2261,15 +2285,15 @@
             {
               "id": "coast/6.4",
               "code": "6.4",
-              "title": "Проверка: Present Perfect Continuous",
-              "type": "check"
+              "title": "Photo: Present Perfect Continuous",
+              "type": "photo",
+              "picture": "a2/night-market"
             },
             {
               "id": "coast/6.5",
               "code": "6.5",
-              "title": "Photo: Present Perfect Continuous",
-              "type": "photo",
-              "picture": "a2/night-market"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -2303,15 +2327,15 @@
             {
               "id": "coast/7.4",
               "code": "7.4",
-              "title": "Проверка: Reported Speech",
-              "type": "check"
+              "title": "Photo: Reported Speech",
+              "type": "photo",
+              "picture": "a2/phones-shop"
             },
             {
               "id": "coast/7.5",
               "code": "7.5",
-              "title": "Photo: Reported Speech",
-              "type": "photo",
-              "picture": "a2/phones-shop"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -2345,15 +2369,15 @@
             {
               "id": "coast/8.4",
               "code": "8.4",
-              "title": "Проверка: Agreeing & Disagreeing",
-              "type": "check"
+              "title": "Photo: Agreeing & Disagreeing",
+              "type": "photo",
+              "picture": "a2/railway-station"
             },
             {
               "id": "coast/8.5",
               "code": "8.5",
-              "title": "Photo: Agreeing & Disagreeing",
-              "type": "photo",
-              "picture": "a2/railway-station"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -2387,15 +2411,15 @@
             {
               "id": "coast/9.4",
               "code": "9.4",
-              "title": "Проверка: Giving Opinion",
-              "type": "check"
+              "title": "Photo: Giving Opinion",
+              "type": "photo",
+              "picture": "a2/seashore"
             },
             {
               "id": "coast/9.5",
               "code": "9.5",
-              "title": "Photo: Giving Opinion",
-              "type": "photo",
-              "picture": "a2/seashore"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         }
@@ -2441,15 +2465,15 @@
             {
               "id": "bazaar/1.4",
               "code": "1.4",
-              "title": "Проверка: Negotiating",
-              "type": "check"
+              "title": "Photo: Negotiating",
+              "type": "photo",
+              "picture": "a2/bus-stop"
             },
             {
               "id": "bazaar/1.5",
               "code": "1.5",
-              "title": "Photo: Negotiating",
-              "type": "photo",
-              "picture": "a2/bus-stop"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -2483,15 +2507,15 @@
             {
               "id": "bazaar/2.4",
               "code": "2.4",
-              "title": "Проверка: Food Culture",
-              "type": "check"
+              "title": "Photo: Food Culture",
+              "type": "photo",
+              "picture": "a2/cafe-inside"
             },
             {
               "id": "bazaar/2.5",
               "code": "2.5",
-              "title": "Photo: Food Culture",
-              "type": "photo",
-              "picture": "a2/cafe-inside"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -2525,15 +2549,15 @@
             {
               "id": "bazaar/3.4",
               "code": "3.4",
-              "title": "Проверка: Festivals & Traditions",
-              "type": "check"
+              "title": "Photo: Festivals & Traditions",
+              "type": "photo",
+              "picture": "a2/city-street"
             },
             {
               "id": "bazaar/3.5",
               "code": "3.5",
-              "title": "Photo: Festivals & Traditions",
-              "type": "photo",
-              "picture": "a2/city-street"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -2567,15 +2591,15 @@
             {
               "id": "bazaar/4.4",
               "code": "4.4",
-              "title": "Проверка: Fashion & Style",
-              "type": "check"
+              "title": "Photo: Fashion & Style",
+              "type": "photo",
+              "picture": "a2/football-field"
             },
             {
               "id": "bazaar/4.5",
               "code": "4.5",
-              "title": "Photo: Fashion & Style",
-              "type": "photo",
-              "picture": "a2/football-field"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -2609,15 +2633,15 @@
             {
               "id": "bazaar/5.4",
               "code": "5.4",
-              "title": "Проверка: Money & Budget",
-              "type": "check"
+              "title": "Photo: Money & Budget",
+              "type": "photo",
+              "picture": "a2/mountain-village"
             },
             {
               "id": "bazaar/5.5",
               "code": "5.5",
-              "title": "Photo: Money & Budget",
-              "type": "photo",
-              "picture": "a2/mountain-village"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -2651,15 +2675,15 @@
             {
               "id": "bazaar/6.4",
               "code": "6.4",
-              "title": "Проверка: City vs Countryside",
-              "type": "check"
+              "title": "Photo: City vs Countryside",
+              "type": "photo",
+              "picture": "a2/night-market"
             },
             {
               "id": "bazaar/6.5",
               "code": "6.5",
-              "title": "Photo: City vs Countryside",
-              "type": "photo",
-              "picture": "a2/night-market"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -2693,15 +2717,15 @@
             {
               "id": "bazaar/7.4",
               "code": "7.4",
-              "title": "Проверка: Anecdotes",
-              "type": "check"
+              "title": "Photo: Anecdotes",
+              "type": "photo",
+              "picture": "a2/phones-shop"
             },
             {
               "id": "bazaar/7.5",
               "code": "7.5",
-              "title": "Photo: Anecdotes",
-              "type": "photo",
-              "picture": "a2/phones-shop"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -2735,15 +2759,15 @@
             {
               "id": "bazaar/8.4",
               "code": "8.4",
-              "title": "Проверка: Speculation (Modals)",
-              "type": "check"
+              "title": "Photo: Speculation (Modals)",
+              "type": "photo",
+              "picture": "a2/railway-station"
             },
             {
               "id": "bazaar/8.5",
               "code": "8.5",
-              "title": "Photo: Speculation (Modals)",
-              "type": "photo",
-              "picture": "a2/railway-station"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -2777,15 +2801,15 @@
             {
               "id": "bazaar/9.4",
               "code": "9.4",
-              "title": "Проверка: Making Decisions",
-              "type": "check"
+              "title": "Photo: Making Decisions",
+              "type": "photo",
+              "picture": "a2/seashore"
             },
             {
               "id": "bazaar/9.5",
               "code": "9.5",
-              "title": "Photo: Making Decisions",
-              "type": "photo",
-              "picture": "a2/seashore"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         }
@@ -2831,15 +2855,15 @@
             {
               "id": "aurora/1.4",
               "code": "1.4",
-              "title": "Проверка: Nature & Wildlife",
-              "type": "check"
+              "title": "Photo: Nature & Wildlife",
+              "type": "photo",
+              "picture": "a2/seashore"
             },
             {
               "id": "aurora/1.5",
               "code": "1.5",
-              "title": "Photo: Nature & Wildlife",
-              "type": "photo",
-              "picture": "a2/seashore"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -2873,15 +2897,15 @@
             {
               "id": "aurora/2.4",
               "code": "2.4",
-              "title": "Проверка: Science & Discovery",
-              "type": "check"
+              "title": "Photo: Science & Discovery",
+              "type": "photo",
+              "picture": "a2/bus-stop"
             },
             {
               "id": "aurora/2.5",
               "code": "2.5",
-              "title": "Photo: Science & Discovery",
-              "type": "photo",
-              "picture": "a2/bus-stop"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -2915,15 +2939,15 @@
             {
               "id": "aurora/3.4",
               "code": "3.4",
-              "title": "Проверка: Learning & Memory",
-              "type": "check"
+              "title": "Photo: Learning & Memory",
+              "type": "photo",
+              "picture": "a2/cafe-inside"
             },
             {
               "id": "aurora/3.5",
               "code": "3.5",
-              "title": "Photo: Learning & Memory",
-              "type": "photo",
-              "picture": "a2/cafe-inside"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -2957,15 +2981,15 @@
             {
               "id": "aurora/4.4",
               "code": "4.4",
-              "title": "Проверка: Cultural Differences",
-              "type": "check"
+              "title": "Photo: Cultural Differences",
+              "type": "photo",
+              "picture": "a2/city-street"
             },
             {
               "id": "aurora/4.5",
               "code": "4.5",
-              "title": "Photo: Cultural Differences",
-              "type": "photo",
-              "picture": "a2/city-street"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -2999,15 +3023,15 @@
             {
               "id": "aurora/5.4",
               "code": "5.4",
-              "title": "Проверка: Phrasal Verbs",
-              "type": "check"
+              "title": "Photo: Phrasal Verbs",
+              "type": "photo",
+              "picture": "a2/football-field"
             },
             {
               "id": "aurora/5.5",
               "code": "5.5",
-              "title": "Photo: Phrasal Verbs",
-              "type": "photo",
-              "picture": "a2/football-field"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -3041,15 +3065,15 @@
             {
               "id": "aurora/6.4",
               "code": "6.4",
-              "title": "Проверка: Everyday Idioms",
-              "type": "check"
+              "title": "Photo: Everyday Idioms",
+              "type": "photo",
+              "picture": "a2/mountain-village"
             },
             {
               "id": "aurora/6.5",
               "code": "6.5",
-              "title": "Photo: Everyday Idioms",
-              "type": "photo",
-              "picture": "a2/mountain-village"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -3083,15 +3107,15 @@
             {
               "id": "aurora/7.4",
               "code": "7.4",
-              "title": "Проверка: Detailed Storytelling",
-              "type": "check"
+              "title": "Photo: Detailed Storytelling",
+              "type": "photo",
+              "picture": "a2/night-market"
             },
             {
               "id": "aurora/7.5",
               "code": "7.5",
-              "title": "Photo: Detailed Storytelling",
-              "type": "photo",
-              "picture": "a2/night-market"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -3125,15 +3149,15 @@
             {
               "id": "aurora/8.4",
               "code": "8.4",
-              "title": "Проверка: Debating",
-              "type": "check"
+              "title": "Photo: Debating",
+              "type": "photo",
+              "picture": "a2/phones-shop"
             },
             {
               "id": "aurora/8.5",
               "code": "8.5",
-              "title": "Photo: Debating",
-              "type": "photo",
-              "picture": "a2/phones-shop"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -3167,15 +3191,15 @@
             {
               "id": "aurora/9.4",
               "code": "9.4",
-              "title": "Проверка: Fluency Review",
-              "type": "check"
+              "title": "Photo: Fluency Review",
+              "type": "photo",
+              "picture": "a2/railway-station"
             },
             {
               "id": "aurora/9.5",
               "code": "9.5",
-              "title": "Photo: Fluency Review",
-              "type": "photo",
-              "picture": "a2/railway-station"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         }
@@ -3221,15 +3245,15 @@
             {
               "id": "ruins/1.4",
               "code": "1.4",
-              "title": "Проверка: Second Conditional",
-              "type": "check"
+              "title": "Photo: Second Conditional",
+              "type": "photo",
+              "picture": "a2/bus-stop"
             },
             {
               "id": "ruins/1.5",
               "code": "1.5",
-              "title": "Photo: Second Conditional",
-              "type": "photo",
-              "picture": "a2/bus-stop"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -3263,15 +3287,15 @@
             {
               "id": "ruins/2.4",
               "code": "2.4",
-              "title": "Проверка: Third Conditional",
-              "type": "check"
+              "title": "Photo: Third Conditional",
+              "type": "photo",
+              "picture": "a2/cafe-inside"
             },
             {
               "id": "ruins/2.5",
               "code": "2.5",
-              "title": "Photo: Third Conditional",
-              "type": "photo",
-              "picture": "a2/cafe-inside"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -3305,15 +3329,15 @@
             {
               "id": "ruins/3.4",
               "code": "3.4",
-              "title": "Проверка: Wishes & Regrets",
-              "type": "check"
+              "title": "Photo: Wishes & Regrets",
+              "type": "photo",
+              "picture": "a2/city-street"
             },
             {
               "id": "ruins/3.5",
               "code": "3.5",
-              "title": "Photo: Wishes & Regrets",
-              "type": "photo",
-              "picture": "a2/city-street"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -3347,15 +3371,15 @@
             {
               "id": "ruins/4.4",
               "code": "4.4",
-              "title": "Проверка: Hypothetical Situations",
-              "type": "check"
+              "title": "Photo: Hypothetical Situations",
+              "type": "photo",
+              "picture": "a2/football-field"
             },
             {
               "id": "ruins/4.5",
               "code": "4.5",
-              "title": "Photo: Hypothetical Situations",
-              "type": "photo",
-              "picture": "a2/football-field"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -3389,15 +3413,15 @@
             {
               "id": "ruins/5.4",
               "code": "5.4",
-              "title": "Проверка: Past Perfect",
-              "type": "check"
+              "title": "Photo: Past Perfect",
+              "type": "photo",
+              "picture": "a2/mountain-village"
             },
             {
               "id": "ruins/5.5",
               "code": "5.5",
-              "title": "Photo: Past Perfect",
-              "type": "photo",
-              "picture": "a2/mountain-village"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -3431,15 +3455,15 @@
             {
               "id": "ruins/6.4",
               "code": "6.4",
-              "title": "Проверка: Passive Voice",
-              "type": "check"
+              "title": "Photo: Passive Voice",
+              "type": "photo",
+              "picture": "a2/night-market"
             },
             {
               "id": "ruins/6.5",
               "code": "6.5",
-              "title": "Photo: Passive Voice",
-              "type": "photo",
-              "picture": "a2/night-market"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -3473,15 +3497,15 @@
             {
               "id": "ruins/7.4",
               "code": "7.4",
-              "title": "Проверка: Reported Speech (advanced)",
-              "type": "check"
+              "title": "Photo: Reported Speech (advanced)",
+              "type": "photo",
+              "picture": "a2/phones-shop"
             },
             {
               "id": "ruins/7.5",
               "code": "7.5",
-              "title": "Photo: Reported Speech (advanced)",
-              "type": "photo",
-              "picture": "a2/phones-shop"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -3515,15 +3539,15 @@
             {
               "id": "ruins/8.4",
               "code": "8.4",
-              "title": "Проверка: Relative Clauses",
-              "type": "check"
+              "title": "Photo: Relative Clauses",
+              "type": "photo",
+              "picture": "a2/railway-station"
             },
             {
               "id": "ruins/8.5",
               "code": "8.5",
-              "title": "Photo: Relative Clauses",
-              "type": "photo",
-              "picture": "a2/railway-station"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -3557,15 +3581,15 @@
             {
               "id": "ruins/9.4",
               "code": "9.4",
-              "title": "Проверка: Complex Narrative",
-              "type": "check"
+              "title": "Photo: Complex Narrative",
+              "type": "photo",
+              "picture": "a2/seashore"
             },
             {
               "id": "ruins/9.5",
               "code": "9.5",
-              "title": "Photo: Complex Narrative",
-              "type": "photo",
-              "picture": "a2/seashore"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         }
@@ -3611,15 +3635,15 @@
             {
               "id": "volcano/1.4",
               "code": "1.4",
-              "title": "Проверка: Arguments & Persuasion",
-              "type": "check"
+              "title": "Photo: Arguments & Persuasion",
+              "type": "photo",
+              "picture": "a2/bus-stop"
             },
             {
               "id": "volcano/1.5",
               "code": "1.5",
-              "title": "Photo: Arguments & Persuasion",
-              "type": "photo",
-              "picture": "a2/bus-stop"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -3653,15 +3677,15 @@
             {
               "id": "volcano/2.4",
               "code": "2.4",
-              "title": "Проверка: Register",
-              "type": "check"
+              "title": "Photo: Register",
+              "type": "photo",
+              "picture": "a2/cafe-inside"
             },
             {
               "id": "volcano/2.5",
               "code": "2.5",
-              "title": "Photo: Register",
-              "type": "photo",
-              "picture": "a2/cafe-inside"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -3695,15 +3719,15 @@
             {
               "id": "volcano/3.4",
               "code": "3.4",
-              "title": "Проверка: Work & Career",
-              "type": "check"
+              "title": "Photo: Work & Career",
+              "type": "photo",
+              "picture": "a2/city-street"
             },
             {
               "id": "volcano/3.5",
               "code": "3.5",
-              "title": "Photo: Work & Career",
-              "type": "photo",
-              "picture": "a2/city-street"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -3737,15 +3761,15 @@
             {
               "id": "volcano/4.4",
               "code": "4.4",
-              "title": "Проверка: Business Communication",
-              "type": "check"
+              "title": "Photo: Business Communication",
+              "type": "photo",
+              "picture": "a2/football-field"
             },
             {
               "id": "volcano/4.5",
               "code": "4.5",
-              "title": "Photo: Business Communication",
-              "type": "photo",
-              "picture": "a2/football-field"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -3779,15 +3803,15 @@
             {
               "id": "volcano/5.4",
               "code": "5.4",
-              "title": "Проверка: Risk & Decisions",
-              "type": "check"
+              "title": "Photo: Risk & Decisions",
+              "type": "photo",
+              "picture": "a2/mountain-village"
             },
             {
               "id": "volcano/5.5",
               "code": "5.5",
-              "title": "Photo: Risk & Decisions",
-              "type": "photo",
-              "picture": "a2/mountain-village"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -3821,15 +3845,15 @@
             {
               "id": "volcano/6.4",
               "code": "6.4",
-              "title": "Проверка: Media & Bias",
-              "type": "check"
+              "title": "Photo: Media & Bias",
+              "type": "photo",
+              "picture": "a2/night-market"
             },
             {
               "id": "volcano/6.5",
               "code": "6.5",
-              "title": "Photo: Media & Bias",
-              "type": "photo",
-              "picture": "a2/night-market"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -3863,15 +3887,15 @@
             {
               "id": "volcano/7.4",
               "code": "7.4",
-              "title": "Проверка: Academic Discussion",
-              "type": "check"
+              "title": "Photo: Academic Discussion",
+              "type": "photo",
+              "picture": "a2/phones-shop"
             },
             {
               "id": "volcano/7.5",
               "code": "7.5",
-              "title": "Photo: Academic Discussion",
-              "type": "photo",
-              "picture": "a2/phones-shop"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -3905,15 +3929,15 @@
             {
               "id": "volcano/8.4",
               "code": "8.4",
-              "title": "Проверка: Presentations",
-              "type": "check"
+              "title": "Photo: Presentations",
+              "type": "photo",
+              "picture": "a2/railway-station"
             },
             {
               "id": "volcano/8.5",
               "code": "8.5",
-              "title": "Photo: Presentations",
-              "type": "photo",
-              "picture": "a2/railway-station"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -3947,15 +3971,15 @@
             {
               "id": "volcano/9.4",
               "code": "9.4",
-              "title": "Проверка: Debating Complex Topics",
-              "type": "check"
+              "title": "Photo: Debating Complex Topics",
+              "type": "photo",
+              "picture": "a2/seashore"
             },
             {
               "id": "volcano/9.5",
               "code": "9.5",
-              "title": "Photo: Debating Complex Topics",
-              "type": "photo",
-              "picture": "a2/seashore"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         }
@@ -4001,15 +4025,15 @@
             {
               "id": "ice/1.4",
               "code": "1.4",
-              "title": "Проверка: Nuanced Emotions",
-              "type": "check"
+              "title": "Photo: Nuanced Emotions",
+              "type": "photo",
+              "picture": "a2/bus-stop"
             },
             {
               "id": "ice/1.5",
               "code": "1.5",
-              "title": "Photo: Nuanced Emotions",
-              "type": "photo",
-              "picture": "a2/bus-stop"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -4043,15 +4067,15 @@
             {
               "id": "ice/2.4",
               "code": "2.4",
-              "title": "Проверка: Abstract Ideas",
-              "type": "check"
+              "title": "Photo: Abstract Ideas",
+              "type": "photo",
+              "picture": "a2/cafe-inside"
             },
             {
               "id": "ice/2.5",
               "code": "2.5",
-              "title": "Photo: Abstract Ideas",
-              "type": "photo",
-              "picture": "a2/cafe-inside"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -4085,15 +4109,15 @@
             {
               "id": "ice/3.4",
               "code": "3.4",
-              "title": "Проверка: Ethics & Dilemmas",
-              "type": "check"
+              "title": "Photo: Ethics & Dilemmas",
+              "type": "photo",
+              "picture": "a2/city-street"
             },
             {
               "id": "ice/3.5",
               "code": "3.5",
-              "title": "Photo: Ethics & Dilemmas",
-              "type": "photo",
-              "picture": "a2/city-street"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -4127,15 +4151,15 @@
             {
               "id": "ice/4.4",
               "code": "4.4",
-              "title": "Проверка: Emphasis (Cleft Sentences)",
-              "type": "check"
+              "title": "Photo: Emphasis (Cleft Sentences)",
+              "type": "photo",
+              "picture": "a2/football-field"
             },
             {
               "id": "ice/4.5",
               "code": "4.5",
-              "title": "Photo: Emphasis (Cleft Sentences)",
-              "type": "photo",
-              "picture": "a2/football-field"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -4169,15 +4193,15 @@
             {
               "id": "ice/5.4",
               "code": "5.4",
-              "title": "Проверка: Inversion",
-              "type": "check"
+              "title": "Photo: Inversion",
+              "type": "photo",
+              "picture": "a2/mountain-village"
             },
             {
               "id": "ice/5.5",
               "code": "5.5",
-              "title": "Photo: Inversion",
-              "type": "photo",
-              "picture": "a2/mountain-village"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -4211,15 +4235,15 @@
             {
               "id": "ice/6.4",
               "code": "6.4",
-              "title": "Проверка: Advanced Modals",
-              "type": "check"
+              "title": "Photo: Advanced Modals",
+              "type": "photo",
+              "picture": "a2/night-market"
             },
             {
               "id": "ice/6.5",
               "code": "6.5",
-              "title": "Photo: Advanced Modals",
-              "type": "photo",
-              "picture": "a2/night-market"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -4253,15 +4277,15 @@
             {
               "id": "ice/7.4",
               "code": "7.4",
-              "title": "Проверка: Cohesion & Linking",
-              "type": "check"
+              "title": "Photo: Cohesion & Linking",
+              "type": "photo",
+              "picture": "a2/phones-shop"
             },
             {
               "id": "ice/7.5",
               "code": "7.5",
-              "title": "Photo: Cohesion & Linking",
-              "type": "photo",
-              "picture": "a2/phones-shop"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -4295,15 +4319,15 @@
             {
               "id": "ice/8.4",
               "code": "8.4",
-              "title": "Проверка: Precision in Vocabulary",
-              "type": "check"
+              "title": "Photo: Precision in Vocabulary",
+              "type": "photo",
+              "picture": "a2/railway-station"
             },
             {
               "id": "ice/8.5",
               "code": "8.5",
-              "title": "Photo: Precision in Vocabulary",
-              "type": "photo",
-              "picture": "a2/railway-station"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -4337,15 +4361,15 @@
             {
               "id": "ice/9.4",
               "code": "9.4",
-              "title": "Проверка: Fluency Under Pressure",
-              "type": "check"
+              "title": "Photo: Fluency Under Pressure",
+              "type": "photo",
+              "picture": "a2/seashore"
             },
             {
               "id": "ice/9.5",
               "code": "9.5",
-              "title": "Photo: Fluency Under Pressure",
-              "type": "photo",
-              "picture": "a2/seashore"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         }
@@ -4391,15 +4415,15 @@
             {
               "id": "sky/1.4",
               "code": "1.4",
-              "title": "Проверка: Idiomatic Fluency",
-              "type": "check"
+              "title": "Photo: Idiomatic Fluency",
+              "type": "photo",
+              "picture": "a2/bus-stop"
             },
             {
               "id": "sky/1.5",
               "code": "1.5",
-              "title": "Photo: Idiomatic Fluency",
-              "type": "photo",
-              "picture": "a2/bus-stop"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -4433,15 +4457,15 @@
             {
               "id": "sky/2.4",
               "code": "2.4",
-              "title": "Проверка: Nuance & Register",
-              "type": "check"
+              "title": "Photo: Nuance & Register",
+              "type": "photo",
+              "picture": "a2/cafe-inside"
             },
             {
               "id": "sky/2.5",
               "code": "2.5",
-              "title": "Photo: Nuance & Register",
-              "type": "photo",
-              "picture": "a2/cafe-inside"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -4475,15 +4499,15 @@
             {
               "id": "sky/3.4",
               "code": "3.4",
-              "title": "Проверка: Discourse Markers",
-              "type": "check"
+              "title": "Photo: Discourse Markers",
+              "type": "photo",
+              "picture": "a2/city-street"
             },
             {
               "id": "sky/3.5",
               "code": "3.5",
-              "title": "Photo: Discourse Markers",
-              "type": "photo",
-              "picture": "a2/city-street"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -4517,15 +4541,15 @@
             {
               "id": "sky/4.4",
               "code": "4.4",
-              "title": "Проверка: Mixed Conditionals",
-              "type": "check"
+              "title": "Photo: Mixed Conditionals",
+              "type": "photo",
+              "picture": "a2/football-field"
             },
             {
               "id": "sky/4.5",
               "code": "4.5",
-              "title": "Photo: Mixed Conditionals",
-              "type": "photo",
-              "picture": "a2/football-field"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -4559,15 +4583,15 @@
             {
               "id": "sky/5.4",
               "code": "5.4",
-              "title": "Проверка: Advanced Phrasal Verbs",
-              "type": "check"
+              "title": "Photo: Advanced Phrasal Verbs",
+              "type": "photo",
+              "picture": "a2/mountain-village"
             },
             {
               "id": "sky/5.5",
               "code": "5.5",
-              "title": "Photo: Advanced Phrasal Verbs",
-              "type": "photo",
-              "picture": "a2/mountain-village"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -4601,15 +4625,15 @@
             {
               "id": "sky/6.4",
               "code": "6.4",
-              "title": "Проверка: Collocations & Chunks",
-              "type": "check"
+              "title": "Photo: Collocations & Chunks",
+              "type": "photo",
+              "picture": "a2/night-market"
             },
             {
               "id": "sky/6.5",
               "code": "6.5",
-              "title": "Photo: Collocations & Chunks",
-              "type": "photo",
-              "picture": "a2/night-market"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -4643,15 +4667,15 @@
             {
               "id": "sky/7.4",
               "code": "7.4",
-              "title": "Проверка: Professional Speaking",
-              "type": "check"
+              "title": "Photo: Professional Speaking",
+              "type": "photo",
+              "picture": "a2/phones-shop"
             },
             {
               "id": "sky/7.5",
               "code": "7.5",
-              "title": "Photo: Professional Speaking",
-              "type": "photo",
-              "picture": "a2/phones-shop"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -4685,15 +4709,15 @@
             {
               "id": "sky/8.4",
               "code": "8.4",
-              "title": "Проверка: Implicit Meaning",
-              "type": "check"
+              "title": "Photo: Implicit Meaning",
+              "type": "photo",
+              "picture": "a2/railway-station"
             },
             {
               "id": "sky/8.5",
               "code": "8.5",
-              "title": "Photo: Implicit Meaning",
-              "type": "photo",
-              "picture": "a2/railway-station"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -4727,15 +4751,15 @@
             {
               "id": "sky/9.4",
               "code": "9.4",
-              "title": "Проверка: Long Turns",
-              "type": "check"
+              "title": "Photo: Long Turns",
+              "type": "photo",
+              "picture": "a2/seashore"
             },
             {
               "id": "sky/9.5",
               "code": "9.5",
-              "title": "Photo: Long Turns",
-              "type": "photo",
-              "picture": "a2/seashore"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         }
@@ -4781,15 +4805,15 @@
             {
               "id": "space/1.4",
               "code": "1.4",
-              "title": "Проверка: Speculating About the Future",
-              "type": "check"
+              "title": "Photo: Speculating About the Future",
+              "type": "photo",
+              "picture": "a2/bus-stop"
             },
             {
               "id": "space/1.5",
               "code": "1.5",
-              "title": "Photo: Speculating About the Future",
-              "type": "photo",
-              "picture": "a2/bus-stop"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -4823,15 +4847,15 @@
             {
               "id": "space/2.4",
               "code": "2.4",
-              "title": "Проверка: Philosophical Debate",
-              "type": "check"
+              "title": "Photo: Philosophical Debate",
+              "type": "photo",
+              "picture": "a2/cafe-inside"
             },
             {
               "id": "space/2.5",
               "code": "2.5",
-              "title": "Photo: Philosophical Debate",
-              "type": "photo",
-              "picture": "a2/cafe-inside"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -4865,15 +4889,15 @@
             {
               "id": "space/3.4",
               "code": "3.4",
-              "title": "Проверка: Persuasive Rhetoric",
-              "type": "check"
+              "title": "Photo: Persuasive Rhetoric",
+              "type": "photo",
+              "picture": "a2/city-street"
             },
             {
               "id": "space/3.5",
               "code": "3.5",
-              "title": "Photo: Persuasive Rhetoric",
-              "type": "photo",
-              "picture": "a2/city-street"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -4907,15 +4931,15 @@
             {
               "id": "space/4.4",
               "code": "4.4",
-              "title": "Проверка: Storytelling Masterclass",
-              "type": "check"
+              "title": "Photo: Storytelling Masterclass",
+              "type": "photo",
+              "picture": "a2/football-field"
             },
             {
               "id": "space/4.5",
               "code": "4.5",
-              "title": "Photo: Storytelling Masterclass",
-              "type": "photo",
-              "picture": "a2/football-field"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -4949,15 +4973,15 @@
             {
               "id": "space/5.4",
               "code": "5.4",
-              "title": "Проверка: Humour & Cultural Nuance",
-              "type": "check"
+              "title": "Photo: Humour & Cultural Nuance",
+              "type": "photo",
+              "picture": "a2/mountain-village"
             },
             {
               "id": "space/5.5",
               "code": "5.5",
-              "title": "Photo: Humour & Cultural Nuance",
-              "type": "photo",
-              "picture": "a2/mountain-village"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -4991,15 +5015,15 @@
             {
               "id": "space/6.4",
               "code": "6.4",
-              "title": "Проверка: High-level Negotiation",
-              "type": "check"
+              "title": "Photo: High-level Negotiation",
+              "type": "photo",
+              "picture": "a2/night-market"
             },
             {
               "id": "space/6.5",
               "code": "6.5",
-              "title": "Photo: High-level Negotiation",
-              "type": "photo",
-              "picture": "a2/night-market"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -5033,15 +5057,15 @@
             {
               "id": "space/7.4",
               "code": "7.4",
-              "title": "Проверка: Public Speaking",
-              "type": "check"
+              "title": "Photo: Public Speaking",
+              "type": "photo",
+              "picture": "a2/phones-shop"
             },
             {
               "id": "space/7.5",
               "code": "7.5",
-              "title": "Photo: Public Speaking",
-              "type": "photo",
-              "picture": "a2/phones-shop"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -5075,15 +5099,15 @@
             {
               "id": "space/8.4",
               "code": "8.4",
-              "title": "Проверка: Precision & Hedging",
-              "type": "check"
+              "title": "Photo: Precision & Hedging",
+              "type": "photo",
+              "picture": "a2/railway-station"
             },
             {
               "id": "space/8.5",
               "code": "8.5",
-              "title": "Photo: Precision & Hedging",
-              "type": "photo",
-              "picture": "a2/railway-station"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         },
@@ -5117,15 +5141,15 @@
             {
               "id": "space/9.4",
               "code": "9.4",
-              "title": "Проверка: Exam Simulation",
-              "type": "check"
+              "title": "Photo: Exam Simulation",
+              "type": "photo",
+              "picture": "a2/seashore"
             },
             {
               "id": "space/9.5",
               "code": "9.5",
-              "title": "Photo: Exam Simulation",
-              "type": "photo",
-              "picture": "a2/seashore"
+              "title": "Работа над ошибками",
+              "type": "loop"
             }
           ]
         }
