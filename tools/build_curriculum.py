@@ -73,6 +73,18 @@ def point(number, title, lessons, prefix="", layout=None, check=True):
                                "title": ("Работа над ошибками" if is_loop
                                          else "Проверка: " + title),
                                "type": "loop" if is_loop else "check"})
+    # §107 (решение ученика 02.12.2026): ФОТО — ОТДЕЛЬНЫЙ УРОК в каждом
+    # блоке (у Пустыни это 1.6). Раньше задание «опиши фото» приезжало
+    # хвостом к последнему уроку блока и мешало: и урок не заканчивался
+    # толком, и фото путалось с итогом. Теперь у него свой номер: ученик
+    # видит его в списке уроков и проходит отдельно.
+    # id НЕ трогаем у существующих уроков: у фото — следующий свободный.
+    next_no = len(out["lessons"]) + 1
+    out["lessons"].append({
+        "id": "%s%d.%d" % (prefix, number, next_no),
+        "code": "%d.%d" % (number, next_no),
+        "title": "Photo: " + title,
+        "type": "photo"})
     return out
 
 

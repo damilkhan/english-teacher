@@ -69,7 +69,7 @@ def test_plan():
           all(len(PM.points_of(i)) == 9 for i in ids),
           [(i, len(PM.points_of(i))) for i in ids])
 
-    print("\n[2] В каждом блоке 3 урока + проверка (или петля)")
+    print("\n[2] В каждом блоке уроки + проверка (или петля) + ФОТО")
     total = 0
     checks = 0
     problems = []
@@ -88,20 +88,26 @@ def test_plan():
             need = 5 if loc_id == "desert" else 4
             if len(lessons) != need or (last in CONTROL) != (need == 5 or True):
                 pass            # форма проверяется ниже, по локациям
-            if len(lessons) not in (4, 5, 6):
+            # §107 (02.12.2026): последний урок блока — ФОТО-урок, поэтому
+            # «проверка» ищется по ВСЕМУ блоку, а не только последним уроком.
+            if len(lessons) not in (4, 5, 6, 7):
                 problems.append((point["id"], types))
-            checks += 1 if last in CONTROL else 0
-    check("всего 478 уроков (A0 переработан: 46 вместо 36)", total == 478, total)
+            checks += 1 if any(t in CONTROL for t in types) else 0
+    # 478 старых + 117 фото-уроков (§107: фото = отдельный урок блока)
+    check("всего 595 уроков (478 + 117 фото)", total == 595, total)
     check("113 точек контроля", checks == 113, checks)
-    check("в блоке 4–6 уроков", not problems, problems[:3])
+    check("в блоке 5–7 уроков", not problems, problems[:3])
     # A0: проверка после каждого второго блока + итоговая в блоке 9
     desert_checks = [p["number"] for p in PM.points_of("desert")
-                     if PM.lessons_of(p["id"])[-1].get("type") in CONTROL]
+                     if any(l.get("type") in CONTROL
+                            for l in PM.lessons_of(p["id"]))]
     check("A0: проверки в блоках 2, 4, 6, 8 и итоговая в 9",
           desert_checks == [2, 4, 6, 8, 9], desert_checks)
     # остальные локации — как раньше: контроль последним уроком каждого блока
-    check("точка контроля — последний урок блока (A1 и выше)",
-          all(PM.lessons_of(p["id"])[-1].get("type") in CONTROL
+    # §107: проверка — предпоследний урок, последний — фото
+    check("точка контроля — предпоследний урок, последний — фото",
+          all(PM.lessons_of(p["id"])[-2].get("type") in CONTROL
+              and PM.lessons_of(p["id"])[-1].get("type") == "photo"
               for loc_id in ids if loc_id != "desert"
               for p in PM.points_of(loc_id)))
 
@@ -110,8 +116,8 @@ def test_plan():
     lesson_ids = [l["id"] for loc_id in ids for p in PM.points_of(loc_id)
                   for l in PM.lessons_of(p["id"])]
     check("117 разных блоков", len(set(point_ids)) == 117, len(set(point_ids)))
-    check("478 разных уроков", len(set(lesson_ids)) == 478, len(set(lesson_ids)))
-    check("карта видит ВСЕ уроки плана", len(PM._lesson_order) == 478,
+    check("595 разных уроков", len(set(lesson_ids)) == 595, len(set(lesson_ids)))
+    check("карта видит ВСЕ уроки плана", len(PM._lesson_order) == 595,
           len(PM._lesson_order))
 
     print("\n[4] «Пустыня» сохранила старые id (прогресс не потерян)")
@@ -182,13 +188,21 @@ def test_next_lesson():
     check("после 4 уроков — аудирование блока (1.4 → 1.5)",
           PM.next_lesson({"completed_lessons": ["1.1", "1.2", "1.3", "1.4"]})
           == "1.5")
-    check("блок пройден — следующий блок (1.5 → 2.1)",
+    # §107: после аудирования идёт ФОТО-урок блока (1.6), и только потом
+    # следующий блок.
+    check("после 1.5 — фото-урок (1.5 → 1.6)",
           PM.next_lesson({"completed_lessons": ["1.1", "1.2", "1.3", "1.4", "1.5"]})
-          == "2.1")
-    check("в блоке 2 проверка закрывает блок (2.4 → 2.5)",
+          == "1.6",
+          PM.next_lesson({"completed_lessons": ["1.1", "1.2", "1.3", "1.4", "1.5"]}))
+    check("блок пройден — следующий блок (1.6 → 2.1)",
           PM.next_lesson({"completed_lessons": ["1.1", "1.2", "1.3", "1.4", "1.5",
-                                                "2.1", "2.2", "2.3", "2.4"]})
-          == "2.5")
+                                                "1.6"]}) == "2.1",
+          PM.next_lesson({"completed_lessons": ["1.1", "1.2", "1.3", "1.4", "1.5",
+                                                "1.6"]}))
+    check("в блоке 2 проверка закрывает обучение (2.4 → 2.5)",
+          PM.next_lesson({"completed_lessons": ["1.1", "1.2", "1.3", "1.4", "1.5",
+                                                "1.6", "2.1", "2.2", "2.3",
+                                                "2.4"]}) == "2.5")
     ids = PM.location_ids()
     first_done = {"completed_lessons": all_lessons(ids[0])}
     check("конец локации → первая проверка новой локации",

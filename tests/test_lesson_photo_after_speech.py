@@ -123,6 +123,8 @@ def make_app():
     app._refresh_side_views = lambda: app.steps.append("refresh")
     app._lesson_state = lambda state: app.steps.append("state:" + state)
     app._start_picture_task = lambda: app.steps.append("picture")
+    # §107: фото больше не хвост урока — итог только ПЛАНИРУЕТ переход
+    app._schedule_nav_after_lesson = lambda *a, **k: app.steps.append("nav")
     app._active_profile = lambda: {"id": "u1"}
     app.progress_map = types.SimpleNamespace(
         get_point_state=lambda *a, **k: (_ for _ in ()).throw(KeyError("нет точки")))
@@ -155,13 +157,15 @@ def test_config():
 
 
 def test_source_order():
-    print("\n[2] Фото показывается через ожидание речи")
+    print("\n[2] Итог урока планирует ПЕРЕХОД (фото — свой урок, §107)")
     body = method_body("_on_lesson_finished")
-    check("фото не стартует напрямую",
-          "self._start_picture_task()" not in body.replace(
-              "self._wait_for_speech(self._start_picture_task)", ""), body)
-    check("фото ждёт конца речи",
-          "self._wait_for_speech(self._start_picture_task)" in body, body)
+    check("в итоге урока фото НЕ выгружается",
+          "_start_picture_task" not in body, body)
+    check("итог планирует переход",
+          "_schedule_nav_after_lesson" in body, body)
+    begin = method_body("_begin_lesson")
+    check("фото-урок стартует задание в начале (ждёт речи)",
+          "_wait_for_speech(self._start_picture_task)" in begin, begin[:200])
     body = method_body("_run_deferred_finish")
     check("итог ждёт конца речи", "_speech_busy" in body, body)
 
@@ -189,7 +193,7 @@ def test_finish_waits_for_speech():
 
 
 def test_photo_after_praise():
-    print("\n[4] Речь доиграла: итог → похвала → (звук) → фото")
+    print("\n[4] Речь доиграла: итог → похвала → переход, без фото")
     app = make_app()
     session = real_session()
     app._reply_in_flight = True
@@ -202,14 +206,10 @@ def test_photo_after_praise():
     check("итог в чате", len(app.messages) == 2, app.messages)
     check("похвала озвучена", len(app.said) == 1, app.said)
     check("урок закрыт", "end_lesson" in app.steps, app.steps)
-    check("фото ждёт конца похвалы", "picture" not in app.steps, app.steps)
-    check("ждём через окно", len(app.window.calls) == 1, app.window.calls)
-
-    app._speech_busy = False            # похвала доиграла
-    app.window.run()
-    check("фото выгружено после речи", "picture" in app.steps, app.steps)
-    check("фото ПОСЛЕ закрытия урока",
-          app.steps.index("picture") > app.steps.index("end_lesson"), app.steps)
+    check("фото в итоге НЕ выгружается", "picture" not in app.steps, app.steps)
+    check("переход запланирован", "nav" in app.steps, app.steps)
+    check("переход ПОСЛЕ закрытия урока",
+          app.steps.index("nav") > app.steps.index("end_lesson"), app.steps)
 
 
 def test_timeout_is_honest():

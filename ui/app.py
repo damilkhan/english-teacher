@@ -1730,6 +1730,12 @@ class EnglishTeacherApp:
         # поэтому перед первым ответом ученика задан 1 вопрос.
         self._sync_exam_asked()
         self.add_message(self.teacher_name, opening)
+        # §107 (02.12.2026): при АВТОПЕРЕХОДЕ называем урок голосом —
+        # «Урок 1.2. Good morning / Good evening». Ученик должен слышать,
+        # куда попал, а не догадываться по реплике модели.
+        if auto:
+            self._say("Урок %s. %s." % (getattr(session, "code", "") or "",
+                                         data.get("title") or ""))
         # §86: то, о чём будем говорить, ученик видит ДО вопроса: сцену
         # пишет человек, модель её не пересказывает (иначе переврёт).
         if material and material.get("scene"):
@@ -1761,6 +1767,13 @@ class EnglishTeacherApp:
         # верно, а приложение считало это промахом.
         if self._start_mistake_drill(session):
             return session          # задание говорит приложение, модель не нужна
+        # §107 (02.12.2026): ФОТО — отдельный урок блока. Задание даёт
+        # ПРИЛОЖЕНИЕ сразу (картинка + порог букв), модель не зовётся:
+        # раньше фото приезжало хвостом к последнему уроку и мешало итогу.
+        if lesson_mod.is_photo_lesson(session.lesson_type):
+            self._lesson_state("thinking")
+            self._wait_for_speech(self._start_picture_task)
+            return session
         # §80: 4-й урок блока — петля. Задания тоже даёт ПРИЛОЖЕНИЕ.
         if self._start_loop_lesson(session):
             return session
@@ -2043,6 +2056,9 @@ class EnglishTeacherApp:
             self._end_lesson()
             self._refresh_side_views()
             self._lesson_state("happy")
+            # §107: после сданного экзамена тоже ведём ДАЛЬШЕ по плану
+            # (следующий урок блока — фото), а не оставляем ученика в чате.
+            self._schedule_nav_after_lesson(session, block_done="")
             return
 
         # Итог обычного занятия (25.10.2026): счётчики копились в сессии,
@@ -2081,38 +2097,10 @@ class EnglishTeacherApp:
             print("🎬 Сцена закрыта: фото-задание пропущено")
             self._schedule_nav_after_lesson(session, block_done)
             return
-        # §94 (25.11.2026): на A0 фото — ОДНО за блок, в конце блока.
-        # Иначе 45 уроков Пустыни = 45 заданий «опиши фото». Решение ученика:
-        # «прошёл первый урок — и сразу опиши фото на 105 символов, это слишком».
-        # Признак «последний урок блока» берём из ПЛАНА, а не из прогресса:
-        # состояние блока в этот момент ещё может быть старым.
-        one_per_block = False
-        try:
-            levels = tuple(getattr(config, "PICTURE_ONE_PER_BLOCK_LEVELS", ()) or ())
-            one_per_block = str(self._picture_level()).upper() in levels
-        except Exception:
-            one_per_block = False
-        if one_per_block:
-            last_of_block = False
-            try:
-                # Проверка блока из списка ВЫКИНУТА: после экзамена фото
-                # не даётся вовсе (урок заканчивается итогом балла),
-                # поэтому «конец блока» = последний ОБУЧАЮЩИЙ урок.
-                ids = [str((row or {}).get("id") or "")
-                       for row in self.progress_map.lessons_of(session.point_id)
-                       if str((row or {}).get("type") or "") != "check"]
-                last_of_block = bool(ids) and ids[-1] == str(session.lesson_id)
-            except Exception as exc:
-                print("⚠️ Последний урок блока не определён: %s" % exc)
-                last_of_block = bool(block_done)
-            if not last_of_block:
-                print("📷 Фото: A0 — одно за блок, урок не последний, пропуск (§94)")
-                self._schedule_nav_after_lesson(session, block_done)
-                return
-        # фото будет — переход отложим до ответа на него (иначе окно
-        # блока закроет картинку, которую ученик ещё не видел)
-        self._schedule_nav_after_lesson(session, block_done, delay=0)
-        self._wait_for_speech(self._start_picture_task)
+        # §107 (02.12.2026): фото больше НЕ приезжает хвостом к последнему
+        # уроку — у него свой урок в блоке (у Пустыни 1.6). Здесь только
+        # переход: следующий урок блока автоматически или карта.
+        self._schedule_nav_after_lesson(session, block_done)
 
     def _is_last_lesson_of_block(self, session):
         """Последний ли урок блока по ПЛАНУ (решение ученика 01.12.2026).
@@ -2160,8 +2148,35 @@ class EnglishTeacherApp:
             print("⚠️ Переход после урока не запланирован: %s" % exc)
             return False
 
+    def _next_lesson_of_block(self, point_id, lesson_id):
+        """Следующий урок блока по ПЛАНУ (§107, решение ученика 02.12.2026).
+
+        Порядок уроков задаёт план (`lessons_of`), а не прогресс:
+        перепрохождение середины блока всё равно ведёт ВПЕРЁД по списку.
+        Пусто — урок последний в блоке.
+        """
+        try:
+            rows = self.progress_map.lessons_of(point_id) or []
+        except Exception as exc:                     # noqa: BLE001
+            print("⚠️ Следующий урок не определён: %s" % exc)
+            return ""
+        ids = [str((row or {}).get("id") or "") for row in rows]
+        ids = [i for i in ids if i]
+        try:
+            index = ids.index(str(lesson_id))
+        except ValueError:
+            return ""
+        return ids[index + 1] if index + 1 < len(ids) else ""
+
     def _apply_nav_pending(self):
-        """Открыть список уроков блока; блок пройден → карта + вспышка."""
+        """Куда вести ученика после урока (§107).
+
+        Правило ученика 02.12.2026:
+          • урок кончился сам → СРАЗУ следующий урок блока, и бот объявляет
+            его номер и название;
+          • урок был последним в блоке → карта с вспышкой на точке;
+          • ученик сам вышел («Выйти») → список уроков блока.
+        """
         nav = getattr(self, "_nav_pending", None)
         self._nav_pending = None
         if not nav:
@@ -2184,11 +2199,38 @@ class EnglishTeacherApp:
                         == progress_map.COMPLETED)
             except Exception:                        # noqa: BLE001
                 pass
+        # §107: ученик вышел сам — список уроков (дальше его выбор)
+        if nav.get("to_list"):
+            print("🧭 Ученик вышел из урока: открываю список уроков %s"
+                  % point_id)
+            self._open_lesson_list(point_id, lesson_id, profile)
+            return
+        next_id = ""
+        if not done:
+            next_id = self._next_lesson_of_block(point_id, lesson_id)
+        if next_id:
+            print("🧭 Урок закрыт: открываю СЛЕДУЮЩИЙ урок %s (блок %s)"
+                  % (next_id, point_id))
+            try:
+                self.start_lesson(next_id, point_id, auto=True)
+                return
+            except Exception as exc:                 # noqa: BLE001
+                print("⚠️ Следующий урок не начался: %s" % exc)
+            # не вышло — не молчим: пусть ученик выберет сам
+            self._open_lesson_list(point_id, lesson_id, profile)
+            return
         if done:
             print("🧭 Блок пройден: открываю карту, вспышка на %s" % point_id)
             self._show_map_with_flash(point_id)
             return
-        print("🧭 Урок закрыт: открываю список уроков блока %s" % point_id)
+        # урок последний в блоке, но блок ещё не «пройден» (например,
+        # остались непройденные уроки) — показываем список
+        print("🧭 Дальше уроков нет: открываю список уроков блока %s" % point_id)
+        self._open_lesson_list(point_id, lesson_id, profile)
+
+    def _open_lesson_list(self, point_id, lesson_id="", profile=None):
+        """Окно со списком уроков блока (выбор ученика)."""
+        profile = profile if profile is not None else self._active_profile()
         try:
             point = self.progress_map.get_point(point_id) or {}
             location_id = self.progress_map.location_of(point_id)
@@ -2365,12 +2407,37 @@ class EnglishTeacherApp:
             # Грамматику смотрим ВДОГОНКУ и не наказываем за неё: задание уже
             # засчитано, исправленный вариант придёт отдельной репликой (§42).
             self._start_picture_check(text)
+            # §107: ФОТО — отдельный урок блока. Задание сдано → урок сдан:
+            # идём через обычный зачёт, чтобы сработали итог и переход
+            # (следующий урок блока или карта).
+            # getattr: у заглушек в тестах этого метода может не быть (§85)
+            _credit_photo = getattr(self, "_credit_photo_lesson", None)
+            if _credit_photo is not None:
+                _credit_photo(text)
             # §98: если переход после урока ждал ответа на фото — самое время
             if getattr(self, "_nav_pending", None):
                 self.window.after(1200, self._apply_nav_pending)
             return True
         self.add_message(self.teacher_name, self._picture_hint(result))
         return True
+
+    def _credit_photo_lesson(self, text):
+        """§107: засчитать урок-фото (задание одно) — и закрыть урок.
+
+        Задание уже принято по порогу букв (проверка выше), модель в этом
+        уроке не участвует вовсе. Если урок идёт как обычный хвост
+        (фото-уроку нет — старая сборка плана), просто ничего не делаем.
+        """
+        try:
+            session = self.lesson.current()
+        except Exception:
+            session = None
+        if session is None or not getattr(session, "is_active", False):
+            return False
+        if not lesson_mod.is_photo_lesson(getattr(session, "lesson_type", "")):
+            return False
+        print("📷 Фото-урок сдан: закрываю урок")
+        return self._credit_task(session, text, marked=False)
 
     def _picture_hint(self, result):
         """Почему описание не принято — простыми словами (по-английски)."""
@@ -2482,9 +2549,24 @@ class EnglishTeacherApp:
             print("⚠️ Ошибки из описания фото не записались: %s" % exc)
 
     def _on_lesson_aborted(self, session):
-        """Ученик вышел раньше: урок не засчитан (прогресс уже записан)."""
+        """Ученик вышел раньше: урок не засчитан, открываем СПИСОК УРОКОВ.
+
+        §107 (решение ученика 02.12.2026): «если ученик решил выйти из
+        текущего урока, то он попадает на список уроков». Автоперехода на
+        следующий урок в этом случае НЕТ — ученик сам решил остановиться.
+        """
         self.add_message(self.teacher_name, "⏸ Урок прерван — он не засчитан. Ошибки из разбора сохранены.")
+        point_id = str(getattr(session, "point_id", "") or "")
+        lesson_id = str(getattr(session, "lesson_id", "") or "")
         self._end_lesson()
+        if point_id:
+            self._nav_pending = {"point": point_id, "lesson": lesson_id,
+                                 "block_done": False, "last_of_block": False,
+                                 "to_list": True}
+            try:
+                self.window.after(600, self._apply_nav_pending)
+            except Exception:                    # noqa: BLE001
+                self._apply_nav_pending()
 
     def exit_lesson(self):
         """Кнопка «Выйти»: прервать занятие и вернуть обычный ввод."""

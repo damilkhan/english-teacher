@@ -49,8 +49,12 @@ SCENE = "scene"
 # блока). Задания даёт приложение (loop_tasks по правилам из пробелов),
 # урок идёт, пока loop_progress.progress()["pass"] не станет True.
 LOOP = "loop"
+# §107 (02.12.2026): ФОТО — отдельный урок блока («опиши, что видишь»).
+# Решение ученика: у фото свой номер (у Пустыни — 1.6), а не хвост
+# последнего урока. Задание ведёт ПРИЛОЖЕНИЕ: порог букв, проверка, зачёт.
+PHOTO = "photo"
 
-KNOWN_TYPES = (SPEAKING, CHAT, LISTENING, CHECK, MIXED, SCENE, LOOP)
+KNOWN_TYPES = (SPEAKING, CHAT, LISTENING, CHECK, MIXED, SCENE, LOOP, PHOTO)
 DEFAULT_TYPE = SPEAKING
 
 TYPE_LABELS = {
@@ -61,6 +65,7 @@ TYPE_LABELS = {
     MIXED: "смешанный",
     SCENE: "сцена",
     LOOP: "петля",
+    PHOTO: "фото",
 }
 
 # Каналы ответа (наборы), по типам уроков.
@@ -172,6 +177,10 @@ def allowed_inputs(lesson_type: Any) -> Set[str]:
         # по-английски. Раньше здесь стоял только голос, и напечатать пересказ
         # было нельзя вовсе, а русский текст уходил в переводчик.
         return set(_VOICE) | set(_TEXT)
+    if name == PHOTO:
+        # §107: описать фото можно и голосом, и текстом — счётчик букв
+        # считает одинаково (решение ученика 26.10.2026).
+        return set(_VOICE) | set(_TEXT)
     # speaking / check — только голос
     return set(_VOICE)
 
@@ -203,6 +212,8 @@ OPENING_TASKS = {
                 "the topic and the student's level. Tell it warmly, with a "
                 "beginning and an ending. Then ask the student to RETELL what "
                 "they heard — in Russian or in English, as they prefer."),
+    PHOTO: ("Greet the student in ONE short sentence: the photo task comes "
+            "next (the app shows the picture itself)."),
     CHECK: ("This is a CHECK lesson: the student has already finished all the "
             "lessons of this block. Do NOT teach anything new and do not "
             "explain rules. Ask ONE question at a time from this block's "
@@ -221,6 +232,11 @@ def opening_task(lesson_type: Any) -> str:
 def is_story_lesson(lesson_type: Any) -> bool:
     """Урок-рассказ (аудирование): слушаем историю и пересказываем."""
     return normalize_type(lesson_type) == LISTENING
+
+
+def is_photo_lesson(lesson_type: Any) -> bool:
+    """Урок «опиши фото» (§107) — задание ведёт приложение, модель молчит."""
+    return normalize_type(lesson_type) == PHOTO
 
 
 def is_check_lesson(lesson_type: Any) -> bool:
@@ -318,6 +334,10 @@ def tasks_for(lesson_type: Any) -> int:
     """
     if normalize_type(lesson_type) in (CHECK, LISTENING):
         return 0
+    # §107: у фото-урока ОДНО задание — описать картинку. Зачёт ставит
+    # приложение по порогу букв (_picture_reply), модель не участвует.
+    if normalize_type(lesson_type) == PHOTO:
+        return 1
     return TASKS_PER_LESSON
 
 

@@ -191,12 +191,19 @@ def test_handle_text():
 
     finish = source[source.find("def _on_lesson_finished("):]
     finish = finish[:finish.find("def _on_lesson_aborted(")]
-    # 26.10.2026: фото ждёт конца речи учителя — старт через _wait_for_speech
-    check("задание стартует в конце обычного урока",
-          "_wait_for_speech(self._start_picture_task)" in finish)
-    check("в ветках экзамена задания НЕТ",
-          finish.count("self._start_picture_task") == 1,
-          finish.count("self._start_picture_task"))
+    # §107 (02.12.2026): фото — ОТДЕЛЬНЫЙ урок блока, поэтому хвостом к
+    # обычному уроку оно больше НЕ приезжает: в итоге урока только переход.
+    check("в итоге обычного урока фото НЕ стартует",
+          "self._start_picture_task" not in finish)
+    check("итог урока только планирует переход",
+          "_schedule_nav_after_lesson" in finish)
+    begin = source[source.find("def _begin_lesson("):]
+    begin = begin[:begin.find("def _test_tail_flag(")]
+    check("фото-урок стартует задание в начале урока",
+          "_wait_for_speech(self._start_picture_task)" in begin)
+    check("в ветке фото-урока модель не зовётся",
+          "is_photo_lesson" in begin and
+          begin.find("is_photo_lesson") < begin.find("_open_lesson_dialog"))
 
 
 def test_unknown_level():
