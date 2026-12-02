@@ -223,15 +223,16 @@ check("обычный урок фото-зачёт не трогает",
       app._credit_photo_lesson("a classroom") is False)
 check("и _credit_task не звался", not app.credited, app.credited)
 
-print("=== [8] ошибки фото идут В ИТОГ урока (§108) ===")
+print("=== [8] ошибки фото идут В ИТОГ урока (§108/§110) ===")
 src = open(os.path.join(ROOT, "ui", "app.py"), encoding="utf-8").read()
 start = src.find("def _apply_picture_check(")
 body = src[start:src.find("\n    def ", start + 10)]
-check("ошибки копятся в итог", "_note_mistakes" in body, body[-200:])
+check("ошибки копятся в итог (через общий слив §110)",
+      "_note_corrections" in body, body[-200:])
 check("ошибки идут в базу профиля",
       "_remember_photo_mistakes" in body)
 check("задание всё равно сдано (правки не наказывают)",
-      "changes" in body and "_note_mistakes" in body)
+      "changes" in body and "_note_corrections" in body)
 
 print()
 if FAILED:

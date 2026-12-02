@@ -230,6 +230,8 @@ def make_app(llm=None):
     app._remember_photo_mistakes = types.MethodType(
         App._remember_photo_mistakes, app)
     app._mark_student_text = types.MethodType(App._mark_student_text, app)
+    # §110: правки описания фото идут в итог через общий слив
+    app._note_corrections = lambda items=None, **kw: 0
     return app
 
 

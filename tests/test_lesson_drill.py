@@ -183,6 +183,9 @@ def test_flag_and_picker():
     # заглушка обязана знать методы, которые зовёт правка (грабли проекта)
     FakeApp._drill_plan = EnglishTeacherApp._drill_plan
     FakeApp._drill_ask = EnglishTeacherApp._drill_ask
+    # §110: слив правок в итог зовётся и из дрилла — заглушке он не
+    # нужен, но метод обязан существовать.
+    FakeApp._note_corrections = lambda self, *a, **k: 0
 
     real_top = gaps.top_pair
     keep_flag = getattr(config, "LESSON_MISTAKE_DRILL", True)
@@ -444,6 +447,7 @@ def test_window_drill():
     FakeApp._drill_ask = EnglishTeacherApp._drill_ask
     FakeApp._drill_reply = EnglishTeacherApp._drill_reply
     FakeApp._drill_finish = EnglishTeacherApp._drill_finish
+    FakeApp._note_corrections = lambda self, *a, **k: 0   # §110
 
     trio = phrases.pick("a2.lay_lie", 0)
     session = new_session()

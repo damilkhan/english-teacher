@@ -102,6 +102,11 @@ class FakeApp:
     _scene_drill_fail = app_mod.EnglishTeacherApp._scene_drill_fail
     _offer_alts = app_mod.EnglishTeacherApp._offer_alts
 
+    def _note_corrections(self, items=None, stage="", pair=None, whole=False):
+        # §110: слив правок в итог; в этом тесте считаем только вызовы
+        self.noted = getattr(self, "noted", []) + [stage or "?"]
+        return 1
+
     def _meaning_second_look(self, said, want, on_verdict):
         # модель в тесте не зовём: решение принимает только код (§65)
         return False

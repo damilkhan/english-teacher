@@ -158,6 +158,7 @@ class FakeApp(object):
         self.credited = []
         self.closed = 0
         self._meaning_busy = False
+        self.noted = []
 
     def add_message(self, sender, text, **kw):
         self.messages.append(str(text))
@@ -180,6 +181,11 @@ class FakeApp(object):
 
     def _meaning_second_look(self, said, want, on_verdict):
         return False
+
+    def _note_corrections(self, items=None, stage="", pair=None, whole=False):
+        # §110: слив правок в итог; здесь он только отмечается
+        self.noted.append(stage or "?")
+        return 1
 
     def _close_lesson_after_credit(self):
         self.closed += 1

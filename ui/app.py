@@ -1953,6 +1953,88 @@ class EnglishTeacherApp:
             return
         session.add_mistakes(count)
 
+    # §110 (03.12.2026). Решение ученика: «это должно быть правилом, я не
+    # должен каждый урок или блок или карту это исправлять». Поэтому правки
+    # идут в итог через ОДИН слив, а не «не забыть подключить новый путь».
+    #
+    # Зачем ещё и копилка: правку одной и той же реплики видят ДВА пути —
+    # Аналитик (errors) и проверка описания фото (changes). Без копилки итог
+    # считал бы одну ошибку дважды. Одна и та же пара (было → стало) в одном
+    # ответе ученика = ОДНА запись в итоге.
+    def _correction_store(self, session):
+        """Копилка правок ЭТОГО урока: что уже попало в итог (§110)."""
+        lesson_id = getattr(session, "lesson_id", None)
+        store = getattr(self, "_corrections", None)
+        if not isinstance(store, dict) or store.get("lesson") != lesson_id:
+            store = {"lesson": lesson_id, "seen": set(), "pairs": set()}
+            self._corrections = store
+        return store
+
+    @staticmethod
+    def _correction_pairs(items=None, pair=None):
+        """Пары (было, стало) из правки любого вида (§110).
+
+        У правок разные имена полей: Аналитик и фото — wrong/right, разбор
+        сцены — said/fix. Берём терпимо: не нашли — просто не считаем.
+        """
+        out = []
+        if pair:
+            try:
+                out.append((str(pair[0] or "").strip().lower(),
+                            str(pair[1] or "").strip().lower()))
+            except (TypeError, IndexError):
+                pass
+        for item in items or ():
+            if not isinstance(item, dict):
+                continue
+            wrong = item.get("wrong")
+            if wrong is None:
+                wrong = item.get("said")
+            if wrong is None:
+                wrong = item.get("error")
+            right = item.get("right")
+            if right is None:
+                right = item.get("fix")
+            if right is None:
+                right = item.get("correct")
+            out.append((str(wrong or "").strip().lower(),
+                        str(right or "").strip().lower()))
+        return [p for p in out if p[0] or p[1]]
+
+    def _note_corrections(self, items=None, stage="", pair=None, whole=False):
+        """ВСЕ правки, которые ученик ВИДЕЛ, — в ИТОГ урока (§110).
+
+        items — список правок (Аналитик / фото / разбор сцены), pair —
+        готовая пара для дрилла и петли (там правка строкой «Correct: …»).
+        whole=True — путь, который заново разбирает УЖЕ учтённые реплики
+        (разбор сцены в конце урока): считаем только новые пары.
+        Возвращает, сколько записей добавлено в итог.
+        """
+        pairs = self._correction_pairs(items, pair)
+        if not pairs:
+            return 0
+        session = self.lesson.current()
+        if session is None or not session.is_active:
+            return 0
+        store = self._correction_store(session)
+        reply = int(getattr(session, "replies", 0) or 0)
+        fresh = []
+        for item in pairs:
+            if whole:
+                if item in store["pairs"]:
+                    continue
+            elif (reply, item) in store["seen"]:
+                continue
+            store["seen"].add((reply, item))
+            store["pairs"].add(item)
+            fresh.append(item)
+        if not fresh:
+            print("🖍️ Правки уже в итоге урока (%s): %d" % (stage, len(pairs)))
+            return 0
+        self._note_mistakes(len(fresh))
+        print("🖍️ В итог урока из «%s»: правок %d" % (stage or "?", len(fresh)))
+        return len(fresh)
+
     def _lesson_state(self, state):
         """Состояние робота во время занятия (пока заглушка — только лог)."""
         if getattr(self, "character", None) is None:
@@ -2524,9 +2606,10 @@ class EnglishTeacherApp:
         # Раньше они копились только в базе, а итог честно показывал ноль —
         # ученик видел «без ошибок», хотя они были. Задание при этом СДАНО
         # (правки не наказывают, §18/§42).
-        changes = data.get("changes") or []
-        if changes:
-            self._note_mistakes(len(changes))
+        # §110: правки описания фото идут в итог через ОБЩИЙ слив — как и
+        # правки Аналитика. Одну и ту же правку одной реплики видят оба
+        # пути; дважды она не посчитается (одна пара = одна запись).
+        self._note_corrections(data.get("changes"), stage="описание фото")
         return data
 
     def _mark_student_text(self, text, data):
@@ -2858,6 +2941,9 @@ class EnglishTeacherApp:
         else:
             return False
         self.add_message(self.teacher_name, line)
+        if result in ("wrong_side", "reveal"):
+            # §110: в этих двух ветках ученик видит ВЕРНУЮ фразу.
+            self._note_corrections(pair=(text, english), stage="дрилл")
         if result in ("ok", "reveal", "done") and english:
             try:
                 self._say(english)          # эталон — вслух, по-английски
@@ -2934,6 +3020,7 @@ class EnglishTeacherApp:
         if tries >= lesson_mod.MAX_TASK_ATTEMPTS:
             # попытки кончились: показываем эталон и засчитываем с пометкой
             self.add_message(self.teacher_name, "👉 Correct: " + want)
+            self._note_corrections(pair=(text, want), stage="дрилл (эталон)")
             self._say_after_current(want)
             self._offer_alts(want)
             self._credit_task(session, text, marked=True)
@@ -2943,6 +3030,8 @@ class EnglishTeacherApp:
             return True
         self.add_message(self.teacher_name,
                          "🤏 Not quite. Say: \"%s\"." % want)
+        # §110: ученик ВИДИТ верную фразу — в итог урока.
+        self._note_corrections(pair=(text, want), stage="дрилл")
         print("🤏 Дрилл (одна фраза), попытка %d: %r" % (tries, text))
         return True
 
@@ -3220,6 +3309,8 @@ class EnglishTeacherApp:
             why = str(phrase.get("why") or "").strip()
             self.add_message(self.teacher_name,
                              "👉 Correct: " + want + ("\n" + why if why else ""))
+            # §110: эталон показан (это же путь петли) — в итог урока.
+            self._note_corrections(pair=(text, want), stage="эталон фразы")
             self._say_after_current(want)
             self._offer_alts(want)
             self._translate_record(session, text, phrase)   # это и есть пробел
@@ -3594,10 +3685,13 @@ class EnglishTeacherApp:
             self._scene_drill = drill
             self.add_message(self.teacher_name,
                              "🤏 Not quite. Say: \"%s\"." % correct)
+            # §110: верная фраза показана — в итог урока.
+            self._note_corrections(pair=(text, correct), stage="дрилл сцены")
             print("🎯 Дрилл перед сценой: промах (%.40r)" % (text or ""))
             return True
         self._scene_drill = None
         self.add_message(self.teacher_name, "👉 Correct: " + correct)
+        self._note_corrections(pair=(text, correct), stage="дрилл сцены")
         print("🎯 Дрилл перед сценой: попытки кончились, показываю эталон")
         self._offer_alts(correct)
         self._say_then_scene(session, correct)
@@ -3995,7 +4089,10 @@ class EnglishTeacherApp:
             except Exception as exc:
                 print("⚠️ Ошибки сцены не записались: %s" % exc)
             try:
-                self._note_mistakes(len(mistakes))
+                # §110: разбор сцены перечитывает УЖЕ учтённые реплики —
+                # считаем только пары, которых в итоге урока ещё нет.
+                self._note_corrections(mistakes, stage="разбор сцены",
+                                       whole=True)
             except Exception:
                 pass
         self._close_lesson_after_credit()
@@ -5648,7 +5745,7 @@ class EnglishTeacherApp:
         if result and result.get("ok"):
             errors = result.get("errors") or []
             if errors:
-                self._note_mistakes(len(errors))
+                self._note_corrections(errors, stage="анализ")
         # §77: подсветить ошибки в самой реплике ученика (красным).
         self._highlight_mistakes(result)
         # §36: разбор решает, сдано ли ТЕКУЩЕЕ задание урока (вариант Б)
