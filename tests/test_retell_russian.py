@@ -86,8 +86,15 @@ def make_app(tasks_done=0, story=True, active=True, has_tasks=True):
     app.lesson = types.SimpleNamespace(current=lambda: session)
     app._credit_task = lambda *_a, **_k: (app.credited.append(1), True)[1]
     app._story_words = App._story_words              # classmethod
+    app.teacher_name = "Verbot"
+    app.messages = []
+    app.said = []
+    app.add_message = lambda who, text: app.messages.append(text)
+    app._say = lambda text, **kw: app.said.append(text)
+    app._story_tries = 0
+    app._story_hint_shown = False
     for name in ("_retell_answer_allowed", "_wants_translation",
-                 "_credit_story_retelling"):
+                 "_credit_story_retelling", "_story_retell_hint"):
         setattr(app, name, types.MethodType(getattr(App, name), app))
     return app
 
@@ -156,6 +163,54 @@ first = app._credit_story_retelling("там была дверь и том")
 second = app._credit_story_retelling("anna said hello")
 check("первая реплика ещё не зачёт", first is False, first)
 check("вторая добирает до нужного", second is True, second)
+
+print("=== [7] ответ НЕ ПО ТЕМЕ — зачёта нет, урок не закрывается ===")
+OFF_TOPIC = [
+    "я не помню рассказ",
+    "сегодня хорошая погода",
+    "я хочу пиццу",
+    "давай поговорим о другом",
+    "у меня есть кот и собака",
+    "я люблю футбол и музыку",
+    "что ты сказал?",
+    "не знаю",
+    "i like pizza and football",
+    "я часто хожу в спортзал",
+    "моя машина сломалась вчера вечером",
+]
+for phrase in OFF_TOPIC:
+    app = make_app()
+    ok = app._credit_story_retelling(phrase)
+    check("не по теме не засчитано: %s" % phrase, ok is False, ok)
+    check("зачёт не выдан (%s)" % phrase[:24], not app.credited, app.credited)
+
+app = make_app()
+for phrase in OFF_TOPIC:
+    app._credit_story_retelling(phrase)
+check("десять левых ответов подряд — урока не закрыли",
+      not app.credited and app._story_retold is False)
+
+print("=== [8] подсказка: не по теме второй раз — объясняем, о чём говорить ===")
+app = make_app()
+app._credit_story_retelling("я не помню рассказ")
+check("с первой попытки подсказки нет", app.messages == [], app.messages)
+app._credit_story_retelling("ну не знаю")
+check("со второй — подсказка в чате", len(app.messages) == 1, app.messages)
+check("подсказка по-русски", "Перескажи" in (app.messages[0] if app.messages else ""),
+      app.messages)
+check("вопрос голосом, а не молчание",
+      app.said and app.said[-1].endswith("?"), app.said)
+app._credit_story_retelling("всё равно не помню")
+check("подсказка НЕ повторяется каждый раз", len(app.messages) == 1,
+      app.messages)
+
+print("=== [9] после подсказки верный пересказ всё равно засчитывается ===")
+app = make_app()
+app._credit_story_retelling("я не помню")
+app._credit_story_retelling("не знаю")
+ok = app._credit_story_retelling(REAL_RU)
+check("третья попытка — верная, зачёт", ok is True, ok)
+check("урок закрыт по пересказу", app._story_retold is True)
 
 print()
 if FAILED:

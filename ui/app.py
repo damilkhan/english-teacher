@@ -22,6 +22,7 @@
 # =========================================================
 
 import os
+import queue
 import re
 import threading
 import time
@@ -390,6 +391,13 @@ class EnglishTeacherApp:
         self.active_panel = None      # "settings" | "users" | None
         self.busy = False
         self._speech_busy = False    # идёт озвучка: модель на перевод не зовём
+        # §105 (02.12.2026): ОДНА очередь реплик бота. Раньше каждая реплика
+        # озвучивалась своим потоком, и tts.speak() в начале ГЛУШИЛ
+        # предыдущую — отсюда «объявил новое задание, а потом похвалил за
+        # прошлое» и обрывы на полуслове. Теперь всё говорится ПО ОЧЕРЕДИ:
+        # сначала до конца то, что относилось к прошлому заданию, потом новое.
+        self._speech_q = queue.Queue()
+        threading.Thread(target=self._speech_worker, daemon=True).start()
         # §41: состояние, которое МЫ поставили ради движения рта во время речи
         self._face_auto = None
         self.server_state = "offline"
@@ -2475,6 +2483,8 @@ class EnglishTeacherApp:
         self._story_heard = set()       # §102: пересказ начинается заново
         self._story_plays = 0           # §103: счёт повторов рассказа
         self._story_retold = False      # §103: зачёт пересказа снят
+        self._story_tries = 0          # §105: попытки пересказа
+        self._story_hint_shown = False  # §105: подсказка не показана
         self._story_bar_sync()          # полоса повтора гаснет вместе с уроком
         self._exam = None               # экзамен закрыт вместе с занятием
         self._exam_pending = []
@@ -3961,6 +3971,14 @@ class EnglishTeacherApp:
         print("🎧 Пересказ: слов рассказа %d из %d (нужно %d)"
               % (len(heard), len(words), need))
         if len(heard) < need:
+            # Не по теме / мало слов: зачёт НЕ ставим, но и не молчим
+            # вечно. Со второй попытки подсказываем, о чём говорить.
+            self._story_tries = getattr(self, "_story_tries", 0) + 1
+            print("🎧 Пересказ не зачтён: попытка %d" % self._story_tries)
+            if (self._story_tries >= 2
+                    and not getattr(self, "_story_hint_shown", False)):
+                self._story_hint_shown = True
+                self._story_retell_hint()
             return False
         ok = self._credit_task(session, said, marked=False)
         if ok:
@@ -3972,6 +3990,25 @@ class EnglishTeacherApp:
                 _sync()
             print("\U0001F501 Пересказ зачтён — кнопку повтора рассказа убираю")
         return ok
+
+    def _story_retell_hint(self):
+        """Пересказ не по теме (второй раз): подсказать, О ЧЁМ говорить.
+
+        Ученик может честно не понять, что от него хотят: на A0 «tell me
+        this story back» звучит абстрактно. Подсказка — на русском (это
+        объяснение задания, а не учебный английский), и только ОДИН раз за
+        урок: дальше повторять одно и то же — то самое «по кругу», на
+        которое ученик жаловался.
+        """
+        print("💡 Пересказ: подсказываю, о чём говорить")
+        try:
+            self.add_message(
+                self.teacher_name,
+                "💡 Перескажи СВОИМИ словами: кто пришёл, куда, что сказали. "
+                "Достаточно 3–4 простых фраз — по-русски тоже можно.")
+        except Exception:
+            pass
+        self._say("Who is at the door? What do they say to each other?")
 
     def _credit_task(self, session, text="", marked=False):
         """Засчитать задание: полоса, промпт, а последнее — закрыть урок."""
@@ -5602,11 +5639,27 @@ class EnglishTeacherApp:
         return first
 
 
-    def _say(self, text, on_done=None, parts=None, on_part=None, rate=None):
-        """Озвучка в фоне — окно ждать не должно.
+    # =====================================================
+    # §105 (02.12.2026): ОЧЕРЕДЬ РЕПЛИК БОТА
+    # =====================================================
+    # Правило ученика: «если появляется следующее задание — сначала доскажи
+    # ВСЁ про прошлое, и только потом начинай новое задание».
+    #
+    # Что было: каждая реплика уходила в свой поток, а `tts.speak()` в начале
+    # ГЛУШИТ предыдущую. Отсюда два живых безобразия: похвала за прошлое
+    # задание звучала ПОСЛЕ объявления следующего (её откладывал
+    # `_say_after_current`, а новое объявление уже успевало начаться), и речь
+    # рвалась на полуслове.
+    #
+    # Что стало: одно место (`_say`) кладёт реплику в ОЧЕРЕДЬ, один поток
+    # говорит их строго по порядку и НИКОГДА не обрывает начатую.
 
-        on_done вызывается (тоже в фоне) сразу после того, как звук доиграл;
-        UI-обновления внутри него обязаны уйти через dispatch в главный поток.
+    def _say(self, text, on_done=None, parts=None, on_part=None, rate=None):
+        """Поставить реплику в очередь озвучки (порядок гарантирован).
+
+        on_done вызывается (в фоне рабочего потока) сразу после того, как
+        звук ЭТОЙ реплики доиграл; UI-обновления внутри него обязаны уйти
+        через dispatch в главный поток.
 
         parts / on_part — части реплики и колбэк «началась часть № N»: по нему
         лицо робота меняет эмоцию ровно вместе со звуком (см. _mood_speech).
@@ -5621,33 +5674,79 @@ class EnglishTeacherApp:
                 except Exception:
                     pass
             return
-
-        u = self.current_user or {}
-        name = u.get("name")
-        name_latin = u.get("name_latin")
-
-        def _worker():
-            self._speech_busy = True
-            try:
-                ok = tts.speak(text, name=name, name_latin=name_latin,
-                               parts=parts, on_part=on_part, rate=rate)
-                if ok is False:
-                    # Джейн не смогла озвучить (например, edge-tts ответил 403)
-                    self._dispatch(self._notify_no_voice)
-                else:
-                    self._dispatch(self._clear_no_voice)
-            finally:
-                self._speech_busy = False
-                if on_done:
-                    try:
-                        on_done()
-                    except Exception:
-                        pass
-
-        # Флаг ставим ДО запуска потока: иначе гонка — следующий _say успеет
-        # включиться раньше и оборвёт эту реплику (tts.speak глушит старое).
+        item = {"text": text, "on_done": on_done, "parts": parts,
+                "on_part": on_part, "rate": rate}
         self._speech_busy = True
-        threading.Thread(target=_worker, daemon=True).start()
+        q = getattr(self, "_speech_q", None)
+        if q is None:
+            # старые сборки и заглушки в тестах: говорим сразу, как раньше
+            self._speak_item(item)
+            return
+        q.put(item)
+
+    def _speech_worker(self):
+        """Единственный поток озвучки: берёт реплики из очереди по порядку.
+
+        Реплику НЕ прерывает: начатую фразу всегда досказывает до конца —
+        иначе теряется смысл (похвала за прошлое задание после объявления
+        нового). Очередь чистит только ученик: взял слово — см.
+        `_speech_flush`.
+        """
+        while True:
+            item = self._speech_q.get()
+            if item is None:
+                return
+            try:
+                self._speak_item(item)
+            except Exception as exc:          # noqa: BLE001 — звук некритичен
+                print("⚠️ Озвучка из очереди сорвалась: %s" % exc)
+            try:
+                if self._speech_q.empty():
+                    self._speech_busy = False
+            except Exception:
+                pass
+            if item.get("on_done") is not None:
+                try:
+                    item["on_done"]()
+                except Exception:
+                    pass
+
+    def _speak_item(self, item):
+        """Произнести ОДНУ реплику (зовётся только из потока очереди)."""
+        text = item.get("text") or ""
+        if not text:
+            return
+        u = self.current_user or {}
+        ok = tts.speak(text, name=u.get("name"), name_latin=u.get("name_latin"),
+                       parts=item.get("parts"), on_part=item.get("on_part"),
+                       rate=item.get("rate"))
+        if ok is False:
+            # Джейн не смогла озвучить (например, edge-tts ответил 403)
+            self._dispatch(self._notify_no_voice)
+        else:
+            self._dispatch(self._clear_no_voice)
+
+    def _speech_flush(self, why=""):
+        """Ученик взял слово: гасим речь и выбрасываем НЕСКАЗАННОЕ.
+
+        Зовётся при начале записи и при отправке реплики. Выбрасываем
+        именно ОЧЕРЕДЬ: после новой реплики ученика старые отложенные
+        строки («доскажи про прошлое задание») уже не к месту — модель
+        ответит заново и в правильном порядке.
+        """
+        dropped = 0
+        q = getattr(self, "_speech_q", None)
+        if q is not None:
+            while True:
+                try:
+                    q.get_nowait()
+                    dropped += 1
+                except queue.Empty:
+                    break
+        tts.stop()
+        if dropped:
+            print("🔇 Очередь реплик сброшена: %d%s"
+                  % (dropped, (" (%s)" % why) if why else ""))
 
     # Примечание: _say объявлен выше (в блоке обратной связи), здесь пусто.
 
@@ -6089,8 +6188,8 @@ class EnglishTeacherApp:
         if not self.profile_ready:
             self.add_message(self.teacher_name, SETUP_HINT)
             return
-        # пользователь что-то делает — гасим текущую речь Джейн
-        tts.stop()
+        # пользователь что-то делает — гасим речь и очередь реплик (§105)
+        self._speech_flush("отправка реплики")
 
         # Голосовых команд режима («урок», «перерыв», «друг») здесь больше нет:
         # это рудимент консольной версии. В окне режим ставят сами — урок
@@ -6230,32 +6329,23 @@ class EnglishTeacherApp:
         self._on_lesson_finished(session)
 
     def _say_after_current(self, text, mark=None):
-        """Озвучить, когда ТЕКУЩАЯ речь доиграет.
+        """Озвучить ПОСЛЕ уже поставленного в очередь (§105).
 
-        tts.speak() в начале глушит предыдущую реплику (tts.stop()), поэтому
-        просьба про фото, сказанная сразу после похвалы, обрывала её на
-        полуслове — «Вербот запнулся» (баг 25.10.2026).
+        Раньше здесь было ожидание «пока _speech_busy не снимется». Ожидание
+        и создавало баг: пока оно тикало, приезжал ответ модели с ОБЪЯВЛЕНИЕМ
+        СЛЕДУЮЩЕГО задания, звучал первым, и только потом доигрывала
+        отложенная строка про прошлое задание.
+
+        Теперь порядок держит ОЧЕРЕДЬ (`_say`): кто раньше поставлен, тот
+        раньше и сказан, и начатую фразу никто не обрывает. Поэтому метод
+        просто ставит реплику в очередь — и всё.
         """
         def _done():
             # значок 🔊 у реплики — как у обычного ответа Вербот (§43)
             if mark:
                 self._dispatch(lambda: self.chat_view.enable_replay(mark))
 
-        def _say_now():
-            self._say(text, on_done=_done if mark else None)
-
-        def _check(left):
-            # _speech_busy снимается по окончании звука; ждём не дольше 30 с
-            # (зависшая озвучка не должна съесть просьбу совсем).
-            if not getattr(self, "_speech_busy", False) or left <= 0:
-                _say_now()
-                return
-            try:
-                self.window.after(150, lambda: _check(left - 1))
-            except Exception:
-                _say_now()          # окна нет (проверки) — говорим сразу
-
-        _check(200)
+        self._say(text, on_done=_done if mark else None)
 
     def _speech_wait_left(self):
         """Сколько ещё можно ждать конца озвучки (страховка от зависания)."""
@@ -6361,7 +6451,8 @@ class EnglishTeacherApp:
         """Нажали «Запись»: пишем, пока кнопка нажата (push-to-talk)."""
         if self.recorder.is_recording:
             return
-        tts.stop()              # начинаем запись — гасим речь Джейн
+        # ученик взял слово: гасим речь и выбрасываем несказанное (§105)
+        self._speech_flush("начал запись")
         self.recorder.start()
 
     def _stop_recording(self):
