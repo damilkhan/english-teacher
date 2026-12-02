@@ -1557,6 +1557,9 @@ class EnglishTeacherApp:
             "story": lesson_mod.is_story_lesson(lesson_type),
             # проверочное занятие: Джейн не учит новому, а спрашивает по блоку
             "check": lesson_mod.is_check_lesson(lesson_type),
+            # §108: у фото-урока картинка ПРИВЯЗАНА в плане — название урока
+            # описывает именно её, случайного выбора больше нет.
+            "picture": str(lesson.get("picture") or ""),
             # экзамен: в промпт уходит блок «ровно 10 вопросов, без подсказок»
             "exam": lesson_mod.is_check_lesson(lesson_type),
             # сколько реплик ученика до автозавершения (у проверки больше)
@@ -1628,7 +1631,10 @@ class EnglishTeacherApp:
         # сначала вопросы по сцене (ведёт модель), потом фразы (приложение).
         material = self._material_of(data.get("id"))
         # фото после урока берётся ПО ТЕМЕ этого урока (§86, шаг 3)
-        self._picture_material = material or {}
+        # §108: у фото-урока картинка задана ПЛАНОМ — она важнее темы.
+        self._picture_material = dict(material or {})
+        if data.get("picture"):
+            self._picture_material["picture"] = data.get("picture")
         # §94 (25.11.2026): уровень фото — у ЛОКАЦИИ, а не у профиля.
         # Ученик A2 шёл по Пустыне (A0) и получал «не меньше 105 букв».
         # Блок нужен для порога: на A0 он растёт от блока к блоку.
@@ -2514,6 +2520,13 @@ class EnglishTeacherApp:
             self._say_after_current(spoken, mark=mark)
         self._mark_student_text(text, data)
         self._remember_photo_mistakes(text, data)
+        # §108 (02.12.2026): ошибки из описания фото идут И В ИТОГ урока.
+        # Раньше они копились только в базе, а итог честно показывал ноль —
+        # ученик видел «без ошибок», хотя они были. Задание при этом СДАНО
+        # (правки не наказывают, §18/§42).
+        changes = data.get("changes") or []
+        if changes:
+            self._note_mistakes(len(changes))
         return data
 
     def _mark_student_text(self, text, data):

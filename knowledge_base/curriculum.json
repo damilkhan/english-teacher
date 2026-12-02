@@ -53,8 +53,9 @@
             {
               "id": "1.6",
               "code": "1.6",
-              "title": "Photo: Saying Hi",
-              "type": "photo"
+              "title": "Photo: two men shake hands",
+              "type": "photo",
+              "picture": "a0/people-greeting"
             }
           ]
         },
@@ -100,8 +101,9 @@
             {
               "id": "2.6",
               "code": "2.6",
-              "title": "Photo: The Alphabet & Spelling",
-              "type": "photo"
+              "title": "Photo: breakfast on a plate",
+              "type": "photo",
+              "picture": "a0/breakfast-table"
             }
           ]
         },
@@ -147,8 +149,9 @@
             {
               "id": "3.6",
               "code": "3.6",
-              "title": "Photo: Introducing Yourself",
-              "type": "photo"
+              "title": "Photo: my classroom",
+              "type": "photo",
+              "picture": "a0/classroom"
             }
           ]
         },
@@ -194,8 +197,9 @@
             {
               "id": "4.6",
               "code": "4.6",
-              "title": "Photo: Numbers, Age & Phone",
-              "type": "photo"
+              "title": "Photo: a family walk",
+              "type": "photo",
+              "picture": "a0/family-photo"
             }
           ]
         },
@@ -241,8 +245,9 @@
             {
               "id": "5.6",
               "code": "5.6",
-              "title": "Photo: Colors & Objects",
-              "type": "photo"
+              "title": "Photo: a market with fruit",
+              "type": "photo",
+              "picture": "a0/market-stall"
             }
           ]
         },
@@ -288,8 +293,9 @@
             {
               "id": "6.6",
               "code": "6.6",
-              "title": "Photo: Where Is It?",
-              "type": "photo"
+              "title": "Photo: breakfast on a plate",
+              "type": "photo",
+              "picture": "a0/breakfast-table"
             }
           ]
         },
@@ -335,8 +341,9 @@
             {
               "id": "7.6",
               "code": "7.6",
-              "title": "Photo: Family & People",
-              "type": "photo"
+              "title": "Photo: a family walk",
+              "type": "photo",
+              "picture": "a0/family-photo"
             }
           ]
         },
@@ -382,8 +389,9 @@
             {
               "id": "8.6",
               "code": "8.6",
-              "title": "Photo: Days & Time",
-              "type": "photo"
+              "title": "Photo: my classroom",
+              "type": "photo",
+              "picture": "a0/classroom"
             }
           ]
         },
@@ -435,8 +443,9 @@
             {
               "id": "9.7",
               "code": "9.7",
-              "title": "Photo: Likes & My Day",
-              "type": "photo"
+              "title": "Photo: a market with fruit",
+              "type": "photo",
+              "picture": "a0/market-stall"
             }
           ]
         }
@@ -488,8 +497,9 @@
             {
               "id": "forest/1.5",
               "code": "1.5",
-              "title": "Photo: Daily Routine",
-              "type": "photo"
+              "title": "Photo: an autumn park",
+              "type": "photo",
+              "picture": "a1/autumn-park"
             }
           ]
         },
@@ -529,8 +539,9 @@
             {
               "id": "forest/2.5",
               "code": "2.5",
-              "title": "Photo: Food & Drinks",
-              "type": "photo"
+              "title": "Photo: a bicycle by the sea",
+              "type": "photo",
+              "picture": "a1/bicycle-street"
             }
           ]
         },
@@ -570,8 +581,9 @@
             {
               "id": "forest/3.5",
               "code": "3.5",
-              "title": "Photo: At the Store",
-              "type": "photo"
+              "title": "Photo: shirts on a rack",
+              "type": "photo",
+              "picture": "a1/clothes-rack"
             }
           ]
         },
@@ -611,8 +623,9 @@
             {
               "id": "forest/4.5",
               "code": "4.5",
-              "title": "Photo: Clothes",
-              "type": "photo"
+              "title": "Photo: shirts on a rack",
+              "type": "photo",
+              "picture": "a1/clothes-rack"
             }
           ]
         },
@@ -652,8 +665,9 @@
             {
               "id": "forest/5.5",
               "code": "5.5",
-              "title": "Photo: House & Rooms",
-              "type": "photo"
+              "title": "Photo: two houses",
+              "type": "photo",
+              "picture": "a1/house-outside"
             }
           ]
         },
@@ -693,8 +707,9 @@
             {
               "id": "forest/6.5",
               "code": "6.5",
-              "title": "Photo: Weather & Seasons",
-              "type": "photo"
+              "title": "Photo: an autumn park",
+              "type": "photo",
+              "picture": "a1/autumn-park"
             }
           ]
         },
@@ -734,8 +749,9 @@
             {
               "id": "forest/7.5",
               "code": "7.5",
-              "title": "Photo: Hobbies & Free Time",
-              "type": "photo"
+              "title": "Photo: a path in the forest",
+              "type": "photo",
+              "picture": "a1/forest-path"
             }
           ]
         },
@@ -775,8 +791,9 @@
             {
               "id": "forest/8.5",
               "code": "8.5",
-              "title": "Photo: Transport",
-              "type": "photo"
+              "title": "Photo: a bicycle by the sea",
+              "type": "photo",
+              "picture": "a1/bicycle-street"
             }
           ]
         },
@@ -816,8 +833,9 @@
             {
               "id": "forest/9.5",
               "code": "9.5",
-              "title": "Photo: My Weekend (Past Simple)",
-              "type": "photo"
+              "title": "Photo: a small bridge",
+              "type": "photo",
+              "picture": "a1/river-bridge"
             }
           ]
         }
@@ -869,8 +887,9 @@
             {
               "id": "river/1.5",
               "code": "1.5",
-              "title": "Photo: Directions & Places",
-              "type": "photo"
+              "title": "Photo: an autumn park",
+              "type": "photo",
+              "picture": "a1/autumn-park"
             }
           ]
         },
@@ -910,8 +929,9 @@
             {
               "id": "river/2.5",
               "code": "2.5",
-              "title": "Photo: Health & Doctor",
-              "type": "photo"
+              "title": "Photo: a bicycle by the sea",
+              "type": "photo",
+              "picture": "a1/bicycle-street"
             }
           ]
         },
@@ -951,8 +971,9 @@
             {
               "id": "river/3.5",
               "code": "3.5",
-              "title": "Photo: Phone Calls",
-              "type": "photo"
+              "title": "Photo: shirts on a rack",
+              "type": "photo",
+              "picture": "a1/clothes-rack"
             }
           ]
         },
@@ -992,8 +1013,9 @@
             {
               "id": "river/4.5",
               "code": "4.5",
-              "title": "Photo: Invitations & Plans",
-              "type": "photo"
+              "title": "Photo: a path in the forest",
+              "type": "photo",
+              "picture": "a1/forest-path"
             }
           ]
         },
@@ -1033,8 +1055,9 @@
             {
               "id": "river/5.5",
               "code": "5.5",
-              "title": "Photo: Feelings & Opinions",
-              "type": "photo"
+              "title": "Photo: two houses",
+              "type": "photo",
+              "picture": "a1/house-outside"
             }
           ]
         },
@@ -1074,8 +1097,9 @@
             {
               "id": "river/6.5",
               "code": "6.5",
-              "title": "Photo: Describing People",
-              "type": "photo"
+              "title": "Photo: a small bridge",
+              "type": "photo",
+              "picture": "a1/river-bridge"
             }
           ]
         },
@@ -1115,8 +1139,9 @@
             {
               "id": "river/7.5",
               "code": "7.5",
-              "title": "Photo: School & Studies",
-              "type": "photo"
+              "title": "Photo: an autumn park",
+              "type": "photo",
+              "picture": "a1/autumn-park"
             }
           ]
         },
@@ -1156,8 +1181,9 @@
             {
               "id": "river/8.5",
               "code": "8.5",
-              "title": "Photo: Vacation & Trips",
-              "type": "photo"
+              "title": "Photo: a bicycle by the sea",
+              "type": "photo",
+              "picture": "a1/bicycle-street"
             }
           ]
         },
@@ -1197,8 +1223,9 @@
             {
               "id": "river/9.5",
               "code": "9.5",
-              "title": "Photo: Future Plans",
-              "type": "photo"
+              "title": "Photo: shirts on a rack",
+              "type": "photo",
+              "picture": "a1/clothes-rack"
             }
           ]
         }
@@ -1250,8 +1277,9 @@
             {
               "id": "city/1.5",
               "code": "1.5",
-              "title": "Photo: Making Arrangements",
-              "type": "photo"
+              "title": "Photo: a tram at the stop",
+              "type": "photo",
+              "picture": "a2/bus-stop"
             }
           ]
         },
@@ -1291,8 +1319,9 @@
             {
               "id": "city/2.5",
               "code": "2.5",
-              "title": "Photo: At the Restaurant",
-              "type": "photo"
+              "title": "Photo: inside a cafe",
+              "type": "photo",
+              "picture": "a2/cafe-inside"
             }
           ]
         },
@@ -1332,8 +1361,9 @@
             {
               "id": "city/3.5",
               "code": "3.5",
-              "title": "Photo: Shopping & Money",
-              "type": "photo"
+              "title": "Photo: a wet city street",
+              "type": "photo",
+              "picture": "a2/city-street"
             }
           ]
         },
@@ -1373,8 +1403,9 @@
             {
               "id": "city/4.5",
               "code": "4.5",
-              "title": "Photo: Comparing Things",
-              "type": "photo"
+              "title": "Photo: players on the field",
+              "type": "photo",
+              "picture": "a2/football-field"
             }
           ]
         },
@@ -1414,8 +1445,9 @@
             {
               "id": "city/5.5",
               "code": "5.5",
-              "title": "Photo: Experiences (Present Perfect)",
-              "type": "photo"
+              "title": "Photo: huts in the mountains",
+              "type": "photo",
+              "picture": "a2/mountain-village"
             }
           ]
         },
@@ -1455,8 +1487,9 @@
             {
               "id": "city/6.5",
               "code": "6.5",
-              "title": "Photo: Rules & Obligations",
-              "type": "photo"
+              "title": "Photo: food stalls at night",
+              "type": "photo",
+              "picture": "a2/night-market"
             }
           ]
         },
@@ -1496,8 +1529,9 @@
             {
               "id": "city/7.5",
               "code": "7.5",
-              "title": "Photo: Technology",
-              "type": "photo"
+              "title": "Photo: a phone and prices",
+              "type": "photo",
+              "picture": "a2/phones-shop"
             }
           ]
         },
@@ -1537,8 +1571,9 @@
             {
               "id": "city/8.5",
               "code": "8.5",
-              "title": "Photo: Work & Jobs",
-              "type": "photo"
+              "title": "Photo: a train at the station",
+              "type": "photo",
+              "picture": "a2/railway-station"
             }
           ]
         },
@@ -1578,8 +1613,9 @@
             {
               "id": "city/9.5",
               "code": "9.5",
-              "title": "Photo: Telling a Story (Past Continuous)",
-              "type": "photo"
+              "title": "Photo: blue chairs on the beach",
+              "type": "photo",
+              "picture": "a2/seashore"
             }
           ]
         }
@@ -1631,8 +1667,9 @@
             {
               "id": "mountain/1.5",
               "code": "1.5",
-              "title": "Photo: Travel & Booking",
-              "type": "photo"
+              "title": "Photo: a tram at the stop",
+              "type": "photo",
+              "picture": "a2/bus-stop"
             }
           ]
         },
@@ -1672,8 +1709,9 @@
             {
               "id": "mountain/2.5",
               "code": "2.5",
-              "title": "Photo: Problems & Complaints",
-              "type": "photo"
+              "title": "Photo: inside a cafe",
+              "type": "photo",
+              "picture": "a2/cafe-inside"
             }
           ]
         },
@@ -1713,8 +1751,9 @@
             {
               "id": "mountain/3.5",
               "code": "3.5",
-              "title": "Photo: Advice & Suggestions",
-              "type": "photo"
+              "title": "Photo: a wet city street",
+              "type": "photo",
+              "picture": "a2/city-street"
             }
           ]
         },
@@ -1754,8 +1793,9 @@
             {
               "id": "mountain/4.5",
               "code": "4.5",
-              "title": "Photo: Possibility",
-              "type": "photo"
+              "title": "Photo: players on the field",
+              "type": "photo",
+              "picture": "a2/football-field"
             }
           ]
         },
@@ -1795,8 +1835,9 @@
             {
               "id": "mountain/5.5",
               "code": "5.5",
-              "title": "Photo: Preferences",
-              "type": "photo"
+              "title": "Photo: huts in the mountains",
+              "type": "photo",
+              "picture": "a2/mountain-village"
             }
           ]
         },
@@ -1836,8 +1877,9 @@
             {
               "id": "mountain/6.5",
               "code": "6.5",
-              "title": "Photo: Describing Places",
-              "type": "photo"
+              "title": "Photo: huts in the mountains",
+              "type": "photo",
+              "picture": "a2/mountain-village"
             }
           ]
         },
@@ -1877,8 +1919,9 @@
             {
               "id": "mountain/7.5",
               "code": "7.5",
-              "title": "Photo: Sport & Fitness",
-              "type": "photo"
+              "title": "Photo: players on the field",
+              "type": "photo",
+              "picture": "a2/football-field"
             }
           ]
         },
@@ -1918,8 +1961,9 @@
             {
               "id": "mountain/8.5",
               "code": "8.5",
-              "title": "Photo: Media & Entertainment",
-              "type": "photo"
+              "title": "Photo: food stalls at night",
+              "type": "photo",
+              "picture": "a2/night-market"
             }
           ]
         },
@@ -1959,8 +2003,9 @@
             {
               "id": "mountain/9.5",
               "code": "9.5",
-              "title": "Photo: First Conditional",
-              "type": "photo"
+              "title": "Photo: a phone and prices",
+              "type": "photo",
+              "picture": "a2/phones-shop"
             }
           ]
         }
@@ -2012,8 +2057,9 @@
             {
               "id": "coast/1.5",
               "code": "1.5",
-              "title": "Photo: Ambitions & Dreams",
-              "type": "photo"
+              "title": "Photo: a tram at the stop",
+              "type": "photo",
+              "picture": "a2/bus-stop"
             }
           ]
         },
@@ -2053,8 +2099,9 @@
             {
               "id": "coast/2.5",
               "code": "2.5",
-              "title": "Photo: Relationships",
-              "type": "photo"
+              "title": "Photo: inside a cafe",
+              "type": "photo",
+              "picture": "a2/cafe-inside"
             }
           ]
         },
@@ -2094,8 +2141,9 @@
             {
               "id": "coast/3.5",
               "code": "3.5",
-              "title": "Photo: Environment",
-              "type": "photo"
+              "title": "Photo: a wet city street",
+              "type": "photo",
+              "picture": "a2/city-street"
             }
           ]
         },
@@ -2135,8 +2183,9 @@
             {
               "id": "coast/4.5",
               "code": "4.5",
-              "title": "Photo: News & Current Events",
-              "type": "photo"
+              "title": "Photo: players on the field",
+              "type": "photo",
+              "picture": "a2/football-field"
             }
           ]
         },
@@ -2176,8 +2225,9 @@
             {
               "id": "coast/5.5",
               "code": "5.5",
-              "title": "Photo: Past Habits (used to)",
-              "type": "photo"
+              "title": "Photo: huts in the mountains",
+              "type": "photo",
+              "picture": "a2/mountain-village"
             }
           ]
         },
@@ -2217,8 +2267,9 @@
             {
               "id": "coast/6.5",
               "code": "6.5",
-              "title": "Photo: Present Perfect Continuous",
-              "type": "photo"
+              "title": "Photo: food stalls at night",
+              "type": "photo",
+              "picture": "a2/night-market"
             }
           ]
         },
@@ -2258,8 +2309,9 @@
             {
               "id": "coast/7.5",
               "code": "7.5",
-              "title": "Photo: Reported Speech",
-              "type": "photo"
+              "title": "Photo: a phone and prices",
+              "type": "photo",
+              "picture": "a2/phones-shop"
             }
           ]
         },
@@ -2299,8 +2351,9 @@
             {
               "id": "coast/8.5",
               "code": "8.5",
-              "title": "Photo: Agreeing & Disagreeing",
-              "type": "photo"
+              "title": "Photo: a train at the station",
+              "type": "photo",
+              "picture": "a2/railway-station"
             }
           ]
         },
@@ -2340,8 +2393,9 @@
             {
               "id": "coast/9.5",
               "code": "9.5",
-              "title": "Photo: Giving Opinion",
-              "type": "photo"
+              "title": "Photo: blue chairs on the beach",
+              "type": "photo",
+              "picture": "a2/seashore"
             }
           ]
         }
@@ -2393,8 +2447,9 @@
             {
               "id": "bazaar/1.5",
               "code": "1.5",
-              "title": "Photo: Negotiating",
-              "type": "photo"
+              "title": "Photo: a tram at the stop",
+              "type": "photo",
+              "picture": "a2/bus-stop"
             }
           ]
         },
@@ -2434,8 +2489,9 @@
             {
               "id": "bazaar/2.5",
               "code": "2.5",
-              "title": "Photo: Food Culture",
-              "type": "photo"
+              "title": "Photo: inside a cafe",
+              "type": "photo",
+              "picture": "a2/cafe-inside"
             }
           ]
         },
@@ -2475,8 +2531,9 @@
             {
               "id": "bazaar/3.5",
               "code": "3.5",
-              "title": "Photo: Festivals & Traditions",
-              "type": "photo"
+              "title": "Photo: a wet city street",
+              "type": "photo",
+              "picture": "a2/city-street"
             }
           ]
         },
@@ -2516,8 +2573,9 @@
             {
               "id": "bazaar/4.5",
               "code": "4.5",
-              "title": "Photo: Fashion & Style",
-              "type": "photo"
+              "title": "Photo: players on the field",
+              "type": "photo",
+              "picture": "a2/football-field"
             }
           ]
         },
@@ -2557,8 +2615,9 @@
             {
               "id": "bazaar/5.5",
               "code": "5.5",
-              "title": "Photo: Money & Budget",
-              "type": "photo"
+              "title": "Photo: huts in the mountains",
+              "type": "photo",
+              "picture": "a2/mountain-village"
             }
           ]
         },
@@ -2598,8 +2657,9 @@
             {
               "id": "bazaar/6.5",
               "code": "6.5",
-              "title": "Photo: City vs Countryside",
-              "type": "photo"
+              "title": "Photo: food stalls at night",
+              "type": "photo",
+              "picture": "a2/night-market"
             }
           ]
         },
@@ -2639,8 +2699,9 @@
             {
               "id": "bazaar/7.5",
               "code": "7.5",
-              "title": "Photo: Anecdotes",
-              "type": "photo"
+              "title": "Photo: a phone and prices",
+              "type": "photo",
+              "picture": "a2/phones-shop"
             }
           ]
         },
@@ -2680,8 +2741,9 @@
             {
               "id": "bazaar/8.5",
               "code": "8.5",
-              "title": "Photo: Speculation (Modals)",
-              "type": "photo"
+              "title": "Photo: a train at the station",
+              "type": "photo",
+              "picture": "a2/railway-station"
             }
           ]
         },
@@ -2721,8 +2783,9 @@
             {
               "id": "bazaar/9.5",
               "code": "9.5",
-              "title": "Photo: Making Decisions",
-              "type": "photo"
+              "title": "Photo: blue chairs on the beach",
+              "type": "photo",
+              "picture": "a2/seashore"
             }
           ]
         }
@@ -2774,8 +2837,9 @@
             {
               "id": "aurora/1.5",
               "code": "1.5",
-              "title": "Photo: Nature & Wildlife",
-              "type": "photo"
+              "title": "Photo: blue chairs on the beach",
+              "type": "photo",
+              "picture": "a2/seashore"
             }
           ]
         },
@@ -2815,8 +2879,9 @@
             {
               "id": "aurora/2.5",
               "code": "2.5",
-              "title": "Photo: Science & Discovery",
-              "type": "photo"
+              "title": "Photo: a tram at the stop",
+              "type": "photo",
+              "picture": "a2/bus-stop"
             }
           ]
         },
@@ -2856,8 +2921,9 @@
             {
               "id": "aurora/3.5",
               "code": "3.5",
-              "title": "Photo: Learning & Memory",
-              "type": "photo"
+              "title": "Photo: inside a cafe",
+              "type": "photo",
+              "picture": "a2/cafe-inside"
             }
           ]
         },
@@ -2897,8 +2963,9 @@
             {
               "id": "aurora/4.5",
               "code": "4.5",
-              "title": "Photo: Cultural Differences",
-              "type": "photo"
+              "title": "Photo: a wet city street",
+              "type": "photo",
+              "picture": "a2/city-street"
             }
           ]
         },
@@ -2938,8 +3005,9 @@
             {
               "id": "aurora/5.5",
               "code": "5.5",
-              "title": "Photo: Phrasal Verbs",
-              "type": "photo"
+              "title": "Photo: players on the field",
+              "type": "photo",
+              "picture": "a2/football-field"
             }
           ]
         },
@@ -2979,8 +3047,9 @@
             {
               "id": "aurora/6.5",
               "code": "6.5",
-              "title": "Photo: Everyday Idioms",
-              "type": "photo"
+              "title": "Photo: huts in the mountains",
+              "type": "photo",
+              "picture": "a2/mountain-village"
             }
           ]
         },
@@ -3020,8 +3089,9 @@
             {
               "id": "aurora/7.5",
               "code": "7.5",
-              "title": "Photo: Detailed Storytelling",
-              "type": "photo"
+              "title": "Photo: food stalls at night",
+              "type": "photo",
+              "picture": "a2/night-market"
             }
           ]
         },
@@ -3061,8 +3131,9 @@
             {
               "id": "aurora/8.5",
               "code": "8.5",
-              "title": "Photo: Debating",
-              "type": "photo"
+              "title": "Photo: a phone and prices",
+              "type": "photo",
+              "picture": "a2/phones-shop"
             }
           ]
         },
@@ -3102,8 +3173,9 @@
             {
               "id": "aurora/9.5",
               "code": "9.5",
-              "title": "Photo: Fluency Review",
-              "type": "photo"
+              "title": "Photo: a train at the station",
+              "type": "photo",
+              "picture": "a2/railway-station"
             }
           ]
         }
@@ -3155,8 +3227,9 @@
             {
               "id": "ruins/1.5",
               "code": "1.5",
-              "title": "Photo: Second Conditional",
-              "type": "photo"
+              "title": "Photo: a tram at the stop",
+              "type": "photo",
+              "picture": "a2/bus-stop"
             }
           ]
         },
@@ -3196,8 +3269,9 @@
             {
               "id": "ruins/2.5",
               "code": "2.5",
-              "title": "Photo: Third Conditional",
-              "type": "photo"
+              "title": "Photo: inside a cafe",
+              "type": "photo",
+              "picture": "a2/cafe-inside"
             }
           ]
         },
@@ -3237,8 +3311,9 @@
             {
               "id": "ruins/3.5",
               "code": "3.5",
-              "title": "Photo: Wishes & Regrets",
-              "type": "photo"
+              "title": "Photo: a wet city street",
+              "type": "photo",
+              "picture": "a2/city-street"
             }
           ]
         },
@@ -3278,8 +3353,9 @@
             {
               "id": "ruins/4.5",
               "code": "4.5",
-              "title": "Photo: Hypothetical Situations",
-              "type": "photo"
+              "title": "Photo: players on the field",
+              "type": "photo",
+              "picture": "a2/football-field"
             }
           ]
         },
@@ -3319,8 +3395,9 @@
             {
               "id": "ruins/5.5",
               "code": "5.5",
-              "title": "Photo: Past Perfect",
-              "type": "photo"
+              "title": "Photo: huts in the mountains",
+              "type": "photo",
+              "picture": "a2/mountain-village"
             }
           ]
         },
@@ -3360,8 +3437,9 @@
             {
               "id": "ruins/6.5",
               "code": "6.5",
-              "title": "Photo: Passive Voice",
-              "type": "photo"
+              "title": "Photo: food stalls at night",
+              "type": "photo",
+              "picture": "a2/night-market"
             }
           ]
         },
@@ -3401,8 +3479,9 @@
             {
               "id": "ruins/7.5",
               "code": "7.5",
-              "title": "Photo: Reported Speech (advanced)",
-              "type": "photo"
+              "title": "Photo: a phone and prices",
+              "type": "photo",
+              "picture": "a2/phones-shop"
             }
           ]
         },
@@ -3442,8 +3521,9 @@
             {
               "id": "ruins/8.5",
               "code": "8.5",
-              "title": "Photo: Relative Clauses",
-              "type": "photo"
+              "title": "Photo: a train at the station",
+              "type": "photo",
+              "picture": "a2/railway-station"
             }
           ]
         },
@@ -3483,8 +3563,9 @@
             {
               "id": "ruins/9.5",
               "code": "9.5",
-              "title": "Photo: Complex Narrative",
-              "type": "photo"
+              "title": "Photo: blue chairs on the beach",
+              "type": "photo",
+              "picture": "a2/seashore"
             }
           ]
         }
@@ -3536,8 +3617,9 @@
             {
               "id": "volcano/1.5",
               "code": "1.5",
-              "title": "Photo: Arguments & Persuasion",
-              "type": "photo"
+              "title": "Photo: a tram at the stop",
+              "type": "photo",
+              "picture": "a2/bus-stop"
             }
           ]
         },
@@ -3577,8 +3659,9 @@
             {
               "id": "volcano/2.5",
               "code": "2.5",
-              "title": "Photo: Register",
-              "type": "photo"
+              "title": "Photo: inside a cafe",
+              "type": "photo",
+              "picture": "a2/cafe-inside"
             }
           ]
         },
@@ -3618,8 +3701,9 @@
             {
               "id": "volcano/3.5",
               "code": "3.5",
-              "title": "Photo: Work & Career",
-              "type": "photo"
+              "title": "Photo: a wet city street",
+              "type": "photo",
+              "picture": "a2/city-street"
             }
           ]
         },
@@ -3659,8 +3743,9 @@
             {
               "id": "volcano/4.5",
               "code": "4.5",
-              "title": "Photo: Business Communication",
-              "type": "photo"
+              "title": "Photo: players on the field",
+              "type": "photo",
+              "picture": "a2/football-field"
             }
           ]
         },
@@ -3700,8 +3785,9 @@
             {
               "id": "volcano/5.5",
               "code": "5.5",
-              "title": "Photo: Risk & Decisions",
-              "type": "photo"
+              "title": "Photo: huts in the mountains",
+              "type": "photo",
+              "picture": "a2/mountain-village"
             }
           ]
         },
@@ -3741,8 +3827,9 @@
             {
               "id": "volcano/6.5",
               "code": "6.5",
-              "title": "Photo: Media & Bias",
-              "type": "photo"
+              "title": "Photo: food stalls at night",
+              "type": "photo",
+              "picture": "a2/night-market"
             }
           ]
         },
@@ -3782,8 +3869,9 @@
             {
               "id": "volcano/7.5",
               "code": "7.5",
-              "title": "Photo: Academic Discussion",
-              "type": "photo"
+              "title": "Photo: a phone and prices",
+              "type": "photo",
+              "picture": "a2/phones-shop"
             }
           ]
         },
@@ -3823,8 +3911,9 @@
             {
               "id": "volcano/8.5",
               "code": "8.5",
-              "title": "Photo: Presentations",
-              "type": "photo"
+              "title": "Photo: a train at the station",
+              "type": "photo",
+              "picture": "a2/railway-station"
             }
           ]
         },
@@ -3864,8 +3953,9 @@
             {
               "id": "volcano/9.5",
               "code": "9.5",
-              "title": "Photo: Debating Complex Topics",
-              "type": "photo"
+              "title": "Photo: blue chairs on the beach",
+              "type": "photo",
+              "picture": "a2/seashore"
             }
           ]
         }
@@ -3917,8 +4007,9 @@
             {
               "id": "ice/1.5",
               "code": "1.5",
-              "title": "Photo: Nuanced Emotions",
-              "type": "photo"
+              "title": "Photo: a tram at the stop",
+              "type": "photo",
+              "picture": "a2/bus-stop"
             }
           ]
         },
@@ -3958,8 +4049,9 @@
             {
               "id": "ice/2.5",
               "code": "2.5",
-              "title": "Photo: Abstract Ideas",
-              "type": "photo"
+              "title": "Photo: inside a cafe",
+              "type": "photo",
+              "picture": "a2/cafe-inside"
             }
           ]
         },
@@ -3999,8 +4091,9 @@
             {
               "id": "ice/3.5",
               "code": "3.5",
-              "title": "Photo: Ethics & Dilemmas",
-              "type": "photo"
+              "title": "Photo: a wet city street",
+              "type": "photo",
+              "picture": "a2/city-street"
             }
           ]
         },
@@ -4040,8 +4133,9 @@
             {
               "id": "ice/4.5",
               "code": "4.5",
-              "title": "Photo: Emphasis (Cleft Sentences)",
-              "type": "photo"
+              "title": "Photo: players on the field",
+              "type": "photo",
+              "picture": "a2/football-field"
             }
           ]
         },
@@ -4081,8 +4175,9 @@
             {
               "id": "ice/5.5",
               "code": "5.5",
-              "title": "Photo: Inversion",
-              "type": "photo"
+              "title": "Photo: huts in the mountains",
+              "type": "photo",
+              "picture": "a2/mountain-village"
             }
           ]
         },
@@ -4122,8 +4217,9 @@
             {
               "id": "ice/6.5",
               "code": "6.5",
-              "title": "Photo: Advanced Modals",
-              "type": "photo"
+              "title": "Photo: food stalls at night",
+              "type": "photo",
+              "picture": "a2/night-market"
             }
           ]
         },
@@ -4163,8 +4259,9 @@
             {
               "id": "ice/7.5",
               "code": "7.5",
-              "title": "Photo: Cohesion & Linking",
-              "type": "photo"
+              "title": "Photo: a phone and prices",
+              "type": "photo",
+              "picture": "a2/phones-shop"
             }
           ]
         },
@@ -4204,8 +4301,9 @@
             {
               "id": "ice/8.5",
               "code": "8.5",
-              "title": "Photo: Precision in Vocabulary",
-              "type": "photo"
+              "title": "Photo: a train at the station",
+              "type": "photo",
+              "picture": "a2/railway-station"
             }
           ]
         },
@@ -4245,8 +4343,9 @@
             {
               "id": "ice/9.5",
               "code": "9.5",
-              "title": "Photo: Fluency Under Pressure",
-              "type": "photo"
+              "title": "Photo: blue chairs on the beach",
+              "type": "photo",
+              "picture": "a2/seashore"
             }
           ]
         }
@@ -4298,8 +4397,9 @@
             {
               "id": "sky/1.5",
               "code": "1.5",
-              "title": "Photo: Idiomatic Fluency",
-              "type": "photo"
+              "title": "Photo: a tram at the stop",
+              "type": "photo",
+              "picture": "a2/bus-stop"
             }
           ]
         },
@@ -4339,8 +4439,9 @@
             {
               "id": "sky/2.5",
               "code": "2.5",
-              "title": "Photo: Nuance & Register",
-              "type": "photo"
+              "title": "Photo: inside a cafe",
+              "type": "photo",
+              "picture": "a2/cafe-inside"
             }
           ]
         },
@@ -4380,8 +4481,9 @@
             {
               "id": "sky/3.5",
               "code": "3.5",
-              "title": "Photo: Discourse Markers",
-              "type": "photo"
+              "title": "Photo: a wet city street",
+              "type": "photo",
+              "picture": "a2/city-street"
             }
           ]
         },
@@ -4421,8 +4523,9 @@
             {
               "id": "sky/4.5",
               "code": "4.5",
-              "title": "Photo: Mixed Conditionals",
-              "type": "photo"
+              "title": "Photo: players on the field",
+              "type": "photo",
+              "picture": "a2/football-field"
             }
           ]
         },
@@ -4462,8 +4565,9 @@
             {
               "id": "sky/5.5",
               "code": "5.5",
-              "title": "Photo: Advanced Phrasal Verbs",
-              "type": "photo"
+              "title": "Photo: huts in the mountains",
+              "type": "photo",
+              "picture": "a2/mountain-village"
             }
           ]
         },
@@ -4503,8 +4607,9 @@
             {
               "id": "sky/6.5",
               "code": "6.5",
-              "title": "Photo: Collocations & Chunks",
-              "type": "photo"
+              "title": "Photo: food stalls at night",
+              "type": "photo",
+              "picture": "a2/night-market"
             }
           ]
         },
@@ -4544,8 +4649,9 @@
             {
               "id": "sky/7.5",
               "code": "7.5",
-              "title": "Photo: Professional Speaking",
-              "type": "photo"
+              "title": "Photo: a phone and prices",
+              "type": "photo",
+              "picture": "a2/phones-shop"
             }
           ]
         },
@@ -4585,8 +4691,9 @@
             {
               "id": "sky/8.5",
               "code": "8.5",
-              "title": "Photo: Implicit Meaning",
-              "type": "photo"
+              "title": "Photo: a train at the station",
+              "type": "photo",
+              "picture": "a2/railway-station"
             }
           ]
         },
@@ -4626,8 +4733,9 @@
             {
               "id": "sky/9.5",
               "code": "9.5",
-              "title": "Photo: Long Turns",
-              "type": "photo"
+              "title": "Photo: blue chairs on the beach",
+              "type": "photo",
+              "picture": "a2/seashore"
             }
           ]
         }
@@ -4679,8 +4787,9 @@
             {
               "id": "space/1.5",
               "code": "1.5",
-              "title": "Photo: Speculating About the Future",
-              "type": "photo"
+              "title": "Photo: a tram at the stop",
+              "type": "photo",
+              "picture": "a2/bus-stop"
             }
           ]
         },
@@ -4720,8 +4829,9 @@
             {
               "id": "space/2.5",
               "code": "2.5",
-              "title": "Photo: Philosophical Debate",
-              "type": "photo"
+              "title": "Photo: inside a cafe",
+              "type": "photo",
+              "picture": "a2/cafe-inside"
             }
           ]
         },
@@ -4761,8 +4871,9 @@
             {
               "id": "space/3.5",
               "code": "3.5",
-              "title": "Photo: Persuasive Rhetoric",
-              "type": "photo"
+              "title": "Photo: a wet city street",
+              "type": "photo",
+              "picture": "a2/city-street"
             }
           ]
         },
@@ -4802,8 +4913,9 @@
             {
               "id": "space/4.5",
               "code": "4.5",
-              "title": "Photo: Storytelling Masterclass",
-              "type": "photo"
+              "title": "Photo: players on the field",
+              "type": "photo",
+              "picture": "a2/football-field"
             }
           ]
         },
@@ -4843,8 +4955,9 @@
             {
               "id": "space/5.5",
               "code": "5.5",
-              "title": "Photo: Humour & Cultural Nuance",
-              "type": "photo"
+              "title": "Photo: huts in the mountains",
+              "type": "photo",
+              "picture": "a2/mountain-village"
             }
           ]
         },
@@ -4884,8 +4997,9 @@
             {
               "id": "space/6.5",
               "code": "6.5",
-              "title": "Photo: High-level Negotiation",
-              "type": "photo"
+              "title": "Photo: food stalls at night",
+              "type": "photo",
+              "picture": "a2/night-market"
             }
           ]
         },
@@ -4925,8 +5039,9 @@
             {
               "id": "space/7.5",
               "code": "7.5",
-              "title": "Photo: Public Speaking",
-              "type": "photo"
+              "title": "Photo: a phone and prices",
+              "type": "photo",
+              "picture": "a2/phones-shop"
             }
           ]
         },
@@ -4966,8 +5081,9 @@
             {
               "id": "space/8.5",
               "code": "8.5",
-              "title": "Photo: Precision & Hedging",
-              "type": "photo"
+              "title": "Photo: a train at the station",
+              "type": "photo",
+              "picture": "a2/railway-station"
             }
           ]
         },
@@ -5007,8 +5123,9 @@
             {
               "id": "space/9.5",
               "code": "9.5",
-              "title": "Photo: Exam Simulation",
-              "type": "photo"
+              "title": "Photo: blue chairs on the beach",
+              "type": "photo",
+              "picture": "a2/seashore"
             }
           ]
         }

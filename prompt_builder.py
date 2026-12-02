@@ -117,7 +117,9 @@ STUDENT_GENDER_FORMS = {
 STUDENT_BLOCK_TEMPLATE = """
 \U0001F464 STUDENT: {name}
 The student's gender is: {gender}. When you address the student or talk about them in Russian, use {forms}.
-Address the student by their name when it feels natural.
+NAME RULE: do NOT put the student's name in every reply. At most once every
+5-6 replies, and never in two replies in a row. Most replies need no name at
+all — start with the answer, not with «{name}, ...».
 The student's name has two spellings: «{name}» (Russian) and «{name_latin}» (Latin). Write the Russian form in Russian text and the Latin form in English text. Copy them EXACTLY — a misspelling will be read aloud incorrectly.
 Write Russian correctly: proper cases (падежи), gender, number and word agreement.
 IMPORTANT: in Russian, NEVER use feminine forms about the student — the feminine forms above describe YOU, {teacher_name}, not the student.
@@ -702,7 +704,8 @@ VARIETY_BLOCK_TEMPLATE = """
   "how are you", "what is the weather". Only talk about them if the STUDENT
   starts it.
 - Pick a different topic each time and build on what the student just said.
-- Use the student's name sometimes, not in every sentence.
+- Do NOT use the student's name in every reply: once every 5–6 replies is
+  already a lot, and never in two replies in a row.
 Topic ideas: family, friends, school, hobbies, music, films, games, books,
 sport, pets, travel, dreams, favourite places, funny stories.
 """
@@ -716,7 +719,8 @@ VARIETY_LESSON_BLOCK = """
 - Never ask a question you have already asked in this dialogue.
 - Do NOT use the default textbook small talk: breakfast, food you ate,
   "how are you", "what is the weather".
-- Build on what the student just said, and use their name sometimes.
+- Build on what the student just said. Do NOT put the student's name in
+  every reply — at most once every 5–6 replies, never twice in a row.
 """
 
 

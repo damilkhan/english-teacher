@@ -37,7 +37,107 @@ POINTS_FALLBACK = [(252, 676), (235, 530), (637, 623), (910, 646), (1024, 542),
                    (860, 414), (482, 321), (237, 288), (311, 159)]
 
 
-def point(number, title, lessons, prefix="", layout=None, check=True):
+# =========================================================
+# §108 (02.12.2026): ФОТО-УРОК — картинка ПРИВЯЗАНА к уроку, а название
+# описывает то, что на ней ДЕЙСТВИТЕЛЬНО видно.
+#
+# Живая жалоба ученика: урок называется «Photo: Saying Hi», а на фото —
+# двое мужчин жмут руки между флагами (дипломатический протокол). Для A0
+# «Hello / Hi» это мимо: и слова другие, и связь не читается.
+# Поэтому: (1) ключ картинки лежит В ПЛАНЕ, а не выбирается случайно при
+# запуске; (2) название = описание этой картинки, сверенное ГЛАЗАМИ модели
+# (`logs/_probe_look_all.py`), — название и картинка не разойдутся никогда.
+# =========================================================
+PICTURE_TITLES = {
+    "a0/breakfast-table": "Photo: breakfast on a plate",
+    "a0/classroom": "Photo: my classroom",
+    "a0/family-photo": "Photo: a family walk",
+    "a0/market-stall": "Photo: a market with fruit",
+    "a0/people-greeting": "Photo: two men shake hands",
+    "a1/autumn-park": "Photo: an autumn park",
+    "a1/bicycle-street": "Photo: a bicycle by the sea",
+    "a1/clothes-rack": "Photo: shirts on a rack",
+    "a1/forest-path": "Photo: a path in the forest",
+    "a1/house-outside": "Photo: two houses",
+    "a1/river-bridge": "Photo: a small bridge",
+    "a2/bus-stop": "Photo: a tram at the stop",
+    "a2/cafe-inside": "Photo: inside a cafe",
+    "a2/city-street": "Photo: a wet city street",
+    "a2/football-field": "Photo: players on the field",
+    "a2/mountain-village": "Photo: huts in the mountains",
+    "a2/night-market": "Photo: food stalls at night",
+    "a2/phones-shop": "Photo: a phone and prices",
+    "a2/railway-station": "Photo: a train at the station",
+    "a2/seashore": "Photo: blue chairs on the beach",
+    "a2/store-inside": "Photo: brushes on a shelf",
+}
+
+LEVEL_ORDER = ("A0", "A1", "A2", "B1", "B2", "C1", "C2")
+
+
+def _picture_catalog():
+    """{ключ: {level, topic}} из assets/pictures/pictures.json."""
+    path = os.path.join(ROOT, "assets", "pictures", "pictures.json")
+    try:
+        with io.open(path, encoding="utf-8") as fh:
+            data = json.load(fh)
+    except Exception:
+        return {}
+    return dict((data or {}).get("pictures") or {})
+
+
+def _pictures_up_to(level, catalog):
+    """Картинки ДЛЯ ЭТОГО уровня: свои; нет своих — ближайший нижний.
+
+    Уровень локации главнее: ученику A2 нечего делать с фото A0, поэтому
+    «все картинки не выше» не годится — берём картинки СВОЕГО уровня, а
+    нижние только если своих нет вовсе (у B1/B2/C1 каталога пока нет).
+    """
+    want = str(level or "").upper()
+    rank = LEVEL_ORDER.index(want) if want in LEVEL_ORDER else 0
+    by_rank = {}
+    for key, card in catalog.items():
+        card_level = str(card.get("level") or "").upper()
+        if card_level in LEVEL_ORDER:
+            by_rank.setdefault(LEVEL_ORDER.index(card_level), []).append(key)
+    # свой уровень, иначе ближайший НИЖЕ (A2 → A1 → A0)
+    for step in range(rank, -1, -1):
+        if by_rank.get(step):
+            return sorted(by_rank[step])
+    return []
+
+
+def _picture_for_block(level, block_title, catalog, used):
+    """Ключ картинки для блока: сначала по ТЕМЕ, потом по кругу.
+
+    used — счётчик показов: повторяем картинки равномерно, а не «первую по
+    алфавиту» (на A0 картинок 5 на 9 блоков — повторов не избежать, но они
+    должны быть разнесены).
+    """
+    keys = _pictures_up_to(level, catalog)
+    if not keys:
+        return ""
+    topic = str(block_title or "").strip().lower()
+    if topic:
+        exact = [k for k in keys
+                 if str((catalog.get(k) or {}).get("topic") or "").lower() == topic]
+        near = [k for k in keys
+                if topic in str((catalog.get(k) or {}).get("topic") or "").lower()
+                or str((catalog.get(k) or {}).get("topic") or "").lower() in topic]
+        for group in (exact, near):
+            if group:
+                fresh = [k for k in group if used.get(k, 0) == min(
+                    used.get(x, 0) for x in group)]
+                pick = fresh[0]
+                used[pick] = used.get(pick, 0) + 1
+                return pick
+    pick = min(keys, key=lambda k: (used.get(k, 0), k))
+    used[pick] = used.get(pick, 0) + 1
+    return pick
+
+
+def point(number, title, lessons, prefix="", layout=None, check=True,
+          level="A0", pictures=None, used=None):
     """Блок: заголовок + список (название, тип) для трёх уроков.
 
     Четвёртый урок — ПРОВЕРОЧНОЕ занятие — добавляется автоматически.
@@ -80,11 +180,16 @@ def point(number, title, lessons, prefix="", layout=None, check=True):
     # видит его в списке уроков и проходит отдельно.
     # id НЕ трогаем у существующих уроков: у фото — следующий свободный.
     next_no = len(out["lessons"]) + 1
-    out["lessons"].append({
-        "id": "%s%d.%d" % (prefix, number, next_no),
-        "code": "%d.%d" % (number, next_no),
-        "title": "Photo: " + title,
-        "type": "photo"})
+    key = _picture_for_block(level, title, pictures or {}, used if used is not None else {})
+    photo = {"id": "%s%d.%d" % (prefix, number, next_no),
+             "code": "%d.%d" % (number, next_no),
+             # §108: название описывает КАРТИНКУ, а не блок. Картинка
+             # привязана ключом, поэтому название не может разойтись с фото.
+             "title": PICTURE_TITLES.get(key) or ("Photo: " + title),
+             "type": "photo"}
+    if key:
+        photo["picture"] = key
+    out["lessons"].append(photo)
     return out
 
 
@@ -93,6 +198,8 @@ def location(loc_id, title, level, points):
     # (1.1, 1.2 …), чтобы НЕ потерять уже пройденное в профиле ученика.
     # Все остальные локации получают префикс: "forest/1.1".
     prefix = "" if loc_id == "desert" else loc_id + "/"
+    catalog = _picture_catalog()
+    used = {}
     return {
         "id": loc_id,
         "title": title,
@@ -104,7 +211,8 @@ def location(loc_id, title, level, points):
         # элемент нужен там, где проверка стоит не в каждом блоке (Пустыня,
         # решение 24.11.2026: проверка после каждого ВТОРОГО блока).
         "points": [point(n, row[0], row[1], prefix, POINTS_XY.get(loc_id),
-                         row[2] if len(row) > 2 else True)
+                         row[2] if len(row) > 2 else True,
+                         level=level, pictures=catalog, used=used)
                    for n, row in enumerate(points, start=1)],
     }
 
