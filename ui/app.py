@@ -1879,6 +1879,8 @@ class EnglishTeacherApp:
             self.input_bar.set_locked(False)
             self.control_bar.set_record_enabled(True)
             return
+        # §106: переводчик включается/выключается вместе с уроком
+        self._apply_translate_state(session)
         if session.allows_text():
             self.input_bar.set_locked(False)
         else:
@@ -1888,6 +1890,31 @@ class EnglishTeacherApp:
                 True, lesson_mod.locked_hint(session.lesson_type),
                 allow_dictionary=session.allows_dictionary())
         self.control_bar.set_record_enabled(session.allows_voice())
+
+    def _apply_translate_state(self, session=None):
+        """Сказать полю ввода, есть ли сейчас ПОДСКАЗКА-ПЕРЕВОД (§106).
+
+        Зовётся при каждом входе в урок и при выходе из него: в
+        уроке-аудировании кнопка обязана звать «Отправить», а не
+        «💡 Перевести», иначе русский пересказ снова уедет в переводчик.
+        """
+        bar = getattr(self, "input_bar", None)
+        setter = getattr(bar, "set_translate_enabled", None)
+        if setter is None:
+            return
+        try:
+            if session is None:
+                session = self.lesson.current()
+        except Exception:
+            session = None
+        try:
+            off = self._translation_off()
+        except Exception:
+            off = False
+        try:
+            setter(not off)
+        except Exception:
+            pass
 
     def _note_hint(self):
         """Подсказка перевода пошла в дело (ученик произнёс её).
@@ -2496,6 +2523,8 @@ class EnglishTeacherApp:
             pass
         self.lesson_bar.clear()
         self.input_bar.set_locked(False)
+        # §106: урок кончился — подсказка-перевод снова обычная
+        self._apply_translate_state(None)
         self.control_bar.set_record_enabled(True)
         try:
             self.chat.set_lesson(None)
@@ -4618,17 +4647,23 @@ class EnglishTeacherApp:
         # §104 (02.12.2026): в уроке-аудировании русская речь — это ПЕРЕСКАЗ,
         # то есть ОТВЕТ. Живой урок 1.5: ученик начал пересказывать
         # по-русски, и реплика ушла в переводчик вместо зачёта.
-        _retell = getattr(self, "_retell_answer_allowed", None)
-        if _retell is not None and _retell():
+        # §106 (02.12.2026): в уроке-аудировании переводчика НЕТ ВООБЩЕ —
+        # и русский, и английский текст там ОТВЕТ (пересказ).
+        off = getattr(self, "_translation_off", None)
+        if off is not None and off():
             return False
         return translate.has_cyrillic(text)
 
-    def _retell_answer_allowed(self):
-        """Сейчас ждут ПЕРЕСКАЗ и его можно сказать по-русски? (§104)
+    def _translation_off(self):
+        """Переводчика в этом уроке НЕТ ВООБЩЕ? (§106, решение 02.12.2026)
 
-        Условия те же, что у зачёта пересказа (§102): урок идёт, задание
-        ещё не сдано, в материале есть рассказ. Тогда русская реплика —
-        ответ, а не просьба «переведи мне это».
+        Правило ученика: в уроке на прослушивание и пересказ кнопка перевода
+        не нужна — там и русский, и английский текст это ОТВЕТ. Раньше
+        правило действовало только ДО зачёта пересказа, и после зачёта
+        переводчик возвращался. Теперь — на ВЕСЬ урок.
+
+        Уроки на перевод фраз (`translate_task`) — наоборот, живут
+        переводом: там правило не действует.
         """
         try:
             session = self.lesson.current()
@@ -4636,12 +4671,27 @@ class EnglishTeacherApp:
             return False
         if session is None or not getattr(session, "is_active", False):
             return False
-        if not getattr(session, "has_tasks", False):
-            return False
-        if getattr(session, "tasks_done", 0) > 0:
-            return False
+        try:
+            if translate_task.has(session.lesson_id):
+                return False      # урок-перевод: подсказка ему нужна
+        except Exception:
+            pass
+        try:
+            if lesson_mod.is_story_lesson(getattr(session, "lesson_type", "")):
+                return True
+        except Exception:
+            pass
+        # страховка: материал с рассказом — тоже пересказ
         payload = getattr(self, "_lesson_payload", None) or {}
         return bool(payload.get("story"))
+
+    def _retell_answer_allowed(self):
+        """Совместимость: русская речь — ОТВЕТ, а не просьба о переводе.
+
+        Оставлено как имя для тестов и старых вызовов; правило теперь одно —
+        `_translation_off()` (§106).
+        """
+        return self._translation_off()
 
     def _show_translation_hint(self, text):
         """Перевести слово/фразу в фоне и показать подсказку."""
@@ -5854,8 +5904,8 @@ class EnglishTeacherApp:
         # Русская речь — это просьба о переводе, её место в подсказке,
         # а не в поле ответа (её проверили выше, здесь страховка).
         # §104: кроме урока-пересказа — там русская речь и есть ответ.
-        _retell = getattr(self, "_retell_answer_allowed", None)
-        if translate.has_cyrillic(text) and not (_retell and _retell()):
+        off = getattr(self, "_translation_off", None)
+        if translate.has_cyrillic(text) and not (off and off()):
             return False
         try:
             self.input_bar.set_text(text)

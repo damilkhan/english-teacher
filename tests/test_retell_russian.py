@@ -93,8 +93,9 @@ def make_app(tasks_done=0, story=True, active=True, has_tasks=True):
     app._say = lambda text, **kw: app.said.append(text)
     app._story_tries = 0
     app._story_hint_shown = False
-    for name in ("_retell_answer_allowed", "_wants_translation",
-                 "_credit_story_retelling", "_story_retell_hint"):
+    for name in ("_translation_off", "_retell_answer_allowed",
+                 "_wants_translation", "_credit_story_retelling",
+                 "_story_retell_hint"):
         setattr(app, name, types.MethodType(getattr(App, name), app))
     return app
 
@@ -114,8 +115,8 @@ check("пересказ ещё не сдан — ответ разрешён", a
 check("переводчик не включается", app._wants_translation(REAL_RU) is False)
 
 app = make_app(tasks_done=1)
-check("пересказ сдан — переводчик снова работает",
-      app._wants_translation(REAL_RU) is True)
+check("пересказ сдан — переводчик ВСЁ РАВНО выключен (§106)",
+      app._wants_translation(REAL_RU) is False)
 
 app = make_app(story=False)
 check("у урока нет рассказа — переводчик работает",
@@ -126,8 +127,8 @@ check("урок закрыт — переводчик работает",
       app._wants_translation(REAL_RU) is True)
 
 app = make_app(has_tasks=False)
-check("урок без заданий — переводчик работает",
-      app._wants_translation(REAL_RU) is True)
+check("урок без заданий — переводчик всё равно выключен (§106: по ТИПУ)",
+      app._wants_translation(REAL_RU) is False)
 
 print("=== [3] русский пересказ ЗАСЧИТЫВАЕТСЯ ===")
 app = make_app()

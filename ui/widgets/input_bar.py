@@ -38,6 +38,10 @@ import theme
 # Подсказка в пустом поле: ученик должен видеть, что русское слово — это не
 # ответ, а просьба о переводе (живая жалоба 26.10.2026, §33).
 PLACEHOLDER = "Напиши по-английски для чата или по-русски для перевода."
+# §106: там, где переводчика НЕТ (урок-аудирование, пересказ), подсказка
+# не должна обещать перевод: и русский, и английский текст здесь — ответ.
+NO_TRANSLATE_PLACEHOLDER = (
+    "Перескажи своими словами — по-русски или по-английски.")
 SEND_TEXT = "Отправить"
 # Подсказка в поле во время урока «только голосом». ВАЖНО: печатать МОЖНО —
 # нельзя ОТПРАВЛЯТЬ английский. Русское слово уходит в переводчик: ученик
@@ -79,6 +83,9 @@ class InputBar(ctk.CTkFrame):
         self._voice_draft = False # в поле лежит распознанная речь (можно отправить)
         self._lock_hint = LOCK_HINT
         self._dict_ok = True      # словарь-подсказка (на экзамене False)
+        # §106 (02.12.2026): в уроке-пересказе переводчика НЕТ — тогда русский
+        # текст в поле это ОТВЕТ, и кнопка обязана звать «Отправить».
+        self._translate_ok = True
         self._hint = ""           # почему отправка недоступна
 
         self.textbox = ctk.CTkTextbox(
@@ -271,6 +278,16 @@ class InputBar(ctk.CTkFrame):
         self._dict_ok = bool(allow_dictionary)
         self._apply_state()
 
+    def set_translate_enabled(self, on=True):
+        """Включить/выключить ПОДСКАЗКУ-ПЕРЕВОД (§106).
+
+        Выключаем в уроке-аудировании: там русская фраза — это пересказ,
+        то есть ОТВЕТ. Кнопка «💡 Перевести» сбивала бы с толку и уводила
+        реплику из урока (живой урок 1.5, 02.12.2026).
+        """
+        self._translate_ok = bool(on)
+        self._apply_state()
+
     def set_voice_draft(self, on=True):
         """В поле лежит РАСПОЗНАННАЯ речь (черновик) — её можно отправить.
 
@@ -311,12 +328,13 @@ class InputBar(ctk.CTkFrame):
             # «только голосом»: это слова самого ученика, а не ввод с клавиатуры
             self.send_btn.configure(state="normal", text=VOICE_SEND_TEXT)
         elif self._locked:
-            if self._dict_ok and has_cyrillic(self._real_text()):
+            if (self._dict_ok and self._translate_ok
+                    and has_cyrillic(self._real_text())):
                 # «ключ» — это не ответ, а просьба о переводе: кнопка живая
                 self.send_btn.configure(state="normal", text=TRANSLATE_TEXT)
             else:
                 self.send_btn.configure(state="disabled", text=LOCK_BUTTON_TEXT)
-        elif has_cyrillic(self._real_text()):
+        elif has_cyrillic(self._real_text()) and self._translate_ok:
             # ОБЫЧНЫЙ урок (текст разрешён): русское слово в поле — тоже
             # просьба о переводе, а не ответ учителю. Кнопка обязана это
             # показать, иначе ученик видит «Отправить» и не нажимает вовсе
@@ -334,10 +352,11 @@ class InputBar(ctk.CTkFrame):
             if not self._real_text().strip():
                 self._show_placeholder(self._lock_hint)
             return
+        hint = PLACEHOLDER if self._translate_ok else NO_TRANSLATE_PLACEHOLDER
         if self._placeholder_on:
-            self._show_placeholder()
+            self._show_placeholder(hint)
         elif not self._real_text().strip() and not self._is_focused():
-            self._show_placeholder()
+            self._show_placeholder(hint)
 
     def focus_input(self):
         try:

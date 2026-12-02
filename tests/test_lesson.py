@@ -47,7 +47,11 @@ def main():
     print("\n[1] Типы уроков и каналы ответа")
     check("speaking → только голос", L.allowed_inputs("speaking") == {"voice"},
           L.allowed_inputs("speaking"))
-    check("listening → только голос", L.allowed_inputs("listening") == {"voice"},
+    # §106 (решение ученика 02.12.2026): в аудировании пересказ можно и
+    # напечатать — по-русски или по-английски. Раньше был только голос, и
+    # это ломало пересказ текстом.
+    check("listening → голос и текст",
+          L.allowed_inputs("listening") == {"voice", "text"},
           L.allowed_inputs("listening"))
     check("chat → только текст", L.allowed_inputs("chat") == {"text"},
           L.allowed_inputs("chat"))
@@ -59,9 +63,9 @@ def main():
 
     check("микрофон нужен для speaking", L.needs_microphone("speaking") is True)
     check("микрофон НЕ нужен для chat", L.needs_microphone("chat") is False)
-    check("текст разрешён только в chat/mixed",
+    check("текст разрешён в chat/mixed/listening",
           L.needs_text("chat") and not L.needs_text("speaking")
-          and not L.needs_text("listening"))
+          and L.needs_text("listening"))
 
     check("подпись типа: speaking", L.type_label("speaking") == "говорение")
     check("подпись типа: chat", L.type_label("chat") == "текст")
