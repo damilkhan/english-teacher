@@ -186,7 +186,13 @@ DOWNLOAD_BUDGET = 7.0         # общий предел на ВСЕ повтор
 PLAYBACK_TICK = 0.05          # шаг опроса get_busy (для прерывания речи)
 CACHE_LIMIT = 16              # сколько mp3 держим в памяти
 SEGMENT_WAIT_MAX = 1.5        # сколько ждём предзагрузку ПЕРЕД началом куска
-STREAM_DEADLINE = 15.0        # страховка: поток одного куска не дольше, сек
+STREAM_DEADLINE = 15.0        # страховка: поток ОДНОГО куска не дольше, сек
+# Живой урок 1.5 (02.12.2026): рассказ шёл ОДНИМ куском (≈38 с звука), и в
+# конце речь оборвалась — поток не успел за 15 с. Длинный кусок теперь режем
+# по предложениям (MAX_SEGMENT_CHARS), а срок потока растёт вместе с длиной
+# текста: страховка должна ловить ЗАВИСШЕЕ соединение, а не длинную фразу.
+MAX_SEGMENT_CHARS = 180       # длиннее — режем по границам предложений
+STREAM_DEADLINE_LONG = 8.0    # запас сверх длины: 8 с + 1 с на 8 знаков
 WARMUP_TEXT = "Hello there! Let's start."
 
 # --- потоковая озвучка ---
@@ -323,6 +329,47 @@ def split_by_language(text):
 # ---------------------------------------------------------
 # Части реплики (точная синхронизация лица с озвучкой)
 # ---------------------------------------------------------
+_SENTENCE_RE = re.compile(r"[^.!?…]+[.!?…]*\s*")
+
+
+def _split_long_chunk(text: str, limit: int = None):
+    """Разбить ДЛИННЫЙ кусок на короткие по границам предложений.
+
+    Зачем (живой урок 1.5, 02.12.2026): рассказ уходил в озвучку ОДНИМ
+    куском на 38 с звука, поток edge-tts не успевал, и в конце речь
+    обрывалась. Короткие куски решают сразу три вещи: звук начинается
+    раньше, срок потока всегда с запасом, а локальный запасной голос
+    читает одно предложение, а не весь рассказ заново.
+
+    Текст без длинных предложений возвращается как был — одним куском.
+    """
+    value = str(text or "").strip()
+    if not value:
+        return []
+    limit = int(limit or MAX_SEGMENT_CHARS)
+    if len(value) <= limit:
+        return [value]
+    pieces = []
+    buf = ""
+    for part in _SENTENCE_RE.findall(value):
+        if not part.strip():
+            continue
+        if buf and len(buf) + len(part) > limit:
+            pieces.append(buf.strip())
+            buf = ""
+        buf += part
+        # одно непомерно длинное «предложение» — режем по словам
+        while len(buf) > limit * 2:
+            cut = buf.rfind(" ", 0, limit)
+            if cut <= 0:
+                cut = limit
+            pieces.append(buf[:cut].strip())
+            buf = buf[cut:]
+    if buf.strip():
+        pieces.append(buf.strip())
+    return [piece for piece in pieces if piece] or [value]
+
+
 def _build_segments(parts, name=None, name_latin=None):
     """Куски для озвучки: [(номер части, язык, текст), ...].
 
@@ -340,7 +387,14 @@ def _build_segments(parts, name=None, name_latin=None):
         chunks = split_by_language(clean_text) or [
             (detect_language(clean_text), clean_text)]
         for lang, chunk in chunks:
-            out.append((index, lang, _apply_name(chunk, lang, name, name_latin)))
+            # Живой урок 1.5 (02.12.2026): рассказ шёл ОДНИМ куском на 38 с
+            # звука, и в конце речь оборвалась (поток не уложился в срок).
+            # Режем длинный кусок по границам предложений: каждый кусок
+            # короткий, значит и поток успевает, и запасной голос читает
+            # только ОДНО предложение, а не весь рассказ заново.
+            for piece in _split_long_chunk(chunk):
+                out.append((index, lang,
+                             _apply_name(piece, lang, name, name_latin)))
     return out
 
 
@@ -803,6 +857,17 @@ class _ByteStream:
         return False
 
 
+def stream_deadline(text: str) -> float:
+    """Сколько ждать поток ОДНОГО куска (сек).
+
+    Раньше было ровно 15 с на любой кусок. На рассказе урока 1.5 это
+    обрывало речь: кусок звучал 38 с, а качался дольше 15 с. Срок теперь
+    растёт с текстом, но остаётся страховкой от зависшего соединения.
+    """
+    size = len(str(text or ""))
+    return max(float(STREAM_DEADLINE), STREAM_DEADLINE_LONG + size / 8.0)
+
+
 def _streaming_enabled() -> bool:
     """Поток включён в настройках И есть av/sounddevice."""
     return bool(_STREAM_OK and getattr(config, "TTS_STREAMING", True))
@@ -829,9 +894,10 @@ def _edge_stream(text: str, voice: str, chunks, rate=None) -> None:
                 chunks.put(chunk["data"])
     try:
         # страховка: зависшее соединение не должно держать поток вечно
-        asyncio.run(asyncio.wait_for(_go(), timeout=STREAM_DEADLINE))
+        asyncio.run(asyncio.wait_for(_go(), timeout=stream_deadline(text)))
     except asyncio.TimeoutError:
-        _log.warning("TTS поток: не уложился в %.0f с", STREAM_DEADLINE)
+        _log.warning("TTS поток: не уложился в %.0f с (текст %.0f знаков)",
+                     stream_deadline(text), len(str(text or "")))
     except Exception as exc:                   # noqa: BLE001 — сбой сети/сервиса
         _log.warning("TTS поток: %s", exc)
     finally:

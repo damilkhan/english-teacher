@@ -57,6 +57,7 @@ import translate_task
 import lesson_material
 import settings_store
 import stt_context
+import story_ru
 import stt_engine
 import theme
 import tts
@@ -3947,6 +3948,14 @@ class EnglishTeacherApp:
             heard = set()
         heard |= set(word for word in re.findall(r"[a-z']+", said.lower())
                      if word in words)
+        # §104 (02.12.2026): пересказ разрешён и ПО-РУССКИ, а сравнивали мы
+        # только с английскими словами рассказа — русский пересказ не мог
+        # засчитаться никогда. Теперь русские слова идут через свой словарь
+        # основ (story_ru) и приводятся к английским словам рассказа.
+        ru_heard = story_ru.matched(said) & set(words)
+        if ru_heard:
+            heard |= ru_heard
+            print("🔤 Пересказ по-русски: %s" % ", ".join(sorted(ru_heard)))
         self._story_heard = heard
         need = max(3, min(len(words), (len(words) + 3) // 4))
         print("🎧 Пересказ: слов рассказа %d из %d (нужно %d)"
@@ -4569,7 +4578,33 @@ class EnglishTeacherApp:
         """Нужна ли подсказка: есть русские буквы и перевод включён."""
         if not getattr(config, "TRANSLATE_ENABLED", True):
             return False
+        # §104 (02.12.2026): в уроке-аудировании русская речь — это ПЕРЕСКАЗ,
+        # то есть ОТВЕТ. Живой урок 1.5: ученик начал пересказывать
+        # по-русски, и реплика ушла в переводчик вместо зачёта.
+        _retell = getattr(self, "_retell_answer_allowed", None)
+        if _retell is not None and _retell():
+            return False
         return translate.has_cyrillic(text)
+
+    def _retell_answer_allowed(self):
+        """Сейчас ждут ПЕРЕСКАЗ и его можно сказать по-русски? (§104)
+
+        Условия те же, что у зачёта пересказа (§102): урок идёт, задание
+        ещё не сдано, в материале есть рассказ. Тогда русская реплика —
+        ответ, а не просьба «переведи мне это».
+        """
+        try:
+            session = self.lesson.current()
+        except Exception:
+            return False
+        if session is None or not getattr(session, "is_active", False):
+            return False
+        if not getattr(session, "has_tasks", False):
+            return False
+        if getattr(session, "tasks_done", 0) > 0:
+            return False
+        payload = getattr(self, "_lesson_payload", None) or {}
+        return bool(payload.get("story"))
 
     def _show_translation_hint(self, text):
         """Перевести слово/фразу в фоне и показать подсказку."""
@@ -5719,7 +5754,9 @@ class EnglishTeacherApp:
             return False
         # Русская речь — это просьба о переводе, её место в подсказке,
         # а не в поле ответа (её проверили выше, здесь страховка).
-        if translate.has_cyrillic(text):
+        # §104: кроме урока-пересказа — там русская речь и есть ответ.
+        _retell = getattr(self, "_retell_answer_allowed", None)
+        if translate.has_cyrillic(text) and not (_retell and _retell()):
             return False
         try:
             self.input_bar.set_text(text)
