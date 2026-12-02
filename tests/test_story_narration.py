@@ -57,6 +57,7 @@ def make_app(story=STORY):
     app.add_message = lambda who, text: app.messages.append(text)
     app._lesson_payload = {"story": list(story)} if story is not None else {}
     app._story_narrated = False
+    app._story_lines = types.MethodType(App._story_lines, app)   # §103
     app._story_narration = types.MethodType(App._story_narration, app)
     return app
 
@@ -132,7 +133,7 @@ class Stub(object):
 def test_hook():
     print("\n[5] _on_response: объявление модели + рассказ → один голос")
     app = Stub(STORY)
-    for name in ("_story_narration", "_on_response"):
+    for name in ("_story_lines", "_story_narration", "_on_response"):
         setattr(app, name, types.MethodType(getattr(App, name), app))
     app._on_response("", "Today we will practice listening.")
     spoken = app.spoken[0] if app.spoken else ""

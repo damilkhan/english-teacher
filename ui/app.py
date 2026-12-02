@@ -88,6 +88,7 @@ from ui.widgets.control_bar import ControlBar
 from ui.widgets.info_bar import InfoBar
 from ui.widgets.input_bar import InputBar
 from ui.widgets.hint_bar import HintBar
+from ui.widgets.story_bar import StoryBar
 from ui.widgets.chip_builder import ChipBuilder
 from ui.widgets.lesson_bar import LessonBar
 from ui.widgets.map_view import MapView
@@ -1001,6 +1002,15 @@ class EnglishTeacherApp:
         # Показывается только в сцене (сама прячется, как lesson_bar).
         # Кнопки микрофона и 🔊 в панели НЕ дублируем (решение ученика 03.11.2026):
         # «Запись» уже есть внизу окна, 🔊 — в облачке каждой реплики Вербота.
+        # ---------- «послушать рассказ ещё раз» (§103) ----------
+        # Урок-аудирование: рассказ звучит ОДИН раз, повторить нечем.
+        # Полоса появляется сама после рассказа и прячется после зачёта
+        # пересказа. Сама себя не показывает — за это отвечает
+        # _story_bar_sync (как hint_bar, который тоже прячется без данных).
+        self.story_bar = StoryBar(self.chat_tab, p,
+                                  on_replay=self._replay_story,
+                                  before=self.chat_view)
+
         self.chip_builder = ChipBuilder(self.chat_tab, p, before=self.chat_view)
 
         # ---------- кнопки на старте (решение ученика 27.10.2026) ----------
@@ -1698,6 +1708,8 @@ class EnglishTeacherApp:
         # §101 (01.12.2026): рассказ из материала произносим САМИ один раз
         self._story_narrated = False
         self._story_heard = set()      # §102: слова пересказа за весь урок
+        self._story_plays = 0          # §103: сколько раз рассказ повторяли
+        self._story_retold = False     # §103: пересказ зачтён — кнопку прячем
         # ЭКЗАМЕН: своя сессия со баллом (10 вопросов, 0/1/2 за ответ).
         # Балл по ходу ученику не показываем — только в конце.
         self._exam = (exam_mod.ExamSession(session.lesson_id, session.point_id)
@@ -2460,6 +2472,9 @@ class EnglishTeacherApp:
         self._story_context = False     # рассказ был частью урока
         self._story_narrated = False    # §101: рассказ снова не сказан
         self._story_heard = set()       # §102: пересказ начинается заново
+        self._story_plays = 0           # §103: счёт повторов рассказа
+        self._story_retold = False      # §103: зачёт пересказа снят
+        self._story_bar_sync()          # полоса повтора гаснет вместе с уроком
         self._exam = None               # экзамен закрыт вместе с занятием
         self._exam_pending = []
         self._lesson_payload = None     # §36: словарь урока больше не нужен
@@ -3918,8 +3933,14 @@ class EnglishTeacherApp:
         if not lines:
             return False
         said = str(text or "").strip()
-        if not said or said.endswith("?"):
-            return False                    # это вопрос, а не пересказ
+        if not said:
+            return False
+        # Короткая реплика-вопрос («what is the story?») — не пересказ.
+        # Но ДЛИННЫЙ пересказ с цитатой в конце («… how are you?») —
+        # пересказ: в живом уроке ученик пересказывает диалог дословно,
+        # и вопрос в кавычках не должен отменять зачёт (§103).
+        if said.endswith("?") and len(re.findall(r"[A-Za-z']+", said)) <= 4:
+            return False
         words = self._story_words(lines)
         heard = getattr(self, "_story_heard", None)
         if heard is None:
@@ -3932,7 +3953,16 @@ class EnglishTeacherApp:
               % (len(heard), len(words), need))
         if len(heard) < need:
             return False
-        return self._credit_task(session, said, marked=False)
+        ok = self._credit_task(session, said, marked=False)
+        if ok:
+            # §103: пересказ сдан — слушать рассказ больше незачем
+            self._story_retold = True
+            # устойчиво к заглушкам в тестах (у них метода может не быть)
+            _sync = getattr(self, "_story_bar_sync", None)
+            if _sync is not None:
+                _sync()
+            print("\U0001F501 Пересказ зачтён — кнопку повтора рассказа убираю")
+        return ok
 
     def _credit_task(self, session, text="", marked=False):
         """Засчитать задание: полоса, промпт, а последнее — закрыть урок."""
@@ -5187,6 +5217,62 @@ class EnglishTeacherApp:
         except Exception:
             pass
 
+    # =====================================================
+    # §103 (02.12.2026): «послушать рассказ ещё раз»
+    # =====================================================
+    def _story_lines(self):
+        """Строки рассказа урока-аудирования (пробелы схлопнуты, пустых нет)."""
+        payload = getattr(self, "_lesson_payload", None) or {}
+        lines = [" ".join(str(item).split())
+                 for item in (payload.get("story") or ())]
+        return [line for line in lines if line]
+
+    def _story_bar_sync(self):
+        """Полоса «послушать рассказ ещё раз»: видна, пока пересказ не сдан.
+
+        Решение ученика 02.12.2026: повтор — только ПО ЖЕЛАНИЮ и только пока
+        задание живо. После зачёта полоса прячется: слушать вместо пересказа
+        учёбы не даёт.
+        """
+        bar = getattr(self, "story_bar", None)
+        if bar is None:
+            return
+        ready = bool(self._story_lines())
+        ready = ready and bool(getattr(self, "_story_narrated", False))
+        ready = ready and not bool(getattr(self, "_story_retold", False))
+        if ready:
+            bar.show(getattr(self, "_story_plays", 0))
+        else:
+            bar.hide()
+
+    def _replay_story(self):
+        """Кнопка «послушать ещё раз»: только строки рассказа.
+
+        Просьбу «now tell me this story back» НЕ повторяем: она уже звучала,
+        а в каждом повторе звучала бы как новое задание.
+        """
+        lines = self._story_lines()
+        if not lines or getattr(self, "_story_retold", False):
+            return
+        self._story_plays = getattr(self, "_story_plays", 0) + 1
+        print("\U0001F501 Рассказ говорю повторно: раз %d" % self._story_plays)
+        bar = getattr(self, "story_bar", None)
+        if bar is not None:
+            bar.set_busy(True)
+
+        def _done():
+            # колбэк приходит из фонового потока озвучки
+            def _ui():
+                if bar is not None:
+                    bar.set_busy(False)
+                self._story_bar_sync()
+            try:
+                self._dispatch(_ui)
+            except Exception:
+                _ui()
+
+        self._say("\n\n".join(lines), on_done=_done)
+
     def _story_narration(self, response):
         """Текст рассказа урока-аудирования — когда модель его не сказала.
 
@@ -5197,10 +5283,7 @@ class EnglishTeacherApp:
         пересказ. Пустая строка — рассказ уже прозвучал (модель успела)
         или его нет вовсе.
         """
-        payload = getattr(self, "_lesson_payload", None) or {}
-        lines = [" ".join(str(item).split())
-                 for item in (payload.get("story") or ())]
-        lines = [line for line in lines if line]
+        lines = self._story_lines()
         if not lines or getattr(self, "_story_narrated", False):
             return ""
         heard = set(re.findall(r"[a-z']+", str(response or "").lower()))
@@ -5275,6 +5358,8 @@ class EnglishTeacherApp:
         # Последняя реплика урока досказана — теперь можно показать итог
         # и задание с фото (живой баг 25.10.2026: они влезали раньше).
         self._run_deferred_finish()
+        # §103: рассказ доиграл — теперь видно, что его можно послушать ещё
+        self._story_bar_sync()
         if mark:
             try:
                 self.chat_view.enable_replay(mark)
@@ -6410,6 +6495,8 @@ class EnglishTeacherApp:
         self.info_bar.apply_theme(p)
         self.lesson_bar.apply_theme(p)
         self.hint_bar.apply_theme(p)
+        if getattr(self, "story_bar", None) is not None:
+            self.story_bar.apply_theme(p)
         self.chip_builder.apply_theme(p)
         self.right_panel.apply_theme(p)
         self.users_panel.apply_theme(p)
