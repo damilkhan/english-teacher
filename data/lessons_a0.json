@@ -474,5 +474,199 @@
         "Does Anna spell her name?"
       ]
     }
+,
+    "2.4": {
+    "topic": "The Alphabet & Spelling",
+    "title": "Email and address",
+    "words": [
+      "email",
+      "address",
+      "spell",
+      "at",
+      "dot",
+      "letter",
+      "number"
+    ],
+    "story": [
+      "Anna is at home. Her phone rings.",
+      "Tom asks: Can you give me your email address?",
+      "Anna says: Yes. It is anna at mail dot com.",
+      "Tom says: Let me write it. A, N, N, A at mail dot com.",
+      "Anna says: Yes, that is right.",
+      "Tom says: Thank you! See you on Monday."
+    ],
+    "ask": [],
+    "phrases": []
+  },
+    "3.5": {
+    "topic": "Introducing Yourself",
+    "title": "Listening: Two new friends",
+    "words": [
+      "name",
+      "from",
+      "new",
+      "friend",
+      "meet",
+      "nice",
+      "live"
+    ],
+    "story": [
+      "It is the first day at a new school.",
+      "A girl says: Hello! My name is Anna.",
+      "A boy says: Hi, Anna. I am Tom. Nice to meet you.",
+      "Anna asks: Where are you from?",
+      "Tom says: I am from a small town near the sea.",
+      "Anna says: I am from this city. I live near the school.",
+      "Tom says: Great! We are friends now."
+    ],
+    "ask": [],
+    "phrases": []
+  },
+    "4.4": {
+    "topic": "Numbers, Age & Phone",
+    "title": "Phone numbers",
+    "words": [
+      "phone",
+      "number",
+      "call",
+      "again",
+      "please",
+      "five",
+      "name"
+    ],
+    "story": [
+      "Tom wants to call Anna.",
+      "He asks: What is your phone number?",
+      "Anna says: It is five, five, two, one, oh, nine.",
+      "Tom says: Wait. Five, five, two, one, oh, nine?",
+      "Anna says: Yes, that is right.",
+      "Tom says: Thank you! I will call you at seven.",
+      "Anna says: Good. See you!"
+    ],
+    "ask": [],
+    "phrases": []
+  },
+    "5.5": {
+    "topic": "Colors & Objects",
+    "title": "Listening: In my bag",
+    "words": [
+      "bag",
+      "book",
+      "pen",
+      "red",
+      "green",
+      "blue",
+      "phone",
+      "keys"
+    ],
+    "story": [
+      "Anna opens her bag.",
+      "Inside there is a red book and a blue pen.",
+      "Tom asks: Is there a phone in your bag?",
+      "Anna says: Yes, my phone is here. It is green.",
+      "Tom asks: And what is that?",
+      "Anna says: Those are my keys.",
+      "Tom says: Your bag is full of things!"
+    ],
+    "ask": [],
+    "phrases": []
+  },
+    "6.4": {
+    "topic": "Where Is It?",
+    "title": "Listening: Where is my phone?",
+    "words": [
+      "where",
+      "phone",
+      "table",
+      "bag",
+      "under",
+      "on",
+      "look"
+    ],
+    "story": [
+      "Tom cannot find his phone.",
+      "He asks: Where is my phone?",
+      "Anna says: Look on the table.",
+      "Tom says: No, it is not on the table.",
+      "Anna says: Is it in your bag?",
+      "Tom says: Yes! It is in my bag, under the book.",
+      "Anna says: Good. Now call your mother."
+    ],
+    "ask": [],
+    "phrases": []
+  },
+    "7.5": {
+    "topic": "Family & People",
+    "title": "Listening: My family photo",
+    "words": [
+      "family",
+      "photo",
+      "mother",
+      "father",
+      "sister",
+      "brother",
+      "old"
+    ],
+    "story": [
+      "Anna shows Tom a photo of her family.",
+      "She says: This is my mother. She is a teacher.",
+      "Tom asks: Who is this man?",
+      "Anna says: That is my father. He works in a shop.",
+      "Tom asks: And is this your sister?",
+      "Anna says: Yes, her name is Kate. She is ten.",
+      "Tom says: What a nice family!"
+    ],
+    "ask": [],
+    "phrases": []
+  },
+    "8.4": {
+    "topic": "Days & Time",
+    "title": "Listening: My week",
+    "words": [
+      "Monday",
+      "Tuesday",
+      "Friday",
+      "Saturday",
+      "work",
+      "evening",
+      "week"
+    ],
+    "story": [
+      "Tom tells Anna about his week.",
+      "He says: On Monday and Tuesday I work late.",
+      "Anna asks: And on Friday?",
+      "Tom says: On Friday I go to the cinema with my brother.",
+      "Anna asks: What do you do on Saturday?",
+      "Tom says: On Saturday I stay at home. I read and I sleep.",
+      "Anna says: That is a good week!"
+    ],
+    "ask": [],
+    "phrases": []
+  },
+    "9.5": {
+    "topic": "Likes & My Day",
+    "title": "My day",
+    "words": [
+      "get up",
+      "morning",
+      "coffee",
+      "work",
+      "home",
+      "like",
+      "tea",
+      "sleep"
+    ],
+    "story": [
+      "Anna tells Tom about her day.",
+      "She says: I get up at seven in the morning.",
+      "Tom asks: Do you have coffee in the morning?",
+      "Anna says: No, I don't like coffee. I drink tea.",
+      "She says: Then I go to work at nine.",
+      "Tom asks: And in the evening?",
+      "Anna says: In the evening I go home, I eat and I sleep."
+    ],
+    "ask": [],
+    "phrases": []
+  }
   }
 }

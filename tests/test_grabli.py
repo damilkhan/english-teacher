@@ -278,9 +278,22 @@ def test_real_plan():
     print("\n[8] Настоящий план: структура в порядке")
     import progress_map
     grabli.MAP = progress_map.ProgressMap(os.path.join(ROOT, "knowledge_base"))
+    grabli.lesson_material = __import__("lesson_material")
     del grabli.ERRORS[:]
     grabli.check_blocks()
     check("599 уроков: ни одного экзамена, петля последняя, фото по теме",
+          not grabli.ERRORS, blocked_errors()[:4])
+    # Б1-39: НИ ОДНОГО урока-аудирования без материала (было 8 пустых)
+    del grabli.ERRORS[:]
+    grabli.check_material()
+    check("все уроки-аудирования с рассказом (§97.2, Б1-39)",
+          not grabli.ERRORS, blocked_errors()[:4])
+    del grabli.ERRORS[:]
+    grabli.WARNINGS[:]
+    grabli.check_questions()
+    grabli.check_phrases()
+    grabli.check_stt_names()
+    check("вопросы и фразы настоящего материала без ошибок",
           not grabli.ERRORS, blocked_errors()[:4])
 
 
