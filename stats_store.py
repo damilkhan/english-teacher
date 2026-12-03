@@ -52,8 +52,27 @@ _SCHEMA = (
     " streak INTEGER NOT NULL DEFAULT 0,"
     " mastered_at TEXT NOT NULL DEFAULT '',"
     " updated TEXT NOT NULL DEFAULT '')",
-)
+    # Правило 1.7 (docs/GRABLI.md, решение ученика 03.12.2026): БОЛЕВАЯ
+    # ТОЧКА — не фраза, а конструкция («flown», «ever+seen»). Петля её
+    # запоминает и потом проверяет ЛОВУШКОЙ: та же конструкция другими
+    # словами. Закрывается не оригиналом, а верным применением на новом
+    # материале (PAIN_WINS раз подряд).
+    "CREATE TABLE IF NOT EXISTS pain_points ("
+    " id INTEGER PRIMARY KEY AUTOINCREMENT,"
+    " key TEXT NOT NULL DEFAULT '',"
+    " rule TEXT NOT NULL DEFAULT '',"
+    " want TEXT NOT NULL DEFAULT '',"
+    " said TEXT NOT NULL DEFAULT '',"
+    " lesson TEXT NOT NULL DEFAULT '',"
+    " first TEXT NOT NULL DEFAULT '',"
+    " last TEXT NOT NULL DEFAULT '',"
+    " misses INTEGER NOT NULL DEFAULT 0,"
+    " wins INTEGER NOT NULL DEFAULT 0,"
+    " closed_at TEXT NOT NULL DEFAULT '')",
+    "CREATE UNIQUE INDEX IF NOT EXISTS idx_pain_key"
+    " ON pain_points(key) WHERE closed_at = ''",
 
+)
 COLUMNS = ("date", "wrong", "correct", "note", "type", "rule", "source", "lesson")
 
 
@@ -369,3 +388,128 @@ def drill_fail(rule, user_id=None):
             return {}
         finally:
             conn.close()
+
+
+
+# =========================================================
+# Правило 1.7: БОЛЕВЫЕ ТОЧКИ (конструкция, а не фраза)
+# =========================================================
+# Живой урок 1.7: ученик сказал «have you ever fly» вместо «have you ever
+# flown». Запоминать надо не фразу «flown», а конструкцию — иначе он выучит
+# одну фразу и сломается на следующей. Петля возвращается к точке ЛОВУШКОЙ:
+# та же конструкция другими словами, из пройденного материала своего уровня.
+PAIN_WINS = 2          # сколько верных применений на НОВЫХ словах закрывают точку
+
+
+def pain_key(keys):
+    """Ключ конструкции: слова в нижнем регистре, по алфавиту через +."""
+    words = [str(k).strip().lower() for k in (keys or ()) if str(k).strip()]
+    return "+".join(sorted(set(words)))
+
+
+def pain_miss(keys, rule="", want="", said="", lesson="", user_id=None):
+    """Записать промах по конструкции. Вернуть ключ точки ("" — не записали)."""
+    key = pain_key(keys)
+    if not key:
+        return ""
+    now = datetime.now().isoformat()
+    with _LOCK:
+        try:
+            conn = _connect(user_id)
+        except Exception as exc:
+            print("Статистика: база недоступна (%s)" % exc)
+            return ""
+        try:
+            cur = conn.execute(
+                "SELECT id FROM pain_points WHERE key = ? AND closed_at = ''",
+                (key,))
+            row = cur.fetchone()
+            if row:
+                conn.execute(
+                    "UPDATE pain_points SET misses = misses + 1, last = ?,"
+                    " said = ?, wins = 0 WHERE id = ?",
+                    (now, str(said or ""), int(row["id"])))
+            else:
+                conn.execute(
+                    "INSERT INTO pain_points"
+                    " (key, rule, want, said, lesson, first, last, misses, wins)"
+                    " VALUES (?, ?, ?, ?, ?, ?, ?, 1, 0)",
+                    (key, str(rule or ""), str(want or ""), str(said or ""),
+                     str(lesson or ""), now, now))
+            conn.commit()
+        except Exception as exc:
+            print("Статистика: болевая точка не записалась (%s)" % exc)
+            return ""
+        finally:
+            conn.close()
+    return key
+
+
+def pain_win(keys, phrase_en="", user_id=None):
+    """Верное применение конструкции. PAIN_WINS подряд — точка закрыта.
+
+    phrase_en — что ученик сказал СЕЙЧАС. Если это ровно ТА ЖЕ фраза, на
+    которой он споткнулся (want точки), точка НЕ растёт: правило 1.7 —
+    выучить одну фразу не значит понять конструкцию. Нужны другие слова.
+    """
+    key = pain_key(keys)
+    if not key:
+        return False
+    now = datetime.now().isoformat()
+    with _LOCK:
+        try:
+            conn = _connect(user_id)
+        except Exception as exc:
+            return False
+        try:
+            cur = conn.execute(
+                "SELECT id, wins, want FROM pain_points WHERE key = ? AND closed_at = ''",
+                (key,))
+            row = cur.fetchone()
+            want = str(row["want"] or "") if row else ""
+            if row and phrase_en and _flat_words(phrase_en) == _flat_words(want):
+                return False
+            if not row:
+                return False
+            wins = int(row["wins"] or 0) + 1
+            if wins >= PAIN_WINS:
+                conn.execute(
+                    "UPDATE pain_points SET wins = ?, closed_at = ?, last = ?"
+                    " WHERE id = ?", (wins, now, now, int(row["id"])))
+            else:
+                conn.execute(
+                    "UPDATE pain_points SET wins = ?, last = ? WHERE id = ?",
+                    (wins, now, int(row["id"])))
+            conn.commit()
+            return wins >= PAIN_WINS
+        except Exception as exc:
+            print("Статистика: победа над точкой не записалась (%s)" % exc)
+            return False
+        finally:
+            conn.close()
+
+
+def pain_points(only_open=True, user_id=None):
+    """[{"key", "rule", "want", "misses", "wins"}] — болевые точки ученика."""
+    out = []
+    with _LOCK:
+        try:
+            conn = _connect(user_id)
+        except Exception:
+            return out
+        try:
+            sql = ("SELECT key, rule, want, misses, wins, closed_at"
+                   " FROM pain_points"
+                   + (" WHERE closed_at = ''" if only_open else "")
+                   + " ORDER BY misses DESC, last DESC")
+            for row in conn.execute(sql):
+                out.append({"key": str(row["key"]), "rule": str(row["rule"]),
+                            "want": str(row["want"]),
+                            "misses": int(row["misses"] or 0),
+                            "wins": int(row["wins"] or 0),
+                            "closed": bool(str(row["closed_at"] or ""))})
+        except Exception as exc:
+            print("Статистика: болевые точки не прочитались (%s)" % exc)
+        finally:
+            conn.close()
+    return out

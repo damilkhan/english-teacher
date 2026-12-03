@@ -8,32 +8,68 @@
       {
         "ru": "Ты где живёшь?",
         "en": "Where do you live?",
-        "why": "Вопрос: слово-вопрос → помощник do → кто → глагол. По-русски «где живёшь», по-английски do перед you."
+        "why": "Вопрос: слово-вопрос → помощник do → кто → глагол. По-русски «где живёшь», по-английски do перед you.",
+        "key": [
+          "do"
+        ],
+        "absent": [
+          "does"
+        ]
       },
       {
         "ru": "Что ты купил вчера?",
         "en": "What did you buy yesterday?",
-        "why": "Прошлое: помощник did, а глагол в первой форме — buy, не bought."
+        "why": "Прошлое: помощник did, а глагол в первой форме — buy, не bought.",
+        "key": [
+          "did"
+        ],
+        "absent": [
+          "bought"
+        ]
       },
       {
         "ru": "Почему она опоздала?",
         "en": "Why was she late?",
-        "why": "was стоит перед «кто»: why was she, а не why she was."
+        "why": "was стоит перед «кто»: why was she, а не why she was.",
+        "key": [
+          "was"
+        ],
+        "absent": [
+          "were"
+        ]
       },
       {
         "ru": "Сколько стоит эта книга?",
         "en": "How much does this book cost?",
-        "why": "does перед предметом: how much does this book cost."
+        "why": "does перед предметом: how much does this book cost.",
+        "key": [
+          "does"
+        ],
+        "absent": [
+          "costs"
+        ]
       },
       {
         "ru": "Где ты был вчера вечером?",
         "en": "Where were you last night?",
-        "why": "were перед you: where were you."
+        "why": "were перед you: where were you.",
+        "key": [
+          "were"
+        ],
+        "absent": [
+          "was"
+        ]
       },
       {
         "ru": "Куда ты идёшь?",
         "en": "Where are you going?",
-        "why": "are перед you: where are you going. Порядок: вопрос → помощник → кто → глагол."
+        "why": "are перед you: where are you going. Порядок: вопрос → помощник → кто → глагол.",
+        "key": [
+          "are"
+        ],
+        "absent": [
+          "is"
+        ]
       }
     ]
   }

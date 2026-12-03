@@ -181,30 +181,22 @@ def level_rank(value):
 
 
 def _loop_material_levels():
-    """{уровень: [файлы]} — материал, который РЕАЛЬНО читает петля.
+    """{уровень: [файлы]} — материал петли, разложенный по уровням.
 
     Отдельная функция, чтобы тест подменял её без файлов на диске.
     """
     out = {}
-    for path in (loop_tasks.TASKS_PATH, loop_tasks.LOOP_PATH):
-        try:
-            with open(path, encoding="utf-8") as fh:
-                data = json.load(fh)
-        except (OSError, ValueError):
-            continue
-        level = str((data or {}).get("level") or "").strip().upper()
-        if level:
+    for kind in ("tasks", "loop"):
+        for level, path in loop_tasks.level_files(kind):
             out.setdefault(level, []).append(os.path.basename(path))
     return out
-
 
 def check_loop_level():
     """Правило 1.6: петля карты уровня X берёт материал НЕ ВЫШЕ X.
 
-    Проверяем то, что видно коду, и не гадаем: у петли сейчас один набор
-    файлов на все карты (data/*_a2.json). Значит на карте A0 петля просит
-    present perfect у ученика, который ещё не знает «I am». Это брак.
-    Материал, взятый из пробелов, робот не подбирает — только уровни файлов.
+    Материал выше уровня петле теперь просто не отдаётся (loop_tasks.fits),
+    поэтому проверяем ДЫРКУ: карта с петлёй, у которой нет ни одного файла
+    своего уровня или проще. Тогда петля попросит то, чего ученик не проходил.
     """
     material = _loop_material_levels()
     if not material:
@@ -220,16 +212,17 @@ def check_loop_level():
         rank = level_rank(loc_level)
         if rank is None:
             continue
-        higher = []
+        usable = []
         for level, files in sorted(material.items()):
             other = level_rank(level)
-            if other is not None and other > rank:
-                higher.append("%s (%s)" % (level, ", ".join(files)))
-        if not higher:
+            if other is not None and other <= rank:
+                usable.append(level)
+        if usable:
             continue
         problem("%s/петля" % loc_id,
-                "петля карты %s берёт материал ВЫШЕ уровня: %s - ученик этого "
-                "ещё не проходил (правило 1.6)" % (loc_level, "; ".join(higher)))
+                "петля карты %s без материала НЕ ВЫШЕ уровня: есть только %s "
+                "- ученик этого ещё не проходил (правило 1.6)"
+                % (loc_level, ", ".join(sorted(material))))
 
 # =========================================================
 # 3. Вопросы по сцене (правила 1.3, 1.4)

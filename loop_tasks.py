@@ -20,10 +20,50 @@ import os
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(ROOT, "data")
 
-TASKS_PATH = os.path.join(DATA, "tasks_a2.json")
-CARDS_PATH = os.path.join(DATA, "cards_a2.json")
-PAIRS_PATH = os.path.join(DATA, "phrase_pairs_a2.json")
-LOOP_PATH = os.path.join(DATA, "loop_a2.json")
+# Правило 1.6 (docs/GRABLI.md, решение ученика 03.12.2026): петля карты
+# уровня X берёт материал НЕ ВЫШЕ X. Пустыня A0 не должна получать present
+# perfect: ученик A0 такую фразу не построит, и петля не закроется никогда.
+LEVELS = ("A0", "A1", "A2", "B1", "B2", "C1", "C2")
+
+
+def level_rank(value):
+    """Номер уровня в лестнице A0…C2. Не разобрали -> None."""
+    text = str(value or "").strip().upper()
+    return LEVELS.index(text) if text in LEVELS else None
+
+
+def level_files(prefix):
+    """[(уровень, путь)] всех data/<prefix>_<уровень>.json, от A0 к C2.
+
+    Уровень берём из ИМЕНИ файла: loop_a0.json -> A0. Так видно глазами,
+    чей это материал, и робот «Грабли» проверяет то же самое.
+    """
+    try:
+        names = os.listdir(DATA)
+    except OSError:
+        return []
+    out = []
+    for name in names:
+        if not name.startswith(prefix + "_") or not name.endswith(".json"):
+            continue
+        level = name[len(prefix) + 1:-len(".json")].upper()
+        if level in LEVELS:
+            out.append((level, os.path.join(DATA, name)))
+    out.sort(key=lambda row: LEVELS.index(row[0]))
+    return out
+
+
+def fits(file_level, level):
+    """Годится ли материал файла для карты уровня level? (правило 1.6)
+
+    level не задан -> годится всё (старое поведение, так зовут тесты).
+    Материал ПРОЩЕ уровня — годится: повторять A0 на A2 не вредно.
+    """
+    want = level_rank(level)
+    if want is None:
+        return True
+    have = level_rank(file_level)
+    return have is None or have <= want
 
 # Сколько пунктов на ОДНО правило берём в одну сессию. Меньше — петля будет
 # проходить порог случайно, больше — урок не кончится за разумное время.
@@ -58,73 +98,106 @@ def _item(ru, en, why, rule, source):
             "source": str(source or "")}
 
 
-def _from_tasks():
-    """Фразы уроков: один словарь {правило: [пункты]}."""
+def _from_tasks(level=None):
+    """Фразы уроков: {правило: [пункты]} из всех data/tasks_<уровень>.json."""
     out = {}
-    raw = _read(TASKS_PATH)
-    tasks = raw.get("tasks") if isinstance(raw, dict) else {}
-    for lesson_id, rows in (tasks or {}).items():
-        for row in (rows or ()):
-            if not isinstance(row, dict):
-                continue
-            item = _item(row.get("ru"), row.get("en"), row.get("why"),
-                         row.get("rule"), "tasks_a2.json")
-            if item["ru"] and item["en"] and item["rule"]:
-                item["lesson"] = str(lesson_id)
-                out.setdefault(item["rule"], []).append(item)
+    for file_level, path in level_files("tasks"):
+        if not fits(file_level, level):
+            continue
+        raw = _read(path)
+        tasks = raw.get("tasks") if isinstance(raw, dict) else {}
+        for lesson_id, rows in (tasks or {}).items():
+            for row in (rows or ()):
+                if not isinstance(row, dict):
+                    continue
+                item = _item(row.get("ru"), row.get("en"), row.get("why"),
+                             row.get("rule"), os.path.basename(path))
+                if item["ru"] and item["en"] and item["rule"]:
+                    item["lesson"] = str(lesson_id)
+                    item["level"] = file_level
+                    out.setdefault(item["rule"], []).append(item)
     return out
 
 
-def _from_library():
+def _from_library(level=None):
     """Фразы библиотеки пар: {правило Аналитика: [пункты]}.
 
     Правило берём с КАРТОЧКИ (`cards_a2.json`): она связывает библиотечную
     пару (`a2.lay_lie`) с правилом Аналитика (`word_choice`). Пару без
-    карточки не берём — иначе в пробелы попало бы «a2.lay_lie», а правило
+    карточки не берём иначе в пробелы попало бы «a2.lay_lie», а правило
     петли считает закрытый список (§80).
+
+    Пары ищем в файле ТОГО ЖЕ уровня, что и карточки: cards_a1.json ->
+    phrase_pairs_a1.json. Нет файла пар — просто нет пунктов.
     """
     out = {}
-    cards = _read(CARDS_PATH)
-    cards = cards.get("cards") if isinstance(cards, dict) else {}
-    pairs = _read(PAIRS_PATH)
-    pairs = pairs.get("rules") if isinstance(pairs, dict) else {}
-    for card_id, card in (cards or {}).items():
-        if not isinstance(card, dict):
+    for file_level, cards_path in level_files("cards"):
+        if not fits(file_level, level):
             continue
-        if str(card.get("kind") or "") != "choice":
-            continue
-        rule = str(card.get("rule") or "").strip()
-        library = (pairs or {}).get(card_id) or {}
-        for phrase in (library.get("phrases") or ()):
-            if not isinstance(phrase, dict):
+        cards = _read(cards_path)
+        cards = cards.get("cards") if isinstance(cards, dict) else {}
+        pairs_path = os.path.join(
+            DATA, "phrase_pairs_%s.json" % file_level.lower())
+        pairs = _read(pairs_path)
+        pairs = pairs.get("rules") if isinstance(pairs, dict) else {}
+        for card_id, card in (cards or {}).items():
+            if not isinstance(card, dict):
                 continue
-            item = _item(phrase.get("ru"), phrase.get("en"),
-                         phrase.get("why"), rule, "phrase_pairs_a2.json")
-            if item["ru"] and item["en"]:
-                out.setdefault(rule, []).append(item)
+            if str(card.get("kind") or "") != "choice":
+                continue
+            rule = str(card.get("rule") or "").strip()
+            library = (pairs or {}).get(card_id) or {}
+            for phrase in (library.get("phrases") or ()):
+                if not isinstance(phrase, dict):
+                    continue
+                item = _item(phrase.get("ru"), phrase.get("en"),
+                             phrase.get("why"), rule,
+                             os.path.basename(pairs_path))
+                if item["ru"] and item["en"]:
+                    item["level"] = file_level
+                    out.setdefault(rule, []).append(item)
     return out
 
 
-def _from_loop_file():
+def _from_loop_file(level=None):
     """Фразы, написанные специально для петли: {правило: [пункты]}."""
     out = {}
-    raw = _read(LOOP_PATH)
-    rules = raw.get("rules") if isinstance(raw, dict) else {}
-    for rule, rows in (rules or {}).items():
-        for row in (rows or ()):
-            if not isinstance(row, dict):
-                continue
-            item = _item(row.get("ru"), row.get("en"), row.get("why"),
-                         rule, "loop_a2.json")
-            if item["ru"] and item["en"]:
-                out.setdefault(str(rule), []).append(item)
+    for file_level, path in level_files("loop"):
+        if not fits(file_level, level):
+            continue
+        raw = _read(path)
+        rules = raw.get("rules") if isinstance(raw, dict) else {}
+        for rule, rows in (rules or {}).items():
+            for row in (rows or ()):
+                if not isinstance(row, dict):
+                    continue
+                item = _item(row.get("ru"), row.get("en"), row.get("why"),
+                             rule, os.path.basename(path))
+                if item["ru"] and item["en"]:
+                    item["level"] = file_level
+                    # «ловушка» (правило 1.7): та же конструкция, другие слова
+                    # «ключ формы» (правило 1.7): что обязано быть в ответе
+                    key = [str(k).strip() for k in (row.get("key") or ())
+                           if str(k).strip()]
+                    absent = [str(a).strip() for a in (row.get("absent") or ())
+                              if str(a).strip()]
+                    if key:
+                        item["key"] = key
+                    if absent:
+                        item["absent"] = absent
+                    trap = row.get("trap") or {}
+                    if isinstance(trap, dict) and trap.get("ru") and trap.get("en"):
+                        item["trap"] = {"ru": str(trap.get("ru")).strip(),
+                                        "en": str(trap.get("en")).strip()}
+                    out.setdefault(str(rule), []).append(item)
     return out
 
 
-def by_rule():
-    """{правило: [пункты]} — весь материал петли."""
+def by_rule(level=None):
+    """{правило: [пункты]} — весь материал петли для карты уровня level."""
     out = {}
-    for part in (_from_tasks(), _from_library(), _from_loop_file()):
+    for part in (_from_tasks(level), _from_library(level),
+                 _from_loop_file(level)):
         for rule, items in part.items():
             bucket = out.setdefault(rule, [])
             seen = {(it["ru"], it["en"]) for it in bucket}
@@ -135,17 +208,17 @@ def by_rule():
     return out
 
 
-def items_for(rule):
+def items_for(rule, level=None):
     """Все пункты одного правила (пустой список — материала нет)."""
-    return list(by_rule().get(str(rule or ""), []))
+    return list(by_rule(level).get(str(rule or ""), []))
 
 
-def has_material(rule):
-    """Есть ли чем отрабатывать это правило в петле."""
-    return bool(items_for(rule))
+def has_material(rule, level=None):
+    """Есть ли чем отрабатывать это правило в петле на этой карте."""
+    return bool(items_for(rule, level))
 
 
-def plan(rules, per_rule=PER_RULE):
+def plan(rules, per_rule=PER_RULE, level=None):
     """План сессии: пункты по правилам, ПЕРЕМЕШАННЫЕ между правилами.
 
     Перемешиваем не для красоты: если идти правилами подряд, ученик три раза
@@ -157,7 +230,7 @@ def plan(rules, per_rule=PER_RULE):
     """
     buckets = []
     for rule in (rules or ()):
-        items = items_for(rule)[:max(1, int(per_rule or PER_RULE))]
+        items = items_for(rule, level)[:max(1, int(per_rule or PER_RULE))]
         if items:
             buckets.append((str(rule), items))
     if not buckets:
@@ -176,6 +249,44 @@ def plan(rules, per_rule=PER_RULE):
     return out
 
 
-def missing(rules):
+def missing(rules, level=None):
     """Правила, для которых материала нет (показать ученику честно)."""
-    return [str(r) for r in (rules or ()) if not has_material(r)]
+    return [str(r) for r in (rules or ()) if not has_material(r, level)]
+
+
+
+def trap_items(points, level=None, exclude=()):
+    """Ловушки по болевым точкам: та же конструкция ДРУГИМИ словами.
+
+    Правило 1.7: ученик сказал «have you ever fly» вместо «have you ever
+    flown» — точку запомнили. Даже когда оригинал сказан верно, петля
+    возвращается к конструкции на новом слове («Have you ever eaten real
+    pizza?»). points — открытые точки ([{"key": "flown", "rule": ...}]).
+
+    Для каждой точки берём ОДИН пункт материала: то же правило, ключ формы
+    пересекается с точкой, фразы ещё нет в плане. Ничего не нашли — ловушки
+    нет: выдумывать фразы код не станет (решение 67).
+    """
+    out = []
+    seen = {str((it or {}).get("en") or "").strip().lower()
+            for it in (exclude or ())}
+    table = by_rule(level)
+    for point in (points or ()):
+        keys = {k for k in str(point.get("key") or "").split("+") if k}
+        rule = str(point.get("rule") or "")
+        if not keys:
+            continue
+        for item in table.get(rule, []):
+            have = {str(k).lower() for k in (item.get("key") or [])}
+            if not (have & keys):
+                continue
+            en = str(item.get("en") or "").strip().lower()
+            if en in seen:
+                continue
+            trap = dict(item)
+            trap["trap"] = True
+            trap["pain"] = str(point.get("key"))
+            out.append(trap)
+            seen.add(en)
+            break               # на одну точку — одна ловушка
+    return out

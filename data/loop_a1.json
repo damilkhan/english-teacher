@@ -1,0 +1,467 @@
+{
+  "level": "A1",
+  "english": "american",
+  "status": "pilot",
+  "note": "Фразы ДЛЯ ПЕТЛИ (§80) на карты Леса и Реки (A1). Правило 1.6: только A1 — present simple, 3-е лицо -s, was/were, простой вопрос. Present perfect не раньше A2. Правило 1.7: у пункта может быть trap — та же конструкция другими словами.",
+  "rules": {
+    "word_choice": [
+      {
+        "ru": "Я работаю в офисе.",
+        "en": "I work in an office.",
+        "why": "Work — работать. In an office — в офисе.",
+        "trap": {
+          "ru": "Я работаю в школе.",
+          "en": "I work in a school."
+        }
+      },
+      {
+        "ru": "Он живёт в Лондоне.",
+        "en": "He lives in London.",
+        "why": "He/she/it берут живёт = lives, а не live.",
+        "trap": {
+          "ru": "Она живёт в Москве.",
+          "en": "She lives in Moscow.",
+          "key": [
+            "lives"
+          ],
+          "absent": [
+            "live"
+          ]
+        },
+        "key": [
+          "lives"
+        ],
+        "absent": [
+          "live"
+        ]
+      },
+      {
+        "ru": "Я учу английский каждый день.",
+        "en": "I learn English every day.",
+        "why": "Learn — учить (самому). Teach — учить кого-то.",
+        "trap": {
+          "ru": "Я учу русский каждый день.",
+          "en": "I learn Russian every day."
+        }
+      },
+      {
+        "ru": "Он говорит очень быстро.",
+        "en": "He speaks very fast.",
+        "why": "Speaks с -s: он один.",
+        "trap": {
+          "ru": "Она говорит очень тихо.",
+          "en": "She speaks very quietly."
+        },
+        "key": [
+          "speaks"
+        ],
+        "absent": [
+          "speak"
+        ]
+      }
+    ],
+    "verb_form": [
+      {
+        "ru": "Она работает в школе.",
+        "en": "She works at a school.",
+        "why": "She → works: к глаголу -s.",
+        "trap": {
+          "ru": "Он работает в банке.",
+          "en": "He works at a bank.",
+          "key": [
+            "works"
+          ],
+          "absent": [
+            "work"
+          ]
+        },
+        "key": [
+          "works"
+        ],
+        "absent": [
+          "work"
+        ]
+      },
+      {
+        "ru": "Он не любит рыбу.",
+        "en": "He doesn't like fish.",
+        "why": "Он/она → doesn't, глагол без -s.",
+        "trap": {
+          "ru": "Она не любит кофе.",
+          "en": "She doesn't like coffee.",
+          "key": [
+            "not"
+          ],
+          "absent": [
+            "likes"
+          ]
+        },
+        "key": [
+          "not"
+        ],
+        "absent": [
+          "likes"
+        ]
+      },
+      {
+        "ru": "Мой брат играет в футбол.",
+        "en": "My brother plays football.",
+        "why": "Brother = он, значит plays.",
+        "trap": {
+          "ru": "Моя сестра играет в теннис.",
+          "en": "My sister plays tennis.",
+          "key": [
+            "plays"
+          ],
+          "absent": [
+            "play"
+          ]
+        },
+        "key": [
+          "plays"
+        ],
+        "absent": [
+          "play"
+        ]
+      },
+      {
+        "ru": "Я обычно встаю в семь.",
+        "en": "I usually get up at seven.",
+        "why": "«Встаю» = get up, два слова вместе.",
+        "trap": {
+          "ru": "Я обычно встаю в шесть.",
+          "en": "I usually get up at six."
+        }
+      }
+    ],
+    "past_simple": [
+      {
+        "ru": "Я вчера был дома.",
+        "en": "I was at home yesterday.",
+        "why": "Про вчера: I was. Yеsterday — в конце.",
+        "trap": {
+          "ru": "Я вчера был на работе.",
+          "en": "I was at work yesterday.",
+          "key": [
+            "was"
+          ],
+          "absent": [
+            "were"
+          ]
+        },
+        "key": [
+          "was"
+        ],
+        "absent": [
+          "were"
+        ]
+      },
+      {
+        "ru": "Она была в школе.",
+        "en": "She was at school.",
+        "why": "She was — не were.",
+        "trap": {
+          "ru": "Он был в парке.",
+          "en": "He was in the park.",
+          "key": [
+            "was"
+          ],
+          "absent": [
+            "were"
+          ]
+        },
+        "key": [
+          "was"
+        ],
+        "absent": [
+          "were"
+        ]
+      },
+      {
+        "ru": "Мы были дома.",
+        "en": "We were at home.",
+        "why": "We/you/they → were.",
+        "trap": {
+          "ru": "Они были в кино.",
+          "en": "They were at the movies.",
+          "key": [
+            "were"
+          ],
+          "absent": [
+            "was"
+          ]
+        },
+        "key": [
+          "were"
+        ],
+        "absent": [
+          "was"
+        ]
+      },
+      {
+        "ru": "Я вчера работал.",
+        "en": "I worked yesterday.",
+        "why": "Правильный глагол в прошлом — -ed: worked.",
+        "trap": {
+          "ru": "Я вчера гулял.",
+          "en": "I walked yesterday.",
+          "key": [
+            "walked"
+          ],
+          "absent": [
+            "walk"
+          ]
+        },
+        "key": [
+          "worked"
+        ],
+        "absent": [
+          "work"
+        ]
+      }
+    ],
+    "word_order": [
+      {
+        "ru": "Где ты работаешь?",
+        "en": "Where do you work?",
+        "why": "Вопрос: where → do → ты → глагол.",
+        "trap": {
+          "ru": "Где ты живёшь?",
+          "en": "Where do you live?",
+          "key": [
+            "do"
+          ],
+          "absent": [
+            "does"
+          ]
+        },
+        "key": [
+          "do"
+        ],
+        "absent": [
+          "does"
+        ]
+      },
+      {
+        "ru": "Что ты делаешь?",
+        "en": "What are you doing?",
+        "why": "Сейчас: what → are → you → -ing.",
+        "trap": {
+          "ru": "Что она делает?",
+          "en": "What is she doing?"
+        }
+      },
+      {
+        "ru": "Когда ты встаёшь?",
+        "en": "When do you get up?",
+        "why": "When → do → you → get up.",
+        "trap": {
+          "ru": "Когда ты завтракаешь?",
+          "en": "When do you have breakfast?"
+        }
+      },
+      {
+        "ru": "Почему он не работает?",
+        "en": "Why doesn't he work?",
+        "why": "doesn't после why, глагол без -s.",
+        "trap": {
+          "ru": "Почему она не работает?",
+          "en": "Why doesn't she work?",
+          "key": [
+            "not"
+          ],
+          "absent": [
+            "works"
+          ]
+        },
+        "key": [
+          "not"
+        ],
+        "absent": [
+          "works"
+        ]
+      }
+    ],
+    "article": [
+      {
+        "ru": "Я учитель.",
+        "en": "I am a teacher.",
+        "why": "Профессия одна — a teacher.",
+        "trap": {
+          "ru": "Я врач.",
+          "en": "I am a doctor.",
+          "key": [
+            "a"
+          ]
+        },
+        "key": [
+          "a"
+        ]
+      },
+      {
+        "ru": "Он инженер.",
+        "en": "He is an engineer.",
+        "why": "Перед гласным звуком — an.",
+        "trap": {
+          "ru": "Она актриса.",
+          "en": "She is an actress.",
+          "key": [
+            "an"
+          ],
+          "absent": [
+            "a"
+          ]
+        },
+        "key": [
+          "an"
+        ],
+        "absent": [
+          "a"
+        ]
+      },
+      {
+        "ru": "Я иду в школу.",
+        "en": "I go to school.",
+        "why": "School без артикля, когда это учёба, а не здание.",
+        "trap": {
+          "ru": "Я иду на работу.",
+          "en": "I go to work."
+        }
+      },
+      {
+        "ru": "Книга на столе.",
+        "en": "The book is on the table.",
+        "why": "Та самая книга — the.",
+        "trap": {
+          "ru": "Сумка на стуле.",
+          "en": "The bag is on the chair."
+        },
+        "key": [
+          "the"
+        ]
+      }
+    ],
+    "plural": [
+      {
+        "ru": "У меня две сестры.",
+        "en": "I have two sisters.",
+        "why": "Две — значит -s.",
+        "trap": {
+          "ru": "У меня три брата.",
+          "en": "I have three brothers."
+        },
+        "key": [
+          "sisters"
+        ],
+        "absent": [
+          "sister"
+        ]
+      },
+      {
+        "ru": "В комнате два окна.",
+        "en": "There are two windows in the room.",
+        "why": "Их два → there ARE + windows.",
+        "trap": {
+          "ru": "В комнате три стула.",
+          "en": "There are three chairs in the room.",
+          "key": [
+            "are"
+          ],
+          "absent": [
+            "is"
+          ]
+        },
+        "key": [
+          "are"
+        ],
+        "absent": [
+          "is"
+        ]
+      }
+    ],
+    "preposition": [
+      {
+        "ru": "Я живу в Москве.",
+        "en": "I live in Moscow.",
+        "why": "Город — in.",
+        "trap": {
+          "ru": "Я живу в Лондоне.",
+          "en": "I live in London."
+        }
+      },
+      {
+        "ru": "Я встаю в семь часов.",
+        "en": "I get up at seven.",
+        "why": "Время — at.",
+        "trap": {
+          "ru": "Я встаю в шесть часов.",
+          "en": "I get up at six."
+        }
+      },
+      {
+        "ru": "Встреча в понедельник.",
+        "en": "The meeting is on Monday.",
+        "why": "День недели — on.",
+        "trap": {
+          "ru": "Встреча во вторник.",
+          "en": "The meeting is on Tuesday."
+        }
+      }
+    ],
+    "aux_verb": [
+      {
+        "ru": "Ты работаешь в офисе?",
+        "en": "Do you work in an office?",
+        "why": "Do → you → work (без -s).",
+        "trap": {
+          "ru": "Ты работаешь в школе?",
+          "en": "Do you work in a school?"
+        }
+      },
+      {
+        "ru": "Он говорит по-английски?",
+        "en": "Does he speak English?",
+        "why": "Он → does, глагол без -s.",
+        "trap": {
+          "ru": "Она говорит по-французски?",
+          "en": "Does she speak French?",
+          "key": [
+            "does"
+          ],
+          "absent": [
+            "do",
+            "speaks"
+          ]
+        },
+        "key": [
+          "does"
+        ],
+        "absent": [
+          "do",
+          "speaks"
+        ]
+      },
+      {
+        "ru": "Ты был дома вчера?",
+        "en": "Were you at home yesterday?",
+        "why": "Про вчера: Were you — без do.",
+        "trap": {
+          "ru": "Ты был на работе вчера?",
+          "en": "Were you at work yesterday?",
+          "key": [
+            "were"
+          ],
+          "absent": [
+            "was"
+          ]
+        },
+        "key": [
+          "were"
+        ],
+        "absent": [
+          "was"
+        ]
+      }
+    ]
+  }
+}

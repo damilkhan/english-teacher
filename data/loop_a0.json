@@ -1,0 +1,397 @@
+{
+  "level": "A0",
+  "english": "american",
+  "status": "pilot",
+  "note": "Фразы ДЛЯ ПЕТЛИ (§80) на карту Пустыни (A0). Правило 1.6: только то, что ученик уже проходил — hello, I am, this is, I have. Никакого present perfect. Правило 1.7: у пункта может быть trap — ТА ЖЕ конструкция другими словами (ловушка после верного ответа).",
+  "rules": {
+    "word_choice": [
+      {
+        "ru": "Привет!",
+        "en": "Hi!",
+        "why": "Hi! — короткое приветствие другу. Hello — нейтральное.",
+        "trap": {
+          "ru": "Привет, Анна!",
+          "en": "Hi, Anna!"
+        }
+      },
+      {
+        "ru": "Я Том.",
+        "en": "I am Tom.",
+        "why": "I am = я. Без am английская фраза не стоит.",
+        "trap": {
+          "ru": "Я Анна.",
+          "en": "I am Anna.",
+          "key": [
+            "am"
+          ],
+          "absent": [
+            "is"
+          ]
+        },
+        "key": [
+          "am"
+        ],
+        "absent": [
+          "is"
+        ]
+      },
+      {
+        "ru": "Меня зовут Анна.",
+        "en": "My name is Anna.",
+        "why": "My name is — «меня зовут». Name в единственном числе, поэтому is.",
+        "trap": {
+          "ru": "Меня зовут Том.",
+          "en": "My name is Tom."
+        },
+        "key": [
+          "is"
+        ]
+      },
+      {
+        "ru": "Доброе утро!",
+        "en": "Good morning!",
+        "why": "До полудня — morning. После — evening.",
+        "trap": {
+          "ru": "Добрый вечер!",
+          "en": "Good evening!"
+        }
+      },
+      {
+        "ru": "До свидания!",
+        "en": "Goodbye!",
+        "why": "Goodbye — когда уходишь совсем. Bye — коротко другу.",
+        "trap": {
+          "ru": "Пока!",
+          "en": "Bye!"
+        }
+      },
+      {
+        "ru": "Это моя мама.",
+        "en": "This is my mom.",
+        "why": "This is — «это». Mom — по-американски, не mum.",
+        "trap": {
+          "ru": "Это мой папа.",
+          "en": "This is my dad."
+        }
+      }
+    ],
+    "verb_form": [
+      {
+        "ru": "Я из России.",
+        "en": "I am from Russia.",
+        "why": "По-русски «я из», по-английски нужен am: I am from.",
+        "trap": {
+          "ru": "Я из Америки.",
+          "en": "I am from America.",
+          "key": [
+            "am"
+          ],
+          "absent": [
+            "is"
+          ]
+        },
+        "key": [
+          "am"
+        ],
+        "absent": [
+          "is"
+        ]
+      },
+      {
+        "ru": "У меня есть книга.",
+        "en": "I have a book.",
+        "why": "«У меня есть» = I have. Слово «есть» отдельно не переводим.",
+        "trap": {
+          "ru": "У меня есть телефон.",
+          "en": "I have a phone.",
+          "key": [
+            "have"
+          ],
+          "absent": [
+            "has"
+          ]
+        },
+        "key": [
+          "have"
+        ],
+        "absent": [
+          "has"
+        ]
+      },
+      {
+        "ru": "Я не понимаю.",
+        "en": "I don't understand.",
+        "why": "Отрицание: don't перед глаголом, сам глагол без изменений.",
+        "trap": {
+          "ru": "Я не знаю.",
+          "en": "I don't know.",
+          "key": [
+            "not"
+          ]
+        },
+        "key": [
+          "not"
+        ]
+      },
+      {
+        "ru": "Мне нравится чай.",
+        "en": "I like tea.",
+        "why": "Like — «нравится». Порядок: кто → что делает → что.",
+        "trap": {
+          "ru": "Мне нравится кофе.",
+          "en": "I like coffee."
+        }
+      },
+      {
+        "ru": "Я говорю немного по-английски.",
+        "en": "I speak a little English.",
+        "why": "a little — «немного». Перед языком.",
+        "trap": {
+          "ru": "Я говорю немного по-русски.",
+          "en": "I speak a little Russian."
+        }
+      }
+    ],
+    "article": [
+      {
+        "ru": "Это книга.",
+        "en": "This is a book.",
+        "why": "Один предмет, о котором говорим впервые — a.",
+        "trap": {
+          "ru": "Это ручка.",
+          "en": "This is a pen.",
+          "key": [
+            "a"
+          ]
+        },
+        "key": [
+          "a"
+        ]
+      },
+      {
+        "ru": "Это яблоко.",
+        "en": "This is an apple.",
+        "why": "Перед гласным звуком — an, не a.",
+        "trap": {
+          "ru": "Это апельсин.",
+          "en": "This is an orange.",
+          "key": [
+            "an"
+          ],
+          "absent": [
+            "a"
+          ]
+        },
+        "key": [
+          "an"
+        ],
+        "absent": [
+          "a"
+        ]
+      },
+      {
+        "ru": "Книга на столе.",
+        "en": "The book is on the table.",
+        "why": "Про ту самую книгу — the. И the table: стол тоже известный.",
+        "trap": {
+          "ru": "Ручка на столе.",
+          "en": "The pen is on the table.",
+          "key": [
+            "the"
+          ]
+        },
+        "key": [
+          "the"
+        ]
+      },
+      {
+        "ru": "Я хочу кофе.",
+        "en": "I want a coffee.",
+        "why": "Одна чашка — a coffee. Просто «кофе» вообще — без артикля.",
+        "trap": {
+          "ru": "Я хочу чай.",
+          "en": "I want a tea."
+        }
+      },
+      {
+        "ru": "Дай мне ручку, пожалуйста.",
+        "en": "Give me a pen, please.",
+        "why": "Любую ручку — a pen.",
+        "trap": {
+          "ru": "Дай мне книгу, пожалуйста.",
+          "en": "Give me a book, please."
+        }
+      }
+    ],
+    "word_order": [
+      {
+        "ru": "Как тебя зовут?",
+        "en": "What is your name?",
+        "why": "Вопрос: what → is → your name.",
+        "trap": {
+          "ru": "Как его зовут?",
+          "en": "What is his name?"
+        },
+        "key": [
+          "is"
+        ]
+      },
+      {
+        "ru": "Ты откуда?",
+        "en": "Where are you from?",
+        "why": "From стоит в конце: where are you FROM.",
+        "trap": {
+          "ru": "Он откуда?",
+          "en": "Where is he from?"
+        },
+        "key": [
+          "are"
+        ],
+        "absent": [
+          "is"
+        ]
+      },
+      {
+        "ru": "Кто это?",
+        "en": "Who is this?",
+        "why": "Who → is → this. Без is вопроса нет.",
+        "trap": {
+          "ru": "Кто она?",
+          "en": "Who is she?"
+        }
+      },
+      {
+        "ru": "Сколько тебе лет?",
+        "en": "How old are you?",
+        "why": "По-английски «как старый», а не «сколько лет».",
+        "trap": {
+          "ru": "Сколько ей лет?",
+          "en": "How old is she?"
+        }
+      },
+      {
+        "ru": "Как дела?",
+        "en": "How are you?",
+        "why": "How → are → you.",
+        "trap": {
+          "ru": "Как он?",
+          "en": "How is he?"
+        }
+      }
+    ],
+    "plural": [
+      {
+        "ru": "Два яблока.",
+        "en": "Two apples.",
+        "why": "После числа больше одного — -s: apples.",
+        "trap": {
+          "ru": "Три книги.",
+          "en": "Three books.",
+          "key": [
+            "books"
+          ],
+          "absent": [
+            "book"
+          ]
+        },
+        "key": [
+          "apples"
+        ],
+        "absent": [
+          "apple"
+        ]
+      },
+      {
+        "ru": "У меня две сестры.",
+        "en": "I have two sisters.",
+        "why": "sisters — их две, значит -s.",
+        "trap": {
+          "ru": "У меня два брата.",
+          "en": "I have two brothers.",
+          "key": [
+            "brothers"
+          ],
+          "absent": [
+            "brother"
+          ]
+        },
+        "key": [
+          "sisters"
+        ],
+        "absent": [
+          "sister"
+        ]
+      }
+    ],
+    "preposition": [
+      {
+        "ru": "Я дома.",
+        "en": "I am at home.",
+        "why": "Дома — at home, а не in home.",
+        "trap": {
+          "ru": "Я на работе.",
+          "en": "I am at work."
+        }
+      },
+      {
+        "ru": "Книга на столе.",
+        "en": "The book is on the table.",
+        "why": "На поверхности — on.",
+        "trap": {
+          "ru": "Чашка на столе.",
+          "en": "The cup is on the table."
+        },
+        "key": [
+          "the"
+        ]
+      }
+    ],
+    "aux_verb": [
+      {
+        "ru": "Ты говоришь по-английски?",
+        "en": "Do you speak English?",
+        "why": "Вопрос в настоящем: Do → ты → глагол.",
+        "trap": {
+          "ru": "Ты говоришь по-русски?",
+          "en": "Do you speak Russian?"
+        },
+        "key": [
+          "do"
+        ],
+        "absent": [
+          "does"
+        ]
+      },
+      {
+        "ru": "Ты хочешь чай?",
+        "en": "Do you want tea?",
+        "why": "Do выносим вперёд, глагол остаётся want.",
+        "trap": {
+          "ru": "Ты хочешь кофе?",
+          "en": "Do you want coffee?"
+        },
+        "key": [
+          "do"
+        ],
+        "absent": [
+          "does"
+        ]
+      },
+      {
+        "ru": "Ты из России?",
+        "en": "Are you from Russia?",
+        "why": "С am/is/are помощник do НЕ нужен: Are you.",
+        "trap": {
+          "ru": "Ты из Америки?",
+          "en": "Are you from America?"
+        },
+        "key": [
+          "are"
+        ],
+        "absent": [
+          "do"
+        ]
+      }
+    ]
+  }
+}

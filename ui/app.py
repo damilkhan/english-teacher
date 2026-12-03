@@ -41,6 +41,7 @@ import glossary
 from controllers.glossary_controller import GlossaryController
 import lesson as lesson_mod
 import lesson_summary
+import loop_form
 import loop_progress
 import loop_tasks
 import model_registry
@@ -3333,11 +3334,97 @@ class EnglishTeacherApp:
             return True
         return self._translate_miss(session, text, phrase)
 
+    def _note_pain_point(self, session, phrase, text):
+        """Правило 1.7: запомнить БОЛЕВУЮ ТОЧКУ — конструкцию, а не фразу.
+
+        Отдельный метод, чтобы тесты подменяли запись и не трогали базу.
+        """
+        keys = list((phrase or {}).get("key") or [])
+        if not keys:
+            return ""
+        try:
+            return stats_store.pain_miss(
+                keys, rule=str((phrase or {}).get("rule") or ""),
+                want=str((phrase or {}).get("en") or ""),
+                said=str(text or ""),
+                lesson=str(getattr(session, "lesson_id", "") or ""))
+        except Exception as exc:
+            print("⚠️ Болевая точка не записалась: %s" % exc)
+            return ""
+
+    def _loop_pain_win(self, phrase):
+        """Конструкция применена ВЕРНО. Оригинал точку не закрывает (1.7)."""
+        keys = list((phrase or {}).get("key") or [])
+        if not keys:
+            return False
+        try:
+            closed = stats_store.pain_win(
+                keys, phrase_en=str((phrase or {}).get("en") or ""))
+        except Exception as exc:
+            print("⚠️ Победа над точкой не записалась: %s" % exc)
+            return False
+        if closed:
+            print("🩹 Болевая точка закрыта: %s" % "+".join(keys))
+        return closed
+
+    def _loop_traps(self, items):
+        """Ловушки по открытым болевым точкам: та же конструкция, новые слова."""
+        try:
+            points = stats_store.pain_points(only_open=True)
+        except Exception as exc:
+            print("⚠️ Болевые точки не прочитались: %s" % exc)
+            return []
+        if not points:
+            return []
+        try:
+            traps = loop_tasks.trap_items(points, exclude=items)
+        except Exception as exc:
+            print("⚠️ Ловушки не собрались: %s" % exc)
+            return []
+        if traps:
+            print("🪤 Ловушки по точкам: %s"
+                  % ", ".join(str(t.get("en")) for t in traps))
+        return traps
+
+    def _loop_form_miss(self, session, text, phrase):
+        """Правило 1.7: в петле судим ФОРМУ, а не только смысл.
+
+        Модель-судья прощает грамматику («грамматическая ошибка никогда не
+        DIFFERENT»). Живой урок 1.7 показал цену: на «have you ever fly»
+        (нужно flown) пришло SAME, и пункт петли засчитался. Петля же
+        существует ровно для того, чтобы лечить форму.
+
+        Ключ формы назван в МАТЕРИАЛЕ (поле key/absent), код ничего не
+        выдумывает. Нет ключа — молчим и работает прежняя проверка.
+        """
+        if session is None or not getattr(session, "is_loop", False):
+            return False
+        phrase = phrase or {}
+        if not phrase.get("key") and not phrase.get("absent"):
+            return False
+        want = str(phrase.get("en") or "")
+        try:
+            verdict = loop_form.check(text, want, phrase.get("key"),
+                                      phrase.get("absent"))
+        except Exception as exc:
+            print("⚠️ Судья формы упал: %s" % exc)
+            return False
+        if verdict != loop_form.FORM:
+            return False
+        print("❌ Форма не та: %r -> нужно %r (ключ формы: %s)"
+              % (text or "", want, phrase.get("key")))
+        self._note_pain_point(session, phrase, text)
+        self.add_message(self.teacher_name,
+                         loop_form.hint(want, phrase.get("key")))
+        return True
+
     def _translate_verdict(self, session, text, phrase, same):
         """Пришёл ответ модели «тот же смысл?» по фразе перевода."""
         if session is None or not getattr(session, "is_active", False):
             return False
         if same:
+            if self._loop_form_miss(session, text, phrase):
+                return self._translate_miss(session, text, phrase)
             print("👍 Модель: смысл тот же — засчитываю перевод (%r)" % (text or ""))
             return self._translate_pass(session, text, phrase, same=True)
         return self._translate_miss(session, text, phrase)
@@ -3461,8 +3548,22 @@ class EnglishTeacherApp:
         except Exception as exc:
             print("⚠️ Пробелы для петли не собрались: %s" % exc)
             return False
-        items = loop_tasks.plan(rules)
-        missing = loop_tasks.missing(rules)
+        # Правило 1.6: петля берёт материал НЕ ВЫШЕ уровня своей карты.
+        # Уровень узнаём по уроку: урок -> точка -> локация -> level.
+        # Не узнали — level пустой, и работает старое поведение (весь
+        # материал): врать про уровень хуже, чем не фильтровать.
+        level = ""
+        try:
+            point_id = self.progress_map.point_of_lesson(
+                str(getattr(session, "lesson_id", "") or ""))
+            loc_id = self.progress_map.location_of(point_id)
+            level = str((self.progress_map.get_location(loc_id) or {})
+                        .get("level") or "").strip().upper()
+        except Exception as exc:
+            print("🔁 Петля: уровень карты не определился (%s)" % exc)
+        items = loop_tasks.plan(rules, level=level)
+        items = items + self._loop_traps(items)
+        missing = loop_tasks.missing(rules, level=level)
         if missing:
             print("🔁 Петля: нет материала по правилам %s" % ", ".join(missing))
         if not items:
@@ -3598,6 +3699,7 @@ class EnglishTeacherApp:
             except Exception as exc:
                 print("⚠️ Отметка правила в петле не записалась: %s" % exc)
         if ok:
+            self._loop_pain_win(phrase)
             try:
                 state = loop_progress.progress()
             except Exception as exc:

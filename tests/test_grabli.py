@@ -270,30 +270,32 @@ def test_stt_names():
 
 def test_loop_level():
     print("\n[6b] Петля не выше уровня карты (правило 1.6)")
-    a2 = {"A2": ["tasks_a2.json", "loop_a2.json"]}
+    only_a2 = {"A2": ["tasks_a2.json", "loop_a2.json"]}
     real = grabli._loop_material_levels
+    loop = lesson("1.7", "loop", "Работа над ошибками")
+    block_a0 = point("p1", "Saying Hi", [loop])
 
-    # карта A0 + материал A2 — брак: ученик ответить не сможет
-    block_a0 = point("p1", "Saying Hi", [lesson("1.7", "loop", "Работа над ошибками")])
+    # карта A0, а материал только A2 — дырка: ученик ответить не сможет
     grabli.MAP = FakeMap([("desert", block_a0)], {"desert": "A0"})
-    grabli._loop_material_levels = lambda: a2
+    grabli._loop_material_levels = lambda: only_a2
     del grabli.ERRORS[:]
     grabli.check_loop_level()
     errs = errors_for("desert/петля")
-    check("A0-карта с материалом A2 — ошибка",
-          any("ВЫШЕ уровня" in t for t in errs), errs)
+    check("A0-карта без материала своего уровня — ошибка",
+          any("НЕ ВЫШЕ уровня" in t for t in errs), errs)
 
-    # та же карта, но материал её уровня — молчит
-    grabli._loop_material_levels = lambda: {"A0": ["tasks_a0.json"]}
+    # появился материал A0 — дырки нет
+    grabli._loop_material_levels = lambda: {"A0": ["loop_a0.json"],
+                                            "A2": ["tasks_a2.json"]}
     del grabli.ERRORS[:]
     grabli.check_loop_level()
-    check("A0-карта с материалом A0 — молчит", not grabli.ERRORS,
-          blocked_errors())
+    check("есть материал A0 — молчит", not grabli.ERRORS, blocked_errors())
 
-    # карта A2 + материал A2 — совпало
-    block_a2 = point("p1", "Arrangements", [lesson("city/1.5", "loop", "Работа над ошибками")])
+    # карта A2 с материалом A2 — совпало
+    block_a2 = point("p1", "Arrangements",
+                     [lesson("city/1.5", "loop", "Работа над ошибками")])
     grabli.MAP = FakeMap([("city", block_a2)], {"city": "A2"})
-    grabli._loop_material_levels = lambda: a2
+    grabli._loop_material_levels = lambda: only_a2
     del grabli.ERRORS[:]
     grabli.check_loop_level()
     check("A2-карта с материалом A2 — молчит", not grabli.ERRORS,
