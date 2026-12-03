@@ -51,8 +51,9 @@ def check(name, ok, detail=""):
 # Заглушки: карта и материал
 # ---------------------------------------------------------
 class FakeMap(object):
-    def __init__(self, blocks):
+    def __init__(self, blocks, levels=None):
         self.blocks = blocks          # [(loc_id, point_dict)]
+        self.levels = levels or {}    # {loc_id: "A0"} — для правила 1.6
 
     def location_ids(self):
         out = []
@@ -71,7 +72,7 @@ class FakeMap(object):
         return []
 
     def get_location(self, loc_id):
-        return {"title": loc_id}
+        return {"title": loc_id, "level": self.levels.get(loc_id)}
 
 
 def material(**kw):
@@ -267,6 +268,54 @@ def test_stt_names():
           blocked_errors())
 
 
+def test_loop_level():
+    print("\n[6b] Петля не выше уровня карты (правило 1.6)")
+    a2 = {"A2": ["tasks_a2.json", "loop_a2.json"]}
+    real = grabli._loop_material_levels
+
+    # карта A0 + материал A2 — брак: ученик ответить не сможет
+    block_a0 = point("p1", "Saying Hi", [lesson("1.7", "loop", "Работа над ошибками")])
+    grabli.MAP = FakeMap([("desert", block_a0)], {"desert": "A0"})
+    grabli._loop_material_levels = lambda: a2
+    del grabli.ERRORS[:]
+    grabli.check_loop_level()
+    errs = errors_for("desert/петля")
+    check("A0-карта с материалом A2 — ошибка",
+          any("ВЫШЕ уровня" in t for t in errs), errs)
+
+    # та же карта, но материал её уровня — молчит
+    grabli._loop_material_levels = lambda: {"A0": ["tasks_a0.json"]}
+    del grabli.ERRORS[:]
+    grabli.check_loop_level()
+    check("A0-карта с материалом A0 — молчит", not grabli.ERRORS,
+          blocked_errors())
+
+    # карта A2 + материал A2 — совпало
+    block_a2 = point("p1", "Arrangements", [lesson("city/1.5", "loop", "Работа над ошибками")])
+    grabli.MAP = FakeMap([("city", block_a2)], {"city": "A2"})
+    grabli._loop_material_levels = lambda: a2
+    del grabli.ERRORS[:]
+    grabli.check_loop_level()
+    check("A2-карта с материалом A2 — молчит", not grabli.ERRORS,
+          blocked_errors())
+
+    # карта B1: материал A2 ПРОЩЕ — не брак (правило про «не сложнее»)
+    grabli.MAP = FakeMap([("coast", block_a2)], {"coast": "B1"})
+    del grabli.ERRORS[:]
+    grabli.check_loop_level()
+    check("B1-карта с материалом A2 — не ошибка", not grabli.ERRORS,
+          blocked_errors())
+
+    # нет петли в блоке — правило не про него
+    only_speaking = point("p1", "Saying Hi", [lesson("1.1", "speaking", "Hello")])
+    grabli.MAP = FakeMap([("desert", only_speaking)], {"desert": "A0"})
+    del grabli.ERRORS[:]
+    grabli.check_loop_level()
+    check("карта без петли не проверяется", not grabli.ERRORS,
+          blocked_errors())
+
+    grabli._loop_material_levels = real
+
 def test_code_guards():
     print("\n[7] Охрана правил §105/§106/§110 в настоящем ui/app.py")
     del grabli.ERRORS[:]
@@ -307,6 +356,7 @@ def main():
     test_questions()
     test_phrases()
     test_stt_names()
+    test_loop_level()
     test_code_guards()
     test_real_plan()
     print("\n" + "=" * 62)

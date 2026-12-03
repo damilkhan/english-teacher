@@ -35,6 +35,7 @@ for _stream in (sys.stdout, sys.stderr):
         pass
 
 import lesson_material                                    # noqa: E402
+import loop_tasks                                         # noqa: E402
 import progress_map                                       # noqa: E402
 import stt_context                                        # noqa: E402
 
@@ -168,6 +169,67 @@ def check_material():
                 problem(lid, "материал есть, но в нём ни сцены, ни фраз - "
                              "урок поведёт модель")
 
+
+# Уровни по возрастанию (правило 1.6). Материал ВЫШЕ уровня карты — брак.
+LEVELS = ("A0", "A1", "A2", "B1", "B2", "C1", "C2")
+
+
+def level_rank(value):
+    """Номер уровня в лестнице A0…C2. Не разобрали — None."""
+    text = str(value or "").strip().upper()
+    return LEVELS.index(text) if text in LEVELS else None
+
+
+def _loop_material_levels():
+    """{уровень: [файлы]} — материал, который РЕАЛЬНО читает петля.
+
+    Отдельная функция, чтобы тест подменял её без файлов на диске.
+    """
+    out = {}
+    for path in (loop_tasks.TASKS_PATH, loop_tasks.LOOP_PATH):
+        try:
+            with open(path, encoding="utf-8") as fh:
+                data = json.load(fh)
+        except (OSError, ValueError):
+            continue
+        level = str((data or {}).get("level") or "").strip().upper()
+        if level:
+            out.setdefault(level, []).append(os.path.basename(path))
+    return out
+
+
+def check_loop_level():
+    """Правило 1.6: петля карты уровня X берёт материал НЕ ВЫШЕ X.
+
+    Проверяем то, что видно коду, и не гадаем: у петли сейчас один набор
+    файлов на все карты (data/*_a2.json). Значит на карте A0 петля просит
+    present perfect у ученика, который ещё не знает «I am». Это брак.
+    Материал, взятый из пробелов, робот не подбирает — только уровни файлов.
+    """
+    material = _loop_material_levels()
+    if not material:
+        return
+    for loc_id in MAP.location_ids():
+        point_ids = [str(p.get("id")) for p in MAP.points_of(loc_id)]
+        loops = [row for pid in point_ids for row in MAP.lessons_of(pid)
+                 if str((row or {}).get("type")) == "loop"]
+        if not loops:
+            continue                     # петли нет — правило не про него
+        loc_level = str((MAP.get_location(loc_id) or {}).get("level")
+                        or "").strip().upper()
+        rank = level_rank(loc_level)
+        if rank is None:
+            continue
+        higher = []
+        for level, files in sorted(material.items()):
+            other = level_rank(level)
+            if other is not None and other > rank:
+                higher.append("%s (%s)" % (level, ", ".join(files)))
+        if not higher:
+            continue
+        problem("%s/петля" % loc_id,
+                "петля карты %s берёт материал ВЫШЕ уровня: %s - ученик этого "
+                "ещё не проходил (правило 1.6)" % (loc_level, "; ".join(higher)))
 
 # =========================================================
 # 3. Вопросы по сцене (правила 1.3, 1.4)
@@ -334,6 +396,7 @@ def main(argv):
 
     check_blocks()
     check_material()
+    check_loop_level()
     check_questions()
     check_phrases()
     check_stt_names()
