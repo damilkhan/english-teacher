@@ -1,0 +1,369 @@
+# -*- coding: utf-8 -*-
+# =========================================================
+# TOOLS/GRABLI.PY - проверка уроков на старые грабли
+# =========================================================
+#   python tools\grabli.py            # ошибки и предупреждения
+#   python tools\grabli.py --all      # + инвентарь материала
+#   python tools\grabli.py 1.5 2.4    # только эти уроки
+#
+# Правила лежат в docs/GRABLI.md. Здесь ловится то, что видно КОДУ: дырка в
+# материале, вопрос про то, чего нет, повтор фразы, забытый герой в контексте
+# распознавания, сломанный порядок в блоке и откат правил §105/§106/§110.
+#
+# Чего этот робот НЕ умеет (и врать про это не будем):
+#   * не слышит звук и не видит окно;
+#   * не судит смысл ответов (для этого tools/lesson_audit.py с моделью);
+#   * не ловит двусмысленный вопрос наверняка — только ПОДСКАЗЫВАЕТ, где
+#     смотреть (правило 1.4).
+#
+# Код возврата 1 - есть ОШИБКИ. Предупреждения код не меняют.
+# =========================================================
+
+import json
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+
+for _stream in (sys.stdout, sys.stderr):
+    try:
+        if _stream.encoding and _stream.encoding.lower() != "utf-8":
+            _stream.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
+
+import lesson_material                                    # noqa: E402
+import progress_map                                       # noqa: E402
+import stt_context                                        # noqa: E402
+
+MAP = progress_map.ProgressMap(os.path.join(ROOT, "knowledge_base"))
+
+ERRORS = []
+WARNINGS = []
+
+QUESTION_WORDS = frozenset(
+    "who what where when why how which whose english russian".split())
+
+# Слова вопроса, которые не ищем в материале: служебные и «вопросные».
+STOP = frozenset("""a an the is am are was were be and or but not no yes do does
+did i you he she it we they me him her us them my your his its our their this
+that these those there here what who where when why how which whose say says
+said tell tells name names year old many much some any can could will would
+shall should may might must have has had one two three four five six seven
+eight nine ten first last""".split())
+
+
+def problem(lesson_id, text):
+    ERRORS.append((str(lesson_id), text))
+
+
+def warning(lesson_id, text):
+    WARNINGS.append((str(lesson_id), text))
+
+
+def plan_rows():
+    """Все уроки плана: (локация, блок, урок)."""
+    for loc_id in MAP.location_ids():
+        for point in MAP.points_of(loc_id):
+            for row in MAP.lessons_of(point["id"]):
+                if isinstance(row, dict):
+                    yield loc_id, point, row
+
+
+def catalog():
+    path = os.path.join(ROOT, "assets", "pictures", "pictures.json")
+    try:
+        with open(path, encoding="utf-8") as fh:
+            data = json.load(fh)
+    except (OSError, ValueError):
+        return {}
+    return dict((data or {}).get("pictures") or {})
+
+
+def func_body(source, name):
+    """Тело метода по имени: от def до следующего «    def »."""
+    start = source.find("    def " + name + "(")
+    if start < 0:
+        return ""
+    end = source.find("\n    def ", start + 10)
+    return source[start:end if end > 0 else len(source)]
+
+
+def words_of(text):
+    return re.findall(r"[A-Za-z']+", str(text or ""))
+
+
+def _seen(word, tokens):
+    """Есть ли слово (или его форма) среди слов материала."""
+    if word in tokens:
+        return True
+    stem = word[:4]
+    return any(tok.startswith(stem) or word.startswith(tok[:4])
+               for tok in tokens if len(tok) >= 4)
+
+
+# =========================================================
+# 1. Структура блока (§111, §107, §109)
+# =========================================================
+def check_blocks():
+    pics = catalog()
+    for loc_id in MAP.location_ids():
+        for point in MAP.points_of(loc_id):
+            pid = str(point.get("id"))
+            rows = MAP.lessons_of(pid)
+            types = [str((r or {}).get("type")) for r in rows]
+            if "check" in types:
+                problem(pid, "в блоке остался ЭКЗАМЕН (check) - §111: его "
+                             "место заняла петля")
+            if not types or types[-1] != "loop":
+                problem(pid, "петля НЕ последняя (последний: %s)" % (types[-1:],))
+            if len(types) < 2 or types[-2] != "photo":
+                problem(pid, "фото-урок не перед петлёй (типы: %s)" % types)
+                continue
+            if types.count("loop") != 1:
+                problem(pid, "петель в блоке %d - должна быть одна" % types.count("loop"))
+            if types.count("photo") != 1:
+                problem(pid, "фото-уроков в блоке %d - должен быть один" % types.count("photo"))
+            photo = rows[-2]
+            topic = str(point.get("block_title") or "")
+            title = str(photo.get("title") or "")
+            if title != "Photo: " + topic:
+                problem(photo.get("id"), "название фото-урока не по теме блока "
+                                         "(§109): %r вместо %r" % (title, "Photo: " + topic))
+            key = str(photo.get("picture") or "")
+            if not key:
+                problem(photo.get("id"), "у фото-урока нет ключа картинки")
+            elif key not in pics:
+                problem(photo.get("id"), "ключ картинки %r нет в каталоге" % key)
+
+
+# =========================================================
+# 2. Материал урока (правила 1.1 - 1.3)
+# =========================================================
+def check_material():
+    for loc_id, point, row in plan_rows():
+        lid = str(row.get("id"))
+        kind = str(row.get("type"))
+        mat = lesson_material.get(lid)
+        if kind == "listening":
+            if not mat:
+                problem(lid, "урок-аудирование БЕЗ МАТЕРИАЛА: ни рассказа, ни "
+                             "вопросов (Б1-39) - ученику нечего слушать")
+                continue
+            story = mat.get("story") or []
+            if not story:
+                problem(lid, "обещает рассказ, а рассказа нет (название: %r)"
+                        % row.get("title"))
+            elif len(story) < 3:
+                problem(lid, "рассказ короче 3 строк - пересказывать нечего "
+                             "(строк: %d)" % len(story))
+            if not lesson_material.tasks_count(lid):
+                problem(lid, "в уроке НОЛЬ заданий - закрыть его нечем")
+        if kind == "photo" and not mat:
+            continue
+        if kind in ("speaking", "chat") and mat:
+            if not (mat.get("scene") or mat.get("phrases")):
+                problem(lid, "материал есть, но в нём ни сцены, ни фраз - "
+                             "урок поведёт модель")
+
+
+# =========================================================
+# 3. Вопросы по сцене (правила 1.3, 1.4)
+# =========================================================
+def check_questions():
+    for loc_id, point, row in plan_rows():
+        lid = str(row.get("id"))
+        mat = lesson_material.get(lid)
+        if not mat:
+            continue
+        scene = mat.get("scene") or []
+        # Имена берём и из реплик (en), и из подписей (who): «Is Tom fine?»
+        # верен, даже если в тексте реплики Тома нет - он есть в сцене.
+        body = " ".join([str(x.get("en") or "") for x in scene]
+                        + [str(x.get("who") or "") for x in scene]
+                        + [str(x or "") for x in (mat.get("story") or [])])
+        low = body.lower()
+        # слова материала: реплики + подписи + рассказ + список слов урока
+        corpus = " ".join([body] + [str(w or "") for w in (mat.get("words") or [])])
+        low_tokens = set(re.findall(r"[a-z]+", corpus.lower()))
+        speakers = []
+        for line in scene:
+            who = str(line.get("who") or "").strip()
+            if who and who not in speakers:
+                speakers.append(who)
+        for question in mat.get("ask") or ():
+            q = str(question or "").strip()
+            if not q:
+                continue
+            # Первое слово вопроса - служебное (Does/Is/Was/What):
+            # имя ищем ТОЛЬКО со второго слова.
+            tail = " ".join(q.split()[1:])
+            names = [w for w in re.findall(r"\b[A-Z][a-z]{2,}\b", tail)
+                     if w.lower() not in QUESTION_WORDS]
+            missing = [n for n in names if n.lower() not in low]
+            if missing:
+                problem(lid, "вопрос про то, чего нет в материале (§91.7): "
+                             "%r - нет: %s" % (q, ", ".join(missing)))
+            content = [w for w in re.findall(r"[a-z]+", q.lower())
+                       if len(w) >= 4 and w not in STOP]
+            # Грубая, но честная сверка: слово вопроса ищем по началу
+            # (letters / letter, spells / spell) - иначе робот ругался бы на
+            # любую форму и его перестали бы читать.
+            gone = [w for w in content if not _seen(w, low_tokens)]
+            if content and len(gone) * 2 > len(content):
+                warning(lid, "в вопросе больше половины слов не из материала: "
+                             "%r (нет: %s)" % (q, ", ".join(gone[:4])))
+            if q.lower().startswith("who ") and len(speakers) >= 2:
+                warning(lid, "«Who ...?» при двух говорящих (%s) - проверь, "
+                             "один ли верный ответ (Б1-40): %r"
+                        % (", ".join(speakers), q))
+
+
+# =========================================================
+# 4. Фразы урока (правило 1.5)
+# =========================================================
+def check_phrases():
+    for loc_id, point, row in plan_rows():
+        lid = str(row.get("id"))
+        mat = lesson_material.get(lid)
+        if not mat:
+            continue
+        seen = {}
+        for phrase in mat.get("phrases") or ():
+            en = str(phrase.get("en") or "").strip()
+            ru = str(phrase.get("ru") or "").strip()
+            if not en:
+                continue
+            key = en.lower().strip(" .!?")
+            if key in seen:
+                problem(lid, "фраза повторяется - счёт добирается повтором "
+                             "(Б1-11): %r" % en)
+            seen[key] = True
+            if en.lower() == ru.lower():
+                warning(lid, "фраза-эталон = русский текст: %r" % en)
+            if not str(phrase.get("rule") or "").strip():
+                warning(lid, "у фразы нет правила (петле нечего взять): %r" % en)
+
+
+# =========================================================
+# 5. Герои урока в контексте распознавания (правило 3.2)
+# =========================================================
+def check_stt_names():
+    for loc_id, point, row in plan_rows():
+        lid = str(row.get("id"))
+        mat = lesson_material.get(lid)
+        if not mat:
+            continue
+        try:
+            names, _words = stt_context.collect(mat)
+        except Exception as exc:
+            problem(lid, "контекст STT не собрался: %s" % exc)
+            continue
+        have = set(str(n).lower() for n in names)
+        for line in mat.get("scene") or ():
+            who = str(line.get("who") or "").strip()
+            if who and who.lower() not in have:
+                problem(lid, "герой сцены %r не попал в контекст STT (§100) - "
+                             "Whisper запишет его как услышал" % who)
+
+
+# =========================================================
+# 6. Охрана правил, которые уже стоят в коде (§105, §106, §110)
+# =========================================================
+def check_code_guards():
+    path = os.path.join(ROOT, "ui", "app.py")
+    try:
+        with open(path, encoding="utf-8") as fh:
+            src = fh.read()
+    except OSError as exc:
+        problem("ui/app.py", "не прочитался: %s" % exc)
+        return
+
+    if "self._speech_q = queue.Queue()" not in src:
+        problem("ui/app.py", "пропала ОЧЕРЕДЬ реплик (§105) - похвала за "
+                             "прошлое снова обгонит новое задание")
+    body = func_body(src, "_say_after_current")
+    if not body:
+        problem("ui/app.py", "нет метода _say_after_current (§105)")
+    elif "sleep" in body or "while " in body:
+        problem("ui/app.py", "в _say_after_current снова ОЖИДАНИЕ - вернётся "
+                             "баг §105 (новое задание раньше похвалы)")
+
+    off = func_body(src, "_translation_off")
+    if not off:
+        problem("ui/app.py", "нет метода _translation_off (§106)")
+    elif "listening" not in off and "story" not in off:
+        problem("ui/app.py", "_translation_off больше не смотрит на ТИП урока "
+                             "и на рассказ (§106) - правило привязано к номеру")
+
+    writes = src.count("self._note_mistakes(")
+    if writes != 1:
+        problem("ui/app.py", "в сессию пишут %d мест вместо одного (§110) - "
+                             "правки снова могут не попасть в итог" % writes)
+
+
+# =========================================================
+# 7. Инвентарь материала (--all): что ещё не написано
+# =========================================================
+def inventory():
+    total = 0
+    covered = 0
+    by_loc = {}
+    for loc_id, point, row in plan_rows():
+        total += 1
+        lid = str(row.get("id"))
+        if lesson_material.get(lid):
+            covered += 1
+            by_loc[loc_id] = by_loc.get(loc_id, 0) + 1
+    print("\n[инвентарь] материал есть у %d из %d уроков (%.0f %%)"
+          % (covered, total, 100.0 * covered / max(1, total)))
+    for loc_id in MAP.location_ids():
+        title = str((MAP.get_location(loc_id) or {}).get("title") or loc_id)
+        print("   %-22s %2d" % (title, by_loc.get(loc_id, 0)))
+
+
+def main(argv):
+    only = [a for a in argv[1:] if not a.startswith("-")]
+    show_all = "--all" in argv
+
+    check_blocks()
+    check_material()
+    check_questions()
+    check_phrases()
+    check_stt_names()
+    check_code_guards()
+
+    if only:
+        wanted = set(only)
+        ERRORS[:] = [e for e in ERRORS if e[0] in wanted]
+        WARNINGS[:] = [w for w in WARNINGS if w[0] in wanted]
+
+    print("=" * 62)
+    print("ГРАБЛИ: проверка уроков (правила в docs/GRABLI.md)")
+    print("=" * 62)
+
+    if show_all:
+        inventory()
+
+    print("\n[ошибки] %d" % len(ERRORS))
+    for lesson_id, text in ERRORS:
+        print("   %-14s %s" % (lesson_id, text))
+
+    print("\n[предупреждения] %d" % len(WARNINGS))
+    for lesson_id, text in WARNINGS:
+        print("   %-14s %s" % (lesson_id, text))
+
+    print("\n" + "=" * 62)
+    if ERRORS:
+        print("ЕСТЬ ОШИБКИ: %d. Их надо починить до выпуска урока."
+              % len(ERRORS))
+        return 1
+    print("Ошибок нет. Предупреждений: %d (это не приговор, а «посмотри»)."
+          % len(WARNINGS))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))
