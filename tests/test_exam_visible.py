@@ -4,9 +4,13 @@
 #   python tests\test_exam_visible.py
 #
 # ЗАЧЕМ. record_exam писал балл в профиль, но увидеть его было негде:
-# exam_result() никто не вызывал. Теперь балл показывается плашкой
-# («8/10 ✓») в подсказке жетона карты и в окне блока. Проверяем ЧИСТЫЕ
-# функции без Tk: профиль → плашка → текст подсказки.
+# exam_result() никто не вызывал. Балл показывался плашкой («8/10 ✓»)
+# в подсказке жетона карты и в окне блока.
+#
+# §111 (03.12.2026): экзаменов в плане НЕТ — плашки сняты с карты и из окна
+# блока (решение ученика: «да убери плашки»). Чистые функции оставлены:
+# поле exams в профиле — история, и если экзамены вернут, показывать снова
+# будет чем. Проверяются они без Tk: профиль → плашка → текст подсказки.
 # =========================================================
 
 import os
@@ -139,12 +143,32 @@ def test_tooltip():
           repr(tooltip_text(1, "", 2, "")))
 
 
+def test_map_has_no_badges():
+    """§111: карта и окно блока плашек баллов больше НЕ рисуют."""
+    print("\n[6] Плашки сняты с карты и из окна блока (§111)")
+    src = open(os.path.join(ROOT, "ui", "widgets", "map_view.py"),
+               encoding="utf-8").read()
+    start = src.find("def _point_badges(")
+    body = src[start:src.find("\n    def ", start + 10)]
+    check("_point_badges отдаёт пусто", "return {}" in body, body[-200:])
+    check("карта не читает exam_badges профиля",
+          "profile_store.exam_badges" not in body)
+    panel = open(os.path.join(ROOT, "ui", "panels", "block_panel.py"),
+                 encoding="utf-8").read()
+    check("окно блока не берёт плашки",
+          "self.exams = {}" in panel)
+    app_src = open(os.path.join(ROOT, "ui", "app.py"), encoding="utf-8").read()
+    check("окно приложения не считает плашки",
+          "profile_store.exam_badges(profile)" not in app_src)
+
+
 def main():
     test_score_text()
     test_badge()
     test_badges()
     test_point_badge()
     test_tooltip()
+    test_map_has_no_badges()
     print("\n" + ("ИТОГ: все проверки пройдены" if not FAILED
                   else "ИТОГ: провалов %d — %s" % (len(FAILED), ", ".join(FAILED))))
     return 0 if not FAILED else 1

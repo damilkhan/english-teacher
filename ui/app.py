@@ -1469,7 +1469,7 @@ class EnglishTeacherApp:
         try:
             chosen = BlockPanel.ask(self.window, self.palette, point,
                                     location_title,
-                                    exams=profile_store.exam_badges(profile),
+                                    exams={},            # §111: экзаменов нет — плашек нет
                                     states=self._block_lesson_states(point,
                                                                    profile))
         except Exception as exc:
@@ -2330,7 +2330,7 @@ class EnglishTeacherApp:
         try:
             chosen = BlockPanel.ask(
                 self.window, self.palette, point, location_title,
-                exams=profile_store.exam_badges(profile),
+                exams={},            # §111: экзаменов нет — плашек нет
                 states=self._block_lesson_states(point, profile),
                 flash=lesson_id)
         except Exception as exc:                     # noqa: BLE001

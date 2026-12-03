@@ -379,23 +379,16 @@ class MapView(ctk.CTkFrame):
     # =====================================================
     def _point_badges(self, points: Sequence[Dict[str, Any]],
                       profile: Optional[Dict[str, Any]]) -> Dict[str, str]:
-        """{id блока: плашка экзамена} — для подсказки жетона.
+        """Плашки баллов на жетонах — БОЛЬШЕ НЕ РИСУЮТСЯ (§111).
 
-        Балл ищем по урокам блока: экзамен — это урок типа check, он в
-        профиле записан под СВОИМ id (lesson_id), а не под id блока.
+        Решение ученика (03.12.2026): «да убери плашки». Экзаменов в плане
+        нет ни одного — петля заменила проверку во всех блоках, поэтому
+        «9.5/10 ✓» показывал бы оценку за урок, которого больше не будет.
+        Старые записи в профиле (поле exams) остаются историей и никуда не
+        деваются: если экзамены когда-нибудь вернут, достаточно снова
+        заполнить этот словарь.
         """
-        badges = profile_store.exam_badges(profile)
-        out: Dict[str, str] = {}
-        for point in points or []:
-            pid = str(point.get("id"))
-            try:
-                lessons = [str(l.get("id")) for l in self.map.lessons_of(pid)]
-            except Exception:                  # noqa: BLE001 — карта битая
-                lessons = []
-            badge = point_exam_badge(lessons, badges)
-            if badge:
-                out[pid] = badge
-        return out
+        return {}
 
     def refresh(self, profile: Optional[Dict[str, Any]]) -> None:
         """Пересчитать состояния точек по профилю и перерисовать карту."""

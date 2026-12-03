@@ -147,8 +147,9 @@ class BlockPanel(ctk.CTkToplevel):
         # только что его прошёл, а окно открылось само).
         self._flash_id = str(flash or "")
         self.point = point or {}
-        # баллы экзаменов {id урока: плашка} — из profile_store.exam_badges
-        self.exams = dict(exams or {})
+        # §111: плашек баллов больше нет — экзаменов в плане нет.
+        # Аргумент exams оставлен, чтобы не ломать вызовы из окна.
+        self.exams = {}
         # состояния уроков {id урока: completed/unlocked/locked} — из карты
         self.states = dict(states or {})
         self.result = None            # id выбранного урока (или None)
@@ -250,7 +251,7 @@ class BlockPanel(ctk.CTkToplevel):
         if item.get("type") == LOOP_TYPE:
             self._loop_bar(row, p)
 
-        badge = self.exams.get(item["id"]) or ""
+        badge = self.exams.get(item["id"]) or ""   # §111: всегда пусто
         if badge:
             ctk.CTkLabel(row, text=badge, anchor="e", width=64,
                          font=theme.FONT_SMALL,
