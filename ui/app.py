@@ -2691,6 +2691,8 @@ class EnglishTeacherApp:
         self._story_tries = 0          # §105: попытки пересказа
         self._story_hint_shown = False  # §105: подсказка не показана
         self._story_bar_sync()          # полоса повтора гаснет вместе с уроком
+        self._phrases_after_answer = False   # Б1-38: флаги перехода
+        self._scene_answer_in = False
         self._exam = None               # экзамен закрыт вместе с занятием
         self._exam_pending = []
         self._lesson_payload = None     # §36: словарь урока больше не нужен
@@ -2767,6 +2769,11 @@ class EnglishTeacherApp:
                 merged["ask_done"] = int(getattr(session, "tasks_done", 0) or 0)
             except (TypeError, ValueError):
                 merged["ask_done"] = 0
+            # Б1-38: ответ на последний вопрос уже прозвучал — модели нельзя
+            # просить его снова, она должна подтвердить ответ и не спрашивать.
+            if getattr(self, "_scene_answer_in", False):
+                merged["ask_done"] = len(merged.get("ask") or [])
+                merged["scene_answer_in"] = True
         if just_credited:
             merged["task_done_now"] = True
         if drill_done:
@@ -3133,6 +3140,63 @@ class EnglishTeacherApp:
         behind = max(done, said)
         return max(0, len(material.get("ask") or []) - behind)
 
+    def _scene_answer_pending(self, session):
+        """Ответ на ПОСЛЕДНИЙ вопрос сцены ещё НЕ в счёте? (Б1-38)
+
+        🔴 Б1-38 (03.12.2026, живой лог 2.2 и 2.3). Ученик отвечал на третий
+        вопрос, приложение видело «задано 3 из 3» и СРАЗУ уходило на фразы:
+        верный ответ «the last letter of anna's name is a» не оценивался
+        вообще и молча пропадал.
+
+        Считаем не «сколько задано», а «задано, но не засчитано»: пока
+        ответа на последний вопрос нет в счёте, переходить нельзя.
+        """
+        if session is None:
+            return False
+        material = self._material_of(getattr(session, "lesson_id", ""))
+        if not material or not material.get("ask"):
+            return False
+        total = len(material.get("ask") or [])
+        counter = getattr(self, "_scene_asked_count", None)
+        asked = counter(session) if counter is not None else 0
+        if asked < total:
+            return False            # заданы ещё не все вопросы
+        try:
+            done = int(getattr(session, "tasks_done", 0) or 0)
+        except (TypeError, ValueError):
+            done = 0
+        return done < total         # заданы все, а ответ ещё не засчитан
+
+    def _resume_phrases_after_scene(self):
+        """Последний ответ сцены разобран — теперь можно на фразы (Б1-38).
+
+        Фразы объявляем через `_wait_for_speech`: сначала бот досказывает
+        похвалу за ответ, потом звучит/печатается новое задание (§105).
+        """
+        if not getattr(self, "_phrases_after_answer", False):
+            return False
+        session = self.lesson.current()
+        if session is None or not getattr(session, "is_active", False):
+            self._phrases_after_answer = False
+            return False
+        self._scene_answer_in = False
+        if self._scene_answer_pending(session):
+            return False            # разбор пришёл, а зачёта нет — ждём ответ
+        self._phrases_after_answer = False
+        starter = getattr(self, "_wait_for_speech", None)
+
+        def _go():
+            try:
+                self._start_material_translate(self.lesson.current())
+            except Exception as exc:
+                print("⚠️ Переход на фразы сбился: %s" % exc)
+
+        if starter is not None:
+            starter(_go)
+        else:
+            _go()
+        print("➡️ Б1-38: последний ответ разобран — дальше фразы")
+        return True
     def _scene_asked_count(self, session):
         """Сколько вопросов по сцене РЕАЛЬНО прозвучало (§91.8/§91.9).
 
@@ -5789,6 +5853,9 @@ class EnglishTeacherApp:
         # дублем, на который пожаловался ученик (живой урок city/4.2).
         if not getattr(getattr(self, "chat", None), "last_prechecked", False):
             self._ask_repeat_if_needed()
+        # Б1-38: если это был ответ на ПОСЛЕДНИЙ вопрос сцены — разбор уже
+        # есть, значит можно переходить к фразам (и только теперь).
+        self._resume_phrases_after_scene()
         # ЭКЗАМЕН: разбор пришёл — теперь можно поставить балл за ответ
         step = self._exam_score_answer(result)
         if step is not None and step.get("finished"):
@@ -6516,6 +6583,10 @@ class EnglishTeacherApp:
         self._last_student_text = text       # за какую реплику придёт разбор
         session = self.lesson.current()
         self._register_lesson_reply(text)    # на экзамене текст нужен для балла
+        # 🔴 Б1-38 (03.12.2026): этот ответ — на ПОСЛЕДНИЙ вопрос сцены?
+        # Тогда модель обязана его оценить, а промпт — не спрашивать снова
+        # (иначе она повторит третий вопрос вместо похвалы).
+        self._scene_answer_in = bool(self._scene_answer_pending(session))
         # §70: снять флаги ПРОШЛОЙ реплики (иначе они живут весь урок)
         self._sync_lesson_prompt()
         # §36 (вариант В): ученик повторил исправление — задание сдано ДО
@@ -6527,7 +6598,12 @@ class EnglishTeacherApp:
         # §86 (17.11.2026): вопросы по сцене кончились — дальше фразы на
         # перевод, их даёт приложение. Модель не зовём: она бы выдала ещё
         # одно «задание» по теме, а урок уже перешёл к фразам.
-        if self._start_material_translate(session):
+        # 🔴 Б1-38: НО если сейчас ответ на последний вопрос — сначала разбор
+        # (реплика уходит модели), а на фразы перейдём ПОСЛЕ него.
+        if self._scene_answer_in:
+            self._phrases_after_answer = True
+            print("🛡️ Б1-38: ответ на последний вопрос сцены — сначала разбор")
+        elif self._start_material_translate(session):
             return
         # §66 (10.11.2026): зачёт мог ЗАКРЫТЬ урок. Тогда модель не зовём:
         # на просьбу «похвали и остановись» она всё равно дописывает вопрос

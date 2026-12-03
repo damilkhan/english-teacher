@@ -353,7 +353,15 @@ def _scene_block(lesson):
         else:
             rows.append("%d. %s" % (i + 1, q))
     numbered = "\r\n".join(rows)
-    if done < len(questions):
+    if lesson.get("scene_answer_in"):
+        # Б1-38 (03.12.2026). Ученик уже ответил на ПОСЛЕДНИЙ вопрос сцены,
+        # и приложение саму реплику отдало модели, чтобы ответ оценили.
+        # Без этой строки модель видела «ASK THIS NOW: вопрос 3» и просила
+        # повторить то, на что уже ответили (метка ask_done отстаёт на ход).
+        where = ("The student has just answered the LAST situation question. "
+                 "Confirm the answer in ONE short line and do NOT ask any "
+                 "question: the next tasks are given by the application.")
+    elif done < len(questions):
         where = ("The student has already answered %d of %d questions. Ask "
                  "number %d now and wait. Do NOT ask the student to repeat an "
                  "answer he already gave: it was correct."

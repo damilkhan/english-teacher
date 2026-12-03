@@ -63,7 +63,7 @@
         }
       ],
       "ask": [
-        "Who says hello first?",
+        "Who says hi first: Tom or Anna?",
         "Does Anna say hello or goodbye?",
         "What is the man's name?"
       ]
@@ -405,7 +405,7 @@
         }
       ],
       "ask": [
-        "Who spells the name?",
+        "Who asks Anna to spell her name?",
         "How many times does Anna spell her name?",
         "What is the last letter of Anna's name?"
       ]

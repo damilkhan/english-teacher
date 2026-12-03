@@ -229,7 +229,9 @@ def test_questions():
           not any("How is Anna today" in t for t in errs), errs)
     warns = [t for row, t in grabli.WARNINGS if row == "1.1"]
     check("«Who…?» при двух говорящих — предупреждение (Б1-40)",
-          any("Who ...?" in t for t in warns), warns)
+          any("Б1-40" in t for t in warns), warns)
+    check("робот не выдумывает второй верный ответ сам",
+          "два верных" not in " ".join(warns), warns)
 
 
 def test_phrases():
