@@ -2185,19 +2185,18 @@ class EnglishTeacherApp:
             self._refresh_side_views()
             self._lesson_state("thinking")
             return
-        # 🔴 Правило ученика 04.12.2026: петля не сдана (меньше проходного
-        # балла) — урок НЕ засчитан, ученик не продвинулся. Флаг ставит
-        # _loop_result; сам урок при этом закрывается, чтобы не запирать.
-        if getattr(self, "_lesson_failed", False):
-            self._lesson_failed = False
-            print("🚫 Урок %s НЕ засчитан: петля не сдана"
-                  % session.lesson_id)
+        # Сдано ли занятие — решает кнопка «Далее»: путь выше открыт только
+        # когда урок пройден (правило ученика 04.12.2026).
+        passed = not getattr(self, "_lesson_failed", False)
+        self._lesson_failed = False
+        if not passed:
+            print("🚫 Урок %s НЕ засчитан" % session.lesson_id)
         else:
             try:
-                profile_store.record_lesson_completed(session.lesson_id, user_id)
+                profile_store.record_lesson_completed(session.lesson_id,
+                                                      user_id)
             except Exception as exc:
                 print("⚠️ Не удалось засчитать урок: %s" % exc)
-            print("⚠️ Не удалось засчитать урок: %s" % exc)
 
         if exam_result is not None:
             self.add_message(self.teacher_name, self.exam_summary_text(exam_result))
@@ -2209,7 +2208,7 @@ class EnglishTeacherApp:
             self._schedule_nav_after_lesson(session, block_done="", delay=0)
             _end_buttons = getattr(self, "_lesson_end_buttons", None)
             if _end_buttons is not None:
-                _end_buttons(session)
+                _end_buttons(session, passed=True)
             return
 
         # Итог обычного занятия (25.10.2026): счётчики копились в сессии,
@@ -2249,7 +2248,7 @@ class EnglishTeacherApp:
             self._schedule_nav_after_lesson(session, block_done, delay=0)
             _end_buttons = getattr(self, "_lesson_end_buttons", None)
             if _end_buttons is not None:
-                _end_buttons(session)
+                _end_buttons(session, passed=passed)
             return
         # §107 (02.12.2026): фото больше НЕ приезжает хвостом к последнему
         # уроку — у него свой урок в блоке (у Пустыни 1.6). Здесь только
@@ -2260,27 +2259,31 @@ class EnglishTeacherApp:
         self._schedule_nav_after_lesson(session, block_done, delay=0)
         _end_buttons = getattr(self, "_lesson_end_buttons", None)
         if _end_buttons is not None:
-            _end_buttons(session)
+            _end_buttons(session, passed=passed)
 
     # ---------- итог урока: ждём кнопку ученика (03.12.2026) ----------
-    def _lesson_end_buttons(self, session):
+    def _lesson_end_buttons(self, session, passed=True):
         """Итог показан — НЕ уводим с экрана, даём прочитать статистику.
 
         Решение ученика 03.12.2026: после итога приложение само уходило на
-        карту, и статистику прочитать было некогда. Теперь в чате два
-        действия: «Повторить урок» (тот же урок заново) и «Закрыть» (ведёт
-        туда, куда раньше вело автоматически: следующий урок блока или карта).
+        карту, и статистику прочитать было некогда. Теперь в чате кнопки:
+          • «Повторить урок» — тот же урок заново;
+          • «Далее» — СЛЕДУЮЩИЙ урок блока. Только когда урок зачтён:
+            не сдал — путь на уровень выше не открыт (решение 04.12.2026);
+          • «Закрыть» — на карту, смотреть свой прогресс.
         """
         lesson_id = str(getattr(session, "lesson_id", "") or "")
         point_id = str(getattr(session, "point_id", "") or "")
         self._summary_repeat = ({"lesson": lesson_id, "point": point_id}
                                 if lesson_id else None)
-        shown = self._quick_set([
-            ("🔁  Повторить урок", self._repeat_after_summary),
-            ("✅  Закрыть", self._close_after_summary),
-        ])
-        print("📄 Итог урока: ждём кнопку ученика (повторить / закрыть)%s"
-              % ("" if shown else " — кнопки не показались"))
+        buttons = [("🔁  Повторить урок", self._repeat_after_summary)]
+        if passed:
+            buttons.append(("➡️  Далее", self._next_after_summary))
+        buttons.append(("✅  Закрыть", self._close_after_summary))
+        shown = self._quick_set(buttons)
+        print("📄 Итог урока: ждём кнопку ученика%s%s"
+              % ("" if passed else " (урок не зачтён — «Далее» нет)",
+                 "" if shown else " — кнопки не показались"))
         return shown
 
     def _repeat_after_summary(self):
@@ -2303,19 +2306,45 @@ class EnglishTeacherApp:
             return False
         return True
 
-    def _close_after_summary(self):
-        """«Закрыть»: статистику прочитали — ведём дальше по плану."""
+    def _next_after_summary(self):
+        """«Далее»: следующий урок блока (путь выше открыт — урок зачтён)."""
         self._hide_quick()
         self._quick_reset()
+        target = getattr(self, "_summary_repeat", None) or {}
         self._summary_repeat = None
-        # Ученик начал новый урок сам — не мешаем.
         if getattr(self, "lesson", None) is not None and self.lesson.is_active:
             return False
-        if not getattr(self, "_nav_pending", None):
-            print("📄 Итог закрыт: перехода не было")
+        point_id = str(target.get("point") or "")
+        lesson_id = str(target.get("lesson") or "")
+        nxt = ""
+        try:
+            nxt = self._next_lesson_of_block(point_id, lesson_id)
+        except Exception as exc:                     # noqa: BLE001
+            print("⚠️ Следующий урок не определён: %s" % exc)
+        self._nav_pending = None
+        if nxt:
+            print("➡️ Далее: открываю следующий урок %s" % nxt)
+            try:
+                self.start_lesson(nxt, point_id, auto=True)
+                return True
+            except Exception as exc:                 # noqa: BLE001
+                print("⚠️ Следующий урок не начался: %s" % exc)
+        print("➡️ Далее: уроков в блоке больше нет — открываю карту")
+        self._show_map_with_flash(point_id)
+        return True
+
+    def _close_after_summary(self):
+        """«Закрыть»: статистику прочитали — на карту, смотреть прогресс."""
+        self._hide_quick()
+        self._quick_reset()
+        target = getattr(self, "_summary_repeat", None) or {}
+        self._summary_repeat = None
+        point_id = str(target.get("point") or "")
+        if getattr(self, "lesson", None) is not None and self.lesson.is_active:
             return False
-        print("📄 Итог закрыт учеником: иду по запомненному переходу")
-        self._apply_nav_pending()
+        self._nav_pending = None
+        print("📄 Итог закрыт учеником: открываю карту")
+        self._show_map_with_flash(point_id)
         return True
 
     def _is_last_lesson_of_block(self, session):
