@@ -1654,6 +1654,8 @@ class EnglishTeacherApp:
         # реплики в новом уроке тихо пропускались бы (см. _handle_reply).
         self._clear_picture_task()
         self._lesson_closing = False
+        # Правило 04.12: «урок не засчитан» — про ПРОШЛЫЙ урок, сбрасываем.
+        self._lesson_failed = False
         # Шаг 3 (02.11.2026): сцена привязана к уроку КАРТЫ — отдельной кнопки
         # нет (решение ученика). Нашли сцену — урок идёт как диалог «сцена».
         scene_id = self._scene_for_lesson(data.get("id"))
@@ -2183,9 +2185,18 @@ class EnglishTeacherApp:
             self._refresh_side_views()
             self._lesson_state("thinking")
             return
-        try:
-            profile_store.record_lesson_completed(session.lesson_id, user_id)
-        except Exception as exc:
+        # 🔴 Правило ученика 04.12.2026: петля не сдана (меньше проходного
+        # балла) — урок НЕ засчитан, ученик не продвинулся. Флаг ставит
+        # _loop_result; сам урок при этом закрывается, чтобы не запирать.
+        if getattr(self, "_lesson_failed", False):
+            self._lesson_failed = False
+            print("🚫 Урок %s НЕ засчитан: петля не сдана"
+                  % session.lesson_id)
+        else:
+            try:
+                profile_store.record_lesson_completed(session.lesson_id, user_id)
+            except Exception as exc:
+                print("⚠️ Не удалось засчитать урок: %s" % exc)
             print("⚠️ Не удалось засчитать урок: %s" % exc)
 
         if exam_result is not None:
@@ -3741,44 +3752,61 @@ class EnglishTeacherApp:
             print("⚠️ Перенос петли не записался: %s" % exc)
             return 0
 
-    def _loop_finish(self, session, state):
-        """Порог взят: урок закрывается СРАЗУ, остальные пункты не нужны."""
-        state = state or {}
-        percent = int(state.get("percent") or 0)
-        edge = int(state.get("pass_percent") or loop_progress.PASS_PERCENT)
-        self.add_message(self.teacher_name,
-                         "🏅 Порог взят: %d %% (нужно %d %%). Это правило "
-                         "больше не пробел." % (percent, edge))
-        print("🏁 Петля пройдена: %d %% (порог %d), пунктов сделано %d из %d"
-              % (percent, edge, session.tasks_done, session.tasks_total))
-        # §111: порог взят — долг закрыт, перенос обнуляется.
-        self._loop_remember(percent, edge)
-        try:
-            # Итог урока не должен врать «сдано 4 из 9»: план сокращён до
-            # сделанного — цель достигнута, лишние пункты не нужны.
-            session.tasks_total = max(1, session.tasks_done)
-            session.finish()
-            self._close_lesson_after_credit()
-        except Exception as exc:
-            print("⚠️ Петля не закрылась: %s" % exc)
-        return True
+    def _loop_score(self, session):
+        """Оценка петли: доля ВЕРНЫХ ответов на ВСЕ пункты.
 
-    def _loop_exhausted(self, session):
-        """Пункты кончились, а порог не взят — говорим честно и закрываем."""
-        self.add_message(self.teacher_name,
-                         "🏁 Пункты кончились, а порог ещё не взят — "
-                         "вернёмся к этому правилу в следующий раз.")
-        print("🔁 Петля: материал кончился, порог не взят")
-        # §111: недобор уйдёт в перенос — следующая петля спросит больше.
+        🔴 Правило ученика 04.12.2026: порог 80 %% — это ПРОХОДНОЙ БАЛЛ,
+        а не «остановись, когда набрал 80». Петля спрашивает 100 %% пунктов,
+        и только потом решаем: прошёл или нет. Раньше урок закрывался на
+        первом же «порог взят», и три пункта из девяти не спрашивались.
+
+        Считаем по ОТВЕТАМ этой петли, а не по сериям правил: ученику
+        понятно «6 из 9 верно = 67 %%». Серии правил остаются для бара
+        в окне блока.
+        """
+        total = max(1, int(getattr(session, "tasks_total", 0) or 0))
+        done = int(getattr(session, "tasks_done", 0) or 0)
+        marked = int(getattr(session, "tasks_marked", 0) or 0)
+        ok = max(0, min(done, done - marked))
+        percent = int(round(100.0 * ok / total))
         try:
-            state = loop_progress.progress() or {}
-            left = self._loop_remember(state.get("percent"),
-                                       state.get("pass_percent"))
-            print("🔁 Петля: недобрано %d %% → перенос в следующую (%d %% из %d)"
-                  % (left, int(state.get("percent") or 0),
-                     int(state.get("pass_percent") or 0)))
-        except Exception as exc:
-            print("⚠️ Перенос петли не записался: %s" % exc)
+            edge = int(loop_progress.required())
+            extra = int(loop_progress.carry())
+        except Exception:
+            edge, extra = int(loop_progress.PASS_PERCENT), 0
+        return {"percent": percent, "pass": percent >= edge,
+                "pass_percent": edge, "carry": extra,
+                "correct": ok, "total": total}
+
+    def _loop_result(self, session):
+        """Пункты кончились: считаем оценку и честно говорим результат."""
+        state = self._loop_score(session)
+        percent = int(state.get("percent") or 0)
+        edge = int(state.get("pass_percent") or 0)
+        ok = int(state.get("correct") or 0)
+        total = int(state.get("total") or 0)
+        print("🏁 Петля: %d из %d верно = %d %% (проходной %d %%) — %s"
+              % (ok, total, percent, edge,
+                 "ПРОЙДЕНА" if state.get("pass") else "НЕ ПРОЙДЕНА"))
+        if state.get("pass"):
+            self.add_message(self.teacher_name,
+                             "🏅 Петля сдана: %d из %d верно (%d %%), проходной "
+                             "балл — %d %%. Блок идёт дальше."
+                             % (ok, total, percent, edge))
+            self._lesson_failed = False
+            self._loop_remember(percent, edge)      # долг закрыт
+        else:
+            left = max(0, edge - percent)
+            self.add_message(self.teacher_name,
+                             "🏁 Петля не сдана: %d из %d верно (%d %%), а нужно "
+                             "%d %%. Уровень пока не открыт — эти правила "
+                             "вернутся в следующий раз."
+                             % (ok, total, percent, edge))
+            # 🔴 урок НЕ засчитан: ученик не продвинулся (правило 04.12.2026)
+            self._lesson_failed = True
+            print("🔁 Петля не сдана: недобрано %d %% → перенос в следующую"
+                  % left)
+            self._loop_remember(percent, edge)
         try:
             session.finish()
             self._close_lesson_after_credit()
@@ -3798,11 +3826,16 @@ class EnglishTeacherApp:
         ok=True — ответ был верный (серия правила растёт), ok=False — эталон
         показали (серия сбрасывается, правило остаётся в работе).
         """
-        if session is None or not getattr(session, "is_active", False):
+        if session is None:
             return False
         if not getattr(session, "has_tasks", False):
             return False
+        # 🔴 04.12.2026: последний зачёт ЗАКРЫВАЕТ сессию (credit_task ставит
+        # finished). Раньше проверка is_active съедала это событие: оценка
+        # петли не считалась вовсе.
         if not getattr(session, "is_loop", False):
+            if not getattr(session, "is_active", False):
+                return False
             self._translate_ask(session)
             return True
         rule = str((phrase or {}).get("rule") or "")
@@ -3816,18 +3849,15 @@ class EnglishTeacherApp:
                 print("⚠️ Отметка правила в петле не записалась: %s" % exc)
         if ok:
             self._loop_pain_win(phrase)
-            try:
-                state = loop_progress.progress()
-            except Exception as exc:
-                print("⚠️ Порог петли не посчитался: %s" % exc)
-                state = {}
-            print("🔁 Порог петли: %d %% (пройден: %s)"
-                  % (int(state.get("percent") or 0), state.get("pass")))
-            if state.get("pass"):
-                return self._loop_finish(session, state)
+        # Счёт по ОТВЕТАМ этой петли. Досрочно НЕ закрываем: спрашиваем все
+        # пункты, а оценку ставим в конце (правило ученика 04.12.2026).
+        score = self._loop_score(session)
+        print("🔁 Петля: верно %d из %d = %d %% (проходной %d %%)"
+              % (score["correct"], score["total"], score["percent"],
+                 score["pass_percent"]))
         if self._loop_ask(session):
             return True
-        return self._loop_exhausted(session)
+        return self._loop_result(session)
 
     def _drill_finish(self, session):
         """Дрилл кончился: короткое слово ученику. Задание НЕ засчитываем (§70)."""
@@ -7243,3 +7273,15 @@ class EnglishTeacherApp:
         except Exception:
             pass
         self.window.destroy()
+        if session is None:
+            return False
+        if not getattr(session, "has_tasks", False):
+            return False
+        # 🔴 04.12.2026: последний зачёт ЗАКРЫВАЕТ сессию (credit_task ставит
+        # finished). Раньше проверка is_active съедала это событие: оценка
+        # петли не считалась вовсе, и урок закрывался «молча».
+        if not getattr(session, "is_loop", False):
+            if not getattr(session, "is_active", False):
+                return False
+            self._translate_ask(session)
+            return True
