@@ -3740,9 +3740,22 @@ class EnglishTeacherApp:
             print("🎯 Слова: материал не собрался (%s)" % exc)
             return False
         if not items:
-            print("🎯 Слова: у блока %s нет слов — урок поведёт модель"
+            # 🔴 05.12.2026: у блока нет слов (словарь ещё не написан). Раньше
+            # урок проваливался в МОДЕЛЬ: «Words: Learn» вёл обычный диалог —
+            # непонятно и долго. Теперь честно пропускаем и идём дальше.
+            print("🎯 Слова: у блока %s нет материала — пропускаю урок"
                   % point_id)
-            return False
+            self.add_message(self.teacher_name,
+                             "🎯 В этом уроке слов пока нет материала — "
+                             "пропускаю его и иду дальше.")
+            try:
+                session.abort()          # закрыть урок, чтобы не заперло
+                self.lesson.credit_finished()
+            except Exception as exc:      # noqa: BLE001
+                print("⚠️ Урок слов не закрылся: %s" % exc)
+            self._schedule_nav_after_lesson(session, block_done="", delay=0)
+            self._apply_nav_pending()
+            return True
         if not session.start_words(items, show=show):
             return False
         edge = 0 if show else int(loop_progress.required())
@@ -7472,18 +7485,3 @@ class EnglishTeacherApp:
         except Exception:
             pass
         self.window.destroy()
-        if session is None:
-            return False
-        if not getattr(session, "has_tasks", False):
-            return False
-        # 🔴 04.12.2026: последний зачёт ЗАКРЫВАЕТ сессию (credit_task ставит
-        # finished). Раньше проверка is_active съедала это событие: оценка
-        # петли не считалась вовсе, и урок закрывался «молча».
-        if not getattr(session, "is_loop", False):
-            if not getattr(session, "is_active", False):
-                return False
-            self._translate_ask(session)
-        # 04.12.2026: урок слов — этап 1 (обучение) или этап 2 (как петля).
-        if getattr(session, "word_items", None):
-            return self._after_words_credit(session, phrase, ok)
-            return True

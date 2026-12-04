@@ -1,0 +1,208 @@
+{
+  "version": 1,
+  "level": "A0",
+  "themes": {
+    "point_1": [
+      {
+        "ru": "привет",
+        "en": "hi",
+        "example": "Hi, Tom!",
+        "contexts": [
+          "Hi, Tom!",
+          "Hi, Anna!",
+          "Hi! How are you?"
+        ]
+      },
+      {
+        "ru": "здравствуйте",
+        "en": "hello",
+        "example": "Hello, Anna!",
+        "contexts": [
+          "Hello, Anna!",
+          "Hello! Nice to meet you.",
+          "Hello, my name is Tom."
+        ]
+      },
+      {
+        "ru": "меня зовут",
+        "en": "my name is",
+        "example": "My name is Anna.",
+        "contexts": [
+          "My name is Anna.",
+          "My name is Tom.",
+          "Hello, my name is Anna."
+        ]
+      },
+      {
+        "ru": "доброе утро",
+        "en": "good morning",
+        "example": "Good morning, Tom!",
+        "contexts": [
+          "Good morning, Tom!",
+          "Good morning! How are you?",
+          "Good morning, Anna."
+        ]
+      },
+      {
+        "ru": "добрый вечер",
+        "en": "good evening",
+        "example": "Good evening, Anna!",
+        "contexts": [
+          "Good evening, Anna!",
+          "Good evening! How are you?",
+          "Good evening, Tom."
+        ]
+      },
+      {
+        "ru": "спокойной ночи",
+        "en": "good night",
+        "example": "Good night, Anna!",
+        "contexts": [
+          "Good night, Anna!",
+          "Good night! See you tomorrow.",
+          "Good night, Tom."
+        ]
+      },
+      {
+        "ru": "рано",
+        "en": "early",
+        "example": "It is early.",
+        "contexts": [
+          "It is early.",
+          "I am early.",
+          "Are you early?"
+        ]
+      },
+      {
+        "ru": "поздно",
+        "en": "late",
+        "example": "It is late.",
+        "contexts": [
+          "It is late.",
+          "I am late.",
+          "Are you late?"
+        ]
+      },
+      {
+        "ru": "как дела",
+        "en": "how are you",
+        "example": "How are you, Tom?",
+        "contexts": [
+          "How are you, Tom?",
+          "Hi! How are you?",
+          "How are you today?"
+        ]
+      },
+      {
+        "ru": "хорошо",
+        "en": "fine",
+        "example": "I am fine.",
+        "contexts": [
+          "I am fine.",
+          "Fine, thanks.",
+          "Are you fine?"
+        ]
+      },
+      {
+        "ru": "спасибо",
+        "en": "thanks",
+        "example": "Thanks, Anna!",
+        "contexts": [
+          "Thanks, Anna!",
+          "Fine, thanks.",
+          "Thanks! See you."
+        ]
+      },
+      {
+        "ru": "а ты",
+        "en": "and you",
+        "example": "I am fine, and you?",
+        "contexts": [
+          "I am fine, and you?",
+          "Fine, and you?",
+          "Thanks, and you?"
+        ]
+      },
+      {
+        "ru": "хорошо / ладно",
+        "en": "OK",
+        "example": "OK, thanks.",
+        "contexts": [
+          "OK, thanks.",
+          "I am OK.",
+          "OK! See you."
+        ]
+      },
+      {
+        "ru": "до свидания",
+        "en": "goodbye",
+        "example": "Goodbye, Tom!",
+        "contexts": [
+          "Goodbye, Tom!",
+          "Goodbye! See you tomorrow.",
+          "Goodbye, Anna."
+        ]
+      },
+      {
+        "ru": "пока",
+        "en": "bye",
+        "example": "Bye, Anna!",
+        "contexts": [
+          "Bye, Anna!",
+          "Bye! See you.",
+          "Bye, Tom!"
+        ]
+      },
+      {
+        "ru": "увидимся",
+        "en": "see you",
+        "example": "See you tomorrow!",
+        "contexts": [
+          "See you tomorrow!",
+          "See you, Tom!",
+          "See you soon."
+        ]
+      },
+      {
+        "ru": "завтра",
+        "en": "tomorrow",
+        "example": "See you tomorrow.",
+        "contexts": [
+          "See you tomorrow.",
+          "Tomorrow is Monday.",
+          "I am busy tomorrow."
+        ]
+      },
+      {
+        "ru": "дверь",
+        "en": "door",
+        "example": "Open the door, please.",
+        "contexts": [
+          "Open the door, please.",
+          "The door is open.",
+          "Close the door, please."
+        ]
+      },
+      {
+        "ru": "входите",
+        "en": "come in",
+        "example": "Come in, please.",
+        "contexts": [
+          "Come in, please.",
+          "Please come in.",
+          "Come in and sit down."
+        ]
+      },
+      {
+        "ru": "сегодня",
+        "en": "today",
+        "example": "How are you today?",
+        "contexts": [
+          "How are you today?",
+          "Today is Monday.",
+          "I am fine today."
+        ]
+      }
+    ]
+  }
+}

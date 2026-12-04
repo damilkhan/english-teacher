@@ -235,15 +235,44 @@ def test_learning_no_mistakes(root):
 
 
 def test_no_words(root):
-    print("\n[5] У блока нет слов — урок поведёт модель")
+    print("\n[5] У блока нет слов — урок пропускается, модель НЕ зовётся")
     app, root = build()
     session = lesson_mod.LessonSession("desert/1.6", lesson_type=lesson_mod.WORDS,
-                                       title="Words", code="1.6",
+                                       title="Words: Learn", code="1.6",
                                        point_id="point_9")
     app.lesson = FakeLesson(session)
+    app._schedule_nav_after_lesson = lambda *a, **k: app.closed.append("nav")
+    app._apply_nav_pending = lambda: app.closed.append("apply")
     ok = app._start_words_lesson(session)
-    check("урок слов не стартовал (материала нет)", ok is False, ok)
+    check("урок ПРОПУЩЕН (не ушёл в модель)", ok is True, ok)
+    check("ученику сказали честно",
+          any("нет материала" in m for m in app.messages), app.messages[-1:])
+    check("урок закрыт, чтобы не заперло", session.is_active is False,
+          session.is_active)
+    check("переход к следующему уроку запланирован",
+          "nav" in app.closed and "apply" in app.closed, app.closed)
     root.destroy()
+
+
+def test_close_window():
+    print("\n[6] Закрытие окна не падает (живой баг 04.12.2026)")
+    app = types.SimpleNamespace()
+    stops = []
+    app.monitor = types.SimpleNamespace(stop=lambda: stops.append("monitor"))
+    app.dispatcher = types.SimpleNamespace(stop=lambda: stops.append("disp"))
+    app.glossary_controller = types.SimpleNamespace(stop=lambda: stops.append("gloss"))
+    app.recorder = types.SimpleNamespace(is_recording=False, stop=lambda: None)
+    app.character = None
+    app.window = types.SimpleNamespace(destroy=lambda: stops.append("destroy"))
+    try:
+        EnglishTeacherApp.on_closing(app)
+        ok = True
+        err = ""
+    except Exception as exc:
+        ok = False
+        err = "%s: %s" % (type(exc).__name__, exc)
+    check("on_closing отработал без исключения", ok, err)
+    check("окно уничтожено", "destroy" in stops, stops)
 
 
 def main():
@@ -258,6 +287,7 @@ def main():
     test_stage_two_fail(root)
     test_learning_no_mistakes(root)
     test_no_words(root)
+    test_close_window()
     print("\n" + "=" * 62)
     if FAILED:
         print("\u274c ПРОВАЛЕНО: %d" % len(FAILED))
