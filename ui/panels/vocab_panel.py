@@ -172,7 +172,12 @@ class VocabPanel(ctk.CTkToplevel):
     # Показ слова
     # -----------------------------------------------------
     def _show_card(self) -> None:
-        """Показать текущую карточку (или итог, если заход закончен)."""
+        """Показать текущую карточку (или итог, если заход закончен).
+
+        Правило 04.12.2026: ответ — ФРАЗА целиком. На экране сама фраза с
+        пропуском («Open the door with this ___.») и русское слово-подсказка:
+        ученик видит, ЧТО сказать, но не переписывает готовый ответ.
+        """
         card = self.controller.current()
         if card is None:
             if self.controller.total <= 0:
@@ -182,18 +187,30 @@ class VocabPanel(ctk.CTkToplevel):
             return
         self._answered = False
         total = max(1, self.controller.total)
+        phrase = bool(card.get("say_phrase"))
         self.counter_lbl.configure(
-            text="Слово %d из %d" % (self.controller.position, total))
+            text=("%s %d из %d" % ("Фраза" if phrase else "Слово",
+                                   self.controller.position, total)))
         try:
             self.bar.set(min(1.0, (self.controller.position - 1) / float(total)))
         except Exception:
             pass
-        self.word_lbl.configure(text=card["word"] or "—", text_color=self.palette["text_strong"])
+        # Заголовок задания: слово (крупно) и фраза с пропуском (мелко).
+        self.prompt_lbl.configure(
+            text=("Скажи фразу целиком — с этим словом:" if phrase
+                  else "Скажи по-английски:"))
+        word = card.get("word") or "—"
+        en = str(card.get("en") or "").strip()
+        if phrase and en:
+            word = "%s  ·  %s" % (word, en)      # слово видно, но ответ — фраза
+        self.word_lbl.configure(text=word, text_color=self.palette["text_strong"])
         example = card.get("gap") or card.get("example") or ""
         self.example_lbl.configure(text=example, text_color=self.palette["muted"])
         self.verdict_lbl.configure(text="", text_color=self.palette["text"])
-        self.hint_lbl.configure(text="Зажми «Запись», скажи слово — и отпусти.",
-                                text_color=self.palette["muted"])
+        self.hint_lbl.configure(
+            text=("Зажми «Запись» и скажи ВСЮ фразу." if phrase
+                  else "Зажми «Запись», скажи слово — и отпусти."),
+            text_color=self.palette["muted"])
         self._hide_next_button()
         self._set_main("record")
 
@@ -254,6 +271,17 @@ class VocabPanel(ctk.CTkToplevel):
         print("🧩 Повторение: услышал «%s» → %s" % (text, status))
         if status == "no_card":
             return
+        if status == "word_only":
+            # 04.12.2026: ответ — фраза целиком. Одно слово не промах и не
+            # зачёт: слово услышали, но фразы ещё нет.
+            target = str(result.get("target") or "").strip()
+            self._show_lines(
+                "Слово услышал: «%s»." % (result.get("heard") or ""),
+                "Теперь скажи ФРАЗУ целиком: %s" % target,
+                color_key="muted")
+            self.hint_lbl.configure(text="Зажми «Запись» и произнеси всю фразу.",
+                                    text_color=self.palette["muted"])
+            return
         if status == "russian":
             language_line = "Ты сказал по-русски: «%s»." % result.get("heard", "")
             self._show_lines(language_line,
@@ -286,11 +314,16 @@ class VocabPanel(ctk.CTkToplevel):
         фраза — не больше двух раз за заход, см. vocab_lines.LinePicker).
         """
         card = self.controller.current() or {}
-        english = card.get("en") or ""
+        # 04.12.2026: сверяем с ФРАЗОЙ, если ответ — фраза; слово иначе.
+        phrase = bool(card.get("say_phrase"))
+        english = (card.get("target") if phrase else card.get("en")) or ""
         heard = str(result.get("heard") or "").strip()
         lines = ["✅ Похоже! «%s»" % (heard or english)]
         if heard and english and not vocabulary.same_text(heard, english):
-            lines.append("Это синоним — засчитываю. Слово в словаре: «%s»." % english)
+            lines.append(("Фраза получилась — засчитываю. Эталон: «%s»."
+                          if phrase else
+                          "Это синоним — засчитываю. Слово в словаре: «%s».")
+                         % english)
         if result.get("learned"):
             lines.append("🌟 Слово выучено — больше не спрошу.")
         elif self._level_changed(result):
@@ -393,7 +426,8 @@ class VocabPanel(ctk.CTkToplevel):
     def _listen(self) -> None:
         """🔊 послушать правильный ответ (пример, иначе само слово)."""
         card = self.controller.current() or {}
-        text = card.get("example") or card.get("en") or ""
+        # 04.12.2026: слушаем ФРАЗУ целиком (слово — только если фразы нет).
+        text = card.get("target") or card.get("example") or card.get("en") or ""
         if text and self._on_say is not None:
             try:
                 self._on_say(text)
@@ -406,9 +440,15 @@ class VocabPanel(ctk.CTkToplevel):
         if result.get("status") != "hint":
             return
         self._answered = True
-        main = "💡 По-английски: «%s»" % result.get("en", "")
+        # 04.12.2026: главное — ФРАЗА целиком. Слово остаётся второй строкой.
+        target = str(result.get("target") or "").strip()
+        main = ("💡 Фраза: «%s»" % target) if target else (
+            "💡 По-английски: «%s»" % result.get("en", ""))
+        en = str(result.get("en") or "").strip()
         example = str(result.get("example") or "").strip()
-        self._show_lines(main, ("Пример: %s" % example) if example else "", color_key="cyan")
+        note_line = ("Слово: %s" % en) if (target and en) else ""
+        self._show_lines(main, note_line or (("Пример: %s" % example) if example else ""),
+                         color_key="cyan")
         note = "Подсказка считается промахом: завтра спрошу снова."
         if self._level_changed(result):
             note += " Уровень %s → %s." % (result.get("level_from"), result.get("level_to"))

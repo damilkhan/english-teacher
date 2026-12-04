@@ -548,6 +548,64 @@ def example_with_gap(card) -> str:
     return ""
 
 
+def phrase_target(card) -> str:
+    """Фраза, которую ученик должен сказать ЦЕЛИКОМ (решение 04.12.2026).
+
+    Раньше карточка требовала ОДНО слово: «Open the door with this ___» →
+    «key». Это проверяло словарь, но не говорение, а цель проекта — фразы.
+    Теперь эталон — весь пример с недостающим словом на месте:
+
+        Открой дверь этим ключом  ->  Open the door with this key.
+
+    Ученик говорит ФРАЗУ, а слово проверяется внутри неё, где оно и живёт.
+    Примера нет (или слова в нём не нашлось) -> пусто: тогда эталон — само
+    слово, как раньше. Выдумывать фразу код не станет (решение 67).
+    """
+    card = card or {}
+    example = str(card.get("example") or "").strip()
+    en = str(card.get("en") or "").strip()
+    if not example or not en:
+        return ""
+    # слово должно быть В примере — иначе это не фраза про это слово
+    if not example_with_gap(card):
+        return ""
+    return example
+
+
+def word_only(text, card) -> bool:
+    """Ученик сказал только СЛОВО, а не фразу? (нужна подсказка, не зачёт)
+
+    Решение 04.12.2026: ответ — фраза целиком. Произнёс одно слово — это не
+    промах и не зачёт: окно просто напоминает сказать фразу.
+    """
+    card = card or {}
+    heard = _plain(text)
+    if not heard:
+        return False
+    if " " in heard:
+        return False                       # два слова и больше — уже фраза
+    en = _plain(card.get("en"))
+    if not en:
+        return False
+    if heard == en or heard in word_forms(card.get("en")):
+        return True
+    # сказал одно слово, и оно не из фразы вовсе — тоже не фраза
+    return False
+
+def answer_patterns(card) -> List[str]:
+    """Все фразы, которые считаются верным ответом (04.12.2026).
+
+    Фраза целиком — ГЛАВНЫЙ эталон. Синонимы добавляются только когда фразы
+    нет (слово без примера): внутри фразы синоним слова («key» → «door key»)
+    сломал бы саму фразу.
+    """
+    card = card or {}
+    phrase = phrase_target(card)
+    if phrase:
+        return [phrase]
+    out = list(reference_texts(card))
+    return out
+
 def reference_texts(card) -> List[str]:
     """Что ученик может произнести: пример и само слово.
 

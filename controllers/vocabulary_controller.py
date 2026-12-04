@@ -229,12 +229,16 @@ class VocabularyController:
     @staticmethod
     def _snapshot(card) -> Dict[str, Any]:
         """Что нужно окну: только данные, без связи с файлом."""
+        target = vocabulary.phrase_target(card)
         return {
             "word": str(card.get("word") or ""),
             "en": str(card.get("en") or ""),
             "example": str(card.get("example") or ""),
             "gap": vocabulary.example_with_gap(card),
             "level": vocabulary.level_of(card),
+            # 04.12.2026: ответ — ФРАЗА целиком; "word" остаётся подсказкой.
+            "target": target,
+            "say_phrase": bool(target),
         }
 
 
@@ -276,6 +280,12 @@ class VocabularyController:
             return {"status": "empty"}
         if pronunciation.has_cyrillic(heard):
             return {"status": "russian", "heard": heard, "en": card["en"]}
+        # 04.12.2026: ответ — ФРАЗА целиком. Сказал только слово — не промах
+        # и не зачёт: окно напомнит сказать фразу (слово проверяется внутри).
+        if card.get("say_phrase") and vocabulary.word_only(heard, card):
+            return {"status": "word_only", "heard": heard,
+                    "target": card.get("target") or "",
+                    "en": card.get("en") or ""}
         report = self._best_report(card, heard)
         if report.verdict == pronunciation.UNRELATED:
             return {"status": "unrelated", "report": report, "heard": heard,
@@ -306,6 +316,8 @@ class VocabularyController:
         if first and changed:
             self._stats["miss"] += 1
         return {
+            # 04.12.2026: подсказка показывает ФРАЗУ целиком, слово — рядом
+            "target": card.get("target") or "",
             "status": "hint",
             "en": card["en"],
             "example": card["example"],
@@ -351,8 +363,12 @@ class VocabularyController:
         Синоним, который ученик произнёс, — такой же верный ответ.
         """
         best = None
-        references = list(vocabulary.reference_texts(card))
-        references += vocabulary.alternatives(card)
+        # Фраза целиком — главный эталон (правило 04.12.2026). Синонимы и
+        # слово добавляем ТОЛЬКО когда фразы нет: внутри фразы синоним слова
+        # сломал бы саму фразу.
+        references = list(vocabulary.answer_patterns(card))
+        if not card.get("say_phrase"):
+            references += vocabulary.alternatives(card)
         for reference in references:
             try:
                 report = pronunciation.compare(reference, heard)
