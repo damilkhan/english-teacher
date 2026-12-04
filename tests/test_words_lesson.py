@@ -254,8 +254,8 @@ def test_no_words(root):
     root.destroy()
 
 
-def test_close_window():
-    print("\n[6] Закрытие окна не падает (живой баг 04.12.2026)")
+def test_close_window(root=None):
+    print("\n[6] Закрытие окна не виснет (живой баг 04–05.12.2026)")
     app = types.SimpleNamespace()
     stops = []
     app.monitor = types.SimpleNamespace(stop=lambda: stops.append("monitor"))
@@ -263,16 +263,46 @@ def test_close_window():
     app.glossary_controller = types.SimpleNamespace(stop=lambda: stops.append("gloss"))
     app.recorder = types.SimpleNamespace(is_recording=False, stop=lambda: None)
     app.character = None
-    app.window = types.SimpleNamespace(destroy=lambda: stops.append("destroy"))
+    app.window = types.SimpleNamespace(
+        destroy=lambda: stops.append("destroy"),
+        withdraw=lambda: stops.append("withdraw"))
+    # модальное окно повторения открыто — это и подвешивало приложение
+    panel = types.SimpleNamespace(
+        grab_release=lambda: stops.append("grab_release"),
+        _close=lambda: stops.append("panel_close"))
+    app.vocab_panel = panel
+    exited = {}
+    real_exit = os._exit
+    os._exit = lambda code: exited.setdefault("code", code)
     try:
         EnglishTeacherApp.on_closing(app)
-        ok = True
-        err = ""
+        ok, err = True, ""
+    except SystemExit as exc:
+        ok, err = True, str(exc)
     except Exception as exc:
-        ok = False
-        err = "%s: %s" % (type(exc).__name__, exc)
+        ok, err = False, "%s: %s" % (type(exc).__name__, exc)
+    finally:
+        os._exit = real_exit
     check("on_closing отработал без исключения", ok, err)
+    check("окно спрятано ПЕРВЫМ (не «висит» на экране)",
+          stops[:1] == ["withdraw"], stops)
+    check("модальное окно закрыто и grab снят",
+          "panel_close" in stops and "grab_release" in stops, stops)
     check("окно уничтожено", "destroy" in stops, stops)
+    check("жёсткий выход (не остаёмся в памяти)",
+          exited.get("code") == 0, exited)
+
+
+def test_panel_not_modal():
+    print("\n[7] Окно повторения БОЛЬШЕ НЕ захватывает мышь")
+    src = open(os.path.join(ROOT, "ui", "panels", "vocab_panel.py"),
+               encoding="utf-8").read()
+    start = src.find("    def _grab(")
+    body = src[start:start + 900] if start >= 0 else ""
+    check("_grab найден", bool(body), start)
+    check("grab_set в _grab НЕ вызывается",
+          "self.grab_set()" not in body, body[:200])
+    check("окно всё равно поднимается наверх", "lift()" in body, body[:200])
 
 
 def main():
@@ -288,6 +318,7 @@ def main():
     test_learning_no_mistakes(root)
     test_no_words(root)
     test_close_window()
+    test_panel_not_modal()
     print("\n" + "=" * 62)
     if FAILED:
         print("\u274c ПРОВАЛЕНО: %d" % len(FAILED))

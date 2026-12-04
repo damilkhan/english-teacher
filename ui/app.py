@@ -22,6 +22,7 @@
 # =========================================================
 
 import os
+import sys
 import queue
 import re
 import threading
@@ -7470,18 +7471,76 @@ class EnglishTeacherApp:
         self.window.mainloop()
 
     def on_closing(self):
-        for stopper in (self.monitor.stop, self.dispatcher.stop,
-                        self.glossary_controller.stop):
+        """Закрыть приложение БЕЗ зависания (живой баг 04–05.12.2026).
+
+        Что было не так: окно повторения слов — МОДАЛЬНОЕ (grab_set), оно
+        перехватывает ВСЕ клики. Пока оно открыто, крестик главного окна не
+        срабатывает, и Windows пишет «не отвечает». А сам обработчик падал с
+        NameError, потому что в него когда-то попал чужой кусок кода.
+
+        Теперь по шагам и с логом: сначала ГАСИМ окно (ученик сразу видит,
+        что приложение закрывается), закрываем модальное окно и снимаем
+        grab, потом останавливаем фоновые службы и выходим.
+        """
+        print("🚪 Закрытие приложения…")
+        try:
+            self.window.withdraw()      # окно исчезает сразу — не «висит»
+        except Exception:
+            pass
+        # 1) Модальное окно повторения: снять grab и закрыть, иначе Tk ждёт
+        #    его и главное окно не уничтожается.
+        try:
+            panel = getattr(self, "vocab_panel", None)
+            if panel is not None:
+                print("🚪 Закрываю окно повторения слов")
+                try:
+                    panel.grab_release()
+                except Exception:
+                    pass
+                try:
+                    panel._close()      # тот же путь, что и кнопка закрытия
+                except Exception:
+                    pass
+                self.vocab_panel = None
+        except Exception as exc:
+            print("⚠️ Окно повторения не закрылось: %s" % exc)
+        # 2) Фоновые службы: каждая со своей страховкой.
+        for name, stopper in (("слежение", getattr(getattr(self, "monitor", None), "stop", None)),
+                              ("диспетчер", getattr(getattr(self, "dispatcher", None), "stop", None)),
+                              ("глоссарий", getattr(getattr(self, "glossary_controller", None), "stop", None))):
+            if stopper is None:
+                continue
             try:
                 stopper()
-            except Exception:
-                pass
-        if self.recorder.is_recording:
-            self.recorder.stop()
-        if self.character is not None:
-            self.character.stop_idle()
+            except Exception as exc:
+                print("⚠️ Не остановилось (%s): %s" % (name, exc))
+        try:
+            if self.recorder.is_recording:
+                self.recorder.stop()
+        except Exception as exc:
+            print("⚠️ Запись не остановилась: %s" % exc)
+        try:
+            if self.character is not None:
+                self.character.stop_idle()
+        except Exception as exc:
+            print("⚠️ Персонаж не остановился: %s" % exc)
         try:
             ui_fonts.release_all()          # отпускаем шрифты, взятые у GDI
         except Exception:
             pass
-        self.window.destroy()
+        # 3) Окно. Если Tk уже разрушен — не беда.
+        try:
+            self.window.destroy()
+        except Exception as exc:
+            print("⚠️ Окно не уничтожилось: %s" % exc)
+        print("🚪 Окно закрыто, выход")
+        # 4) 🔴 Жёсткий выход: у приложения живут потоки (Whisper, озвучка,
+        #    сеть). pythonw не завершается, пока они живы, — процесс остаётся
+        #    в памяти и Windows показывает «не отвечает». Всё нужное уже
+        #    сохранено, поэтому выходим принудительно.
+        try:
+            sys.stdout.flush()
+            sys.stderr.flush()
+        except Exception:
+            pass
+        os._exit(0)

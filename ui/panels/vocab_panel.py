@@ -16,9 +16,9 @@
 ученик мог просто забыть слово. Подсказка берётся ИЗ КАРТОЧКИ (модель и
 сеть не нужны) и засчитывается как промах — слово не вспомнилось само.
 
-Устроено как BlockPanel: модальное CTkToplevel, transient + grab_set,
-центрирование относительно родителя. Модальность не мешает ни микрофону,
-ни озвучке — grab_set блокирует только клики по главному окну.
+Устроено как BlockPanel: CTkToplevel, transient, lift. НО без grab_set:
+модальное окно перехватывает клики, и главное окно нельзя закрыть —
+Windows показывает «не отвечает» (живой баг 05.12.2026).
 """
 
 from __future__ import annotations
@@ -556,9 +556,16 @@ class VocabPanel(ctk.CTkToplevel):
         self.geometry("%dx%d+%d+%d" % (w, h, max(0, x), max(0, y)))
 
     def _grab(self):
+        """Показать окно поверх главного — БЕЗ захвата мыши (05.12.2026).
+
+        Раньше здесь был grab_set(). Модальное окно перехватывает ВСЕ клики,
+        и пока оно открыто, крестик главного окна не срабатывает: Windows
+        показывает «не отвечает», приложение приходится убивать. Повторение
+        слов не требует блокировки — это учебное окно, а не вопрос «да/нет».
+        """
         try:
-            self.grab_set()
             self.lift()
+            self.focus_force()
         except Exception:
             pass
 
@@ -572,8 +579,5 @@ class VocabPanel(ctk.CTkToplevel):
                 self._on_finish(self.controller.summary())
             except Exception:
                 pass
-        try:
-            self.grab_release()
-        except Exception:
-            pass
+        # grab больше не берём (05.12.2026) — снимать нечего
         self.destroy()
