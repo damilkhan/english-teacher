@@ -46,7 +46,7 @@ NEXT_TEXT = "Дальше  ▶"
 DONE_TEXT = "Готово  ▶"
 
 
-class VocabPanel(ctk.CTkToplevel):
+class VocabPanel(ctk.CTkFrame):
     """Окно повторения: одно слово за раз, вердикт, итог захода."""
 
     def __init__(self, parent, palette, controller,
@@ -55,7 +55,7 @@ class VocabPanel(ctk.CTkToplevel):
                  on_say: Optional[Callable[[str], None]] = None,
                  on_finish: Optional[Callable[[dict], None]] = None,
                  lines=None):
-        super().__init__(parent)
+        super().__init__(parent, fg_color=palette["window"])
         self.palette = palette
         self.controller = controller
         self._on_record_start = on_record_start
@@ -70,18 +70,8 @@ class VocabPanel(ctk.CTkToplevel):
         self._answered = False       # по текущему слову уже показан итог
         self._finished = False
 
-        self.title("Повторение слов")
-        self.configure(fg_color=palette["window"])
-        self.resizable(False, False)
-        self.transient(parent)
-        self.protocol("WM_DELETE_WINDOW", self._close)
-        self._center(parent, WIDTH, HEIGHT)
-
         self._build()
         self._show_card()
-
-        self.after(80, self._grab)
-        self.bind("<Escape>", lambda _e: self._close())
 
     # -----------------------------------------------------
     # Сборка
@@ -546,30 +536,14 @@ class VocabPanel(ctk.CTkToplevel):
     def finished(self) -> bool:
         return self._finished
 
-    def _center(self, parent, w, h):
-        try:
-            parent.update_idletasks()
-            x = parent.winfo_rootx() + (parent.winfo_width() - w) // 2
-            y = parent.winfo_rooty() + max(0, (parent.winfo_height() - h) // 2)
-        except Exception:
-            x = y = 140
         self.geometry("%dx%d+%d+%d" % (w, h, max(0, x), max(0, y)))
 
-    def _grab(self):
-        """Показать окно поверх главного — БЕЗ захвата мыши (05.12.2026).
-
-        Раньше здесь был grab_set(). Модальное окно перехватывает ВСЕ клики,
-        и пока оно открыто, крестик главного окна не срабатывает: Windows
-        показывает «не отвечает», приложение приходится убивать. Повторение
-        слов не требует блокировки — это учебное окно, а не вопрос «да/нет».
-        """
-        try:
-            self.lift()
-            self.focus_force()
-        except Exception:
-            pass
-
     def _close(self) -> None:
+        """Заход закрыт: сообщаем приложению и убираем панель с экрана.
+
+        05.12.2026: панель живёт ВКЛАДКОЙ, поэтому destroy() не нужен —
+        приложение само уничтожит её и вернёт вкладку «Чат».
+        """
         if not self._open:
             return
         self._open = False
@@ -579,5 +553,3 @@ class VocabPanel(ctk.CTkToplevel):
                 self._on_finish(self.controller.summary())
             except Exception:
                 pass
-        # grab больше не берём (05.12.2026) — снимать нечего
-        self.destroy()

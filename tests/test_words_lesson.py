@@ -254,7 +254,7 @@ def test_no_words(root):
     root.destroy()
 
 
-def test_close_window(root=None):
+def test_close_window():
     print("\n[6] Закрытие окна не виснет (живой баг 04–05.12.2026)")
     app = types.SimpleNamespace()
     stops = []
@@ -266,19 +266,14 @@ def test_close_window(root=None):
     app.window = types.SimpleNamespace(
         destroy=lambda: stops.append("destroy"),
         withdraw=lambda: stops.append("withdraw"))
-    # модальное окно повторения открыто — это и подвешивало приложение
-    panel = types.SimpleNamespace(
-        grab_release=lambda: stops.append("grab_release"),
-        _close=lambda: stops.append("panel_close"))
-    app.vocab_panel = panel
+    app.vocab_panel = types.SimpleNamespace(
+        destroy=lambda: stops.append("panel_destroy"))
     exited = {}
     real_exit = os._exit
     os._exit = lambda code: exited.setdefault("code", code)
     try:
         EnglishTeacherApp.on_closing(app)
         ok, err = True, ""
-    except SystemExit as exc:
-        ok, err = True, str(exc)
     except Exception as exc:
         ok, err = False, "%s: %s" % (type(exc).__name__, exc)
     finally:
@@ -286,23 +281,32 @@ def test_close_window(root=None):
     check("on_closing отработал без исключения", ok, err)
     check("окно спрятано ПЕРВЫМ (не «висит» на экране)",
           stops[:1] == ["withdraw"], stops)
-    check("модальное окно закрыто и grab снят",
-          "panel_close" in stops and "grab_release" in stops, stops)
+    check("панель слов уничтожена", "panel_destroy" in stops, stops)
     check("окно уничтожено", "destroy" in stops, stops)
     check("жёсткий выход (не остаёмся в памяти)",
           exited.get("code") == 0, exited)
 
 
-def test_panel_not_modal():
-    print("\n[7] Окно повторения БОЛЬШЕ НЕ захватывает мышь")
+def test_panel_is_embedded():
+    print("\n[7] «Слова» — ВКЛАДКА, а не модальное окно")
     src = open(os.path.join(ROOT, "ui", "panels", "vocab_panel.py"),
                encoding="utf-8").read()
-    start = src.find("    def _grab(")
-    body = src[start:start + 900] if start >= 0 else ""
-    check("_grab найден", bool(body), start)
-    check("grab_set в _grab НЕ вызывается",
-          "self.grab_set()" not in body, body[:200])
-    check("окно всё равно поднимается наверх", "lift()" in body, body[:200])
+    check("панель — CTkFrame, а не Toplevel",
+          "class VocabPanel(ctk.CTkFrame)" in src,
+          src[src.find("class VocabPanel"):][:80])
+    check("grab_set( НЕ вызывается нигде",
+          "grab_set(" not in src, "нашлось")
+    check("нет оконного заголовка", "self.title(" not in src)
+    check("нет привязки к крестику окна",
+          "WM_DELETE_WINDOW" not in src)
+    app_src = open(os.path.join(ROOT, "ui", "app.py"), encoding="utf-8").read()
+    check("вкладка «Слова» добавлена",
+          'self.tabs.add("Слова")' in app_src)
+    check("панель строится внутри вкладки",
+          "VocabPanel(\n                self.vocab_tab" in app_src or
+          "self.vocab_tab, self.palette, self.vocab" in app_src)
+    check("после захода возвращаемся в чат",
+          'self.tabs.set("Чат")' in app_src)
 
 
 def main():
@@ -318,7 +322,7 @@ def main():
     test_learning_no_mistakes(root)
     test_no_words(root)
     test_close_window()
-    test_panel_not_modal()
+    test_panel_is_embedded()
     print("\n" + "=" * 62)
     if FAILED:
         print("\u274c ПРОВАЛЕНО: %d" % len(FAILED))

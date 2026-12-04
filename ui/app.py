@@ -940,6 +940,9 @@ class EnglishTeacherApp:
         self.chat_tab = self.tabs.add("Чат")
         self.map_tab = self.tabs.add("Карта")
         self.profile_tab = self.tabs.add("Профиль")
+        # 05.12.2026: «Слова» — ВКЛАДКА, а не окно поверх. Модальное окно
+        # перехватывало клики, и приложение нельзя было закрыть («не отвечает»).
+        self.vocab_tab = self.tabs.add("Слова")
 
         self._ui_ready = False      # до конца сборки на смену вкладок не реагируем
 
@@ -5609,6 +5612,10 @@ class EnglishTeacherApp:
             self.add_message(self.teacher_name, SETUP_HINT)
             return None
         if self.vocab_panel is not None:
+            try:
+                self.tabs.set("Слова")      # заход уже идёт — просто покажем
+            except Exception:
+                pass
             return self.vocab_panel        # окно уже открыто — второе не нужно
         if self.lesson.is_active:
             self.add_message(self.teacher_name, "⚠️ Сначала заверши урок — повторение открою после.")
@@ -5616,11 +5623,15 @@ class EnglishTeacherApp:
         return self._open_vocab_panel(on_demand=on_demand)
 
     def _open_vocab_panel(self, on_demand=False):
-        """Показать окно повторения (модальное, поверх главного окна).
+        """Открыть ВКЛАДКУ «Слова» с повторением (05.12.2026).
+
+        Было: модальное окно поверх главного (CTkToplevel + grab_set). Оно
+        перехватывало ВСЕ клики, и главное окно нельзя было закрыть — Windows
+        показывал «не отвечает». Стало: панель живёт вкладкой, как Карта.
 
         on_demand — ученик попросил слова сам: порция новых слов больше и
-        норма дня не смотрится (см. VocabularyController.start). Пустое окно
-        НЕ открывается: если спрашивать нечего, Вербот говорит это голосом.
+        норма дня не смотрится (см. VocabularyController.start). Пустой
+        заход НЕ открывается: если спрашивать нечего, Вербот говорит голосом.
         """
         try:
             self.vocab.start(on_demand=on_demand)
@@ -5630,24 +5641,42 @@ class EnglishTeacherApp:
         if not self.vocab.is_active:
             self._say_words_empty()
             return None
+        self._destroy_vocab_panel()
         try:
             self.vocab_panel = VocabPanel(
-                self.window, self.palette, self.vocab,
+                self.vocab_tab, self.palette, self.vocab,
                 on_record_start=self._vocab_record_start,
                 on_record_stop=self._vocab_record_stop,
                 on_say=self._say,
                 on_finish=self._vocab_finished)
+            self.vocab_panel.pack(fill="both", expand=True)
         except Exception as exc:
-            print("⚠️ Окно повторения не открылось: %s" % exc)
+            print("⚠️ Панель слов не открылась: %s" % exc)
             self.vocab_panel = None
             return None
-        # Пока окно открыто, ученик говорит ТОЛЬКО по-английски: жёсткий язык
+        try:
+            self.tabs.set("Слова")
+        except Exception as exc:
+            print("⚠️ Вкладка «Слова» не открылась: %s" % exc)
+        # Пока слова открыты, ученик говорит ТОЛЬКО по-английски: жёсткий язык
         # спасает короткие слова, где автоопределение ошибается (27.10.2026).
         try:
             self.stt.set_language("en")
         except Exception:
             pass
         return self.vocab_panel
+
+    def _destroy_vocab_panel(self):
+        """Убрать панель слов из вкладки (новая панель — чистый заход)."""
+        panel = getattr(self, "vocab_panel", None)
+        if panel is None:
+            return False
+        try:
+            panel.destroy()
+        except Exception:
+            pass
+        self.vocab_panel = None
+        return True
 
     def _vocab_record_start(self):
         """«Запись» в окне повторения: тот же push-to-talk, что и в чате."""
@@ -5657,8 +5686,12 @@ class EnglishTeacherApp:
         self._stop_recording()
 
     def _vocab_finished(self, summary):
-        """Окно повторения закрылось: обновить «Профиль» и забыть окно."""
-        self.vocab_panel = None
+        """Заход слов закончен: убрать панель и вернуть вкладку «Чат».
+
+        05.12.2026: панель — вкладка, а не окно. После «Готово» ученик должен
+        оказаться в чате, а не смотреть на пустую вкладку.
+        """
+        self._destroy_vocab_panel()
         # В обычном чате язык снова определяем сами (русское слово в поле
         # должно уходить в перевод, а не в английскую сверку).
         try:
@@ -5666,6 +5699,10 @@ class EnglishTeacherApp:
         except Exception:
             pass
         print("📚 Повторение закончено: %s" % (summary or {}))
+        try:
+            self.tabs.set("Чат")
+        except Exception as exc:
+            print("⚠️ Возврат в чат не удался: %s" % exc)
         self._refresh_side_views()
         # Живой баг 09.11.2026: после слов в чате не было кнопки «Провести
         # урок». Ряд возвращаем, если урок не идёт (в уроке он не нужен).
@@ -5675,7 +5712,6 @@ class EnglishTeacherApp:
             # заход был частью запуска (после теста уровня) — теперь урок
             self._arm_after_vocab = False
             self._arm_auto_lesson()
-
     # -----------------------------------------------------
     # Автозапуск урока: Джейн сама ведёт занятие (этап B+)
     # -----------------------------------------------------
@@ -7473,38 +7509,30 @@ class EnglishTeacherApp:
     def on_closing(self):
         """Закрыть приложение БЕЗ зависания (живой баг 04–05.12.2026).
 
-        Что было не так: окно повторения слов — МОДАЛЬНОЕ (grab_set), оно
-        перехватывает ВСЕ клики. Пока оно открыто, крестик главного окна не
-        срабатывает, и Windows пишет «не отвечает». А сам обработчик падал с
-        NameError, потому что в него когда-то попал чужой кусок кода.
-
-        Теперь по шагам и с логом: сначала ГАСИМ окно (ученик сразу видит,
-        что приложение закрывается), закрываем модальное окно и снимаем
-        grab, потом останавливаем фоновые службы и выходим.
+        Что было не так: повторение слов было МОДАЛЬНЫМ окном (grab_set) —
+        оно перехватывало ВСЕ клики, крестик главного окна не срабатывал, и
+        Windows писал «не отвечает». 05.12.2026 окно стало ВКЛАДКОЙ, но
+        обработчик всё равно пишем по шагам и с логом: сначала ГАСИМ окно,
+        потом службы, потом destroy и жёсткий выход.
         """
         print("🚪 Закрытие приложения…")
         try:
             self.window.withdraw()      # окно исчезает сразу — не «висит»
         except Exception:
             pass
-        # 1) Модальное окно повторения: снять grab и закрыть, иначе Tk ждёт
-        #    его и главное окно не уничтожается.
+        # 1) Вкладка «Слова»: панель встроена, но её запись микрофона может
+        #    держать поток — гасим аккуратно (05.12.2026).
         try:
             panel = getattr(self, "vocab_panel", None)
             if panel is not None:
-                print("🚪 Закрываю окно повторения слов")
+                print("🚪 Закрываю панель слов")
                 try:
-                    panel.grab_release()
-                except Exception:
-                    pass
-                try:
-                    panel._close()      # тот же путь, что и кнопка закрытия
+                    panel.destroy()
                 except Exception:
                     pass
                 self.vocab_panel = None
         except Exception as exc:
-            print("⚠️ Окно повторения не закрылось: %s" % exc)
-        # 2) Фоновые службы: каждая со своей страховкой.
+            print("⚠️ Панель слов не закрылась: %s" % exc)
         for name, stopper in (("слежение", getattr(getattr(self, "monitor", None), "stop", None)),
                               ("диспетчер", getattr(getattr(self, "dispatcher", None), "stop", None)),
                               ("глоссарий", getattr(getattr(self, "glossary_controller", None), "stop", None))):
