@@ -6,102 +6,202 @@
       {
         "ru": "встречаться",
         "en": "meet",
-        "example": "Shall we meet at six?"
+        "example": "Shall we meet at six?",
+        "contexts": [
+          "Shall we meet at six?",
+          "Let's meet at the cafe.",
+          "Nice to meet you."
+        ]
       },
       {
         "ru": "время",
         "en": "time",
-        "example": "Do you have time on Friday?"
+        "example": "Do you have time on Friday?",
+        "contexts": [
+          "Do you have time on Friday?",
+          "What time is it now?",
+          "I don't have much time today."
+        ]
       },
       {
         "ru": "свободный",
         "en": "free",
-        "example": "I'm free after six."
+        "example": "I'm free after six.",
+        "contexts": [
+          "I'm free after six.",
+          "Are you free tonight?",
+          "Friday is a free day for me."
+        ]
       },
       {
         "ru": "занятой",
         "en": "busy",
-        "example": "Sorry, I'm busy tonight."
+        "example": "Sorry, I'm busy tonight.",
+        "contexts": [
+          "Sorry, I'm busy tonight.",
+          "Are you busy right now?",
+          "He is busy at work."
+        ]
       },
       {
         "ru": "рано",
         "en": "early",
-        "example": "I can come early."
+        "example": "I can come early.",
+        "contexts": [
+          "I can come early.",
+          "It's too early for lunch.",
+          "She always arrives early."
+        ]
       },
       {
         "ru": "поздно",
         "en": "late",
-        "example": "Please don't be late."
+        "example": "Please don't be late.",
+        "contexts": [
+          "Please don't be late.",
+          "It's late — let's go home.",
+          "Sorry, I'm late."
+        ]
       },
       {
         "ru": "договариваться",
         "en": "arrange",
-        "example": "Let's arrange a meeting."
+        "example": "Let's arrange a meeting.",
+        "contexts": [
+          "Let's arrange a meeting.",
+          "Can you arrange it for Monday?",
+          "We arranged a dinner together."
+        ]
       },
       {
         "ru": "соглашаться",
         "en": "agree",
-        "example": "We agreed on Friday."
+        "example": "We agreed on Friday.",
+        "contexts": [
+          "We agreed on Friday.",
+          "I agree with you.",
+          "Do you agree with this plan?"
+        ]
       },
       {
         "ru": "отменять",
         "en": "cancel",
-        "example": "I have to cancel our plan."
+        "example": "I have to cancel our plan.",
+        "contexts": [
+          "I have to cancel our plan.",
+          "Did you cancel the meeting?",
+          "I cancelled my trip."
+        ]
       },
       {
         "ru": "переносить",
         "en": "postpone",
-        "example": "Can we postpone it to Sunday?"
+        "example": "Can we postpone it to Sunday?",
+        "contexts": [
+          "Can we postpone it to Sunday?",
+          "The match was postponed.",
+          "Let's postpone the meeting."
+        ]
       },
       {
         "ru": "ждать",
         "en": "wait",
-        "example": "I'll wait for you at the cafe."
+        "example": "I'll wait for you at the cafe.",
+        "contexts": [
+          "I'll wait for you at the cafe.",
+          "Wait a minute, please.",
+          "We waited for the bus."
+        ]
       },
       {
         "ru": "приходить",
         "en": "arrive",
-        "example": "I'll arrive at seven."
+        "example": "I'll arrive at seven.",
+        "contexts": [
+          "I'll arrive at seven.",
+          "When does the train arrive?",
+          "They arrived late."
+        ]
       },
       {
         "ru": "уходить",
         "en": "leave",
-        "example": "I must leave at nine."
+        "example": "I must leave at nine.",
+        "contexts": [
+          "I must leave at nine.",
+          "What time do you leave work?",
+          "The bus leaves at six."
+        ]
       },
       {
         "ru": "вместе",
         "en": "together",
-        "example": "Let's go there together."
+        "example": "Let's go there together.",
+        "contexts": [
+          "Let's go there together.",
+          "We work better together.",
+          "They live together."
+        ]
       },
       {
         "ru": "план",
         "en": "plan",
-        "example": "What's the plan for tonight?"
+        "example": "What's the plan for tonight?",
+        "contexts": [
+          "What's the plan for tonight?",
+          "I have a new plan.",
+          "Let's make a plan."
+        ]
       },
       {
         "ru": "час",
         "en": "hour",
-        "example": "Give me one hour, please."
+        "example": "Give me one hour, please.",
+        "contexts": [
+          "Give me one hour, please.",
+          "The meeting lasts one hour.",
+          "I waited for an hour."
+        ]
       },
       {
         "ru": "минута",
         "en": "minute",
-        "example": "I'll be there in ten minutes."
+        "example": "I'll be there in ten minutes.",
+        "contexts": [
+          "I'll be there in ten minutes.",
+          "Just a minute, please.",
+          "Wait five minutes."
+        ]
       },
       {
         "ru": "скоро",
         "en": "soon",
-        "example": "See you soon."
+        "example": "See you soon.",
+        "contexts": [
+          "See you soon.",
+          "I'll call you soon.",
+          "He will arrive soon."
+        ]
       },
       {
         "ru": "суббота",
         "en": "Saturday",
-        "example": "Are you free on Saturday?"
+        "example": "Are you free on Saturday?",
+        "contexts": [
+          "Are you free on Saturday?",
+          "Saturday is my day off.",
+          "We met last Saturday."
+        ]
       },
       {
         "ru": "вечер",
         "en": "evening",
-        "example": "Let's meet in the evening."
+        "example": "Let's meet in the evening.",
+        "contexts": [
+          "Let's meet in the evening.",
+          "Good evening!",
+          "I usually read in the evening."
+        ]
       }
     ],
     "city/point_2": [
