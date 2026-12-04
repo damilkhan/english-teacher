@@ -225,6 +225,56 @@ def check_loop_level():
                 % (loc_level, ", ".join(sorted(material))))
 
 # =========================================================
+# 2b. Слов в блоке хватает? (решение ученика 04.12.2026)
+# =========================================================
+def check_words():
+    """Хватает ли в блоке НОВЫХ слов до цели уровня.
+
+    У каждой локации в плане есть `per_block` — сколько новых слов должен
+    дать блок (это доля словарного запаса уровня, см. LEVEL_WORDS в
+    tools/build_curriculum.py). Считаем РАЗНЫЕ слова из материала уроков
+    блока (поле `words`) и сравниваем.
+
+    Пустой блок без материала НЕ ошибка этого правила: дырка в материале
+    видна в инвентаре (--all). Здесь ловим другое — блок УЖЕ написан, а слов
+    в нём меньше цели: ученик не наберёт запас к концу карты.
+    """
+    short = []
+    ready = 0
+    for loc_id in MAP.location_ids():
+        need = int((MAP.get_location(loc_id) or {}).get("per_block") or 0)
+        if need <= 0:
+            continue
+        for point in MAP.points_of(loc_id):
+            pid = str(point.get("id"))
+            rows = MAP.lessons_of(pid)
+            words = set()
+            filled = False
+            for row in rows:
+                lid = str((row or {}).get("id") or "")
+                mat = lesson_material.get(lid)
+                if not mat:
+                    continue
+                filled = True
+                for word in (mat.get("words") or ()):
+                    text = str(word or "").strip().lower()
+                    if text:
+                        words.add(text)
+            if not filled:
+                continue                     # блока нет вовсе — не про это правило
+            ready += 1
+            if len(words) < need:
+                short.append((pid, len(words), need))
+    if short:
+        worst = short[:5]
+        warning("слов/блоки",
+                "в %d блок(ах) слов меньше цели уровня: %s (правило 1.8)"
+                % (len(short),
+                   "; ".join("%s: %d из %d" % row for row in worst)))
+    print("\n[слова] блоков с материалом: %d, из них хватает слов: %d"
+          % (ready, ready - len(short)))
+
+# =========================================================
 # 3. Вопросы по сцене (правила 1.3, 1.4)
 # =========================================================
 def check_questions():
@@ -389,6 +439,7 @@ def main(argv):
 
     check_blocks()
     check_material()
+    check_words()
     check_loop_level()
     check_questions()
     check_phrases()

@@ -473,7 +473,10 @@
             }
           ]
         }
-      ]
+      ],
+      "target_words": 400,
+      "target_total": 400,
+      "per_block": 45
     },
     {
       "id": "forest",
@@ -863,7 +866,10 @@
             }
           ]
         }
-      ]
+      ],
+      "target_words": 300,
+      "target_total": 1000,
+      "per_block": 34
     },
     {
       "id": "river",
@@ -1253,7 +1259,10 @@
             }
           ]
         }
-      ]
+      ],
+      "target_words": 300,
+      "target_total": 1000,
+      "per_block": 34
     },
     {
       "id": "city",
@@ -1643,7 +1652,10 @@
             }
           ]
         }
-      ]
+      ],
+      "target_words": 400,
+      "target_total": 1800,
+      "per_block": 45
     },
     {
       "id": "mountain",
@@ -2033,7 +2045,10 @@
             }
           ]
         }
-      ]
+      ],
+      "target_words": 400,
+      "target_total": 1800,
+      "per_block": 45
     },
     {
       "id": "coast",
@@ -2423,7 +2438,10 @@
             }
           ]
         }
-      ]
+      ],
+      "target_words": 367,
+      "target_total": 2900,
+      "per_block": 41
     },
     {
       "id": "bazaar",
@@ -2813,7 +2831,10 @@
             }
           ]
         }
-      ]
+      ],
+      "target_words": 367,
+      "target_total": 2900,
+      "per_block": 41
     },
     {
       "id": "aurora",
@@ -3203,7 +3224,10 @@
             }
           ]
         }
-      ]
+      ],
+      "target_words": 367,
+      "target_total": 2900,
+      "per_block": 41
     },
     {
       "id": "ruins",
@@ -3593,7 +3617,10 @@
             }
           ]
         }
-      ]
+      ],
+      "target_words": 433,
+      "target_total": 4200,
+      "per_block": 49
     },
     {
       "id": "volcano",
@@ -3983,7 +4010,10 @@
             }
           ]
         }
-      ]
+      ],
+      "target_words": 433,
+      "target_total": 4200,
+      "per_block": 49
     },
     {
       "id": "ice",
@@ -4373,7 +4403,10 @@
             }
           ]
         }
-      ]
+      ],
+      "target_words": 433,
+      "target_total": 4200,
+      "per_block": 49
     },
     {
       "id": "sky",
@@ -4763,7 +4796,10 @@
             }
           ]
         }
-      ]
+      ],
+      "target_words": 900,
+      "target_total": 6000,
+      "per_block": 100
     },
     {
       "id": "space",
@@ -5153,7 +5189,10 @@
             }
           ]
         }
-      ]
+      ],
+      "target_words": 900,
+      "target_total": 6000,
+      "per_block": 100
     }
   ]
 }
