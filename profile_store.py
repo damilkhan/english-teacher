@@ -135,6 +135,43 @@ def ensure_profile(user_id=None):
     return profile, True
 
 
+def vocab_session_rounds(user_id=None):
+    """Сколько заходов слов уже было (для РОТАЦИИ контекста, 04.12.2026).
+
+    У слова несколько фраз-контекстов; каждый заход берёт следующую, чтобы
+    слово не прилипало к одной фразе. Счётчик живёт в профиле.
+    """
+    try:
+        data = load(user_id)
+    except Exception:
+        return 0
+    if not isinstance(data, dict):
+        return 0
+    try:
+        return int(data.get("words_rounds") or 0)
+    except (TypeError, ValueError):
+        return 0
+
+
+def bump_vocab_rounds(user_id=None):
+    """Следующий заход слов возьмёт следующий контекст."""
+    try:
+        data = load(user_id)
+    except Exception:
+        return 0
+    if not isinstance(data, dict):
+        return 0
+    try:
+        now = int(data.get("words_rounds") or 0) + 1
+    except (TypeError, ValueError):
+        now = 1
+    data["words_rounds"] = now
+    try:
+        save(data, user_id)
+    except Exception as exc:
+        print("⚠️ Счётчик заходов слов не записался: %s" % exc)
+    return now
+
 def load(user_id=None):
     """Читает прогресс. Битый/отсутствующий файл → безопасная пустышка."""
     try:

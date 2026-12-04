@@ -53,13 +53,25 @@
             {
               "id": "1.6",
               "code": "1.6",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "1.7",
+              "code": "1.7",
               "title": "Photo: Saying Hi",
               "type": "photo",
               "picture": "a0/people-greeting"
             },
             {
-              "id": "1.7",
-              "code": "1.7",
+              "id": "1.8",
+              "code": "1.8",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "1.9",
+              "code": "1.9",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -101,13 +113,25 @@
             {
               "id": "2.5",
               "code": "2.5",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "2.6",
+              "code": "2.6",
               "title": "Photo: The Alphabet & Spelling",
               "type": "photo",
               "picture": "a0/breakfast-table"
             },
             {
-              "id": "2.6",
-              "code": "2.6",
+              "id": "2.7",
+              "code": "2.7",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "2.8",
+              "code": "2.8",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -155,13 +179,25 @@
             {
               "id": "3.6",
               "code": "3.6",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "3.7",
+              "code": "3.7",
               "title": "Photo: Introducing Yourself",
               "type": "photo",
               "picture": "a0/classroom"
             },
             {
-              "id": "3.7",
-              "code": "3.7",
+              "id": "3.8",
+              "code": "3.8",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "3.9",
+              "code": "3.9",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -203,13 +239,25 @@
             {
               "id": "4.5",
               "code": "4.5",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "4.6",
+              "code": "4.6",
               "title": "Photo: Numbers, Age & Phone",
               "type": "photo",
               "picture": "a0/family-photo"
             },
             {
-              "id": "4.6",
-              "code": "4.6",
+              "id": "4.7",
+              "code": "4.7",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "4.8",
+              "code": "4.8",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -257,13 +305,25 @@
             {
               "id": "5.6",
               "code": "5.6",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "5.7",
+              "code": "5.7",
               "title": "Photo: Colors & Objects",
               "type": "photo",
               "picture": "a0/market-stall"
             },
             {
-              "id": "5.7",
-              "code": "5.7",
+              "id": "5.8",
+              "code": "5.8",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "5.9",
+              "code": "5.9",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -305,13 +365,25 @@
             {
               "id": "6.5",
               "code": "6.5",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "6.6",
+              "code": "6.6",
               "title": "Photo: Where Is It?",
               "type": "photo",
               "picture": "a0/breakfast-table"
             },
             {
-              "id": "6.6",
-              "code": "6.6",
+              "id": "6.7",
+              "code": "6.7",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "6.8",
+              "code": "6.8",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -359,13 +431,25 @@
             {
               "id": "7.6",
               "code": "7.6",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "7.7",
+              "code": "7.7",
               "title": "Photo: Family & People",
               "type": "photo",
               "picture": "a0/family-photo"
             },
             {
-              "id": "7.7",
-              "code": "7.7",
+              "id": "7.8",
+              "code": "7.8",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "7.9",
+              "code": "7.9",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -407,13 +491,25 @@
             {
               "id": "8.5",
               "code": "8.5",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "8.6",
+              "code": "8.6",
               "title": "Photo: Days & Time",
               "type": "photo",
               "picture": "a0/classroom"
             },
             {
-              "id": "8.6",
-              "code": "8.6",
+              "id": "8.7",
+              "code": "8.7",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "8.8",
+              "code": "8.8",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -461,13 +557,25 @@
             {
               "id": "9.6",
               "code": "9.6",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "9.7",
+              "code": "9.7",
               "title": "Photo: Likes & My Day",
               "type": "photo",
               "picture": "a0/market-stall"
             },
             {
-              "id": "9.7",
-              "code": "9.7",
+              "id": "9.8",
+              "code": "9.8",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "9.9",
+              "code": "9.9",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -518,13 +626,25 @@
             {
               "id": "forest/1.4",
               "code": "1.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "forest/1.5",
+              "code": "1.5",
               "title": "Photo: Daily Routine",
               "type": "photo",
               "picture": "a1/autumn-park"
             },
             {
-              "id": "forest/1.5",
-              "code": "1.5",
+              "id": "forest/1.6",
+              "code": "1.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "forest/1.7",
+              "code": "1.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -560,13 +680,25 @@
             {
               "id": "forest/2.4",
               "code": "2.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "forest/2.5",
+              "code": "2.5",
               "title": "Photo: Food & Drinks",
               "type": "photo",
               "picture": "a1/bicycle-street"
             },
             {
-              "id": "forest/2.5",
-              "code": "2.5",
+              "id": "forest/2.6",
+              "code": "2.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "forest/2.7",
+              "code": "2.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -602,13 +734,25 @@
             {
               "id": "forest/3.4",
               "code": "3.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "forest/3.5",
+              "code": "3.5",
               "title": "Photo: At the Store",
               "type": "photo",
               "picture": "a1/clothes-rack"
             },
             {
-              "id": "forest/3.5",
-              "code": "3.5",
+              "id": "forest/3.6",
+              "code": "3.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "forest/3.7",
+              "code": "3.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -644,13 +788,25 @@
             {
               "id": "forest/4.4",
               "code": "4.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "forest/4.5",
+              "code": "4.5",
               "title": "Photo: Clothes",
               "type": "photo",
               "picture": "a1/clothes-rack"
             },
             {
-              "id": "forest/4.5",
-              "code": "4.5",
+              "id": "forest/4.6",
+              "code": "4.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "forest/4.7",
+              "code": "4.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -686,13 +842,25 @@
             {
               "id": "forest/5.4",
               "code": "5.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "forest/5.5",
+              "code": "5.5",
               "title": "Photo: House & Rooms",
               "type": "photo",
               "picture": "a1/house-outside"
             },
             {
-              "id": "forest/5.5",
-              "code": "5.5",
+              "id": "forest/5.6",
+              "code": "5.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "forest/5.7",
+              "code": "5.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -728,13 +896,25 @@
             {
               "id": "forest/6.4",
               "code": "6.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "forest/6.5",
+              "code": "6.5",
               "title": "Photo: Weather & Seasons",
               "type": "photo",
               "picture": "a1/autumn-park"
             },
             {
-              "id": "forest/6.5",
-              "code": "6.5",
+              "id": "forest/6.6",
+              "code": "6.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "forest/6.7",
+              "code": "6.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -770,13 +950,25 @@
             {
               "id": "forest/7.4",
               "code": "7.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "forest/7.5",
+              "code": "7.5",
               "title": "Photo: Hobbies & Free Time",
               "type": "photo",
               "picture": "a1/forest-path"
             },
             {
-              "id": "forest/7.5",
-              "code": "7.5",
+              "id": "forest/7.6",
+              "code": "7.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "forest/7.7",
+              "code": "7.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -812,13 +1004,25 @@
             {
               "id": "forest/8.4",
               "code": "8.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "forest/8.5",
+              "code": "8.5",
               "title": "Photo: Transport",
               "type": "photo",
               "picture": "a1/bicycle-street"
             },
             {
-              "id": "forest/8.5",
-              "code": "8.5",
+              "id": "forest/8.6",
+              "code": "8.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "forest/8.7",
+              "code": "8.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -854,13 +1058,25 @@
             {
               "id": "forest/9.4",
               "code": "9.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "forest/9.5",
+              "code": "9.5",
               "title": "Photo: My Weekend (Past Simple)",
               "type": "photo",
               "picture": "a1/river-bridge"
             },
             {
-              "id": "forest/9.5",
-              "code": "9.5",
+              "id": "forest/9.6",
+              "code": "9.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "forest/9.7",
+              "code": "9.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -911,13 +1127,25 @@
             {
               "id": "river/1.4",
               "code": "1.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "river/1.5",
+              "code": "1.5",
               "title": "Photo: Directions & Places",
               "type": "photo",
               "picture": "a1/autumn-park"
             },
             {
-              "id": "river/1.5",
-              "code": "1.5",
+              "id": "river/1.6",
+              "code": "1.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "river/1.7",
+              "code": "1.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -953,13 +1181,25 @@
             {
               "id": "river/2.4",
               "code": "2.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "river/2.5",
+              "code": "2.5",
               "title": "Photo: Health & Doctor",
               "type": "photo",
               "picture": "a1/bicycle-street"
             },
             {
-              "id": "river/2.5",
-              "code": "2.5",
+              "id": "river/2.6",
+              "code": "2.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "river/2.7",
+              "code": "2.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -995,13 +1235,25 @@
             {
               "id": "river/3.4",
               "code": "3.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "river/3.5",
+              "code": "3.5",
               "title": "Photo: Phone Calls",
               "type": "photo",
               "picture": "a1/clothes-rack"
             },
             {
-              "id": "river/3.5",
-              "code": "3.5",
+              "id": "river/3.6",
+              "code": "3.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "river/3.7",
+              "code": "3.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -1037,13 +1289,25 @@
             {
               "id": "river/4.4",
               "code": "4.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "river/4.5",
+              "code": "4.5",
               "title": "Photo: Invitations & Plans",
               "type": "photo",
               "picture": "a1/forest-path"
             },
             {
-              "id": "river/4.5",
-              "code": "4.5",
+              "id": "river/4.6",
+              "code": "4.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "river/4.7",
+              "code": "4.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -1079,13 +1343,25 @@
             {
               "id": "river/5.4",
               "code": "5.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "river/5.5",
+              "code": "5.5",
               "title": "Photo: Feelings & Opinions",
               "type": "photo",
               "picture": "a1/house-outside"
             },
             {
-              "id": "river/5.5",
-              "code": "5.5",
+              "id": "river/5.6",
+              "code": "5.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "river/5.7",
+              "code": "5.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -1121,13 +1397,25 @@
             {
               "id": "river/6.4",
               "code": "6.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "river/6.5",
+              "code": "6.5",
               "title": "Photo: Describing People",
               "type": "photo",
               "picture": "a1/river-bridge"
             },
             {
-              "id": "river/6.5",
-              "code": "6.5",
+              "id": "river/6.6",
+              "code": "6.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "river/6.7",
+              "code": "6.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -1163,13 +1451,25 @@
             {
               "id": "river/7.4",
               "code": "7.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "river/7.5",
+              "code": "7.5",
               "title": "Photo: School & Studies",
               "type": "photo",
               "picture": "a1/autumn-park"
             },
             {
-              "id": "river/7.5",
-              "code": "7.5",
+              "id": "river/7.6",
+              "code": "7.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "river/7.7",
+              "code": "7.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -1205,13 +1505,25 @@
             {
               "id": "river/8.4",
               "code": "8.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "river/8.5",
+              "code": "8.5",
               "title": "Photo: Vacation & Trips",
               "type": "photo",
               "picture": "a1/bicycle-street"
             },
             {
-              "id": "river/8.5",
-              "code": "8.5",
+              "id": "river/8.6",
+              "code": "8.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "river/8.7",
+              "code": "8.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -1247,13 +1559,25 @@
             {
               "id": "river/9.4",
               "code": "9.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "river/9.5",
+              "code": "9.5",
               "title": "Photo: Future Plans",
               "type": "photo",
               "picture": "a1/clothes-rack"
             },
             {
-              "id": "river/9.5",
-              "code": "9.5",
+              "id": "river/9.6",
+              "code": "9.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "river/9.7",
+              "code": "9.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -1304,13 +1628,25 @@
             {
               "id": "city/1.4",
               "code": "1.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "city/1.5",
+              "code": "1.5",
               "title": "Photo: Making Arrangements",
               "type": "photo",
               "picture": "a2/bus-stop"
             },
             {
-              "id": "city/1.5",
-              "code": "1.5",
+              "id": "city/1.6",
+              "code": "1.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "city/1.7",
+              "code": "1.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -1346,13 +1682,25 @@
             {
               "id": "city/2.4",
               "code": "2.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "city/2.5",
+              "code": "2.5",
               "title": "Photo: At the Restaurant",
               "type": "photo",
               "picture": "a2/cafe-inside"
             },
             {
-              "id": "city/2.5",
-              "code": "2.5",
+              "id": "city/2.6",
+              "code": "2.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "city/2.7",
+              "code": "2.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -1388,13 +1736,25 @@
             {
               "id": "city/3.4",
               "code": "3.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "city/3.5",
+              "code": "3.5",
               "title": "Photo: Shopping & Money",
               "type": "photo",
               "picture": "a2/city-street"
             },
             {
-              "id": "city/3.5",
-              "code": "3.5",
+              "id": "city/3.6",
+              "code": "3.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "city/3.7",
+              "code": "3.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -1430,13 +1790,25 @@
             {
               "id": "city/4.4",
               "code": "4.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "city/4.5",
+              "code": "4.5",
               "title": "Photo: Comparing Things",
               "type": "photo",
               "picture": "a2/football-field"
             },
             {
-              "id": "city/4.5",
-              "code": "4.5",
+              "id": "city/4.6",
+              "code": "4.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "city/4.7",
+              "code": "4.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -1472,13 +1844,25 @@
             {
               "id": "city/5.4",
               "code": "5.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "city/5.5",
+              "code": "5.5",
               "title": "Photo: Experiences (Present Perfect)",
               "type": "photo",
               "picture": "a2/mountain-village"
             },
             {
-              "id": "city/5.5",
-              "code": "5.5",
+              "id": "city/5.6",
+              "code": "5.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "city/5.7",
+              "code": "5.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -1514,13 +1898,25 @@
             {
               "id": "city/6.4",
               "code": "6.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "city/6.5",
+              "code": "6.5",
               "title": "Photo: Rules & Obligations",
               "type": "photo",
               "picture": "a2/night-market"
             },
             {
-              "id": "city/6.5",
-              "code": "6.5",
+              "id": "city/6.6",
+              "code": "6.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "city/6.7",
+              "code": "6.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -1556,13 +1952,25 @@
             {
               "id": "city/7.4",
               "code": "7.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "city/7.5",
+              "code": "7.5",
               "title": "Photo: Technology",
               "type": "photo",
               "picture": "a2/phones-shop"
             },
             {
-              "id": "city/7.5",
-              "code": "7.5",
+              "id": "city/7.6",
+              "code": "7.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "city/7.7",
+              "code": "7.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -1598,13 +2006,25 @@
             {
               "id": "city/8.4",
               "code": "8.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "city/8.5",
+              "code": "8.5",
               "title": "Photo: Work & Jobs",
               "type": "photo",
               "picture": "a2/railway-station"
             },
             {
-              "id": "city/8.5",
-              "code": "8.5",
+              "id": "city/8.6",
+              "code": "8.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "city/8.7",
+              "code": "8.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -1640,13 +2060,25 @@
             {
               "id": "city/9.4",
               "code": "9.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "city/9.5",
+              "code": "9.5",
               "title": "Photo: Telling a Story (Past Continuous)",
               "type": "photo",
               "picture": "a2/seashore"
             },
             {
-              "id": "city/9.5",
-              "code": "9.5",
+              "id": "city/9.6",
+              "code": "9.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "city/9.7",
+              "code": "9.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -1697,13 +2129,25 @@
             {
               "id": "mountain/1.4",
               "code": "1.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "mountain/1.5",
+              "code": "1.5",
               "title": "Photo: Travel & Booking",
               "type": "photo",
               "picture": "a2/bus-stop"
             },
             {
-              "id": "mountain/1.5",
-              "code": "1.5",
+              "id": "mountain/1.6",
+              "code": "1.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "mountain/1.7",
+              "code": "1.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -1739,13 +2183,25 @@
             {
               "id": "mountain/2.4",
               "code": "2.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "mountain/2.5",
+              "code": "2.5",
               "title": "Photo: Problems & Complaints",
               "type": "photo",
               "picture": "a2/cafe-inside"
             },
             {
-              "id": "mountain/2.5",
-              "code": "2.5",
+              "id": "mountain/2.6",
+              "code": "2.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "mountain/2.7",
+              "code": "2.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -1781,13 +2237,25 @@
             {
               "id": "mountain/3.4",
               "code": "3.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "mountain/3.5",
+              "code": "3.5",
               "title": "Photo: Advice & Suggestions",
               "type": "photo",
               "picture": "a2/city-street"
             },
             {
-              "id": "mountain/3.5",
-              "code": "3.5",
+              "id": "mountain/3.6",
+              "code": "3.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "mountain/3.7",
+              "code": "3.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -1823,13 +2291,25 @@
             {
               "id": "mountain/4.4",
               "code": "4.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "mountain/4.5",
+              "code": "4.5",
               "title": "Photo: Possibility",
               "type": "photo",
               "picture": "a2/football-field"
             },
             {
-              "id": "mountain/4.5",
-              "code": "4.5",
+              "id": "mountain/4.6",
+              "code": "4.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "mountain/4.7",
+              "code": "4.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -1865,13 +2345,25 @@
             {
               "id": "mountain/5.4",
               "code": "5.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "mountain/5.5",
+              "code": "5.5",
               "title": "Photo: Preferences",
               "type": "photo",
               "picture": "a2/mountain-village"
             },
             {
-              "id": "mountain/5.5",
-              "code": "5.5",
+              "id": "mountain/5.6",
+              "code": "5.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "mountain/5.7",
+              "code": "5.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -1907,13 +2399,25 @@
             {
               "id": "mountain/6.4",
               "code": "6.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "mountain/6.5",
+              "code": "6.5",
               "title": "Photo: Describing Places",
               "type": "photo",
               "picture": "a2/mountain-village"
             },
             {
-              "id": "mountain/6.5",
-              "code": "6.5",
+              "id": "mountain/6.6",
+              "code": "6.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "mountain/6.7",
+              "code": "6.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -1949,13 +2453,25 @@
             {
               "id": "mountain/7.4",
               "code": "7.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "mountain/7.5",
+              "code": "7.5",
               "title": "Photo: Sport & Fitness",
               "type": "photo",
               "picture": "a2/football-field"
             },
             {
-              "id": "mountain/7.5",
-              "code": "7.5",
+              "id": "mountain/7.6",
+              "code": "7.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "mountain/7.7",
+              "code": "7.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -1991,13 +2507,25 @@
             {
               "id": "mountain/8.4",
               "code": "8.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "mountain/8.5",
+              "code": "8.5",
               "title": "Photo: Media & Entertainment",
               "type": "photo",
               "picture": "a2/night-market"
             },
             {
-              "id": "mountain/8.5",
-              "code": "8.5",
+              "id": "mountain/8.6",
+              "code": "8.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "mountain/8.7",
+              "code": "8.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -2033,13 +2561,25 @@
             {
               "id": "mountain/9.4",
               "code": "9.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "mountain/9.5",
+              "code": "9.5",
               "title": "Photo: First Conditional",
               "type": "photo",
               "picture": "a2/phones-shop"
             },
             {
-              "id": "mountain/9.5",
-              "code": "9.5",
+              "id": "mountain/9.6",
+              "code": "9.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "mountain/9.7",
+              "code": "9.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -2090,13 +2630,25 @@
             {
               "id": "coast/1.4",
               "code": "1.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "coast/1.5",
+              "code": "1.5",
               "title": "Photo: Ambitions & Dreams",
               "type": "photo",
               "picture": "a2/bus-stop"
             },
             {
-              "id": "coast/1.5",
-              "code": "1.5",
+              "id": "coast/1.6",
+              "code": "1.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "coast/1.7",
+              "code": "1.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -2132,13 +2684,25 @@
             {
               "id": "coast/2.4",
               "code": "2.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "coast/2.5",
+              "code": "2.5",
               "title": "Photo: Relationships",
               "type": "photo",
               "picture": "a2/cafe-inside"
             },
             {
-              "id": "coast/2.5",
-              "code": "2.5",
+              "id": "coast/2.6",
+              "code": "2.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "coast/2.7",
+              "code": "2.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -2174,13 +2738,25 @@
             {
               "id": "coast/3.4",
               "code": "3.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "coast/3.5",
+              "code": "3.5",
               "title": "Photo: Environment",
               "type": "photo",
               "picture": "a2/city-street"
             },
             {
-              "id": "coast/3.5",
-              "code": "3.5",
+              "id": "coast/3.6",
+              "code": "3.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "coast/3.7",
+              "code": "3.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -2216,13 +2792,25 @@
             {
               "id": "coast/4.4",
               "code": "4.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "coast/4.5",
+              "code": "4.5",
               "title": "Photo: News & Current Events",
               "type": "photo",
               "picture": "a2/football-field"
             },
             {
-              "id": "coast/4.5",
-              "code": "4.5",
+              "id": "coast/4.6",
+              "code": "4.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "coast/4.7",
+              "code": "4.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -2258,13 +2846,25 @@
             {
               "id": "coast/5.4",
               "code": "5.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "coast/5.5",
+              "code": "5.5",
               "title": "Photo: Past Habits (used to)",
               "type": "photo",
               "picture": "a2/mountain-village"
             },
             {
-              "id": "coast/5.5",
-              "code": "5.5",
+              "id": "coast/5.6",
+              "code": "5.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "coast/5.7",
+              "code": "5.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -2300,13 +2900,25 @@
             {
               "id": "coast/6.4",
               "code": "6.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "coast/6.5",
+              "code": "6.5",
               "title": "Photo: Present Perfect Continuous",
               "type": "photo",
               "picture": "a2/night-market"
             },
             {
-              "id": "coast/6.5",
-              "code": "6.5",
+              "id": "coast/6.6",
+              "code": "6.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "coast/6.7",
+              "code": "6.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -2342,13 +2954,25 @@
             {
               "id": "coast/7.4",
               "code": "7.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "coast/7.5",
+              "code": "7.5",
               "title": "Photo: Reported Speech",
               "type": "photo",
               "picture": "a2/phones-shop"
             },
             {
-              "id": "coast/7.5",
-              "code": "7.5",
+              "id": "coast/7.6",
+              "code": "7.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "coast/7.7",
+              "code": "7.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -2384,13 +3008,25 @@
             {
               "id": "coast/8.4",
               "code": "8.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "coast/8.5",
+              "code": "8.5",
               "title": "Photo: Agreeing & Disagreeing",
               "type": "photo",
               "picture": "a2/railway-station"
             },
             {
-              "id": "coast/8.5",
-              "code": "8.5",
+              "id": "coast/8.6",
+              "code": "8.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "coast/8.7",
+              "code": "8.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -2426,13 +3062,25 @@
             {
               "id": "coast/9.4",
               "code": "9.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "coast/9.5",
+              "code": "9.5",
               "title": "Photo: Giving Opinion",
               "type": "photo",
               "picture": "a2/seashore"
             },
             {
-              "id": "coast/9.5",
-              "code": "9.5",
+              "id": "coast/9.6",
+              "code": "9.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "coast/9.7",
+              "code": "9.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -2483,13 +3131,25 @@
             {
               "id": "bazaar/1.4",
               "code": "1.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "bazaar/1.5",
+              "code": "1.5",
               "title": "Photo: Negotiating",
               "type": "photo",
               "picture": "a2/bus-stop"
             },
             {
-              "id": "bazaar/1.5",
-              "code": "1.5",
+              "id": "bazaar/1.6",
+              "code": "1.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "bazaar/1.7",
+              "code": "1.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -2525,13 +3185,25 @@
             {
               "id": "bazaar/2.4",
               "code": "2.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "bazaar/2.5",
+              "code": "2.5",
               "title": "Photo: Food Culture",
               "type": "photo",
               "picture": "a2/cafe-inside"
             },
             {
-              "id": "bazaar/2.5",
-              "code": "2.5",
+              "id": "bazaar/2.6",
+              "code": "2.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "bazaar/2.7",
+              "code": "2.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -2567,13 +3239,25 @@
             {
               "id": "bazaar/3.4",
               "code": "3.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "bazaar/3.5",
+              "code": "3.5",
               "title": "Photo: Festivals & Traditions",
               "type": "photo",
               "picture": "a2/city-street"
             },
             {
-              "id": "bazaar/3.5",
-              "code": "3.5",
+              "id": "bazaar/3.6",
+              "code": "3.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "bazaar/3.7",
+              "code": "3.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -2609,13 +3293,25 @@
             {
               "id": "bazaar/4.4",
               "code": "4.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "bazaar/4.5",
+              "code": "4.5",
               "title": "Photo: Fashion & Style",
               "type": "photo",
               "picture": "a2/football-field"
             },
             {
-              "id": "bazaar/4.5",
-              "code": "4.5",
+              "id": "bazaar/4.6",
+              "code": "4.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "bazaar/4.7",
+              "code": "4.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -2651,13 +3347,25 @@
             {
               "id": "bazaar/5.4",
               "code": "5.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "bazaar/5.5",
+              "code": "5.5",
               "title": "Photo: Money & Budget",
               "type": "photo",
               "picture": "a2/mountain-village"
             },
             {
-              "id": "bazaar/5.5",
-              "code": "5.5",
+              "id": "bazaar/5.6",
+              "code": "5.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "bazaar/5.7",
+              "code": "5.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -2693,13 +3401,25 @@
             {
               "id": "bazaar/6.4",
               "code": "6.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "bazaar/6.5",
+              "code": "6.5",
               "title": "Photo: City vs Countryside",
               "type": "photo",
               "picture": "a2/night-market"
             },
             {
-              "id": "bazaar/6.5",
-              "code": "6.5",
+              "id": "bazaar/6.6",
+              "code": "6.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "bazaar/6.7",
+              "code": "6.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -2735,13 +3455,25 @@
             {
               "id": "bazaar/7.4",
               "code": "7.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "bazaar/7.5",
+              "code": "7.5",
               "title": "Photo: Anecdotes",
               "type": "photo",
               "picture": "a2/phones-shop"
             },
             {
-              "id": "bazaar/7.5",
-              "code": "7.5",
+              "id": "bazaar/7.6",
+              "code": "7.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "bazaar/7.7",
+              "code": "7.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -2777,13 +3509,25 @@
             {
               "id": "bazaar/8.4",
               "code": "8.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "bazaar/8.5",
+              "code": "8.5",
               "title": "Photo: Speculation (Modals)",
               "type": "photo",
               "picture": "a2/railway-station"
             },
             {
-              "id": "bazaar/8.5",
-              "code": "8.5",
+              "id": "bazaar/8.6",
+              "code": "8.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "bazaar/8.7",
+              "code": "8.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -2819,13 +3563,25 @@
             {
               "id": "bazaar/9.4",
               "code": "9.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "bazaar/9.5",
+              "code": "9.5",
               "title": "Photo: Making Decisions",
               "type": "photo",
               "picture": "a2/seashore"
             },
             {
-              "id": "bazaar/9.5",
-              "code": "9.5",
+              "id": "bazaar/9.6",
+              "code": "9.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "bazaar/9.7",
+              "code": "9.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -2876,13 +3632,25 @@
             {
               "id": "aurora/1.4",
               "code": "1.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "aurora/1.5",
+              "code": "1.5",
               "title": "Photo: Nature & Wildlife",
               "type": "photo",
               "picture": "a2/seashore"
             },
             {
-              "id": "aurora/1.5",
-              "code": "1.5",
+              "id": "aurora/1.6",
+              "code": "1.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "aurora/1.7",
+              "code": "1.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -2918,13 +3686,25 @@
             {
               "id": "aurora/2.4",
               "code": "2.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "aurora/2.5",
+              "code": "2.5",
               "title": "Photo: Science & Discovery",
               "type": "photo",
               "picture": "a2/bus-stop"
             },
             {
-              "id": "aurora/2.5",
-              "code": "2.5",
+              "id": "aurora/2.6",
+              "code": "2.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "aurora/2.7",
+              "code": "2.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -2960,13 +3740,25 @@
             {
               "id": "aurora/3.4",
               "code": "3.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "aurora/3.5",
+              "code": "3.5",
               "title": "Photo: Learning & Memory",
               "type": "photo",
               "picture": "a2/cafe-inside"
             },
             {
-              "id": "aurora/3.5",
-              "code": "3.5",
+              "id": "aurora/3.6",
+              "code": "3.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "aurora/3.7",
+              "code": "3.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -3002,13 +3794,25 @@
             {
               "id": "aurora/4.4",
               "code": "4.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "aurora/4.5",
+              "code": "4.5",
               "title": "Photo: Cultural Differences",
               "type": "photo",
               "picture": "a2/city-street"
             },
             {
-              "id": "aurora/4.5",
-              "code": "4.5",
+              "id": "aurora/4.6",
+              "code": "4.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "aurora/4.7",
+              "code": "4.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -3044,13 +3848,25 @@
             {
               "id": "aurora/5.4",
               "code": "5.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "aurora/5.5",
+              "code": "5.5",
               "title": "Photo: Phrasal Verbs",
               "type": "photo",
               "picture": "a2/football-field"
             },
             {
-              "id": "aurora/5.5",
-              "code": "5.5",
+              "id": "aurora/5.6",
+              "code": "5.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "aurora/5.7",
+              "code": "5.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -3086,13 +3902,25 @@
             {
               "id": "aurora/6.4",
               "code": "6.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "aurora/6.5",
+              "code": "6.5",
               "title": "Photo: Everyday Idioms",
               "type": "photo",
               "picture": "a2/mountain-village"
             },
             {
-              "id": "aurora/6.5",
-              "code": "6.5",
+              "id": "aurora/6.6",
+              "code": "6.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "aurora/6.7",
+              "code": "6.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -3128,13 +3956,25 @@
             {
               "id": "aurora/7.4",
               "code": "7.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "aurora/7.5",
+              "code": "7.5",
               "title": "Photo: Detailed Storytelling",
               "type": "photo",
               "picture": "a2/night-market"
             },
             {
-              "id": "aurora/7.5",
-              "code": "7.5",
+              "id": "aurora/7.6",
+              "code": "7.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "aurora/7.7",
+              "code": "7.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -3170,13 +4010,25 @@
             {
               "id": "aurora/8.4",
               "code": "8.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "aurora/8.5",
+              "code": "8.5",
               "title": "Photo: Debating",
               "type": "photo",
               "picture": "a2/phones-shop"
             },
             {
-              "id": "aurora/8.5",
-              "code": "8.5",
+              "id": "aurora/8.6",
+              "code": "8.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "aurora/8.7",
+              "code": "8.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -3212,13 +4064,25 @@
             {
               "id": "aurora/9.4",
               "code": "9.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "aurora/9.5",
+              "code": "9.5",
               "title": "Photo: Fluency Review",
               "type": "photo",
               "picture": "a2/railway-station"
             },
             {
-              "id": "aurora/9.5",
-              "code": "9.5",
+              "id": "aurora/9.6",
+              "code": "9.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "aurora/9.7",
+              "code": "9.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -3269,13 +4133,25 @@
             {
               "id": "ruins/1.4",
               "code": "1.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "ruins/1.5",
+              "code": "1.5",
               "title": "Photo: Second Conditional",
               "type": "photo",
               "picture": "a2/bus-stop"
             },
             {
-              "id": "ruins/1.5",
-              "code": "1.5",
+              "id": "ruins/1.6",
+              "code": "1.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "ruins/1.7",
+              "code": "1.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -3311,13 +4187,25 @@
             {
               "id": "ruins/2.4",
               "code": "2.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "ruins/2.5",
+              "code": "2.5",
               "title": "Photo: Third Conditional",
               "type": "photo",
               "picture": "a2/cafe-inside"
             },
             {
-              "id": "ruins/2.5",
-              "code": "2.5",
+              "id": "ruins/2.6",
+              "code": "2.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "ruins/2.7",
+              "code": "2.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -3353,13 +4241,25 @@
             {
               "id": "ruins/3.4",
               "code": "3.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "ruins/3.5",
+              "code": "3.5",
               "title": "Photo: Wishes & Regrets",
               "type": "photo",
               "picture": "a2/city-street"
             },
             {
-              "id": "ruins/3.5",
-              "code": "3.5",
+              "id": "ruins/3.6",
+              "code": "3.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "ruins/3.7",
+              "code": "3.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -3395,13 +4295,25 @@
             {
               "id": "ruins/4.4",
               "code": "4.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "ruins/4.5",
+              "code": "4.5",
               "title": "Photo: Hypothetical Situations",
               "type": "photo",
               "picture": "a2/football-field"
             },
             {
-              "id": "ruins/4.5",
-              "code": "4.5",
+              "id": "ruins/4.6",
+              "code": "4.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "ruins/4.7",
+              "code": "4.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -3437,13 +4349,25 @@
             {
               "id": "ruins/5.4",
               "code": "5.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "ruins/5.5",
+              "code": "5.5",
               "title": "Photo: Past Perfect",
               "type": "photo",
               "picture": "a2/mountain-village"
             },
             {
-              "id": "ruins/5.5",
-              "code": "5.5",
+              "id": "ruins/5.6",
+              "code": "5.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "ruins/5.7",
+              "code": "5.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -3479,13 +4403,25 @@
             {
               "id": "ruins/6.4",
               "code": "6.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "ruins/6.5",
+              "code": "6.5",
               "title": "Photo: Passive Voice",
               "type": "photo",
               "picture": "a2/night-market"
             },
             {
-              "id": "ruins/6.5",
-              "code": "6.5",
+              "id": "ruins/6.6",
+              "code": "6.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "ruins/6.7",
+              "code": "6.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -3521,13 +4457,25 @@
             {
               "id": "ruins/7.4",
               "code": "7.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "ruins/7.5",
+              "code": "7.5",
               "title": "Photo: Reported Speech (advanced)",
               "type": "photo",
               "picture": "a2/phones-shop"
             },
             {
-              "id": "ruins/7.5",
-              "code": "7.5",
+              "id": "ruins/7.6",
+              "code": "7.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "ruins/7.7",
+              "code": "7.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -3563,13 +4511,25 @@
             {
               "id": "ruins/8.4",
               "code": "8.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "ruins/8.5",
+              "code": "8.5",
               "title": "Photo: Relative Clauses",
               "type": "photo",
               "picture": "a2/railway-station"
             },
             {
-              "id": "ruins/8.5",
-              "code": "8.5",
+              "id": "ruins/8.6",
+              "code": "8.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "ruins/8.7",
+              "code": "8.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -3605,13 +4565,25 @@
             {
               "id": "ruins/9.4",
               "code": "9.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "ruins/9.5",
+              "code": "9.5",
               "title": "Photo: Complex Narrative",
               "type": "photo",
               "picture": "a2/seashore"
             },
             {
-              "id": "ruins/9.5",
-              "code": "9.5",
+              "id": "ruins/9.6",
+              "code": "9.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "ruins/9.7",
+              "code": "9.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -3662,13 +4634,25 @@
             {
               "id": "volcano/1.4",
               "code": "1.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "volcano/1.5",
+              "code": "1.5",
               "title": "Photo: Arguments & Persuasion",
               "type": "photo",
               "picture": "a2/bus-stop"
             },
             {
-              "id": "volcano/1.5",
-              "code": "1.5",
+              "id": "volcano/1.6",
+              "code": "1.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "volcano/1.7",
+              "code": "1.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -3704,13 +4688,25 @@
             {
               "id": "volcano/2.4",
               "code": "2.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "volcano/2.5",
+              "code": "2.5",
               "title": "Photo: Register",
               "type": "photo",
               "picture": "a2/cafe-inside"
             },
             {
-              "id": "volcano/2.5",
-              "code": "2.5",
+              "id": "volcano/2.6",
+              "code": "2.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "volcano/2.7",
+              "code": "2.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -3746,13 +4742,25 @@
             {
               "id": "volcano/3.4",
               "code": "3.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "volcano/3.5",
+              "code": "3.5",
               "title": "Photo: Work & Career",
               "type": "photo",
               "picture": "a2/city-street"
             },
             {
-              "id": "volcano/3.5",
-              "code": "3.5",
+              "id": "volcano/3.6",
+              "code": "3.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "volcano/3.7",
+              "code": "3.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -3788,13 +4796,25 @@
             {
               "id": "volcano/4.4",
               "code": "4.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "volcano/4.5",
+              "code": "4.5",
               "title": "Photo: Business Communication",
               "type": "photo",
               "picture": "a2/football-field"
             },
             {
-              "id": "volcano/4.5",
-              "code": "4.5",
+              "id": "volcano/4.6",
+              "code": "4.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "volcano/4.7",
+              "code": "4.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -3830,13 +4850,25 @@
             {
               "id": "volcano/5.4",
               "code": "5.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "volcano/5.5",
+              "code": "5.5",
               "title": "Photo: Risk & Decisions",
               "type": "photo",
               "picture": "a2/mountain-village"
             },
             {
-              "id": "volcano/5.5",
-              "code": "5.5",
+              "id": "volcano/5.6",
+              "code": "5.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "volcano/5.7",
+              "code": "5.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -3872,13 +4904,25 @@
             {
               "id": "volcano/6.4",
               "code": "6.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "volcano/6.5",
+              "code": "6.5",
               "title": "Photo: Media & Bias",
               "type": "photo",
               "picture": "a2/night-market"
             },
             {
-              "id": "volcano/6.5",
-              "code": "6.5",
+              "id": "volcano/6.6",
+              "code": "6.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "volcano/6.7",
+              "code": "6.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -3914,13 +4958,25 @@
             {
               "id": "volcano/7.4",
               "code": "7.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "volcano/7.5",
+              "code": "7.5",
               "title": "Photo: Academic Discussion",
               "type": "photo",
               "picture": "a2/phones-shop"
             },
             {
-              "id": "volcano/7.5",
-              "code": "7.5",
+              "id": "volcano/7.6",
+              "code": "7.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "volcano/7.7",
+              "code": "7.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -3956,13 +5012,25 @@
             {
               "id": "volcano/8.4",
               "code": "8.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "volcano/8.5",
+              "code": "8.5",
               "title": "Photo: Presentations",
               "type": "photo",
               "picture": "a2/railway-station"
             },
             {
-              "id": "volcano/8.5",
-              "code": "8.5",
+              "id": "volcano/8.6",
+              "code": "8.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "volcano/8.7",
+              "code": "8.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -3998,13 +5066,25 @@
             {
               "id": "volcano/9.4",
               "code": "9.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "volcano/9.5",
+              "code": "9.5",
               "title": "Photo: Debating Complex Topics",
               "type": "photo",
               "picture": "a2/seashore"
             },
             {
-              "id": "volcano/9.5",
-              "code": "9.5",
+              "id": "volcano/9.6",
+              "code": "9.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "volcano/9.7",
+              "code": "9.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -4055,13 +5135,25 @@
             {
               "id": "ice/1.4",
               "code": "1.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "ice/1.5",
+              "code": "1.5",
               "title": "Photo: Nuanced Emotions",
               "type": "photo",
               "picture": "a2/bus-stop"
             },
             {
-              "id": "ice/1.5",
-              "code": "1.5",
+              "id": "ice/1.6",
+              "code": "1.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "ice/1.7",
+              "code": "1.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -4097,13 +5189,25 @@
             {
               "id": "ice/2.4",
               "code": "2.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "ice/2.5",
+              "code": "2.5",
               "title": "Photo: Abstract Ideas",
               "type": "photo",
               "picture": "a2/cafe-inside"
             },
             {
-              "id": "ice/2.5",
-              "code": "2.5",
+              "id": "ice/2.6",
+              "code": "2.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "ice/2.7",
+              "code": "2.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -4139,13 +5243,25 @@
             {
               "id": "ice/3.4",
               "code": "3.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "ice/3.5",
+              "code": "3.5",
               "title": "Photo: Ethics & Dilemmas",
               "type": "photo",
               "picture": "a2/city-street"
             },
             {
-              "id": "ice/3.5",
-              "code": "3.5",
+              "id": "ice/3.6",
+              "code": "3.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "ice/3.7",
+              "code": "3.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -4181,13 +5297,25 @@
             {
               "id": "ice/4.4",
               "code": "4.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "ice/4.5",
+              "code": "4.5",
               "title": "Photo: Emphasis (Cleft Sentences)",
               "type": "photo",
               "picture": "a2/football-field"
             },
             {
-              "id": "ice/4.5",
-              "code": "4.5",
+              "id": "ice/4.6",
+              "code": "4.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "ice/4.7",
+              "code": "4.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -4223,13 +5351,25 @@
             {
               "id": "ice/5.4",
               "code": "5.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "ice/5.5",
+              "code": "5.5",
               "title": "Photo: Inversion",
               "type": "photo",
               "picture": "a2/mountain-village"
             },
             {
-              "id": "ice/5.5",
-              "code": "5.5",
+              "id": "ice/5.6",
+              "code": "5.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "ice/5.7",
+              "code": "5.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -4265,13 +5405,25 @@
             {
               "id": "ice/6.4",
               "code": "6.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "ice/6.5",
+              "code": "6.5",
               "title": "Photo: Advanced Modals",
               "type": "photo",
               "picture": "a2/night-market"
             },
             {
-              "id": "ice/6.5",
-              "code": "6.5",
+              "id": "ice/6.6",
+              "code": "6.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "ice/6.7",
+              "code": "6.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -4307,13 +5459,25 @@
             {
               "id": "ice/7.4",
               "code": "7.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "ice/7.5",
+              "code": "7.5",
               "title": "Photo: Cohesion & Linking",
               "type": "photo",
               "picture": "a2/phones-shop"
             },
             {
-              "id": "ice/7.5",
-              "code": "7.5",
+              "id": "ice/7.6",
+              "code": "7.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "ice/7.7",
+              "code": "7.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -4349,13 +5513,25 @@
             {
               "id": "ice/8.4",
               "code": "8.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "ice/8.5",
+              "code": "8.5",
               "title": "Photo: Precision in Vocabulary",
               "type": "photo",
               "picture": "a2/railway-station"
             },
             {
-              "id": "ice/8.5",
-              "code": "8.5",
+              "id": "ice/8.6",
+              "code": "8.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "ice/8.7",
+              "code": "8.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -4391,13 +5567,25 @@
             {
               "id": "ice/9.4",
               "code": "9.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "ice/9.5",
+              "code": "9.5",
               "title": "Photo: Fluency Under Pressure",
               "type": "photo",
               "picture": "a2/seashore"
             },
             {
-              "id": "ice/9.5",
-              "code": "9.5",
+              "id": "ice/9.6",
+              "code": "9.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "ice/9.7",
+              "code": "9.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -4448,13 +5636,25 @@
             {
               "id": "sky/1.4",
               "code": "1.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "sky/1.5",
+              "code": "1.5",
               "title": "Photo: Idiomatic Fluency",
               "type": "photo",
               "picture": "a2/bus-stop"
             },
             {
-              "id": "sky/1.5",
-              "code": "1.5",
+              "id": "sky/1.6",
+              "code": "1.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "sky/1.7",
+              "code": "1.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -4490,13 +5690,25 @@
             {
               "id": "sky/2.4",
               "code": "2.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "sky/2.5",
+              "code": "2.5",
               "title": "Photo: Nuance & Register",
               "type": "photo",
               "picture": "a2/cafe-inside"
             },
             {
-              "id": "sky/2.5",
-              "code": "2.5",
+              "id": "sky/2.6",
+              "code": "2.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "sky/2.7",
+              "code": "2.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -4532,13 +5744,25 @@
             {
               "id": "sky/3.4",
               "code": "3.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "sky/3.5",
+              "code": "3.5",
               "title": "Photo: Discourse Markers",
               "type": "photo",
               "picture": "a2/city-street"
             },
             {
-              "id": "sky/3.5",
-              "code": "3.5",
+              "id": "sky/3.6",
+              "code": "3.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "sky/3.7",
+              "code": "3.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -4574,13 +5798,25 @@
             {
               "id": "sky/4.4",
               "code": "4.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "sky/4.5",
+              "code": "4.5",
               "title": "Photo: Mixed Conditionals",
               "type": "photo",
               "picture": "a2/football-field"
             },
             {
-              "id": "sky/4.5",
-              "code": "4.5",
+              "id": "sky/4.6",
+              "code": "4.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "sky/4.7",
+              "code": "4.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -4616,13 +5852,25 @@
             {
               "id": "sky/5.4",
               "code": "5.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "sky/5.5",
+              "code": "5.5",
               "title": "Photo: Advanced Phrasal Verbs",
               "type": "photo",
               "picture": "a2/mountain-village"
             },
             {
-              "id": "sky/5.5",
-              "code": "5.5",
+              "id": "sky/5.6",
+              "code": "5.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "sky/5.7",
+              "code": "5.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -4658,13 +5906,25 @@
             {
               "id": "sky/6.4",
               "code": "6.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "sky/6.5",
+              "code": "6.5",
               "title": "Photo: Collocations & Chunks",
               "type": "photo",
               "picture": "a2/night-market"
             },
             {
-              "id": "sky/6.5",
-              "code": "6.5",
+              "id": "sky/6.6",
+              "code": "6.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "sky/6.7",
+              "code": "6.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -4700,13 +5960,25 @@
             {
               "id": "sky/7.4",
               "code": "7.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "sky/7.5",
+              "code": "7.5",
               "title": "Photo: Professional Speaking",
               "type": "photo",
               "picture": "a2/phones-shop"
             },
             {
-              "id": "sky/7.5",
-              "code": "7.5",
+              "id": "sky/7.6",
+              "code": "7.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "sky/7.7",
+              "code": "7.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -4742,13 +6014,25 @@
             {
               "id": "sky/8.4",
               "code": "8.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "sky/8.5",
+              "code": "8.5",
               "title": "Photo: Implicit Meaning",
               "type": "photo",
               "picture": "a2/railway-station"
             },
             {
-              "id": "sky/8.5",
-              "code": "8.5",
+              "id": "sky/8.6",
+              "code": "8.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "sky/8.7",
+              "code": "8.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -4784,13 +6068,25 @@
             {
               "id": "sky/9.4",
               "code": "9.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "sky/9.5",
+              "code": "9.5",
               "title": "Photo: Long Turns",
               "type": "photo",
               "picture": "a2/seashore"
             },
             {
-              "id": "sky/9.5",
-              "code": "9.5",
+              "id": "sky/9.6",
+              "code": "9.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "sky/9.7",
+              "code": "9.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -4841,13 +6137,25 @@
             {
               "id": "space/1.4",
               "code": "1.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "space/1.5",
+              "code": "1.5",
               "title": "Photo: Speculating About the Future",
               "type": "photo",
               "picture": "a2/bus-stop"
             },
             {
-              "id": "space/1.5",
-              "code": "1.5",
+              "id": "space/1.6",
+              "code": "1.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "space/1.7",
+              "code": "1.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -4883,13 +6191,25 @@
             {
               "id": "space/2.4",
               "code": "2.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "space/2.5",
+              "code": "2.5",
               "title": "Photo: Philosophical Debate",
               "type": "photo",
               "picture": "a2/cafe-inside"
             },
             {
-              "id": "space/2.5",
-              "code": "2.5",
+              "id": "space/2.6",
+              "code": "2.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "space/2.7",
+              "code": "2.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -4925,13 +6245,25 @@
             {
               "id": "space/3.4",
               "code": "3.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "space/3.5",
+              "code": "3.5",
               "title": "Photo: Persuasive Rhetoric",
               "type": "photo",
               "picture": "a2/city-street"
             },
             {
-              "id": "space/3.5",
-              "code": "3.5",
+              "id": "space/3.6",
+              "code": "3.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "space/3.7",
+              "code": "3.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -4967,13 +6299,25 @@
             {
               "id": "space/4.4",
               "code": "4.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "space/4.5",
+              "code": "4.5",
               "title": "Photo: Storytelling Masterclass",
               "type": "photo",
               "picture": "a2/football-field"
             },
             {
-              "id": "space/4.5",
-              "code": "4.5",
+              "id": "space/4.6",
+              "code": "4.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "space/4.7",
+              "code": "4.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -5009,13 +6353,25 @@
             {
               "id": "space/5.4",
               "code": "5.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "space/5.5",
+              "code": "5.5",
               "title": "Photo: Humour & Cultural Nuance",
               "type": "photo",
               "picture": "a2/mountain-village"
             },
             {
-              "id": "space/5.5",
-              "code": "5.5",
+              "id": "space/5.6",
+              "code": "5.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "space/5.7",
+              "code": "5.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -5051,13 +6407,25 @@
             {
               "id": "space/6.4",
               "code": "6.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "space/6.5",
+              "code": "6.5",
               "title": "Photo: High-level Negotiation",
               "type": "photo",
               "picture": "a2/night-market"
             },
             {
-              "id": "space/6.5",
-              "code": "6.5",
+              "id": "space/6.6",
+              "code": "6.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "space/6.7",
+              "code": "6.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -5093,13 +6461,25 @@
             {
               "id": "space/7.4",
               "code": "7.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "space/7.5",
+              "code": "7.5",
               "title": "Photo: Public Speaking",
               "type": "photo",
               "picture": "a2/phones-shop"
             },
             {
-              "id": "space/7.5",
-              "code": "7.5",
+              "id": "space/7.6",
+              "code": "7.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "space/7.7",
+              "code": "7.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -5135,13 +6515,25 @@
             {
               "id": "space/8.4",
               "code": "8.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "space/8.5",
+              "code": "8.5",
               "title": "Photo: Precision & Hedging",
               "type": "photo",
               "picture": "a2/railway-station"
             },
             {
-              "id": "space/8.5",
-              "code": "8.5",
+              "id": "space/8.6",
+              "code": "8.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "space/8.7",
+              "code": "8.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }
@@ -5177,13 +6569,25 @@
             {
               "id": "space/9.4",
               "code": "9.4",
+              "title": "Words: Learn",
+              "type": "words"
+            },
+            {
+              "id": "space/9.5",
+              "code": "9.5",
               "title": "Photo: Exam Simulation",
               "type": "photo",
               "picture": "a2/seashore"
             },
             {
-              "id": "space/9.5",
-              "code": "9.5",
+              "id": "space/9.6",
+              "code": "9.6",
+              "title": "Words: Recall",
+              "type": "words_check"
+            },
+            {
+              "id": "space/9.7",
+              "code": "9.7",
               "title": "Работа над ошибками",
               "type": "loop"
             }

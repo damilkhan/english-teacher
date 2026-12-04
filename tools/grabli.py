@@ -120,14 +120,27 @@ def check_blocks():
                              "место заняла петля")
             if not types or types[-1] != "loop":
                 problem(pid, "петля НЕ последняя (последний: %s)" % (types[-1:],))
-            if len(types) < 2 or types[-2] != "photo":
-                problem(pid, "фото-урок не перед петлёй (типы: %s)" % types)
-                continue
+            # 04.12.2026: порядок блока — уроки -> «Слова: учу» -> фото ->
+            # «Слова: помню» -> петля. Нарастающая трудность: сначала слово
+            # видно, потом скрыто, и только потом петля (ворота блока).
             if types.count("loop") != 1:
                 problem(pid, "петель в блоке %d - должна быть одна" % types.count("loop"))
             if types.count("photo") != 1:
                 problem(pid, "фото-уроков в блоке %d - должен быть один" % types.count("photo"))
-            photo = rows[-2]
+            if types.count("words") != 1:
+                problem(pid, "этап «Слова: учу» (words) в блоке %d - нужен один"
+                        % types.count("words"))
+            if types.count("words_check") != 1:
+                problem(pid, "этап «Слова: помню» (words_check) в блоке %d - нужен один"
+                        % types.count("words_check"))
+            if "photo" not in types or "words" not in types or "words_check" not in types:
+                continue
+            i_words, i_photo = types.index("words"), types.index("photo")
+            i_check = types.index("words_check")
+            if not (i_words < i_photo < i_check < len(types) - 1):
+                problem(pid, "порядок блока: слова-учу -> фото -> слова-помню -> "
+                             "петля (сейчас: %s)" % ",".join(types))
+            photo = rows[i_photo]
             topic = str(point.get("block_title") or "")
             title = str(photo.get("title") or "")
             if title != "Photo: " + topic:
@@ -138,7 +151,6 @@ def check_blocks():
                 problem(photo.get("id"), "у фото-урока нет ключа картинки")
             elif key not in pics:
                 problem(photo.get("id"), "ключ картинки %r нет в каталоге" % key)
-
 
 # =========================================================
 # 2. Материал урока (правила 1.1 - 1.3)

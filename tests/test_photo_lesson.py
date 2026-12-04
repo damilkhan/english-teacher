@@ -114,25 +114,26 @@ check("во всех %d блоках есть фото-урок" % len(blocks), 
 bad_last = [p["id"] for _l, p in blocks
             if str((PM.lessons_of(p["id"])[-1] or {}).get("type")) != "loop"]
 check("петля — последний урок каждого блока", not bad_last, bad_last[:5])
+# 04.12.2026: перед петлёй теперь «Слова: помню», а фото стоит перед ним.
 bad_before = [p["id"] for _l, p in blocks
-              if str((PM.lessons_of(p["id"])[-2] or {}).get("type"))
-              != "photo"]
-check("фото — предпоследний урок (перед петлёй)", not bad_before,
+              if [str((r or {}).get("type")) for r in PM.lessons_of(p["id"])][-3:]
+              != ["photo", "words_check", "loop"]]
+check("порядок: фото -> слова: помню -> петля", not bad_before,
       bad_before[:5])
-
-print("=== [2] у Пустыни фото 1.6, петля 1.7, старые id не сдвинуты ===")
+print("=== [2] у Пустыни фото 1.7, слова 1.6 и 1.8, петля 1.9 ===")
 desert = PM.lessons_of("point_1")
-check("блок 1: … 1.5, 1.6 (фото), 1.7 (петля)",
-      [str((r or {}).get("id")) for r in desert][-3:] == ["1.5", "1.6", "1.7"],
-      [str((r or {}).get("id")) for r in desert])
-check("номер фото на экране — 1.6",
-      str(photo_of(PM.get_point("point_1")).get("code")) == "1.6",
+check("блок 1: 1.6 (учу), 1.7 (фото), 1.8 (помню), 1.9 (петля)",
+      [str((r or {}).get("code")) for r in desert][-4:]
+      == ["1.6", "1.7", "1.8", "1.9"],
+      [str((r or {}).get("code")) for r in desert])
+check("номер фото на экране — 1.7",
+      str(photo_of(PM.get_point("point_1")).get("code")) == "1.7",
       str(photo_of(PM.get_point("point_1")).get("code")))
-check("номер петли на экране — 1.7",
-      str((desert[-1] or {}).get("code")) == "1.7")
+check("номер петли на экране — 1.9",
+      str((desert[-1] or {}).get("code")) == "1.9")
 block9 = PM.lessons_of("point_9")
-check("блок 9: фото — 9.6, петля — 9.7",
-      [str((r or {}).get("code")) for r in block9][-2:] == ["9.6", "9.7"],
+check("блок 9: фото — 9.7, петля — 9.9",
+      [str((r or {}).get("code")) for r in block9][-3:] == ["9.7", "9.8", "9.9"],
       [str((r or {}).get("code")) for r in block9])
 old = ["1.1", "1.2", "1.3", "1.4", "1.5", "2.1", "2.4", "9.5"]
 check("старые уроки Пустыни на месте",

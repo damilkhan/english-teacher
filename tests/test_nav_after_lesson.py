@@ -115,12 +115,12 @@ def nav(app, lesson_id, last_of_block=None, block_done=True, to_list=False):
 def test_last_of_block():
     print("\n[1] «Последний урок блока» по плану (§111: последний — петля)")
     app = make_app()
-    check("1.7 (петля) — последний",
-          app._is_last_lesson_of_block(session("1.7")) is True)
-    check("1.6 (фото) — уже НЕ последний",
-          app._is_last_lesson_of_block(session("1.6")) is False)
-    check("1.1 — не последний",
-          app._is_last_lesson_of_block(session("1.1")) is False)
+    check("1.9 (петля) — последний",
+          app._is_last_lesson_of_block(session("1.9")) is True)
+    check("1.8 (слова: помню) — уже НЕ последний",
+          app._is_last_lesson_of_block(session("1.8")) is False)
+    check("1.7 (фото) — не последний",
+          app._is_last_lesson_of_block(session("1.7")) is False)
     check("неизвестный блок -> None",
           app._is_last_lesson_of_block(session("9.9", "нет_такой")) is None)
 
@@ -134,8 +134,8 @@ def test_next_lesson_by_plan():
     check("после 1.5 идёт 1.6 (фото)",
           app._next_lesson_of_block("point_1", "1.5") == "1.6",
           app._next_lesson_of_block("point_1", "1.5"))
-    check("после 1.6 идёт 1.7 (петля)",
-          app._next_lesson_of_block("point_1", "1.6") == "1.7")
+    check("после 1.7 (фото) идёт 1.8 (слова: помню)",
+          app._next_lesson_of_block("point_1", "1.7") == "1.8")
     check("неизвестный урок — пусто",
           app._next_lesson_of_block("point_1", "9.9") == "")
 
@@ -144,7 +144,7 @@ def test_middle_lesson_starts_next():
     print("\n[3] Урок в середине блока -> СРАЗУ следующий урок")
     install_panel()
     # профиль: блок 1 будто пройден целиком — не должно влиять
-    profile = {"completed_lessons": ["1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.7"]}
+    profile = {"completed_lessons": ["1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8", "1.9"]}
     app = make_app(profile)
     nav(app, "1.1", last_of_block=False)
     check("карта НЕ открывалась", not app.opened["map"], app.opened["map"])
@@ -157,9 +157,9 @@ def test_middle_lesson_starts_next():
 def test_last_lesson_opens_map():
     print("\n[4] Последний урок блока (петля) -> КАРТА")
     install_panel()
-    profile = {"completed_lessons": ["1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.7"]}
+    profile = {"completed_lessons": ["1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8", "1.9"]}
     app = make_app(profile)
-    nav(app, "1.7", last_of_block=True)
+    nav(app, "1.9", last_of_block=True)
     check("карта открылась", app.opened["map"] == ["point_1"],
           app.opened["map"])
     check("урок сам не начинался", not app.opened["started"],
@@ -183,9 +183,9 @@ def test_exit_opens_list():
 def test_unknown_plan_falls_back():
     print("\n[6] Признак не определился -> решает прогресс (как раньше)")
     install_panel()
-    profile = {"completed_lessons": ["1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.7"]}
+    profile = {"completed_lessons": ["1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8", "1.9"]}
     app = make_app(profile)
-    nav(app, "1.7", last_of_block=None)
+    nav(app, "1.9", last_of_block=None)
     check("блок пройден по прогрессу -> карта",
           app.opened["map"] == ["point_1"], app.opened["map"])
     empty = make_app({})
@@ -203,8 +203,8 @@ def test_schedule_fills_flag():
     check("признак = False для 1.1",
           app._nav_pending.get("last_of_block") is False, app._nav_pending)
     app2 = make_app()
-    app2._schedule_nav_after_lesson(session("1.7"), "", delay=0)
-    check("признак = True для 1.7",
+    app2._schedule_nav_after_lesson(session("1.9"), "", delay=0)
+    check("признак = True для 1.9 (петля)",
           app2._nav_pending.get("last_of_block") is True, app2._nav_pending)
 
 

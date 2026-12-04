@@ -53,8 +53,16 @@ LOOP = "loop"
 # Решение ученика: у фото свой номер (у Пустыни — 1.6), а не хвост
 # последнего урока. Задание ведёт ПРИЛОЖЕНИЕ: порог букв, проверка, зачёт.
 PHOTO = "photo"
+# 04.12.2026 (решение ученика): УРОКИ СЛОВ, ДВА ЭТАПА.
+#   WORDS       — «Words: Learn»: слово ВИДНО, ученик говорит фразу.
+#                 Это обучение: порога нет, баллов не даёт.
+#   WORDS_CHECK — «Words: Recall»: слово СКРЫТО, вспоминает сам. Работает
+#                 как петля: порог и прогресс-бар, не сдал — петля закрыта.
+WORDS = "words"
+WORDS_CHECK = "words_check"
 
-KNOWN_TYPES = (SPEAKING, CHAT, LISTENING, CHECK, MIXED, SCENE, LOOP, PHOTO)
+KNOWN_TYPES = (SPEAKING, CHAT, LISTENING, CHECK, MIXED, SCENE, LOOP, PHOTO,
+               WORDS, WORDS_CHECK)
 DEFAULT_TYPE = SPEAKING
 
 TYPE_LABELS = {
@@ -66,6 +74,8 @@ TYPE_LABELS = {
     SCENE: "сцена",
     LOOP: "петля",
     PHOTO: "фото",
+    WORDS: "слова: учу",
+    WORDS_CHECK: "слова: помню",
 }
 
 # Каналы ответа (наборы), по типам уроков.
@@ -128,6 +138,7 @@ TASK_TRANSLATE = "translate"
 # §80: фаза ПЕТЛИ. Пункт плана даёт приложение (loop_tasks), ответ
 # сверяется как перевод, зачёт двигает серию правила.
 TASK_LOOP = "loop"
+TASK_WORDS = "words"      # 04.12.2026: урок слов (этап 1 или 2)
 
 # Что вернул Аналитик про ответ ученика (вариант Б, §36).
 ANSWER_CORRECT = "correct"      # ответ по заданию и без реальных ошибок
@@ -166,7 +177,7 @@ def allowed_inputs(lesson_type: Any) -> Set[str]:
     name = normalize_type(lesson_type)
     if name == CHAT:
         return set(_TEXT)
-    if name in (MIXED, SCENE, LOOP):
+    if name in (MIXED, SCENE, LOOP, WORDS, WORDS_CHECK):
         # сцена-пилот: на время проверки отвечаем и голосом, и текстом
         # (решение ученика 02.11.2026), чтобы быстрее поймать баги.
         # §80: в петле — так же: материал повторный, текст не мешает.
@@ -1001,6 +1012,10 @@ class LessonSession:
         # §80: план петли (пункты по правилам) и место в нём
         self.loop_items = []         # type: List[Dict[str, Any]]
         self.loop_rules = []         # type: List[str]
+        # 04.12.2026: уроки слов — два этапа (учу / помню)
+        self.word_items = []         # type: List[Dict[str, Any]]
+        self.word_show = True        # этап 1: слово видно
+        self.word_correct = 0        # сколько верных ответов
 
     # ---------- свойства ----------
     @property
@@ -1473,6 +1488,29 @@ class LessonSession:
     def is_loop(self) -> bool:
         """Урок-петля (работа над ошибками вместо экзамена)."""
         return self.lesson_type == LOOP
+
+    def start_words(self, items=None, show=True):
+        """Включить урок слов: этап «учу» (show=True) или «помню» (False).
+
+        Этап 1 — слово ВИДНО, это обучение: порога нет.
+        Этап 2 — слово СКРЫТО, работает как петля: порог и прогресс-бар.
+        """
+        if not self.is_active or not self.has_tasks:
+            return False
+        if items is not None:
+            self.word_items = [dict(it) for it in (items or ()) if it]
+            self.tasks_total = max(1, len(self.word_items))
+            self.word_show = bool(show)
+            self.word_correct = 0
+        self.task_phase = TASK_WORDS
+        return True
+
+    def word_current(self):
+        """Пункт урока слов, который сейчас на экране (None — кончились)."""
+        index = self.tasks_done
+        if 0 <= index < len(self.word_items):
+            return self.word_items[index]
+        return None
 
     def start_loop(self, items=None) -> bool:
         """Включить петлю и задать план пунктов (порядок — loop_tasks).

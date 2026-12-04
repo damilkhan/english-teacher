@@ -55,6 +55,7 @@ import progress_map
 import reactions
 import server_manager
 import translate
+import word_drill
 import translate_task
 import lesson_material
 import settings_store
@@ -1831,6 +1832,9 @@ class EnglishTeacherApp:
             self._lesson_state("thinking")
             self._wait_for_speech(self._start_picture_task)
             return session
+        # 04.12.2026: УРОКИ СЛОВ — два этапа. Задания даёт ПРИЛОЖЕНИЕ.
+        if self._start_words_lesson(session):
+            return session
         # §80: 4-й урок блока — петля. Задания тоже даёт ПРИЛОЖЕНИЕ.
         if self._start_loop_lesson(session):
             return session
@@ -3473,12 +3477,13 @@ class EnglishTeacherApp:
         if session is None:
             return False
         if getattr(session, "task_phase", "") not in (
-                lesson_mod.TASK_TRANSLATE, lesson_mod.TASK_LOOP):
+                lesson_mod.TASK_TRANSLATE, lesson_mod.TASK_LOOP,
+                lesson_mod.TASK_WORDS):
             return False
         phrase = self._current_phrase(session)
         if not phrase:
             return False
-        want = str(phrase.get("en") or "")
+        want = str(phrase.get("context") or phrase.get("en") or "")
         verdict = translate_task.check(text, want)
         if verdict == translate_task.OK:
             return self._translate_pass(session, text, phrase)
@@ -3610,7 +3615,8 @@ class EnglishTeacherApp:
         помощи. Попытку считаем (иначе урок встанет навсегда), но подсказка
         другая — «скажи по-английски».
         """
-        want = str(phrase.get("en") or "")
+        # 04.12.2026: у уроков слов эталон — фраза-контекст.
+        want = str(phrase.get("context") or phrase.get("en") or "")
         tries = session.note_task_attempt()
         if tries >= lesson_mod.MAX_TASK_ATTEMPTS:
             why = str(phrase.get("why") or "").strip()
@@ -3620,7 +3626,11 @@ class EnglishTeacherApp:
             self._note_corrections(pair=(text, want), stage="эталон фразы")
             self._say_after_current(want)
             self._offer_alts(want)
-            self._translate_record(session, text, phrase)   # это и есть пробел
+            # Этап 1 «учу» — ОБУЧЕНИЕ: в пробелы не пишем, ученик только
+            # знакомится со словом (решение 04.12.2026).
+            if not (getattr(session, "word_items", None)
+                    and getattr(session, "word_show", False)):
+                self._translate_record(session, text, phrase)
             self._credit_task(session, text, marked=True)
             self._after_credit(session, phrase, ok=False)
             return True
@@ -3661,7 +3671,8 @@ class EnglishTeacherApp:
             print("ℹ️ Промах без английских слов — в пробелы не пишу: %r"
                   % said[:40])
             return False
-        want = str(phrase.get("en") or "")
+        # 04.12.2026: у уроков слов эталон — фраза-контекст.
+        want = str(phrase.get("context") or phrase.get("en") or "")
         analysis = {
             "move_type": "A", "move_status": "N",
             # §80 долг: поле lesson раньше было пустым у ВСЕХ записей — новые
@@ -3688,6 +3699,92 @@ class EnglishTeacherApp:
         return True
 
     # ---------------- урок-петля: работа над ошибками (§80) ----------------
+    # ---------------- уроки слов: два этапа (04.12.2026) ----------------
+    def _start_words_lesson(self, session):
+        """Этап 1 «учу» (слово видно) или этап 2 «помню» (слово скрыто).
+
+        Решение ученика 04.12.2026: сначала слово видно — обучение
+        (порога нет, баллов не даёт); потом слово скрыто — ученик вспоминает
+        сам, и это работает как петля: порог, прогресс-бар, не сдал —
+        следующая петля закрыта.
+
+        Материал — data/words_<уровень>.json по блоку. Нет слов у этого блока
+        — урок поведёт модель, как раньше: выдумывать задания код не станет.
+        """
+        if session is None:
+            return False
+        kind = str(getattr(session, "lesson_type", "") or "")
+        if kind not in (lesson_mod.WORDS, lesson_mod.WORDS_CHECK):
+            return False
+        point_id = str(getattr(session, "point_id", "") or "")
+        level = ""
+        try:
+            loc_id = self.progress_map.location_of(point_id)
+            level = str((self.progress_map.get_location(loc_id) or {})
+                        .get("level") or "").strip().upper()
+        except Exception as exc:                     # noqa: BLE001
+            print("🎯 Слова: уровень карты не определился (%s)" % exc)
+        show = (kind == lesson_mod.WORDS)
+        rounds = 0
+        try:
+            rounds = int(profile_store.vocab_session_rounds(
+                (self.current_user or {}).get("id")) or 0)
+        except Exception:
+            rounds = 0
+        try:
+            if show:
+                items = word_drill.stage_one(point_id, level, rounds=rounds)
+            else:
+                items = word_drill.stage_two(point_id, level, rounds=rounds)
+        except Exception as exc:                     # noqa: BLE001
+            print("🎯 Слова: материал не собрался (%s)" % exc)
+            return False
+        if not items:
+            print("🎯 Слова: у блока %s нет слов — урок поведёт модель"
+                  % point_id)
+            return False
+        if not session.start_words(items, show=show):
+            return False
+        edge = 0 if show else int(loop_progress.required())
+        self.word_pass = edge
+        title = ("🎯 Слова: учу — %d слов. Слово видно: собери фразу с ним."
+                 if show else
+                 "🎯 Слова: помню — %d слов. Слова НЕ видно: вспомни сам. "
+                 "Порог — %d %%.")
+        text = (title % len(items)) if show else (title % (len(items), edge))
+        self.add_message(self.teacher_name, text)
+        print("🎯 %s %s: слов %d, порог %d"
+              % (kind, point_id, len(items), edge))
+        self._words_ask(session)
+        return True
+
+    def _words_ask(self, session):
+        """Показать пункт урока слов: русское слово, фраза с пропуском."""
+        if session is None or not getattr(session, "is_active", False):
+            return False
+        item = session.word_current()
+        if not item:
+            return False
+        session.start_words()          # зачёт возвращает фазу в TASK_ASK
+        show = bool(getattr(session, "word_show", True))
+        ru = str(item.get("ru") or "")
+        en = str(item.get("en") or "")
+        context = str(item.get("context") or "")
+        gap = vocabulary.gap_in(context, en) or context
+        # Этап 1: слово ВИДНО (это обучение). Этап 2: только русское слово.
+        head = ("🇷🇺 %s · %s" % (ru, en)) if show else ("🇷🇺 %s" % ru)
+        self.add_message(self.teacher_name,
+                         "🎯 %d/%d\n%s\n💬 %s"
+                         % (session.task_index, session.tasks_total,
+                            head, gap))
+        print("🎯 Слова %d/%d: %s | %s"
+              % (session.task_index, session.tasks_total, ru, gap))
+        try:
+            self.lesson_bar.set_progress(session.progress_text())
+        except Exception:
+            pass
+        return True
+
     def _start_loop_lesson(self, session):
         """4-й урок блока — ПЕТЛЯ вместо экзамена (решение ученика 15.11.2026).
 
@@ -3781,6 +3878,74 @@ class EnglishTeacherApp:
             print("⚠️ Перенос петли не записался: %s" % exc)
             return 0
 
+    def _after_words_credit(self, session, phrase, ok):
+        """Зачёт пункта урока слов.
+
+        Этап 1 «учу» — обучение: порога нет, на оценку ничего не влияет.
+        Этап 2 «помню» — как петля: считаем верные, в конце ставим процент.
+        """
+        show = bool(getattr(session, "word_show", True))
+        if ok:
+            try:
+                session.word_correct = int(getattr(session, "word_correct", 0)) + 1
+            except Exception:
+                session.word_correct = 1
+        if self._words_ask(session):
+            return True
+        return self._words_result(session)
+
+    def _words_result(self, session):
+        """Пункты кончились: итог этапа слов."""
+        total = max(1, int(getattr(session, "tasks_total", 0) or 0))
+        correct = int(getattr(session, "word_correct", 0) or 0)
+        show = bool(getattr(session, "word_show", True))
+        if show:
+            # Этап 1 — обучение: баллов нет, путь дальше открыт.
+            print("🎯 Слова: учу — %d слов, верно %d. Баллов не ставим."
+                  % (total, correct))
+            self.add_message(
+                self.teacher_name,
+                "🎯 Слова: учу — %d из %d. Это обучение, баллов не ставлю. "
+                "Дальше — урок «Слова: помню»: там слова уже не будет."
+                % (correct, total))
+            self._lesson_failed = False
+        else:
+            edge = int(getattr(self, "word_pass", 0) or 0)
+            if not edge:
+                try:
+                    edge = int(loop_progress.required())
+                except Exception:
+                    edge = int(loop_progress.PASS_PERCENT)
+            state = word_drill.score(correct, total, edge)
+            percent = int(state.get("percent") or 0)
+            print("🏁 Слова: помню — %d из %d = %d %% (порог %d %%) — %s"
+                  % (correct, total, percent, edge,
+                     "СДАНО" if state.get("pass") else "НЕ СДАНО"))
+            if state.get("pass"):
+                self.add_message(
+                    self.teacher_name,
+                    "🏅 Слова сданы: %d из %d (%d %%), порог — %d %%. "
+                    "Теперь петля." % (correct, total, percent, edge))
+                self._lesson_failed = False
+            else:
+                self.add_message(
+                    self.teacher_name,
+                    "🏁 Слова не сданы: %d из %d (%d %%), а нужно %d %%. "
+                    "Вспомни эти слова в следующий раз — петля пока закрыта."
+                    % (correct, total, percent, edge))
+                # 🔴 урок НЕ засчитан: путь дальше не открыт (04.12.2026)
+                self._lesson_failed = True
+        try:
+            profile_store.bump_vocab_rounds((self.current_user or {}).get("id"))
+        except Exception:
+            pass
+        try:
+            session.finish()
+            self._close_lesson_after_credit()
+        except Exception as exc:
+            print("⚠️ Урок слов не закрылся: %s" % exc)
+        return True
+
     def _loop_score(self, session):
         """Оценка петли: доля ВЕРНЫХ ответов на ВСЕ пункты.
 
@@ -3845,6 +4010,8 @@ class EnglishTeacherApp:
 
     def _current_phrase(self, session):
         """Фраза текущего задания: у петли — из плана, у перевода — из файла."""
+        if getattr(session, "word_items", None):
+            return session.word_current()
         if getattr(session, "is_loop", False):
             return session.loop_current()
         return translate_task.pick(session.lesson_id, session.tasks_done)
@@ -3862,6 +4029,9 @@ class EnglishTeacherApp:
         # 🔴 04.12.2026: последний зачёт ЗАКРЫВАЕТ сессию (credit_task ставит
         # finished). Раньше проверка is_active съедала это событие: оценка
         # петли не считалась вовсе.
+        # 04.12.2026: урок слов — этап 1 (обучение) или этап 2 (как петля).
+        if getattr(session, "word_items", None):
+            return self._after_words_credit(session, phrase, ok)
         if not getattr(session, "is_loop", False):
             if not getattr(session, "is_active", False):
                 return False
@@ -7313,4 +7483,7 @@ class EnglishTeacherApp:
             if not getattr(session, "is_active", False):
                 return False
             self._translate_ask(session)
+        # 04.12.2026: урок слов — этап 1 (обучение) или этап 2 (как петля).
+        if getattr(session, "word_items", None):
+            return self._after_words_credit(session, phrase, ok)
             return True

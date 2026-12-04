@@ -140,8 +140,10 @@ def test_blocks():
     print("\n[2] Структура блока")
     good = point("p1", "Saying Hi", [
         lesson("1.1", "speaking", "Hello / Hi"),
-        lesson("1.2", "photo", "Photo: Saying Hi"),
-        lesson("1.3", "loop", "Работа над ошибками")])
+        lesson("1.2", "words", "Words: Learn"),
+        lesson("1.3", "photo", "Photo: Saying Hi"),
+        lesson("1.4", "words_check", "Words: Recall"),
+        lesson("1.5", "loop", "Работа над ошибками")])
     install([("desert", good)], {})
     grabli.check_blocks()
     check("правильный блок проходит молча",
@@ -150,8 +152,10 @@ def test_blocks():
     with_check = point("p2", "Saying Hi", [
         lesson("2.1", "speaking", "Hello"),
         lesson("2.2", "check", "Проверка: Saying Hi"),
-        lesson("2.3", "photo", "Photo: Saying Hi"),
-        lesson("2.4", "loop", "Работа над ошибками")])
+        lesson("2.3", "words", "Words: Learn"),
+        lesson("2.4", "photo", "Photo: Saying Hi"),
+        lesson("2.5", "words_check", "Words: Recall"),
+        lesson("2.6", "loop", "Работа над ошибками")])
     install([("desert", with_check)], {})
     grabli.check_blocks()
     check("экзамен в блоке — ошибка",
@@ -159,8 +163,11 @@ def test_blocks():
 
     swapped = point("p3", "Saying Hi", [
         lesson("3.1", "speaking", "Hello"),
-        lesson("3.2", "loop", "Работа над ошибками"),
-        lesson("3.3", "photo", "Photo: Saying Hi")])
+        lesson("3.2", "words", "Words: Learn"),
+        lesson("3.3", "photo", "Photo: Saying Hi"),
+        lesson("3.4", "words_check", "Words: Recall"),
+        lesson("3.5", "loop", "Работа над ошибками"),
+        lesson("3.6", "speaking", "Лишний")])
     install([("desert", swapped)], {})
     grabli.check_blocks()
     check("петля не последняя — ошибка",
@@ -169,14 +176,27 @@ def test_blocks():
 
     wrong_title = point("p4", "Saying Hi", [
         lesson("4.1", "speaking", "Hello"),
-        lesson("4.2", "photo", "Photo: two men shake hands"),
-        lesson("4.3", "loop", "Работа над ошибками")])
+        lesson("4.2", "words", "Words: Learn"),
+        lesson("4.3", "photo", "Photo: two men shake hands"),
+        lesson("4.4", "words_check", "Words: Recall"),
+        lesson("4.5", "loop", "Работа над ошибками")])
     install([("desert", wrong_title)], {})
     grabli.check_blocks()
     check("название фото не по теме — ошибка (§109)",
-          any("не по теме" in t for t in errors_for("4.2")),
+          any("не по теме" in t for t in errors_for("4.3")),
           blocked_errors())
 
+    wrong_order = point("p5", "Saying Hi", [
+        lesson("5.1", "speaking", "Hello"),
+        lesson("5.2", "photo", "Photo: Saying Hi"),
+        lesson("5.3", "words", "Words: Learn"),
+        lesson("5.4", "words_check", "Words: Recall"),
+        lesson("5.5", "loop", "Работа над ошибками")])
+    install([("desert", wrong_order)], {})
+    grabli.check_blocks()
+    check("слова-учу не перед фото — ошибка порядка",
+          any("порядок блока" in t for t in errors_for("p5")),
+          blocked_errors())
 
 def test_material():
     print("\n[3] Материал уроков")

@@ -548,6 +548,29 @@ def example_with_gap(card) -> str:
     return ""
 
 
+def gap_in(context, word) -> str:
+    """Фраза с пропуском вместо слова: «See you ___.» (04.12.2026).
+
+    Нужна урокам слов: ученик видит контекст, но не готовый ответ.
+    Слова нет в фразе — возвращаем саму фразу (пропуск не выдумываем).
+    """
+    text = str(context or "").strip()
+    forms = word_forms(word)
+    if not text or not forms:
+        return text
+    low = text.lower()
+    for form in forms:
+        if " " in form:
+            index = low.find(form)
+            if index >= 0:
+                return text[:index] + "___" + text[index + len(form):]
+            continue
+        for match in _WORD_IN_TEXT_RE.finditer(low):
+            if match.group(0) == form:
+                start, end = match.span()
+                return text[:start] + "___" + text[end:]
+    return text
+
 def phrase_target(card) -> str:
     """Фраза, которую ученик должен сказать ЦЕЛИКОМ (решение 04.12.2026).
 

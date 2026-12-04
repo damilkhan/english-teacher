@@ -166,12 +166,21 @@ def point(number, title, lessons, prefix="", layout=None, check=True,
             "id": "%s%d.%d" % (prefix, number, i),
             "code": "%d.%d" % (number, i),
             "title": name, "type": ltype})
+    # 🔴 04.12.2026 (решение ученика): УРОКИ СЛОВ, ДВА ЭТАПА.
+    #   • «Слова: учу» — слово ВИДНО, ученик говорит фразу с ним. Обучение:
+    #     баллов и порога нет. Стоит ПОСЛЕ уроков блока.
+    #   • «Слова: помню» — слово СКРЫТО, вспоминает сам. Работает как петля:
+    #     порог и прогресс-бар. Стоит ПЕРЕД петлёй — она ворота блока.
+    # Нарастающая трудность: частично скрытое, потом полностью скрытое.
+    learn_no = len(out["lessons"]) + 1
+    out["lessons"].append({"id": "%s%d.%d" % (prefix, number, learn_no),
+                           "code": "%d.%d" % (number, learn_no),
+                           "title": "Words: Learn", "type": "words"})
     # §107 (решение ученика 02.12.2026): ФОТО — ОТДЕЛЬНЫЙ УРОК в каждом
     # блоке (у Пустыни это 1.6). Раньше задание «опиши фото» приезжало
     # хвостом к последнему уроку блока и мешало: и урок не заканчивался
     # толком, и фото путалось с итогом. Теперь у него свой номер: ученик
     # видит его в списке уроков и проходит отдельно.
-    # id НЕ трогаем у существующих уроков: у фото — следующий свободный.
     next_no = len(out["lessons"]) + 1
     key = _picture_for_block(level, title, pictures or {}, used if used is not None else {})
     photo = {"id": "%s%d.%d" % (prefix, number, next_no),
@@ -183,9 +192,12 @@ def point(number, title, lessons, prefix="", layout=None, check=True,
     if key:
         photo["picture"] = key
     out["lessons"].append(photo)
-    # §111: ПЕТЛЯ — последний урок блока (после фото: вариант А, выбран
-    # учеником 03.12.2026). Номер — следующий свободный, id старых уроков
-    # не сдвигаются без нужды.
+    # Этап 2 «помню» — сразу перед петлёй (решение 04.12.2026).
+    check_no = len(out["lessons"]) + 1
+    out["lessons"].append({"id": "%s%d.%d" % (prefix, number, check_no),
+                           "code": "%d.%d" % (number, check_no),
+                           "title": "Words: Recall", "type": "words_check"})
+    # §111: ПЕТЛЯ — последний урок блока.
     loop_no = len(out["lessons"]) + 1
     out["lessons"].append({"id": "%s%d.%d" % (prefix, number, loop_no),
                            "code": "%d.%d" % (number, loop_no),
