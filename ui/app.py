@@ -1027,9 +1027,7 @@ class EnglishTeacherApp:
         # Пока ученик ничего не сделал, ему не надо угадывать, что писать:
         # три кнопки прямо в чате. Первое действие — и ряд убирается.
         self.quick_row = ctk.CTkFrame(self.chat_tab, fg_color="transparent")
-        self.quick_lesson_btn = self._quick_button("🎓  Провести урок", self._quick_lesson)
-        self.quick_words_btn = self._quick_button("📚  Слова", self._quick_words)
-        self.quick_talk_btn = self._quick_button("💬  Свободное общение", self._quick_talk)
+        self._quick_start_buttons()
 
         self._build_hero()
 
@@ -1087,7 +1085,7 @@ class EnglishTeacherApp:
     # Кнопки на старте: урок / слова / свободное общение
     # -----------------------------------------------------
     def _quick_button(self, text, command):
-        """Кнопка стартового ряда: тон кнопки и тонкая рамка, как внизу."""
+        """Кнопка ряда в чате: тон кнопки и тонкая рамка, как внизу."""
         p = self.palette
         btn = ctk.CTkButton(self.quick_row, text=text, command=command,
                             width=1, height=34, cursor="hand2",
@@ -1098,6 +1096,55 @@ class EnglishTeacherApp:
         btn.pack(side="left", padx=(0, 8))
         return btn
 
+    def _quick_start_buttons(self):
+        """Стартовые кнопки: урок / слова / свободное общение."""
+        self.quick_lesson_btn = self._quick_button("🎓  Провести урок",
+                                                   self._quick_lesson)
+        self.quick_words_btn = self._quick_button("📚  Слова", self._quick_words)
+        self.quick_talk_btn = self._quick_button("💬  Свободное общение",
+                                                 self._quick_talk)
+
+    def _quick_set(self, buttons):
+        """Показать в чате СВОЙ ряд кнопок: [(текст, команда), ...].
+
+        Решение ученика 03.12.2026: после итога урока никуда НЕ уводим —
+        ученик должен успеть прочитать статистику. Вместо перехода на карту
+        он сам жмёт «Повторить» или «Закрыть». Ряд один и тот же, поэтому
+        стартовые кнопки здесь заменяются, а _show_quick их вернёт, когда
+        чат снова окажется пустым.
+        """
+        row = getattr(self, "quick_row", None)
+        if row is None:
+            return False
+        try:
+            for child in list(row.winfo_children()):
+                child.destroy()
+            self._quick_custom = True
+            for text, command in (buttons or ()):
+                self._quick_button(text, command)
+            if not row.winfo_manager():
+                row.pack(side="bottom", fill="x", padx=6, pady=(0, 8),
+                         before=self.chat_view)
+            return True
+        except Exception as exc:                     # noqa: BLE001
+            print("⚠️ Кнопки в чате не показались: %s" % exc)
+            return False
+
+    def _quick_reset(self):
+        """Вернуть стартовые кнопки (после своих кнопок в чате)."""
+        if not getattr(self, "_quick_custom", False):
+            return False
+        row = getattr(self, "quick_row", None)
+        if row is None:
+            return False
+        try:
+            for child in list(row.winfo_children()):
+                child.destroy()
+        except Exception:
+            pass
+        self._quick_custom = False
+        self._quick_start_buttons()
+        return True
     def _hide_quick(self):
         """Первое действие ученика — стартовые кнопки больше не нужны."""
         row = getattr(self, "quick_row", None)
@@ -1110,6 +1157,7 @@ class EnglishTeacherApp:
             pass
 
     def _show_quick(self):
+        self._quick_reset()
         """Вернуть стартовые кнопки (после «Очистить» чат снова пустой)."""
         row = getattr(self, "quick_row", None)
         if row is None:
@@ -2147,7 +2195,10 @@ class EnglishTeacherApp:
             self._lesson_state("happy")
             # §107: после сданного экзамена тоже ведём ДАЛЬШЕ по плану
             # (следующий урок блока — фото), а не оставляем ученика в чате.
-            self._schedule_nav_after_lesson(session, block_done="")
+            self._schedule_nav_after_lesson(session, block_done="", delay=0)
+            _end_buttons = getattr(self, "_lesson_end_buttons", None)
+            if _end_buttons is not None:
+                _end_buttons(session)
             return
 
         # Итог обычного занятия (25.10.2026): счётчики копились в сессии,
@@ -2184,12 +2235,77 @@ class EnglishTeacherApp:
         if getattr(session, "is_scene", False):
             # сцена: фото-задание после неё не даём — пилот идёт без модели
             print("🎬 Сцена закрыта: фото-задание пропущено")
-            self._schedule_nav_after_lesson(session, block_done)
+            self._schedule_nav_after_lesson(session, block_done, delay=0)
+            _end_buttons = getattr(self, "_lesson_end_buttons", None)
+            if _end_buttons is not None:
+                _end_buttons(session)
             return
         # §107 (02.12.2026): фото больше НЕ приезжает хвостом к последнему
         # уроку — у него свой урок в блоке (у Пустыни 1.6). Здесь только
         # переход: следующий урок блока автоматически или карта.
-        self._schedule_nav_after_lesson(session, block_done)
+        # Решение ученика 03.12.2026: итог урока НЕ уводит с экрана. Переход
+        # только запоминаем (delay=0), а в чате ждут кнопки «Повторить» и
+        # «Закрыть»: «Закрыть» ведёт туда, куда раньше вело автоматически.
+        self._schedule_nav_after_lesson(session, block_done, delay=0)
+        _end_buttons = getattr(self, "_lesson_end_buttons", None)
+        if _end_buttons is not None:
+            _end_buttons(session)
+
+    # ---------- итог урока: ждём кнопку ученика (03.12.2026) ----------
+    def _lesson_end_buttons(self, session):
+        """Итог показан — НЕ уводим с экрана, даём прочитать статистику.
+
+        Решение ученика 03.12.2026: после итога приложение само уходило на
+        карту, и статистику прочитать было некогда. Теперь в чате два
+        действия: «Повторить урок» (тот же урок заново) и «Закрыть» (ведёт
+        туда, куда раньше вело автоматически: следующий урок блока или карта).
+        """
+        lesson_id = str(getattr(session, "lesson_id", "") or "")
+        point_id = str(getattr(session, "point_id", "") or "")
+        self._summary_repeat = ({"lesson": lesson_id, "point": point_id}
+                                if lesson_id else None)
+        shown = self._quick_set([
+            ("🔁  Повторить урок", self._repeat_after_summary),
+            ("✅  Закрыть", self._close_after_summary),
+        ])
+        print("📄 Итог урока: ждём кнопку ученика (повторить / закрыть)%s"
+              % ("" if shown else " — кнопки не показались"))
+        return shown
+
+    def _repeat_after_summary(self):
+        """«Повторить урок»: тот же урок заново, запомненный переход отменён."""
+        self._hide_quick()
+        self._quick_reset()
+        target = getattr(self, "_summary_repeat", None) or {}
+        self._summary_repeat = None
+        self._nav_pending = None            # на карту не пойдём
+        lesson_id = str(target.get("lesson") or "")
+        point_id = str(target.get("point") or "")
+        if not lesson_id:
+            print("⚠️ Повтор: урок не запомнился")
+            return False
+        print("🔁 Повтор урока %s по просьбе ученика" % lesson_id)
+        try:
+            self.start_lesson(lesson_id, point_id)
+        except Exception as exc:                     # noqa: BLE001
+            print("⚠️ Урок не повторился: %s" % exc)
+            return False
+        return True
+
+    def _close_after_summary(self):
+        """«Закрыть»: статистику прочитали — ведём дальше по плану."""
+        self._hide_quick()
+        self._quick_reset()
+        self._summary_repeat = None
+        # Ученик начал новый урок сам — не мешаем.
+        if getattr(self, "lesson", None) is not None and self.lesson.is_active:
+            return False
+        if not getattr(self, "_nav_pending", None):
+            print("📄 Итог закрыт: перехода не было")
+            return False
+        print("📄 Итог закрыт учеником: иду по запомненному переходу")
+        self._apply_nav_pending()
+        return True
 
     def _is_last_lesson_of_block(self, session):
         """Последний ли урок блока по ПЛАНУ (решение ученика 01.12.2026).
