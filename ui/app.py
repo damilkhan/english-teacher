@@ -359,16 +359,45 @@ class _Tabview(ctk.CTkTabview):
     передаётся с флагом from_button_callback). Из-за этого переключение
     вкладки кодом (tabs.set("Карта")) не будило карту. Здесь мы просто
     дублируем вызов command после смены вкладки.
+
+    🔴 05.12.2026 (живой баг «вкладка Слова пустая при первом нажатии»):
+    CTkTabview.set() делает ещё и
+        self.after(100, lambda: self._grid_forget_all_tabs(exclude_name=name))
+    то есть через 100 МС прячет все вкладки, кроме выбранной ТОГДА.
+    Если ученик за эти 100 мс успел нажать другую вкладку, спрячется
+    ровно та, которую он открыл: пустая вкладка до следующего клика.
+    Замер: logs/_probe_vocab_race.py — кадр «Слова» manager='',
+    картинка пустая, возврат лечит. Лечение ниже: отложенное забывание
+    всегда исключает ТЕКУЩУЮ вкладку, а не устаревшую.
     """
 
     def set(self, name):
         super().set(name)
+        # Сразу ставим текущую вкладку на место: до отложенного вызова
+        # CTk вкладка должна быть видна ВСЕГДА.
+        try:
+            self._set_grid_current_tab()
+        except Exception:
+            pass
         command = getattr(self, "_command", None)
         if command is not None:
             try:
                 command(name)
             except Exception:
                 pass
+
+    def _grid_forget_all_tabs(self, exclude_name=None):
+        """Спрятать все вкладки, КРОМЕ ТЕКУЩЕЙ (а не кроме устаревшей).
+
+        CTk зовёт этот метод с задержкой 100 мс и передаёт имя, выбранное
+        в момент set(). К этому времени ученик мог переключить вкладку
+        сам — и пряталась та, что он открыл (живой баг 05.12.2026).
+        Берём текущую вкладку из состояния, а переданное имя — только
+        если текущей почему-то нет.
+        """
+        current = str(getattr(self, "_current_name", "") or "")
+        return super()._grid_forget_all_tabs(
+            exclude_name=current or exclude_name)
 
 
 class EnglishTeacherApp:
@@ -1116,6 +1145,13 @@ class EnglishTeacherApp:
         # (иначе, уведя курсор и отпустив вне кнопки, запись зависла бы).
         self.window.bind("<ButtonRelease-1>", self._on_global_release, add="+")
         self._ui_ready = True      # с этого момента реагируем на смену вкладок
+        # 05.12.2026: счётчики на вкладке «Слова» считаем СРАЗУ, ещё до
+        # первого захода на вкладку. Иначе страница держала «Загружаю…»
+        # до первого переключения вкладок.
+        try:
+            self.window.after(300, self._vocab_home_refresh)
+        except Exception:
+            pass
 
     # -----------------------------------------------------
     # Кнопки на старте: урок / слова / свободное общение
@@ -1536,10 +1572,13 @@ class EnglishTeacherApp:
             if name == "Карта":
                 self.map_view.refresh(self._active_profile())
         # 05.12.2026: ветки «Профиль» больше нет — вкладки нет.
-        if name == "Слова" and getattr(self, "vocab_panel", None) is None:
+        if name == "Слова":
             # 🔴 05.12.2026: вкладка была пустой — нажатие ничего не делало.
             # Панели нет -> показываем страницу вкладки со счётчиками.
-            self._vocab_home_show()
+            # Показываем на КАЖДЫЙ заход: если вкладку спрятал сбой
+            # перерисовки (см. _Tabview), страница вернётся сама.
+            if getattr(self, "vocab_panel", None) is None:
+                self._vocab_home_show()
 
     def _block_is_locked(self, point_id, profile=None):
         """Блок закрыт? (красный жетон: предыдущий блок не пройден)"""
