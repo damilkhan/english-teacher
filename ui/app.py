@@ -40,6 +40,7 @@ import config
 import exam as exam_mod
 import gaps
 import glossary
+import intent_router
 from controllers.glossary_controller import GlossaryController
 import lesson as lesson_mod
 import lesson_summary
@@ -584,6 +585,9 @@ class EnglishTeacherApp:
         # реплика ученика начнёт следующий урок по карте (решение §14.5).
         self._auto_lesson_armed = False
         self._auto_lesson_used = False   # одна попытка за запуск
+        # Чат-диспетчер (05.12.2026): таймер паузы и ожидающий урок
+        self._dispatch_job = None
+        self._dispatch_lesson = ""
         # Отложенное действие, ждущее LLM-сервер (см. _run_when_server_ready)
         self._server_task = None
         # Задание с картинкой в конце урока: данные фото (тема, порог букв)
@@ -6351,13 +6355,279 @@ class EnglishTeacherApp:
         except Exception:
             pass
 
+    # -----------------------------------------------------
+    # ЧАТ-ДИСПЕТЧЕР (решение ученика 05.12.2026)
+    # -----------------------------------------------------
+    def _dispatch(self, text, sender="Вы"):
+        """Понять, чего хочет ученик, и сделать это. True — реплику взяли.
+
+        Решение ученика 05.12.2026: чат — ДИСПЕТЧЕР, а не просто поле ввода.
+        Что понимаем (intent_router, ключевые фразы):
+          • «давай начнём учиться» → сводка и старт урока с паузой;
+          • «что у меня по прогрессу» → статистика ученика;
+          • «как сказать…», «в чём разница…» → ответ справочника;
+          • «давай просто поговорим» → свободное общение;
+          • «давай повторим слова» → окно слов (свой обработчик).
+        Не узнали — реплика идёт обычным диалогом, урок сам НЕ начинается.
+        """
+        if not getattr(config, "DISPATCH_ENABLED", True):
+            return False
+        if self.lesson.is_active or not self.profile_ready:
+            return False
+        try:
+            intent, why = intent_router.classify(text)
+        except Exception as exc:                     # noqa: BLE001
+            print("⚠️ Диспетчер не понял реплику: %s" % exc)
+            return False
+        print("🧭 Диспетчер: %s (%s) ← %r" % (intent, why, (text or "")[:60]))
+        if intent == intent_router.WORDS:
+            return False          # слова открывает _open_words_on_request
+        if intent == intent_router.LEARN:
+            return self._dispatch_learn(text, sender)
+        if intent == intent_router.PROGRESS:
+            return self._dispatch_progress(text, sender)
+        if intent == intent_router.FREE:
+            return self._dispatch_free(text, sender)
+        if intent == intent_router.ASK_ENGLISH:
+            return self._dispatch_ask(text, sender)
+        return False              # не по теме / обычная реплика урока
+
+    def _dispatch_learn(self, text, sender="Вы"):
+        """«Давай начнём учиться» → сводка, объявление урока и ПАУЗА.
+
+        Решение ученика 05.12.2026: перед стартом ученик должен прочитать
+        «что делали» и «что проработать», а урок начинается через паузу
+        DISPATCH_START_DELAY_MS (по умолчанию 6 с) или по кнопке.
+        """
+        self.add_message(sender, text)
+        self._hide_quick()
+        try:
+            lesson_id = self.progress_map.next_lesson(self._active_profile())
+        except Exception as exc:                     # noqa: BLE001
+            print("⚠️ Диспетчер: следующий урок не определён (%s)" % exc)
+            lesson_id = None
+        if not lesson_id:
+            self.add_message(self.teacher_name, ALL_LESSONS_NOTE)
+            return True
+        data = self._lesson_data(lesson_id) or {}
+        lines = ["📋 Смотрю, где мы остановились…"]
+        lines.extend(self._dispatch_recap())
+        title = "%s · %s" % (data.get("code") or lesson_id, data.get("title") or "")
+        lines.append("🎓 Начинаем Урок %s (%s)."
+                     % (title, lesson_mod.type_label(data.get("type"))))
+        if lesson_mod.is_words_lesson(data.get("type")):
+            lines.append("📚 Урок пойдёт на вкладке «Слова» — там всё "
+                         "объявление целиком.")
+        delay = max(1.0, float(getattr(config, "DISPATCH_START_DELAY_MS", 6000))
+                    / 1000.0)
+        lines.append("⏳ Стартую через %d с — успей прочитать."
+                     % int(round(delay)))
+        self.add_message(self.teacher_name, "\n".join(lines))
+        print("🧭 Диспетчер: урок %s стартует через %.0f с" % (lesson_id, delay))
+        self._dispatch_lesson = lesson_id
+        # Кнопка «Начать сейчас»: пауза не должна быть тюрьмой
+        self._quick_set([
+            ("🚀  Начать сейчас", self._dispatch_start_now),
+            ("Позже", self._dispatch_cancel),
+        ])
+        try:
+            self._dispatch_job = self.window.after(
+                int(delay * 1000), self._dispatch_start_now)
+        except Exception as exc:                     # noqa: BLE001
+            print("⚠️ Таймер старта урока не поставлен: %s" % exc)
+            self._dispatch_start_now()
+        return True
+
+    def _dispatch_recap(self):
+        """«В прошлый раз делали то-то», «слабые места: …» — строки сводки.
+
+        Данные только из профиля и базы ошибок; ничего не выдумываем.
+        Пусто — строк нет (сводка не врёт «у тебя всё отлично»).
+        """
+        out = []
+        profile = self._active_profile() or {}
+        try:
+            done = [str(x) for x in (profile.get("completed_lessons") or [])]
+        except Exception:
+            done = []
+        if done:
+            last_id = done[-1]
+            data = self._lesson_data(last_id) or {}
+            title = data.get("title") or last_id
+            out.append("🕘 В прошлый раз: %s (%s). Всего пройдено уроков: %d."
+                       % (title, data.get("code") or last_id, len(done)))
+        else:
+            out.append("🕘 Это твой первый урок — начнём с самого начала.")
+        weak = self._dispatch_weak_rules()
+        if weak:
+            out.append("🎯 Слабые места: %s." % ", ".join(
+                "%s (%d)" % (label, count) for label, count in weak))
+        try:
+            carry = int(loop_progress.carry(profile) or 0)
+        except Exception:
+            carry = 0
+        if carry:
+            out.append("🔁 Петля не добрала %d %% — порог следующей выше." % carry)
+        return out
+
+    def _dispatch_weak_rules(self, limit=3):
+        """Слабые правила ученика: [(название по-русски, сколько ошибок), …].
+
+        Берём только подтверждённые пробелы (gaps.aggregate → is_gap),
+        чтобы не пугать ученика случайной ошибкой. База читается по
+        активному ученику и НЕ пишется (это только чтение).
+        """
+        try:
+            user_id = (self.current_user or {}).get("id")
+            buckets = gaps.aggregate(user_id=user_id)
+        except Exception as exc:                     # noqa: BLE001
+            print("⚠️ Пробелы для сводки не прочитались: %s" % exc)
+            return []
+        out = []
+        for bucket in buckets or ():
+            if not isinstance(bucket, dict) or not bucket.get("is_gap"):
+                continue
+            label = str(bucket.get("label") or bucket.get("rule") or "").strip()
+            if not label:
+                continue
+            out.append((label, int(bucket.get("count") or 0)))
+            if len(out) >= limit:
+                break
+        return out
+
+    def _dispatch_start_now(self):
+        """Старт урока немедленно (кнопка «Начать сейчас» или конец паузы).
+
+        🔴 Порядок важен: id урока читаем ДО _dispatch_cancel — тот чистит
+        _dispatch_lesson, и «нажать кнопку» не начинало бы ничего (найдено
+        прогоном tests/test_dispatch.py).
+        """
+        lesson_id = str(getattr(self, "_dispatch_lesson", "") or "")
+        self._dispatch_cancel(quiet=True)
+        if not lesson_id:
+            return False
+        if self.lesson.is_active:
+            return False
+        self._auto_lesson_armed = False
+        self._auto_lesson_used = True
+        self._quick_reset()
+        print("🧭 Диспетчер: старт урока %s" % lesson_id)
+        self.start_lesson(lesson_id, auto=True)
+        return True
+
+    def _dispatch_cancel(self, quiet=False):
+        """«Позже»: пауза снята, урок не начат. Ученик может спросить что-то."""
+        job = getattr(self, "_dispatch_job", None)
+        self._dispatch_job = None
+        if job is not None:
+            try:
+                self.window.after_cancel(job)
+            except Exception:
+                pass
+        lesson_id = getattr(self, "_dispatch_lesson", "")
+        self._dispatch_lesson = ""
+        if lesson_id and not quiet:
+            self.add_message(self.teacher_name,
+                             "Хорошо, отложил урок %s. Спроси что-нибудь или "
+                             "скажи «давай начнём»." % lesson_id)
+            self._quick_reset()
+        return None
+
+    def _dispatch_progress(self, text, sender="Вы"):
+        """«Что у меня по прогрессу» → статистика словами. Без базы не врём."""
+        self.add_message(sender, text)
+        self._hide_quick()
+        profile = self._active_profile() or {}
+        try:
+            done = [str(x) for x in (profile.get("completed_lessons") or [])]
+        except Exception:
+            done = []
+        try:
+            total = len(list(getattr(self.progress_map, "_lesson_order", []) or []))
+        except Exception:
+            total = 0
+        lines = []
+        if done and total:
+            lines.append("📊 Пройдено уроков: %d из %d (%d %%)."
+                         % (len(done), total, int(round(100.0 * len(done) / total))))
+        elif done:
+            lines.append("📊 Пройдено уроков: %d." % len(done))
+        else:
+            lines.append("📊 Пока ни одного урока не пройдено — всё впереди.")
+        if done:
+            last = self._lesson_data(done[-1]) or {}
+            lines.append("🕘 Последний: %s (%s)."
+                         % (last.get("title") or done[-1],
+                            last.get("code") or done[-1]))
+        weak = self._dispatch_weak_rules()
+        if weak:
+            lines.append("🎯 Слабые правила: %s." % ", ".join(
+                "%s (%d)" % (label, count) for label, count in weak))
+        else:
+            lines.append("🎯 Подтверждённых пробелов пока нет.")
+        try:
+            words = profile_store.vocabulary_cards((self.current_user or {}).get("id"))
+            if words:
+                lines.append("📚 В словаре: %d слов." % len(words))
+        except Exception:
+            pass
+        try:
+            nxt = self.progress_map.next_lesson(profile)
+        except Exception:
+            nxt = None
+        if nxt:
+            data = self._lesson_data(nxt) or {}
+            lines.append("➡️ Дальше по плану: %s (%s). Скажи «давай начнём»."
+                         % (data.get("title") or nxt, data.get("code") or nxt))
+        self.add_message(self.teacher_name, "\n".join(lines))
+        return True
+
+    def _dispatch_free(self, text, sender="Вы"):
+        """«Давай просто поговорим» → свободное общение (режим free)."""
+        self.add_message(sender, text)
+        self._hide_quick()
+        self._auto_lesson_armed = False
+        self._auto_lesson_used = True
+        try:
+            self.mode = "free"
+            self.chat.set_mode("free")
+        except Exception as exc:                     # noqa: BLE001
+            print("⚠️ Режим свободного общения не включился: %s" % exc)
+        line = vocab_lines.pick_free(getattr(self, "_free_line", ""))
+        self._free_line = line
+        self.add_message(self.teacher_name,
+                         "%s\nЧтобы вернуться к занятиям, скажи «продолжим»." % line)
+        return True
+
+    def _dispatch_ask(self, text, sender="Вы"):
+        """Вопрос про английский → ОТВЕТ справочником, урок НЕ начинаем."""
+        self.add_message(sender, text)
+        self._hide_quick()
+        # Урок не взводим и не начинаем: вопрос — это не просьба заниматься
+        self._auto_lesson_armed = False
+        try:
+            self._send_to_teacher(text)
+        except Exception as exc:                     # noqa: BLE001
+            print("⚠️ Ответ на вопрос про язык не ушёл: %s" % exc)
+            return False
+        return True
+
     def _maybe_start_auto_lesson(self, text, sender="Вы"):
         """Первая реплика ученика → сразу начинаем следующий урок по карте.
+
+        🔴 05.12.2026: с ДИСПЕТЧЕРОМ это поведение выключено. Раньше ЛЮБАЯ
+        первая реплика начинала урок — и нельзя было ни спросить про
+        прогресс, ни узнать правило. Теперь урок стартует по явной просьбе
+        («давай начнём»), по кнопке или с карты; 🧪-флаг оставлен для тестов.
 
         Возвращает True, если урок начат (или причина уже сказана): тогда
         реплику дальше не обрабатываем — она уходит в затравку урока, а не в
         обычный диалог. False — всё как раньше (свободное общение).
         """
+        if (getattr(config, "DISPATCH_ENABLED", True)
+                and not self._test_tail_flag()):
+            self._auto_lesson_armed = False
+            return False
         if not self._auto_lesson_armed:
             return False
         self._auto_lesson_armed = False
@@ -7105,6 +7375,11 @@ class EnglishTeacherApp:
         if panel is not None and panel.is_open:
             panel.accept_text(text)
             return
+        # 🔴 05.12.2026: голосом — тоже сначала ДИСПЕТЧЕР (как текстом).
+        if self._open_words_on_request(text):
+            return
+        if self._dispatch(text, "Вы (голос)"):
+            return
         # первая реплика голосом тоже запускает урок (до проверки языка)
         if self._maybe_start_auto_lesson(text, "Вы (голос)"):
             return
@@ -7572,6 +7847,12 @@ class EnglishTeacherApp:
         # обязано открыть окно слов, а не начать урок (живой баг 27.10.2026).
         # Автозапуск при этом НЕ тратится: урок начнётся со следующей реплики.
         if self._open_words_on_request(text):
+            return
+        # 🔴 05.12.2026: сначала ДИСПЕТЧЕР — понять, чего ученик хочет.
+        # Он и запускает урок (по явной просьбе), и отвечает про прогресс,
+        # и уводит в свободное общение. Автозапуск «с любой реплики»
+        # выключен решением 05.12.2026: иначе нельзя даже спросить.
+        if self._dispatch(text, "Вы"):
             return
         # Первая реплика запускает урок (ДО переводчика: русское «привет»
         # тоже должно начинать занятие — см. грабли №28)
