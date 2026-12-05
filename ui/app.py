@@ -602,6 +602,7 @@ class EnglishTeacherApp:
         # Какую фразу мы УЖЕ просили повторить (фаза «ждём повтор», §36b).
         # Без этого приложение просило бы одно и то же на каждый разбор.
         self._asked_repeat = ""
+        self._model_pending = None      # §133: модель, отложенная до конца урока
         self._deferred_finish = None    # сессия урока, ждущая конца ответа
         # ...и до какого момента ждём конца ОЗВУЧКИ (баг 26.10.2026: итог
         # показывался, пока реплика ещё звучала, и глушил её).
@@ -3002,6 +3003,15 @@ class EnglishTeacherApp:
         self._exam_pending = []
         self._lesson_payload = None     # §36: словарь урока больше не нужен
         self._last_student_text = ""
+        # §133: выбор модели, сделанный во время урока, применяем ТЕПЕРЬ
+        # (на уроке перезапуск сервера убил бы занятие).
+        pending_model = getattr(self, "_model_pending", None)
+        self._model_pending = None
+        if pending_model:
+            try:
+                self._apply_model(pending_model)
+            except Exception as exc:                 # noqa: BLE001
+                print("⚠️ Отложенная модель не применилась: %s" % exc)
         try:
             self.chat.set_exam_asked(None)   # счёт вопросов экзамена сброшен
         except Exception:
@@ -7967,8 +7977,31 @@ class EnglishTeacherApp:
         self._layout()
         self._set_robot_visible(True)      # панели нет — робот на место
 
+    def _lesson_running(self):
+        """Идёт урок? (нужно, чтобы настройки не мешали заданию)."""
+        try:
+            return bool(self.lesson.is_active)
+        except Exception:                        # noqa: BLE001
+            return False
+
     def save_settings(self):
-        self._switch_mode(self.right_panel.get_mode())
+        """«Сохранить» в настройках: применить и вернуться в чат.
+
+        🔴 05.12.2026 (§133), живая жалоба: «когда я меняю настройки, задание
+        не должно сбрасываться». Настройки трогали урок тремя способами:
+          1) в чат ПОВЕРХ задания сыпались служебные строки (
+             «Режим изменён на Урок», голос, облако) — задание уезжало вверх;
+          2) режим объявлялся, даже когда он не менялся (во время урока он
+             и так «урок»);
+          3) смена голоса сразу произносила пример «Hi! How are you today?»,
+             а tts.speak ГЛУШИТ текущую речь — обрывалась фраза задания.
+        Теперь на уроке настройки молчат в чате, режим объявляется только
+        при реальной смене, а пример голоса звучит лишь вне урока.
+        """
+        in_lesson = self._lesson_running()
+        mode = self.right_panel.get_mode()
+        if mode != self.mode:
+            self._switch_mode(mode)
 
         new_theme = self.right_panel.get_theme()
         if new_theme != self.current_theme:
@@ -7979,13 +8012,23 @@ class EnglishTeacherApp:
 
         new_model = self.right_panel.get_model()
         if new_model and new_model != self.current_model_id:
-            self._apply_model(new_model)
+            if in_lesson:
+                # §133: перезапуск модели убил бы идущий урок (сервер
+                # поднимается ~30 с). Запоминаем выбор и применим сразу
+                # после урока — в _end_lesson.
+                settings_store.set_selected_model(new_model)
+                self._model_pending = new_model
+                print("🔄 Модель %s применится после урока (идёт урок)"
+                      % new_model)
+            else:
+                self._apply_model(new_model)
 
         new_voice = self.right_panel.get_voice()
         if new_voice and new_voice != tts.VOICE_EN:
-            self._apply_voice(new_voice)
+            # на уроке — без примера голоса: он глушит фразу задания
+            self._apply_voice(new_voice, sample=not in_lesson)
 
-        self._apply_cloud_settings()
+        self._apply_cloud_settings(announce=not in_lesson)
 
         # звуки: включаются/выключаются сразу, перезапуск не нужен
         try:
@@ -7996,7 +8039,7 @@ class EnglishTeacherApp:
 
         self.close_panel()
 
-    def _apply_cloud_settings(self):
+    def _apply_cloud_settings(self, announce=True):
         """Сохранить облачные настройки из окна и пересобрать клиента.
 
         Решение ученика 05.12.2026: ключ вводится в окне, а не в файлах.
@@ -8011,11 +8054,20 @@ class EnglishTeacherApp:
             print("⚠️ Облачные поля не прочитались: %s" % exc)
             return False
         try:
+            before = cloud_chat.settings() or {}
+        except Exception:                        # noqa: BLE001
+            before = {}
+        try:
             settings_store.set_cloud(**data)
         except Exception as exc:
             print("⚠️ Облачные настройки не сохранились: %s" % exc)
             return False
         client = self._refresh_cloud_client()
+        # §133: говорим В ЧАТ только о РЕАЛЬНОЙ смене — иначе каждое
+        # «Сохранить» присылало строку про облако поверх задания.
+        changed = any(before.get(key) != value for key, value in data.items())
+        if not announce or not changed:
+            return True
         if client is not None:
             line = "☁️ Свободное общение — облако: %s." % cloud_chat.settings().get("cloud_model")
         else:
@@ -8051,7 +8103,7 @@ class EnglishTeacherApp:
         threading.Thread(target=work, daemon=True).start()
         return True
 
-    def _apply_voice(self, voice_id):
+    def _apply_voice(self, voice_id, sample=True):
         """Смена английского голоса: сразу, без перезапуска сервера.
 
         Меняется только английская речь — русские куски по-прежнему читает
@@ -8061,9 +8113,15 @@ class EnglishTeacherApp:
         voice_id = tts.set_voice(voice_id)
         settings_store.set_voice_en(voice_id)
         label = next((lb for vid, lb in tts.voices() if vid == voice_id), voice_id)
+        if not sample:
+            # §133: на уроке ни примера, ни строки в чат — ученик занят
+            # заданием, а служебный текст уезжает поверх него.
+            print("🎧 Голос: %s (на уроке — без примера)" % label)
+            return True
         self.add_message(self.teacher_name, "🎧 Голос: %s." % label)
         threading.Thread(target=tts.speak, args=("Hi! How are you today?",),
                          daemon=True).start()
+        return True
 
     def _apply_model(self, model_id):
         """Смена модели: сохранить выбор и перезапустить сервер в фоне.
