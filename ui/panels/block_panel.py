@@ -271,7 +271,10 @@ class BlockPanel(ctk.CTkToplevel):
         start_btn.pack(side="right", padx=(8, 0))
 
         if item.get("type") == LOOP_TYPE:
-            self._loop_bar(row, p)
+            # 05.12.2026: пока урок-петля ЗАКРЫТ, бар серый и говорит,
+            # после какого урока откроется. Зелёный бар у закрытой петли
+            # читался как «сдано» (жалоба ученика).
+            self._loop_bar(row, p, locked=locked, blocked_by=blocked_by)
 
         badge = self.exams.get(item["id"]) or ""   # §111: всегда пусто
         if badge:
@@ -328,7 +331,7 @@ class BlockPanel(ctk.CTkToplevel):
         step()
 
     # -----------------------------------------------------
-    def _loop_bar(self, parent, p) -> None:
+    def _loop_bar(self, parent, p, locked=False, blocked_by="") -> None:
         """Бар усвоения напротив урока-петли: процент + метка порога (§80).
 
         Цвет — спектр красный → зелёный (loop_progress.color): 0 % красный,
@@ -343,6 +346,10 @@ class BlockPanel(ctk.CTkToplevel):
         как «петля сдана на 89 %», а урок при этом закрыт («сначала 1.8»).
         Число тут — УСВОЕНИЕ ПРАВИЛ (из базы ошибок), а не оценка петли.
         Теперь словами: «усвоено 89 % · порог 80 %».
+
+        Пока урок-петля ЗАКРЫТ (locked), бар СЕРЫЙ и подписан
+        «откроется после 1.8»: зелёный бар у закрытого урока — та же
+        ошибка чтения, только другим цветом.
         """
         state = self.loop_state or {}
         # §111: если есть перенос, подпись длиннее — место под неё шире.
@@ -358,7 +365,10 @@ class BlockPanel(ctk.CTkToplevel):
             return
         percent = max(0, min(100, int(state.get("percent") or 0)))
         edge = int(state.get("pass_percent") or loop_progress.PASS_PERCENT)
-        color = loop_progress.to_hex(loop_progress.color(percent, edge))
+        if locked:
+            color = p["muted"]           # петля ещё закрыта — не «сдано»
+        else:
+            color = loop_progress.to_hex(loop_progress.color(percent, edge))
         bar = ctk.CTkProgressBar(box, width=width - 2, height=8, corner_radius=4,
                                  progress_color=color,
                                  fg_color=p["surface"])
@@ -366,7 +376,10 @@ class BlockPanel(ctk.CTkToplevel):
         bar.pack(side="bottom")
         mark = ctk.CTkFrame(box, width=2, height=10, fg_color=p["text"])
         mark.place(relx=edge / 100.0, y=15)
-        if extra:
+        if locked:
+            text = ("откроется после %s" % blocked_by) if blocked_by \
+                else "закрыто"
+        elif extra:
             text = ("усвоено %d %% · порог %d (%d+%d)"
                     % (percent, edge, int(loop_progress.PASS_PERCENT), extra))
         else:
