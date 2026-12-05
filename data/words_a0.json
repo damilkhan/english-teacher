@@ -6,21 +6,21 @@
       {
         "ru": "привет",
         "en": "hi",
-        "example": "Hi, Tom!",
+        "example": "Hi!",
         "contexts": [
-          "Hi, Tom!",
-          "Hi, Anna!",
-          "Hi! How are you?"
+          "Hi!",
+          "Hi! How are you?",
+          "Hi there!"
         ]
       },
       {
         "ru": "здравствуйте",
         "en": "hello",
-        "example": "Hello, Anna!",
+        "example": "Hello!",
         "contexts": [
-          "Hello, Anna!",
+          "Hello!",
           "Hello! Nice to meet you.",
-          "Hello, my name is Tom."
+          "Hello! How are you?"
         ]
       },
       {
@@ -36,31 +36,31 @@
       {
         "ru": "доброе утро",
         "en": "good morning",
-        "example": "Good morning, Tom!",
+        "example": "Good morning!",
         "contexts": [
-          "Good morning, Tom!",
+          "Good morning!",
           "Good morning! How are you?",
-          "Good morning, Anna."
+          "Good morning! See you tomorrow."
         ]
       },
       {
         "ru": "добрый вечер",
         "en": "good evening",
-        "example": "Good evening, Anna!",
+        "example": "Good evening!",
         "contexts": [
-          "Good evening, Anna!",
+          "Good evening!",
           "Good evening! How are you?",
-          "Good evening, Tom."
+          "Good evening! See you tomorrow."
         ]
       },
       {
         "ru": "спокойной ночи",
         "en": "good night",
-        "example": "Good night, Anna!",
+        "example": "Good night!",
         "contexts": [
-          "Good night, Anna!",
+          "Good night!",
           "Good night! See you tomorrow.",
-          "Good night, Tom."
+          "Good night! Sleep well."
         ]
       },
       {
@@ -86,9 +86,9 @@
       {
         "ru": "как дела",
         "en": "how are you",
-        "example": "How are you, Tom?",
+        "example": "How are you?",
         "contexts": [
-          "How are you, Tom?",
+          "How are you?",
           "Hi! How are you?",
           "How are you today?"
         ]
@@ -106,9 +106,9 @@
       {
         "ru": "спасибо",
         "en": "thanks",
-        "example": "Thanks, Anna!",
+        "example": "Thanks!",
         "contexts": [
-          "Thanks, Anna!",
+          "Thanks!",
           "Fine, thanks.",
           "Thanks! See you."
         ]
@@ -136,21 +136,21 @@
       {
         "ru": "до свидания",
         "en": "goodbye",
-        "example": "Goodbye, Tom!",
+        "example": "Goodbye!",
         "contexts": [
-          "Goodbye, Tom!",
+          "Goodbye!",
           "Goodbye! See you tomorrow.",
-          "Goodbye, Anna."
+          "Goodbye! Nice to meet you."
         ]
       },
       {
         "ru": "пока",
         "en": "bye",
-        "example": "Bye, Anna!",
+        "example": "Bye!",
         "contexts": [
-          "Bye, Anna!",
+          "Bye!",
           "Bye! See you.",
-          "Bye, Tom!"
+          "Bye! See you tomorrow."
         ]
       },
       {
@@ -159,8 +159,8 @@
         "example": "See you tomorrow!",
         "contexts": [
           "See you tomorrow!",
-          "See you, Tom!",
-          "See you soon."
+          "See you soon.",
+          "See you!"
         ]
       },
       {
