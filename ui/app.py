@@ -35,6 +35,7 @@ import audio_vad
 import cards
 import character
 import commands
+import cloud_chat
 import config
 import exam as exam_mod
 import gaps
@@ -492,6 +493,10 @@ class EnglishTeacherApp:
                                    mode=self.mode, lang=self.current_lang,
                                    user_id=self.current_user["id"],
                                    analyst=analyst, planner=planner)
+
+        # Облачная болтовня (05.12.2026): только «Свободное общение».
+        self._refresh_cloud_client()
+
         self.chat.on_message = self.add_message
         self.chat.on_status = self._set_status
         self.chat.on_busy = self._set_busy
@@ -1074,7 +1079,10 @@ class EnglishTeacherApp:
                                          on_save=self.save_settings, on_close=self.close_panel,
                                          models=model_registry.available_models(),
                                          model=self.current_model_id,
-                                         voices=tts.voices(), voice=tts.VOICE_EN)
+                                         voices=tts.voices(), voice=tts.VOICE_EN,
+                                         cloud=cloud_chat.settings(),
+                                         cloud_status=cloud_chat.status_line(),
+                                         on_cloud_check=self._check_cloud)
 
         # ---------- правая панель «пользователи» ----------
         self.users_panel = UsersPanel(self.base, p,
@@ -1110,7 +1118,8 @@ class EnglishTeacherApp:
         """Стартовые кнопки: урок / слова / свободное общение."""
         self.quick_lesson_btn = self._quick_button("🎓  Провести урок",
                                                    self._quick_lesson)
-        self.quick_words_btn = self._quick_button("📚  Слова", self._quick_words)
+        # 05.12.2026: кнопку «📚 Слова» убрали — её заменила ВКЛАДКА «Слова».
+        # Две точки входа в одно и то же путали ученика.
         self.quick_talk_btn = self._quick_button("💬  Свободное общение",
                                                  self._quick_talk)
 
@@ -7218,11 +7227,42 @@ class EnglishTeacherApp:
             return
         if _asks_for_story(text):
             self._story_context = True      # ученик просит историю/сказку
-        if self.server_ready:
+        # ☁️ 05.12.2026: в «Свободном общении» с облаком локальный сервер не
+        # нужен — иначе фича умирала бы вместе с llama-server.
+        cloud_free = False
+        try:
+            cloud_free = bool(self.chat.uses_cloud())
+        except Exception:
+            cloud_free = False
+        if self.server_ready or cloud_free:
             self._send_to_teacher(text)
             return
         # сервер молчит: сначала «ожидание», и только если долго — «не отвечает»
         self._run_when_server_ready(lambda: self._send_to_teacher(text))
+
+    def _refresh_cloud_client(self):
+        """Пересобрать клиента облака из настроек (пусто -> локальная модель).
+
+        Вызывается при старте и после «Сохранить» в настройках. Ошибка
+        настроек не должна ронять приложение: тогда просто локальный путь.
+        """
+        client, why = None, "нет данных"
+        try:
+            client, why = cloud_chat.make_client()
+        except Exception as exc:
+            why = "сбой настроек: %s" % exc
+        try:
+            self.chat.set_free_client(client,
+                                      cloud_chat.FREE_PROMPT if client else "")
+        except Exception as exc:
+            print("⚠️ Облако не подключилось к чату: %s" % exc)
+        if client is not None:
+            data = cloud_chat.settings()
+            print("☁️ Свободное общение — ОБЛАКО (%s, %s)"
+                  % (data.get("cloud_model"), data.get("cloud_base_url")))
+        else:
+            print("💻 Свободное общение — локальная модель (%s)" % why)
+        return client
 
     def _send_to_teacher(self, text):
         """Отправить реплику учителю (в занятии — учесть её в счёте)."""
@@ -7544,7 +7584,64 @@ class EnglishTeacherApp:
         if new_voice and new_voice != tts.VOICE_EN:
             self._apply_voice(new_voice)
 
+        self._apply_cloud_settings()
+
         self.close_panel()
+
+    def _apply_cloud_settings(self):
+        """Сохранить облачные настройки из окна и пересобрать клиента.
+
+        Решение ученика 05.12.2026: ключ вводится в окне, а не в файлах.
+        Ключ НЕ печатаем в лог и не показываем в чате.
+        """
+        panel = getattr(self, "right_panel", None)
+        if panel is None or not hasattr(panel, "get_cloud"):
+            return False
+        try:
+            data = panel.get_cloud()
+        except Exception as exc:
+            print("⚠️ Облачные поля не прочитались: %s" % exc)
+            return False
+        try:
+            settings_store.set_cloud(**data)
+        except Exception as exc:
+            print("⚠️ Облачные настройки не сохранились: %s" % exc)
+            return False
+        client = self._refresh_cloud_client()
+        if client is not None:
+            line = "☁️ Свободное общение — облако: %s." % cloud_chat.settings().get("cloud_model")
+        else:
+            line = ("💻 Свободное общение — локальная модель: %s."
+                    % cloud_chat.is_ready()[1])
+        self.add_message(self.teacher_name, line)
+        return True
+
+    def _check_cloud(self, panel=None):
+        """Кнопка «Проверить баланс»: расход и остаток, в фоне (сеть)."""
+        panel = panel if panel is not None else getattr(self, "right_panel", None)
+        if panel is None:
+            return False
+
+        def work():
+            try:
+                info = cloud_chat.balance()
+            except Exception as exc:
+                info = {"known": False, "reason": "сбой: %s" % exc}
+            text = cloud_chat.status_line()
+            if info.get("known"):
+                text += "\n💰 Баланс: %.2f %s" % (info.get("amount") or 0.0,
+                                                 info.get("currency") or "")
+            else:
+                text += "\n💰 %s" % (info.get("reason") or "баланс недоступен")
+
+            def show():
+                try:
+                    panel.set_cloud_status(text)
+                except Exception:
+                    pass
+            self._dispatch(show)
+        threading.Thread(target=work, daemon=True).start()
+        return True
 
     def _apply_voice(self, voice_id):
         """Смена английского голоса: сразу, без перезапуска сервера.

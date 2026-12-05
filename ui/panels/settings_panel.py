@@ -13,7 +13,8 @@ import theme
 class SettingsPanel(ctk.CTkFrame):
     def __init__(self, parent, palette, mode="lesson", theme_name="dark",
                  on_save=None, on_close=None, models=None, model=None,
-                 voices=None, voice=None):
+                 voices=None, voice=None, cloud=None, cloud_status="",
+                 on_cloud_check=None):
         super().__init__(parent, fg_color=palette["surface"],
                          corner_radius=theme.R["card"],
                          border_width=1, border_color=palette["border"])
@@ -69,6 +70,48 @@ class SettingsPanel(ctk.CTkFrame):
             dropdown_fg_color=palette["surface_alt"], dropdown_text_color=palette["text"])
         self.voice_menu.pack(fill="x", padx=16, pady=(6, 14))
 
+        # ---------- ОБЛАЧНЫЙ РАЗГОВОР (05.12.2026) ----------
+        # Решение ученика: слабая локальная модель не тянет беседу. Ключ
+        # вводится ЗДЕСЬ, в файлы лезть не нужно. Уроки остаются локальными.
+        cloud = dict(cloud or {})
+        self.cloud_frame = self._section("СВОБОДНОЕ ОБЩЕНИЕ — ОБЛАКО")
+        self.cloud_enabled_var = ctk.BooleanVar(
+            value=bool(cloud.get("cloud_enabled", True)))
+        self.cloud_enabled_chk = ctk.CTkCheckBox(
+            self.cloud_frame, text="Подключить облако для беседы",
+            variable=self.cloud_enabled_var, onvalue=True, offvalue=False,
+            font=theme.FONT_UI, text_color=palette["text"],
+            fg_color=palette["accent"], hover_color=palette["accent_hover"],
+            border_color=palette["muted"], cursor="hand2")
+        self.cloud_enabled_chk.pack(anchor="w", padx=16, pady=(4, 8))
+
+        self.cloud_url_entry = self._entry(
+            self.cloud_frame, "Адрес API", cloud.get("cloud_base_url"))
+        self.cloud_model_entry = self._entry(
+            self.cloud_frame, "Модель", cloud.get("cloud_model"))
+        self.cloud_key_entry = self._entry(
+            self.cloud_frame, "Ключ API", cloud.get("cloud_api_key"), show="*")
+        self.cloud_price_in_entry = self._entry(
+            self.cloud_frame, "Цена входа, $/1М токенов",
+            cloud.get("cloud_price_in"))
+        self.cloud_price_out_entry = self._entry(
+            self.cloud_frame, "Цена выхода, $/1М токенов",
+            cloud.get("cloud_price_out"))
+
+        self.cloud_status_lbl = ctk.CTkLabel(
+            self.cloud_frame, text=cloud_status or "☁️ Расход пока пуст.",
+            font=theme.FONT_SMALL, text_color=palette["muted"],
+            justify="left", wraplength=260)
+        self.cloud_status_lbl.pack(anchor="w", padx=16, pady=(6, 4))
+        self.cloud_check_btn = ctk.CTkButton(
+            self.cloud_frame, text="Проверить баланс",
+            command=(lambda: on_cloud_check(self)) if on_cloud_check else None,
+            height=32, cursor="hand2", corner_radius=theme.R["button"],
+            fg_color=palette["btn"], hover_color=palette["btn_hover"],
+            text_color=palette["text"], border_width=1,
+            border_color=palette["border"], font=theme.FONT_SMALL)
+        self.cloud_check_btn.pack(fill="x", padx=16, pady=(0, 12))
+
         # ---------- подсказка про голосовые команды ----------
         self.hint = ctk.CTkLabel(
             self,
@@ -119,6 +162,50 @@ class SettingsPanel(ctk.CTkFrame):
         radio.pack(pady=5, padx=16, anchor="w")
         return radio
 
+    def _entry(self, parent, caption, value, show=None):
+        """Подпись + поле ввода в секции (для облачных настроек)."""
+        wrap = ctk.CTkFrame(parent, fg_color="transparent")
+        wrap.pack(fill="x", padx=16, pady=(2, 6))
+        ctk.CTkLabel(wrap, text=caption, font=theme.FONT_SMALL,
+                     text_color=self.palette["muted"],
+                     anchor="w").pack(fill="x")
+        entry = ctk.CTkEntry(
+            wrap, height=30, font=theme.FONT_SMALL,
+            corner_radius=theme.R["button"],
+            fg_color=self.palette["btn"], border_color=self.palette["border"],
+            text_color=self.palette["text"], show=show or "")
+        entry.insert(0, "" if value is None else str(value))
+        entry.pack(fill="x")
+        return entry
+
+    @staticmethod
+    def _entry_value(entry):
+        try:
+            return str(entry.get()).strip()
+        except Exception:
+            return ""
+
+    def get_cloud(self):
+        """Настройки облака из полей окна (числа — как есть строкой)."""
+        out = {"cloud_enabled": bool(self.cloud_enabled_var.get()),
+               "cloud_base_url": self._entry_value(self.cloud_url_entry),
+               "cloud_model": self._entry_value(self.cloud_model_entry),
+               "cloud_api_key": self._entry_value(self.cloud_key_entry)}
+        for key, entry in (("cloud_price_in", self.cloud_price_in_entry),
+                           ("cloud_price_out", self.cloud_price_out_entry)):
+            raw = self._entry_value(entry).replace(",", ".")
+            try:
+                out[key] = float(raw) if raw else 0.0
+            except ValueError:
+                out[key] = 0.0
+        return out
+
+    def set_cloud_status(self, text):
+        try:
+            self.cloud_status_lbl.configure(text=str(text))
+        except Exception:
+            pass
+
     # ---------- API ----------
     def get_mode(self):
         return self.mode_var.get()
@@ -148,7 +235,7 @@ class SettingsPanel(ctk.CTkFrame):
         self.hint.configure(text_color=palette["muted"])
 
         for block in (self.mode_frame, self.theme_frame, self.model_frame,
-                      self.voice_frame):
+                      self.voice_frame, self.cloud_frame):
             block.configure(fg_color=palette["surface_alt"])
             block.caption.configure(text_color=palette["muted"])
         for radio in (self.mode_lesson, self.mode_free, self.theme_dark, self.theme_light):
@@ -166,6 +253,23 @@ class SettingsPanel(ctk.CTkFrame):
                                   text_color=palette["text"],
                                   dropdown_fg_color=palette["surface_alt"],
                                   dropdown_text_color=palette["text"])
+
+        # облачные поля и кнопка проверки баланса
+        self.cloud_enabled_chk.configure(text_color=palette["text"],
+                                         fg_color=palette["accent"],
+                                         hover_color=palette["accent_hover"],
+                                         border_color=palette["muted"])
+        self.cloud_status_lbl.configure(text_color=palette["muted"])
+        self.cloud_check_btn.configure(fg_color=palette["btn"],
+                                       hover_color=palette["btn_hover"],
+                                       text_color=palette["text"],
+                                       border_color=palette["border"])
+        for entry in (self.cloud_url_entry, self.cloud_model_entry,
+                      self.cloud_key_entry, self.cloud_price_in_entry,
+                      self.cloud_price_out_entry):
+            entry.configure(fg_color=palette["btn"],
+                            border_color=palette["border"],
+                            text_color=palette["text"])
 
         self.save_btn.configure(fg_color=palette["accent"],
                                 hover_color=palette["accent_hover"])

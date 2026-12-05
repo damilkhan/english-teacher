@@ -26,6 +26,7 @@ import time
 from datetime import datetime
 
 import config
+import cloud_chat
 import gaps
 import llm_client
 import profile_store
@@ -60,8 +61,12 @@ NEW_TASK_NOTE = ("\nNOTE: you have just repeated a task the student has already"
 
 class ChatController:
     def __init__(self, llm, dispatch=None, mode="lesson", lang="en", user_id=None,
-                 analyst=None, planner=None):
+                 analyst=None, planner=None, llm_free=None, free_prompt=None):
         self.llm = llm
+        # Облачный клиент ТОЛЬКО для «Свободного общения» (05.12.2026).
+        # None — развилка выключена, всё идёт локально, как раньше.
+        self.llm_free = llm_free
+        self.free_prompt = free_prompt or ""
         self._dispatch = dispatch or (lambda fn: fn())
         self.mode = mode
         self.current_lang = lang
@@ -319,7 +324,10 @@ class ChatController:
             word_forms=True,          # lie/lay и прочие слова с двумя значениями
             logic=True,               # вопрос должен иметь смысл (26.10.2026)
             exam_asked=(self._exam_asked if exam_mode else None),   # повтор — не ошибка
-            check=check)          # §87: разбор уже есть — он идёт в промпт
+            check=check,          # §87: разбор уже есть — он идёт в промпт
+            # Облачная болтовня (05.12.2026): промпт преподавателя из
+            # cloud_chat. Локальный путь получает None — промпт байт-в-байт.
+            free_teacher=(self.free_prompt if self.uses_cloud() else None))
         system_prompt, tail = parts["stable"], parts["dynamic"]
 
         print(f"📤 Язык ответа: {'РУССКИЙ' if lang == 'ru' else 'ENGLISH'}")
@@ -428,6 +436,20 @@ class ChatController:
                                          self.current_lang)
         return "same_question" in reply_checks.check(text, ctx)
 
+    def uses_cloud(self):
+        """Идёт ли этот ответ в ОБЛАКО (только свободное общение).
+
+        Урок, петля, слова идут локально всегда: занятие не должно зависеть
+        от интернета и от чужого счёта (решение ученика 05.12.2026).
+        """
+        return bool(self.llm_free is not None and self.mode == "free"
+                    and self.free_prompt)
+
+    def set_free_client(self, client, prompt=""):
+        """Включить/выключить облачную болтовню на ходу (после настроек)."""
+        self.llm_free = client
+        self.free_prompt = prompt or ""
+
     def _ask_model(self, system_prompt, user_text, short_history=False, tail=""):
         """Один вызов Учителя: промпт + история + реплика ученика.
 
@@ -441,7 +463,22 @@ class ChatController:
             history = self.history[-keep:] if keep else []
         messages = prompt_builder.build_messages(system_prompt, history, user_text,
                                                 tail=tail)
-        return self.llm.complete(
+        cloud = self.uses_cloud()
+        client = self.llm_free if cloud else self.llm
+        if cloud:
+            ok, raw = client.complete(
+                messages,
+                max_tokens=int(getattr(config, "CLOUD_CHAT_MAX_TOKENS", 400)),
+                temperature=float(getattr(config, "CLOUD_CHAT_TEMPERATURE", 0.7)),
+                timeout=float(getattr(config, "CLOUD_CHAT_TIMEOUT", 45)),
+            )
+            # Счётчик расхода: токены берём из ответа провайдера.
+            try:
+                cloud_chat.record_usage(getattr(client, "last_usage", None))
+            except Exception as exc:
+                _log.debug("счётчик облака: %s", exc)
+            return ok, raw
+        return client.complete(
             messages,
             max_tokens=config.LLM_CHAT_MAX_TOKENS,
             temperature=0.5,

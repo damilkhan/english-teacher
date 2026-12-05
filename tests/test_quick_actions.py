@@ -116,11 +116,13 @@ def main():
         check("ряд кнопок создан", app.quick_row is not None)
         check("«Провести урок» есть",
               any("Провести урок" in t for t in texts), texts)
-        check("«Слова» есть", any(t.strip().endswith("Слова") for t in texts), texts)
+        # 05.12.2026: кнопку «Слова» убрали — есть вкладка «Слова».
+        check("кнопки «Слова» внизу больше нет",
+              not any(t.strip().endswith("Слова") for t in texts), texts)
         check("«Свободное общение» есть",
               any("Свободное общение" in t for t in texts), texts)
         # подпись CTkButton живёт дважды (кнопка + её внутренняя метка)
-        check("кнопок ровно три", len(set(texts)) == 3, sorted(set(texts)))
+        check("кнопок ровно две", len(set(texts)) == 2, sorted(set(texts)))
         check("ряда нет на вкладках «Карта»/«Профиль»",
               app.quick_row.master is app.chat_tab, app.quick_row.master)
 

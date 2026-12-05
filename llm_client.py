@@ -130,9 +130,16 @@ def _context_overflow(response):
 class LLMClient:
     """Клиент локальной модели (OpenAI-совместимый эндпоинт llama.cpp)."""
 
-    def __init__(self, url=None, health_url=None, max_tokens=None, temperature=None, stop=None):
+    def __init__(self, url=None, health_url=None, max_tokens=None, temperature=None,
+                 stop=None, api_key=None):
         self.url = url or config.LLM_CHAT_URL
         self.health_url = health_url or config.LLM_HEALTH_URL
+        # Ключ нужен только облаку (05.12.2026, развилка «Свободного общения»).
+        # Локальный llama.cpp ключа не требует — пустая строка ничего не меняет.
+        self.api_key = str(api_key or "").strip()
+        # Последний РАСХОД токенов из ответа сервера (usage). Нужен счётчику
+        # облака; локальный сервер usage не отдаёт — остаётся пустым словарём.
+        self.last_usage = {}
         self.max_tokens = max_tokens or config.LLM_MAX_TOKENS
         self.temperature = config.LLM_TEMPERATURE if temperature is None else temperature
         # По умолчанию стоп-слов НЕТ: конец ответа модель и так обозначает своим
@@ -184,9 +191,18 @@ class LLMClient:
         # приходит пустым. Флаг просит шаблон НЕ включать размышления.
         if getattr(config, "LLM_NO_THINKING", True):
             payload["chat_template_kwargs"] = {"enable_thinking": False}
+        headers = None
+        if self.api_key:
+            # OpenAI-совместимый заголовок: так работают OpenAI, DeepSeek,
+            # OpenRouter, Groq и прочие совместимые провайдеры.
+            headers = {"Authorization": "Bearer " + self.api_key}
+        # Заголовок добавляем ТОЛЬКО облаку: локальный путь остаётся байт-в-байт
+        # прежним (его проверяют старые тесты и он не должен меняться).
+        extra = {"headers": headers} if headers else {}
         try:
             with self._lock:
-                resp = self._http.post(self.url, json=payload, timeout=timeout)
+                resp = self._http.post(self.url, json=payload, timeout=timeout,
+                                       **extra)
         except requests.exceptions.Timeout:
             return False, "Таймаут: сервер не отвечает"
         except Exception as exc:
@@ -204,7 +220,11 @@ class LLMClient:
             return False, f"Error: {resp.status_code}"
 
         try:
-            content = resp.json()["choices"][0]["message"]["content"]
+            data = resp.json()
+            content = data["choices"][0]["message"]["content"]
         except Exception as exc:
             return False, f"Error: некорректный ответ сервера ({exc})"
+        # Расход токенов: облако отдаёт usage, локальный сервер — нет.
+        usage = data.get("usage") if isinstance(data, dict) else None
+        self.last_usage = usage if isinstance(usage, dict) else {}
         return True, (content or "").strip()

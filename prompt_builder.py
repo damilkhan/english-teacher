@@ -973,7 +973,7 @@ def _logic_block(flag):
     return LOGIC_BLOCK if flag else ""
 
 
-def build_system_prompt(mode, profile, lang="en", level=None, student=None, context=None, plan=None, lesson=None, now=None, variety=False, english_only=False, words=None, american=False, teacher=None, exam=False, exam_questions=None, hesitation=False, exam_asked=None, word_forms=False, logic=False):
+def build_system_prompt(mode, profile, lang="en", level=None, student=None, context=None, plan=None, lesson=None, now=None, variety=False, english_only=False, words=None, american=False, teacher=None, exam=False, exam_questions=None, hesitation=False, exam_asked=None, word_forms=False, logic=False, free_teacher=None):
     """Собирает system-промпт (персона + профиль ученика).
 
     mode:    'lesson' | 'free'
@@ -1044,6 +1044,15 @@ def build_system_prompt(mode, profile, lang="en", level=None, student=None, cont
     Use colorful emojis to make conversation more engaging and friendly (like in messengers): {EMOJIS}
     Do NOT use thought tags (like <|thought|>).
     """
+    elif free_teacher:
+        # Облачная болтовня (05.12.2026): промпт преподавателя приходит из
+        # cloud_chat.FREE_PROMPT — здесь только личность и уровень ученика.
+        prompt = f"""You are {name}, an English teacher.
+    {language_rule}
+    {female_identity(teacher)}
+    The student has completed {total_lessons} lessons.
+    """
+        prompt = prompt.rstrip() + "\n\n" + str(free_teacher).strip() + "\n"
     else:
         prompt = f"""You are {name}, a friendly AI companion.
     {language_rule}
@@ -1122,7 +1131,7 @@ def build_prompt_parts(mode, profile, lang="en", level=None, student=None,
                        american=False, teacher=None, exam=False,
                        exam_questions=None, hesitation=False,
                        exam_asked=None, word_forms=False, logic=False,
-                       check=None):
+                       check=None, free_teacher=None):
     """Промпт ДВУМЯ частями: stable (не меняется по ходу урока) и dynamic.
 
     Зачем (замер 04.11.2026). llama-server кэширует префикс промпта: если
@@ -1145,7 +1154,7 @@ def build_prompt_parts(mode, profile, lang="en", level=None, student=None,
         context=None, plan=None, lesson=None, now=None, variety=variety,
         english_only=english_only, words=None, american=american,
         teacher=teacher, exam=False, hesitation=hesitation,
-        word_forms=word_forms, logic=logic)
+        word_forms=word_forms, logic=logic, free_teacher=free_teacher)
     dynamic = (_plan_block(plan) + _lesson_block(lesson) + _now_block(now)
                + _knowledge_block(context) + _words_block(words)
                + _exam_block(exam, exam_questions, exam_asked)

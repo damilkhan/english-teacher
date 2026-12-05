@@ -18,6 +18,13 @@ SETTINGS_PATH = os.path.join(config.BASE_DIR, "settings.json")
 DEFAULTS = {
     "model_id": config.DEFAULT_MODEL_ID,
     "voice_en": "",          # "" → английский голос по умолчанию (см. tts.py)
+    # --- облачный разговор (05.12.2026): задаётся в «Настройках» ---
+    "cloud_enabled": bool(getattr(config, "CLOUD_CHAT_ENABLED", True)),
+    "cloud_base_url": getattr(config, "CLOUD_CHAT_BASE_URL", ""),
+    "cloud_model": getattr(config, "CLOUD_CHAT_MODEL", ""),
+    "cloud_api_key": "",     # ключ ученика; в git НЕ попадает (settings.json)
+    "cloud_price_in": getattr(config, "CLOUD_PRICE_IN_USD", 0.0),
+    "cloud_price_out": getattr(config, "CLOUD_PRICE_OUT_USD", 0.0),
 }
 
 
@@ -105,7 +112,42 @@ def set_selected_model(model_id):
     return set_value("model_id", model_id)
 
 
+# ---------- облачный разговор (05.12.2026) ----------
+CLOUD_KEYS = ("cloud_enabled", "cloud_base_url", "cloud_model",
+              "cloud_api_key", "cloud_price_in", "cloud_price_out")
+
+
+def get_cloud():
+    """Настройки облака одним словарём (недостающее — из DEFAULTS)."""
+    data = load()
+    out = {}
+    for key in CLOUD_KEYS:
+        value = data.get(key)
+        out[key] = DEFAULTS.get(key) if value is None else value
+    return out
+
+
+def set_cloud(**fields):
+    """Сохранить ТОЛЬКО переданные поля облака; остальные не трогаем.
+
+    Пустое значение = «как по умолчанию» (ключ удаляем, а не пишем "").
+    """
+    data = load()
+    for key, value in (fields or {}).items():
+        if key not in CLOUD_KEYS:
+            continue
+        data[key] = value
+    return save(data)
+
+
+def has_cloud_key():
+    """Задан ли ключ (без него развилка не работает)."""
+    value = load().get("cloud_api_key")
+    return isinstance(value, str) and bool(value.strip())
+
+
 def get_voice_en():
+
     """id выбранного английского голоса; "" — значит «по умолчанию в tts.py»."""
     value = load().get("voice_en")
     return value if isinstance(value, str) else ""
