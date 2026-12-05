@@ -127,14 +127,28 @@ def test_usage():
 
 
 def test_prompt():
-    print("\n[4] Промпт преподавателя для болтовни")
+    print("\n[4] Промпт преподавателя: правила и УРОВЕНЬ из профиля")
     text = cloud_chat.FREE_PROMPT
     check("держит разговор", "KEEP THE CONVERSATION GOING" in text)
     check("просит ОДИН вопрос за ход", "Never ask two questions" in text)
     check("поправляет по ходу", "Small fix" in text)
     check("не больше одной правки", "at most ONE thing per turn" in text)
-    check("уровень A2 назван", "A2" in text)
     check("без thought-тегов", "Do not use thought tags" in text)
+    check("уровень — подстановка, а не константа",
+          "{level}" in text and "{guidance}" in text, text[:200])
+
+    a1 = cloud_chat.free_prompt("A1")
+    b2 = cloud_chat.free_prompt("B2")
+    check("A1 даёт подсказку A1", "A1" in a1 and "Present Simple" in a1, a1[:200])
+    check("B2 даёт другую подсказку",
+          "B2" in b2 and "Present Simple" not in b2, b2[:200])
+    check("уровни не совпадают", a1 != b2)
+    none = cloud_chat.free_prompt(None)
+    check("без уровня не выдумывает A2", "A2" not in none, none[:200])
+    check("без уровня говорит «простой английский»",
+          "simple, everyday English" in none, none[:200])
+    check("американский вариант назван",
+          "American English" in cloud_chat.free_prompt("A2"))
 
 
 def test_controller():

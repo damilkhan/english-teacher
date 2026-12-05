@@ -426,6 +426,76 @@ def check_code_guards():
 
 
 # =========================================================
+# 6b. Уровень ученика НЕ вшит в код (правило 05.12.2026)
+# =========================================================
+# Решение ученика: приложение делается для учеников РАЗНОГО уровня, поэтому
+# жёсткий «A2» в промптах — брак: ученик A1 получит слишком сложную речь,
+# ученик B2 — слишком простую. Уровень обязан приходить из ПРОФИЛЯ.
+# Здесь ищем именно вшитый уровень, а не данные: файлы data/*.json — это
+# материал по уровням, к ним претензий нет.
+CODE_FILES_LEVEL = ("prompt_builder.py", "cloud_chat.py", "lesson.py",
+                    "roles/analyst.py", "controllers/chat_controller.py")
+LEVEL_IN_TEXT = re.compile(r"\b(A1|A2|B1|B2|C1|C2)\b")
+
+
+def _skip_regions(lines):
+    """Номера строк, которые НЕ считаются промптом: комментарии, докстринги
+    и таблица уровней CEFR_GUIDANCE (она и есть лестница уровней)."""
+    skip = set()
+    in_doc = None
+    in_cefr = False
+    for number, line in enumerate(lines, 1):
+        stripped = line.strip()
+        if in_cefr:
+            skip.add(number)
+            if stripped.startswith("}"):
+                in_cefr = False
+            continue
+        if stripped.startswith("CEFR_GUIDANCE"):
+            in_cefr = True
+            skip.add(number)
+            continue
+        if in_doc:
+            skip.add(number)
+            if in_doc in stripped:
+                in_doc = None
+            continue
+        if stripped.startswith("#"):
+            skip.add(number)
+            continue
+        for quote in ('"""', "'''"):
+            if stripped.count(quote) == 1:
+                in_doc = quote
+                skip.add(number)
+                break
+    return skip
+
+
+def check_no_hard_level():
+    """Нет ли «A2» прямо в тексте промпта (уровень — только из профиля)."""
+    for rel in CODE_FILES_LEVEL:
+        path = os.path.join(ROOT, *rel.split("/"))
+        try:
+            with open(path, encoding="utf-8") as fh:
+                lines = fh.read().splitlines()
+        except OSError:
+            continue
+        skip = _skip_regions(lines)
+        for number, line in enumerate(lines, 1):
+            if number in skip:
+                continue
+            match = LEVEL_IN_TEXT.search(line)
+            if not match:
+                continue
+            # строка ДОЛЖНА собирать уровень подстановкой или брать из профиля
+            if "{level}" in line or "level" in line.lower():
+                continue
+            warning(rel, "%d: уровень %s вшит в текст промпта - ученик другого"
+                         " уровня получит не то (правило 05.12.2026)"
+                    % (number, match.group(1)))
+
+
+# =========================================================
 # 7. Инвентарь материала (--all): что ещё не написано
 # =========================================================
 def inventory():
@@ -457,6 +527,7 @@ def main(argv):
     check_phrases()
     check_stt_names()
     check_code_guards()
+    check_no_hard_level()
 
     if only:
         wanted = set(only)

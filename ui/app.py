@@ -7252,6 +7252,8 @@ class EnglishTeacherApp:
         except Exception as exc:
             why = "сбой настроек: %s" % exc
         try:
+            # Шаблон с {level}/{guidance}: уровень подставит контроллер из
+            # профиля ученика (правило 05.12.2026 — уровень не в коде).
             self.chat.set_free_client(client,
                                       cloud_chat.FREE_PROMPT if client else "")
         except Exception as exc:

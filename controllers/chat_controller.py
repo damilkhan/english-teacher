@@ -327,7 +327,8 @@ class ChatController:
             check=check,          # §87: разбор уже есть — он идёт в промпт
             # Облачная болтовня (05.12.2026): промпт преподавателя из
             # cloud_chat. Локальный путь получает None — промпт байт-в-байт.
-            free_teacher=(self.free_prompt if self.uses_cloud() else None))
+            free_teacher=(self._free_prompt_for_student()
+                           if self.uses_cloud() else None))
         system_prompt, tail = parts["stable"], parts["dynamic"]
 
         print(f"📤 Язык ответа: {'РУССКИЙ' if lang == 'ru' else 'ENGLISH'}")
@@ -435,6 +436,25 @@ class ChatController:
         ctx = reply_checks.build_context(None, self._last_question,
                                          self.current_lang)
         return "same_question" in reply_checks.check(text, ctx)
+
+    def _free_prompt_for_student(self):
+        """Промпт болтовни под УРОВЕНЬ ученика (правило 05.12.2026).
+
+        Уровень берём из профиля на КАЖДОМ запросе: ученик может перепройти
+        тест, и беседа должна это заметить.
+        """
+        base = self.free_prompt
+        if not base:
+            return ""
+        try:
+            user = user_manager.get_user(self.user_id) or {}
+            level = str(user.get("level") or "").strip().upper()
+            if "{" in base:
+                import cloud_chat
+                return cloud_chat.free_prompt(level)
+        except Exception as exc:
+            _log.debug("уровень для промпта беседы: %s", exc)
+        return base
 
     def uses_cloud(self):
         """Идёт ли этот ответ в ОБЛАКО (только свободное общение).

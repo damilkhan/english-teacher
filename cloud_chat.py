@@ -30,10 +30,12 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 USAGE_PATH = os.path.join(ROOT, "profiles", "cloud_usage.json")
 
 # Промпт облачной болтовни. Задача двойная: поддержать разговор И поправить
-# ученика по ходу. Уровень A2 — фразы простые, объяснения короткие.
+# ученика по ходу. УРОВЕНЬ БЕРЁТСЯ ИЗ ПРОФИЛЯ, а не из кода: приложение для
+# учеников разного уровня (правило 05.12.2026). В промпте стоит {level} и
+# подсказка CEFR из prompt_builder.CEFR_GUIDANCE.
 FREE_PROMPT = """You are an English teacher having a FREE CONVERSATION with a
-student (level A2, American English). This is not a lesson: no tasks, no
-exercises. Your job is two things at once:
+student. This is not a lesson: no tasks, no exercises. Your job is two things
+at once:
 
 1) KEEP THE CONVERSATION GOING. React to what the student said, then ask ONE
 short question. Ask about their life, plans, opinions, small everyday things.
@@ -51,12 +53,36 @@ Rules:
 - If the student writes a single word or a fragment, do not correct it: help
   them make a full sentence by asking a question.
 - Keep your reply SHORT: one or two sentences plus, if needed, one fix line.
-- Use simple A2 words. If you use a harder word, add a short meaning in
-  brackets.
+- Match the student's level ({level}): {guidance}
+  If you use a harder word, add a short meaning in brackets.
 - Reply in English. If the student writes in Russian, answer that one line in
   Russian, then return to English.
 - Do not use thought tags or markup. Do not mention that you are a model.
 """
+
+
+def free_prompt(level=None, american=True):
+    """Промпт болтовни ПОД УРОВЕНЬ ученика (правило 05.12.2026).
+
+    Уровень приходит из профиля ученика. Нет уровня — говорим «простым
+    английским» и не выдумываем A2: приложение делается для разных уровней.
+    """
+    level = str(level or "").strip().upper()
+    guidance = ""
+    try:
+        import prompt_builder
+        guidance = prompt_builder.CEFR_GUIDANCE.get(level, "")
+    except Exception:
+        guidance = ""
+    if not guidance:
+        level = level or "unknown"
+        guidance = ("use simple, everyday English; short sentences; explain a"
+                    " harder word in brackets")
+    text = FREE_PROMPT.format(level=level, guidance=guidance)
+    if american:
+        text = text.replace("having a FREE CONVERSATION",
+                            "having a FREE CONVERSATION in American English")
+    return text
 
 
 # ---------------------------------------------------------

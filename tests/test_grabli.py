@@ -345,7 +345,41 @@ def test_code_guards():
     check("в настоящем коде ошибок нет", not grabli.ERRORS, blocked_errors())
 
 
+def test_hard_level_guard():
+    print("\n[7b] Уровень НЕ вшит в промпт (правило 05.12.2026)")
+    del grabli.WARNINGS[:]
+    grabli.check_no_hard_level()
+    left = [w for w in grabli.WARNINGS if "вшит" in w[1]]
+    check("в настоящем коде жёсткого уровня нет", not left, left)
+
+    # ловим ли мы нарушение? временный файл-пустышка с «A2» в промпте
+    import tempfile
+    folder = tempfile.mkdtemp(prefix="et_grabli_")
+    fake = os.path.join(folder, "cloud_chat.py")
+    with open(fake, "w", encoding="utf-8") as fh:
+        fh.write("FREE = (\"You talk to an A2 student.\")\n")
+        fh.write("# A1 в комментарии - не промпт\n")
+        fh.write("CEFR_GUIDANCE = {\n    \"A1\": \"basic\",\n}\n")
+        fh.write("LEVEL = \"{level}\"\n")
+    real_root = grabli.ROOT
+    grabli.ROOT = folder
+    del grabli.WARNINGS[:]
+    try:
+        grabli.check_no_hard_level()
+    finally:
+        grabli.ROOT = real_root
+    hits = [w for w in grabli.WARNINGS if "вшит" in w[1]]
+    check("нарушение поймано", len(hits) == 1, hits)
+    check("комментарий не считается промптом",
+          not any("# A1" in w[1] for w in hits), hits)
+    check("таблица уровней CEFR не считается промптом",
+          not any("guide" in w[1].lower() for w in hits), hits)
+    check("подстановка {level} не считается промптом",
+          not any("LEVEL =" in w[1] for w in hits), hits)
+
+
 def test_real_plan():
+
     print("\n[8] Настоящий план: структура в порядке")
     import progress_map
     grabli.MAP = progress_map.ProgressMap(os.path.join(ROOT, "knowledge_base"))
@@ -380,6 +414,7 @@ def main():
     test_stt_names()
     test_loop_level()
     test_code_guards()
+    test_hard_level_guard()
     test_real_plan()
     print("\n" + "=" * 62)
     if FAILED:

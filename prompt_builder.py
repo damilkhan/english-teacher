@@ -400,7 +400,7 @@ Two short sentences in English, nothing else.
 # Замер §88: короткий промпт — 0,17-0,41 с, поэтому спрашиваем модель ТОЛЬКО
 # в части «вопросы по сцене», где ответ иначе засчитывался за любую реплику.
 QUESTION_PROMPT = (
-    "You check one answer of an A2 learner of American English. The teacher"
+    "You check one answer of a learner of American English. The teacher"
     " asked a question. Decide whether the student's answer answers THAT"
     " question.\n"
     "YES = the answer gives the information the question asks for, even with"
@@ -1080,12 +1080,12 @@ def build_system_prompt(mode, profile, lang="en", level=None, student=None, cont
 
 # ---------- краткость ответа (04.11.2026) ----------
 # Замер: реплика учителя вырастала до 60-110 токенов с эмодзи, а на этом
-# железе 8 ток/с => 8-13 с ожидания. Ученику A2 длинная реплика ещё и вредна.
+# железе 8 ток/с => 8-13 с ожидания. Любому ученику длинная реплика вредна.
 BRIEF_BLOCK = (
     "\n\nSTYLE - this rule wins over everything else:"
     "\n- answer with ONE short sentence, 12 words at most;"
     "\n- no emojis at all;"
-    "\n- simple A2 words, no long explanations;"
+    "\n- simple words and short explanations, no long ones;"
     "\n- do not echo the student's answer back; react to it in your own"
     " words (quoting the word you CORRECT is fine and needed);"
     "\n- one idea per reply: no lists, no two corrections at once."

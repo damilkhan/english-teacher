@@ -8063,3 +8063,41 @@ comparison 3, aux_verb 2. Дрилл теперь берёт настоящую 
 🔴 **Живьём НЕ проверено**: с реальным облачным ключом не запускалось ни
 разу. Приложение работало кодом от 09:41.
 
+
+
+## §121.1. 🔴 УРОВЕНЬ УЧЕНИКА НЕ ВШИТ В КОД (05.12.2026)
+
+**Правило ученика, дословно:** «не привязывай мой уровень английского к
+разработке приложения, это приложение задумывается для учеников разного
+уровня».
+
+Что это значит на практике:
+
+* уровень живёт ТОЛЬКО в профиле ученика (`user.level`), не в коде;
+* в тексте промпта стоит `{level}` + подсказка из
+  `prompt_builder.CEFR_GUIDANCE`, а не «A2»;
+* нет уровня — говорим «простой английский», а НЕ «A2 по умолчанию»;
+* данные `data/*.json` идят по уровням — их это правило не касается.
+
+### Что было исправлено (я нарушил это сам в §121)
+
+| файл | было | стало |
+|---|---|---|
+| `cloud_chat.FREE_PROMPT` | «a student (level A2, American English)», «Use simple A2 words» | `{level}` / `{guidance}`, подстановка из профиля |
+| `cloud_chat.free_prompt()` | — | новая функция: уровень → подсказка CEFR; без уровня «simple, everyday English» |
+| `prompt_builder.QUESTION_PROMPT` | «an A2 learner» | «a learner» (уровень не нужен судье смысла) |
+| `prompt_builder.BRIEF_BLOCK` | «simple A2 words» | «simple words and short explanations» |
+| `controllers/chat_controller` | `free_prompt` как есть | `_free_prompt_for_student()` — уровень из профиля на КАЖДОМ запросе |
+
+### Страж в роботе
+`tools/grabli.py::check_no_hard_level` — ищет `A1/A2/B1/B2/C1/C2` в
+строках промпта пяти файлов. Комментарии, докстринги и таблица
+`CEFR_GUIDANCE` не в счёт. Проверено НАРУШЕНИЕМ: временно вставил
+`BROKEN_PROMPT = ("You are talking to an A2 student.")` — робот поймал
+(строка 72), после восстановления снова 0. Тест:
+`tests/test_grabli.py::test_hard_level_guard` [7b].
+
+Текущее состояние: 0 предупреждений этого правила, всего 4 (слов в блоках,
+два «Who …?», 1.4). Тесты зелёные: `test_grabli`, `test_cloud_chat`,
+`test_quick_actions`, `test_prompt_student`, `tests/smoke_test.py`.
+
