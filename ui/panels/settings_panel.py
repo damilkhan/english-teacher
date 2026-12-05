@@ -25,6 +25,17 @@ class SettingsPanel(ctk.CTkFrame):
                                         text_color=palette["text_strong"])
         self.title_label.pack(anchor="w", padx=20, pady=(20, 4))
 
+        # 🔴 05.12.2026 (живая проверка): секций стало больше — «ЗВУКИ» и
+        # «ОБЛАКО». Панель запрашивала 1270 px, а в окне ей дают 728: поля
+        # облака и кнопки «Сохранить»/«Закрыть» уезжали за нижний край, и
+        # закрыть настройки было НЕЧЕМ. Теперь середина ПРОКРУЧИВАЕТСЯ, а
+        # кнопки живут вне прокрутки — упакованы раньше неё.
+        self.body = ctk.CTkScrollableFrame(
+            self, fg_color="transparent", corner_radius=0,
+            scrollbar_button_color=palette["border"],
+            scrollbar_button_hover_color=palette["muted"])
+
+
         # ---------- режим ----------
         self.mode_frame = self._section("РЕЖИМ РАБОТЫ")
         self.mode_var = ctk.StringVar(value=mode)
@@ -127,7 +138,7 @@ class SettingsPanel(ctk.CTkFrame):
 
         # ---------- подсказка про голосовые команды ----------
         self.hint = ctk.CTkLabel(
-            self,
+            self.body,
             text="Скажи или напиши «урок» либо «перерыв» —\nрежим переключится сам.",
             font=theme.FONT_SMALL,
             text_color=palette["muted"],
@@ -151,9 +162,12 @@ class SettingsPanel(ctk.CTkFrame):
             border_color=palette["border"], font=theme.FONT_UI)
         self.close_btn.pack(side="bottom", pady=(0, 10), padx=20, fill="x")
 
+        # прокрутка — последней: кнопки снизу уже заняли своё место
+        self.body.pack(side="top", fill="both", expand=True, pady=(0, 6))
+
     # ---------- строительные блоки ----------
     def _section(self, caption):
-        frame = ctk.CTkFrame(self, fg_color=self.palette["surface_alt"],
+        frame = ctk.CTkFrame(self.body, fg_color=self.palette["surface_alt"],
                              corner_radius=theme.R["block"])
         frame.pack(fill="x", padx=20, pady=(14, 0))
         cap = ctk.CTkLabel(frame, text=caption, font=theme.FONT_SECTION,
@@ -253,6 +267,12 @@ class SettingsPanel(ctk.CTkFrame):
         self.configure(fg_color=palette["surface"], border_color=palette["border"])
         self.title_label.configure(text_color=palette["text_strong"])
         self.hint.configure(text_color=palette["muted"])
+        try:
+            self.body.configure(fg_color="transparent",
+                                scrollbar_button_color=palette["border"],
+                                scrollbar_button_hover_color=palette["muted"])
+        except Exception:
+            pass
 
         for block in (self.mode_frame, self.theme_frame, self.model_frame,
                       self.voice_frame, self.sfx_frame, self.cloud_frame):
