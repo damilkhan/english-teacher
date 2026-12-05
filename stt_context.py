@@ -88,11 +88,15 @@ def tokens(text):
     return re.findall(r"[A-Za-z']+", str(text or ""))
 
 
-def collect(material=None, question=""):
+def collect(material=None, question="", phrases=()):
     """Контекст урока: (имена в написании урока, остальные слова).
 
     material — словарь материала (scene/ask/story/words), как он лежит
     в data/lessons_a0.json. question — вопрос, который прозвучал сейчас.
+    phrases — фразы, которые урок ЖДЁТ прямо сейчас (05.12.2026):
+    эталон-фраза пункта урока слов («Hi, Tom!») или пример карточки.
+    У урока слов материала в data/lessons_*.json НЕТ, поэтому без этого
+    параметра имена из его фраз не собирались вовсе.
     """
     material = material if isinstance(material, dict) else {}
     names, words = [], []
@@ -123,15 +127,48 @@ def collect(material=None, question=""):
                     and word.lower() not in PROTECTED
                     and word.lower() not in STORY_STARTERS):
                 _add(names, word)
+    # 05.12.2026: имена из ФРАЗ (урок слов, карточка повторения).
+    for source in (phrases or ()):
+        for index, part in enumerate(str(source or "").split()):
+            word = "".join(ch for ch in part if ch.isalpha() or ch == "'")
+            if (index > 0 and len(word) >= 3 and word[:1].isupper()
+                    and word.lower() not in PROTECTED
+                    and word.lower() not in STORY_STARTERS):
+                _add(names, word)
     for source in (material.get("words") or ()):
         for word in str(source or "").split():
             _add(words, "".join(ch for ch in word if ch.isalpha() or ch == "'"))
-    for source in list(material.get("story") or ()) + [question]:
+    for source in (list(material.get("story") or ()) + [question]
+                   + list(phrases or ())):
         for word in str(source or "").split():
             clean = "".join(ch for ch in word if ch.isalpha() or ch == "'")
             if len(clean) > 2:
                 _add(words, clean)
     return names, words
+
+
+def names_in(*texts):
+    """Имена из готовых фраз (без материала урока): ['Tom', 'Anna'].
+
+    Нужно для подсказки распознаванию ДО того, как текст услышан: у урока
+    слов и у карточки повторения есть только сама фраза.
+    """
+    out = []
+    flat = []
+    for item in texts:
+        if isinstance(item, (list, tuple)):
+            flat.extend(item)
+        else:
+            flat.append(item)
+    for source in flat:
+        for index, part in enumerate(str(source or "").split()):
+            word = "".join(ch for ch in part if ch.isalpha() or ch == "'")
+            if (index > 0 and len(word) >= 3 and word[:1].isupper()
+                    and word.lower() not in PROTECTED
+                    and word.lower() not in STORY_STARTERS
+                    and word not in out):
+                out.append(word)
+    return out
 
 
 def fix(text, names=(), words=(), question=""):

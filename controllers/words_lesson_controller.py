@@ -96,6 +96,25 @@ class WordsLessonController:
     # -----------------------------------------------------
     # Ответы
     # -----------------------------------------------------
+    def _targets(self, item):
+        """Все верные фразы ЭТОГО пункта (05.12.2026).
+
+        Живая жалоба ученика: «я говорю то, что я говорю». В карточке
+        «привет» лежат три фразы — «Hi, Tom!», «Hi, Anna!», «Hi! How are
+        you?». На экране одна (сегодняшняя), но назвать имя из другой —
+        тоже верно: этот Tom из того же урока, а не из воздуха. Раньше
+        сверка шла с ОДНИМ эталоном, и «Hi, Tom!» на «Hi, Anna!» уходило
+        в промах. Порядок: сегодняшняя фраза первой.
+        """
+        out = []
+        values = ([item.get("context")] + list(item.get("contexts") or ())
+                  + [item.get("example"), item.get("en")])
+        for value in values:
+            text = str(value or "").strip()
+            if text and text.lower() not in [x.lower() for x in out]:
+                out.append(text)
+        return out
+
     def answer(self, text):
         """Ответ ученика: good | miss | russian | empty | pending | no_card."""
         item = self.item()
@@ -104,13 +123,17 @@ class WordsLessonController:
         heard = str(text or "").strip()
         if not heard:
             return {"status": "empty"}
-        want = str(item.get("context") or item.get("en") or "")
+        targets = self._targets(item)
+        want = targets[0] if targets else ""
         if _only_russian(heard):
             return {"status": "russian", "heard": heard, "en": want}
-        verdict = translate_task.check(heard, want)
-        if verdict == translate_task.OK:
-            return self._good(heard, want)
-        if verdict == translate_task.NO:
+        # Совпало с ЛЮБОЙ верной фразой пункта — зачёт (05.12.2026).
+        for target in targets:
+            if translate_task.check(heard, target) == translate_task.OK:
+                return self._good(heard, target)
+        # Ни одна фраза не совпала целиком. Сказал по-русски — это просьба
+        # о переводе, а не ответ.
+        if translate_task.check(heard, want) == translate_task.NO:
             return {"status": "russian", "heard": heard, "en": want}
         # Код не уверен — спрашиваем модель (§120). Пока она думает, страница
         # показывает «🤔 проверяю…», ответ придёт в apply_verdict.

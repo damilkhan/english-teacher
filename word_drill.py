@@ -155,6 +155,9 @@ def stage_one(point_id, level=None, rounds=0, size=STAGE_SIZE):
             "ru": str(card.get("ru") or ""),
             "en": str(card.get("en") or ""),
             "context": pick_context(card, rounds),
+            # 05.12.2026: ВСЕ фразы карточки. На экране одна, но имена
+            # (Tom, Anna) живут во всех — их подсказываем распознаванию.
+            "contexts": contexts(card),
             "show": True,          # слово ВИДНО — это обучение
             "point": card.get("point"),
         })
@@ -174,6 +177,7 @@ def stage_two(point_id, level=None, rounds=0, size=STAGE_SIZE, review=10):
             "ru": str(card.get("ru") or ""),
             "en": str(card.get("en") or ""),
             "context": pick_context(card, rounds + 1),
+            "contexts": contexts(card),
             "show": False,         # слова НЕТ — вспоминай сам
             "point": card.get("point"),
         })
@@ -195,6 +199,7 @@ def stage_two(point_id, level=None, rounds=0, size=STAGE_SIZE, review=10):
                 "ru": str(card.get("ru") or ""),
                 "en": en,
                 "context": pick_context(card, rounds + 1),
+                "contexts": contexts(card),
                 "show": False,
                 "point": old_point,
             })

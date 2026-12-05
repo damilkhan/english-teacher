@@ -6973,14 +6973,74 @@ class EnglishTeacherApp:
         self.add_message("Вы (голос)", text)
         self._handle_text(text)
 
+    def _words_page_card(self):
+        """Карточка текущего пункта урока слов на странице «Слова».
+
+        05.12.2026: урок слов идёт СТРАНИЦЕЙ, и `self.vocab.current()` — это
+        карточка обычного повторения (в этом заходе она не начиналась).
+        Для подсказок распознаванию нужна именно карточка урока.
+        """
+        ctrl = getattr(self, "words_page_ctrl", None)
+        if ctrl is None:
+            return None
+        try:
+            return ctrl.current()
+        except Exception as exc:                     # noqa: BLE001
+            print("⚠️ Карточка урока слов для STT не прочиталась: %s" % exc)
+            return None
+
+    def _waiting_phrases(self):
+        """Фразы, которые урок ЖДЁТ прямо сейчас (05.12.2026).
+
+        Живая жалоба ученика: говорил «Hi, Tom!», а микрофон писал «hi dam».
+        У урока слов НЕТ материала в data/lessons_*.json, поэтому имена из
+        его фраз не попадали ни в подсказку Whisper, ни в пост-правку.
+        Берём ВСЕ контексты пункта: на экране один, но «Tom» и «Anna» лежат
+        в трёх — ученик вправе назвать любое имя, которое урок дал.
+        """
+        out = []
+        try:
+            session = self.lesson.current() if self.lesson else None
+        except Exception:
+            session = None
+        item = None
+        if session is not None:
+            try:
+                item = session.word_current()
+            except Exception:
+                item = None
+        if isinstance(item, dict):
+            for phrase in (item.get("contexts") or ()):
+                out.append(phrase)
+            out.append(item.get("context"))
+            out.append(item.get("en"))
+            out.append(item.get("example"))
+        card = self._vocab_stt_card()
+        if card:
+            out.extend([card.get("target"), card.get("example"),
+                        card.get("en"), card.get("gap")])
+        return [str(x).strip() for x in out if str(x or "").strip()]
+
+    def _phrase_stt_names(self):
+        """Имена из фразы, которую урок ждёт (Tom, Anna) — подсказка STT.
+
+        Замер 24.11.2026 (tools/stt_eval.py): с подсказкой имя верное 15/15,
+        без подсказки — 0/15 («and took» вместо «Ann took»). Имена кладём
+        ПЕРВЫМИ: длинный список размывает подсказку.
+        """
+        try:
+            return stt_context.names_in(self._waiting_phrases())[:4]
+        except Exception as exc:                     # noqa: BLE001
+            print("⚠️ Имена из фразы не собрались: %s" % exc)
+            return []
     def _fix_stt_by_context(self, text):
         """Пост-правка распознавания по контексту УРОКА (01.12.2026).
 
         Правило ученика: «мой голосовой ввод сравнивался бы с контекстом
         текста урока — если я говорю Tom, значит это Tom, а не Dam».
-        Имена берём из сцены, вопросов и рассказа; слова — из материала.
+        Имена берём из сцены, вопросов, рассказа и ФРАЗЫ, которую урок ждёт.
         Служебные слова (him, me, the) не трогаем никогда, иначе «him»
-        превращалось бы в «Tom». Вне урока текста не трогаем вовсе.
+        превращалось бы в «Tom». Нет контекста вовсе — текст не трогаем.
         """
         value = str(text or "")
         if not value.strip():
@@ -6989,21 +7049,26 @@ class EnglishTeacherApp:
             session = self.lesson.current() if self.lesson else None
         except Exception:
             session = None
-        if session is None or not getattr(session, "is_active", False):
-            return value
-        try:
-            material = self._material_of(session.lesson_id) or {}
-        except Exception as exc:
-            print("⚠️ Контекст урока для STT не прочитался: %s" % exc)
-            return value
-        if not material:
+        material = {}
+        if session is not None and getattr(session, "is_active", False):
+            try:
+                material = self._material_of(session.lesson_id) or {}
+            except Exception as exc:
+                print("⚠️ Контекст урока для STT не прочитался: %s" % exc)
+                material = {}
+        # 🔴 05.12.2026 (жалоба ученика «Tom -> dam»): у урока слов и у
+        # карточки повторения материала в data/lessons_*.json НЕТ, и раньше
+        # функция выходила здесь, не поправив НИЧЕГО. Контекст — это и фраза,
+        # которую урок ждёт прямо сейчас («Hi, Tom!»).
+        phrases = self._waiting_phrases()
+        if not material and not phrases:
             return value
         # вопрос, который прозвучал сейчас, — у контроллера (там же §71)
         try:
             question = str(getattr(self.chat, "_last_question", "") or "")
         except Exception:
             question = ""
-        names, words = stt_context.collect(material, question)
+        names, words = stt_context.collect(material, question, phrases)
         fixed, fixes = stt_context.fix(value, names, words, question)
         if fixes:
             print("🔧 Контекст урока: %s"
@@ -7069,6 +7134,9 @@ class EnglishTeacherApp:
         """
         u = self.current_user or {}
         parts = [u.get("name"), u.get("name_latin")]
+        # 🔴 05.12.2026: имена из фразы, которую урок ждёт («Hi, Tom!»).
+        # Раньше их не было, и «Tom» приходило как «dam» / «dom».
+        parts.extend(self._phrase_stt_names())
         card = self._vocab_stt_card()
         if card:
             parts.append(card.get("en"))
@@ -7223,6 +7291,13 @@ class EnglishTeacherApp:
             # с подсказкой «Ann» имя верное 15/15, без неё 0/15.
             return self._material_stt_names(session)
         words = self._material_stt_names(session)
+        # 05.12.2026: слова и имена из фразы, которую урок слов ждёт сейчас.
+        # Служебные (how, are, you, the) выбрасываем: они не «ждут» ничего,
+        # а длинный список размывает подсказку (замер 24.11.2026).
+        protected = getattr(stt_context, "PROTECTED", frozenset())
+        for phrase in self._waiting_phrases():
+            words.extend(word for word in str(phrase or "").split()
+                         if word.strip(".,!?").lower() not in protected)
         for item in (getattr(session, "repeat_expected", None) or []):
             words.extend(str(item).split())
         drill = str(getattr(session, "drill_correct", "") or "")
@@ -7271,7 +7346,10 @@ class EnglishTeacherApp:
             return []
 
     def _vocab_stt_card(self):
-        """Карточка, которая сейчас на экране повторения (или None)."""
+        """Карточка, которая сейчас на экране (повторение или урок слов)."""
+        page = self._words_page_card()
+        if page:
+            return page              # урок слов идёт страницей (05.12.2026)
         panel = self.vocab_panel
         if panel is None:
             return None
