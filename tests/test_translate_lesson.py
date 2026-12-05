@@ -168,6 +168,10 @@ def _bind():
     FakeApp._translate_record = App._translate_record
     FakeApp._current_phrase = App._current_phrase
     FakeApp._after_credit = App._after_credit
+    FakeApp._meaning_second_look = App._meaning_second_look
+    FakeApp._start_meaning_look = App._start_meaning_look
+    FakeApp._meaning_pending_flush = App._meaning_pending_flush
+    FakeApp._meaning_unclear = App._meaning_unclear
 
 
 def _app(lesson_id="city/5.1"):
@@ -326,6 +330,80 @@ def test_finish():
           app.messages[-1].count("Task") == 0, app.messages[-1])
 
 
+class FakeJudge(object):
+    """Судья смысла без модели: считает вызовы и держит отложенный ответ."""
+
+    teacher_name = "Verbot"
+    server_ready = True
+
+    def __init__(self):
+        self.calls = 0
+        self.pending = []
+        self.llm = self
+
+    def complete(self, messages, **kw):
+        self.calls += 1
+        return True, "SAME"
+
+    def _dispatch(self, fn):
+        self.pending.append(fn)      # главный поток «позже»
+
+    def add_message(self, *a, **k):
+        pass
+
+
+def _wait(pred, seconds=2.0):
+    import time
+    end = time.time() + seconds
+    while time.time() < end and not pred():
+        time.sleep(0.02)
+    return pred()
+
+
+def test_two_in_a_row():
+    print("\n[10] Две реплики подряд: вторая НЕ теряется (§120)")
+    from ui.app import EnglishTeacherApp as App
+    for name in ("_meaning_second_look", "_start_meaning_look",
+                 "_meaning_pending_flush"):
+        setattr(FakeJudge, name, getattr(App, name))
+    j = FakeJudge()
+    first, second = [], []
+    r1 = j._meaning_second_look("we never ate it", "We have never eaten it.",
+                                lambda v: first.append(v))
+    check("первая проверка запущена", r1 is True)
+    check("первая дошла до модели", _wait(lambda: j.calls == 1), j.calls)
+    check("в очереди один отложенный ответ", len(j.pending) == 1, len(j.pending))
+    r2 = j._meaning_second_look("we never tried it", "We have never tried it.",
+                                lambda v: second.append(v))
+    check("вторая не названа ошибкой, а отложена", r2 is True)
+    check("пока ждёт — модель не звали дважды", j.calls == 1, j.calls)
+    pending, j.pending = j.pending, []
+    pending[0]()                     # главный поток: пришёл ответ по первой
+    check("первая получила SAME (а не отказ)", first == [True], first)
+    check("вторая доехала до судьи",
+          _wait(lambda: len(j.pending) == 1), j.pending)
+    pending, j.pending = j.pending, []
+    if pending:
+        pending[0]()
+    check("вторая получила SAME", second == [True], second)
+
+def test_unclear_not_punished():
+    print("\n[11] Судья промолчал — не наказываем (§120-B)")
+    app = _app()
+    app._start_translate_lesson(app.lesson.session)
+    session = app.lesson.session
+    phrase = app._current_phrase(session)
+    before = session.task_attempts
+    taken = app._translate_verdict(session, "we never ate it", phrase, None)
+    check("реплика забрана", taken is True)
+    check("задание НЕ засчитано", app.credited == [], app.credited)
+    check("попытка НЕ посчитана", session.task_attempts == before,
+          (before, session.task_attempts))
+    check("в пробелы НЕ записано", app.recorded == [], app.recorded)
+    check("ученик слышит «скажи ещё раз»",
+          any("say it once more" in m for m in app.messages), app.messages[-1:])
+
+
 def main():
     _bind()
     test_phase()
@@ -337,6 +415,8 @@ def main():
     test_reveal_and_record()
     test_record_guard()
     test_finish()
+    test_two_in_a_row()
+    test_unclear_not_punished()
     print("")
     if FAILED:
         print("❌ ПРОВАЛЕНО: %d" % len(FAILED))

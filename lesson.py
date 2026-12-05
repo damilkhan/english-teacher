@@ -420,6 +420,23 @@ _CONTRACTIONS = (
     ("hadn't", "had not"), ("wouldn't", "would not"),
     ("couldn't", "could not"), ("shouldn't", "should not"),
 )
+# §120 (05.12.2026): СТЯЖКИ БЕЗ АПОСТРОФА. Ученик и STT часто пишут «ive»,
+# «weve», «dont» — смысл тот же, но код стяжку не узнавал: набор значимых
+# слов не сходился, и верная фраза уходила к модели (лишний шаг, иногда
+# промах). Такой же словарь уже есть у Аналитика
+# (roles/analyst.py::_NO_APOSTROPHE) — здесь он для сверки СМЫСЛА.
+_NO_APOSTROPHE = (
+    ("ive", "i have"), ("im", "i am"), ("youre", "you are"),
+    ("youve", "you have"), ("weve", "we have"), ("we re", "we are"),
+    ("theyre", "they are"), ("theyve", "they have"),
+    ("theres", "there is"), ("thats", "that is"), ("whats", "what is"),
+    ("dont", "do not"), ("doesnt", "does not"), ("didnt", "did not"),
+    ("isnt", "is not"), ("arent", "are not"), ("wasnt", "was not"),
+    ("werent", "were not"), ("havent", "have not"), ("hasnt", "has not"),
+    ("hadnt", "had not"), ("wont", "will not"), ("cant", "cannot"),
+    ("couldnt", "could not"), ("wouldnt", "would not"),
+    ("shouldnt", "should not"),
+)
 # Разговорные стяжки: в речи звучат так же, как полная форма.
 _SPOKEN = (("wanna", "want to"), ("gonna", "going to"),
            ("gotta", "got to"), ("kinda", "kind of"),
@@ -443,6 +460,8 @@ def _meaning_words(text: Any) -> List[str]:
     for short, full in _CONTRACTIONS:
         value = value.replace(" " + short + " ", " " + full + " ")
     for short, full in _SPOKEN:
+        value = value.replace(" " + short + " ", " " + full + " ")
+    for short, full in _NO_APOSTROPHE:
         value = value.replace(" " + short + " ", " " + full + " ")
     return [w for w in value.split()
             if w and w not in _FILLERS and w not in _SKIP]
@@ -659,6 +678,8 @@ def _canon_words(text: Any) -> List[str]:
     for short, full in _CONTRACTIONS:
         value = value.replace(" " + short + " ", " " + full + " ")
     for short, full in _SPOKEN:
+        value = value.replace(" " + short + " ", " " + full + " ")
+    for short, full in _NO_APOSTROPHE:
         value = value.replace(" " + short + " ", " " + full + " ")
     for short, full in _POSSESSION:
         value = value.replace(short, full)

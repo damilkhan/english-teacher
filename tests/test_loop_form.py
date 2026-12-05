@@ -52,13 +52,15 @@ def test_form():
     key = ["flown"]
     check("без ключа — NONE",
           loop_form.check("did you see that", want) == loop_form.NONE)
-    check("«have you ever fly» — FORM (живой промах 03.12)",
+    # §121 (05.12.2026): ключ БЕЗ запрещённого слова больше не приговор —
+    # решает модель-судья смысла. Грубое ловит ЗАПРЕЩЁННОЕ слово.
+    check("«have you ever fly» без absent — NONE (решает модель)",
           loop_form.check("have you ever fly by plane?", want, key)
-          == loop_form.FORM)
-    check("«did you see that mountain» — FORM по ключу ever+seen",
+          == loop_form.NONE)
+    check("ключ без absent — NONE, а не FORM",
           loop_form.check("did you see that mountain sometime?",
                           "Have you ever seen this mountain?",
-                          ["ever", "seen"]) == loop_form.FORM)
+                          ["ever", "seen"]) == loop_form.NONE)
     check("верная фраза — OK",
           loop_form.check("have you ever flown on a plane?", want, key)
           == loop_form.OK)
@@ -69,6 +71,24 @@ def test_form():
           loop_form.check("   ", want, key) == loop_form.NONE)
     check("подсказка называет ключ",
           "flown" in loop_form.hint(want, key), loop_form.hint(want, key))
+
+
+def test_natural_variant():
+    print("\n[1b] Живой вариант ученика: «we never ate» не наказывается")
+    want = "We have never eaten anything like this."
+    key = ["eaten"]
+    check("полная форма — OK",
+          loop_form.check("we have never eaten anything like this", want, key)
+          == loop_form.OK)
+    check("«we never ate anything like that» — NONE (спросим модель)",
+          loop_form.check("we never ate anything like that", want, key)
+          == loop_form.NONE)
+    check("грубое «never eat» с absent — FORM",
+          loop_form.check("we have never eat anything like this", want, key,
+                          ["eat"]) == loop_form.FORM)
+    check("absent «ate» — тоже FORM (автор материала решил строго)",
+          loop_form.check("we never ate anything like that", want, key,
+                          ["ate"]) == loop_form.FORM)
 
 
 def test_contractions():
@@ -179,6 +199,7 @@ def main():
     print("ТЕСТ: судья формы в петле + болевые точки (правило 1.6/1.7)")
     print("=" * 62)
     test_form()
+    test_natural_variant()
     test_contractions()
     test_pain_key()
     tmp = os.path.join(tempfile.mkdtemp(), "stats_test.db")

@@ -41,6 +41,20 @@ CONTRACTIONS = (
 )
 
 
+# §121: ключ бывает СЛУЖЕБНЫЙ и СЛОВЕСНЫЙ. Служебный (артикль, помощник,
+# форма be) — это грамматика: «an» вместо «a» или пропавшее did ошибкой
+# было и будет, поэтому отсутствие служебного ключа даёт FORM.
+# Словесный ключ (eaten, flown) — это ВЫБОР ФОРМЫ. Натуральная замена
+# («we never ate anything like that» вместо «We have never eaten...») —
+# живая речь, и решать там должна модель, а не список слов.
+FUNCTION_KEYS = frozenset((
+    "a", "an", "the", "do", "does", "did", "have", "has", "had",
+    "am", "is", "are", "was", "were", "be", "been", "will", "would",
+    "can", "could", "may", "might", "must", "shall", "should",
+    "not", "no", "never", "any", "some",
+))
+
+
 def words(text):
     """Слова реплики строчными, стяжки развёрнуты."""
     low = str(text or "").lower().replace("\u2019", "'")
@@ -74,12 +88,26 @@ def check(text, want=None, key=None, absent=None):
     tokens = words(text)
     if not tokens:
         return NONE
-    for word in keys:
-        if not has(word, tokens):
-            return FORM
+    # §121 (05.12.2026, решение ученика): ГРУБОЕ видно всегда, а выбор формы
+    # (past simple вместо present perfect) — не приговор.
+    # Живой пример: «we never ate anything like that» вместо «We have never
+    # eaten anything like this» — так говорят носители, смысл и форма в норме.
+    # Раньше ключ eaten отсутствовал -> сразу FORM, то есть верный разговорный
+    # вариант назывался ошибкой. Теперь так:
+    #   * запрещённое слово в ответе -> FORM (это грубая ошибка:
+    #     «have you ever fly», «what did you bought»);
+    #   * ключ не найден, а запрещённых слов НЕТ -> NONE: решает прежняя
+    #     проверка (модель-судья смысла), она грамматику не наказывает;
+    #   * ключ найден -> OK.
     for word in bans:
         if has(word, tokens):
             return FORM
+    for word in keys:
+        if word in FUNCTION_KEYS and not has(word, tokens):
+            return FORM          # грамматика: «an» вместо «a», нет did
+    for word in keys:
+        if word not in FUNCTION_KEYS and not has(word, tokens):
+            return NONE          # выбор формы: решает модель смысла
     return OK
 
 

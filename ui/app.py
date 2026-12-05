@@ -3181,6 +3181,9 @@ class EnglishTeacherApp:
         """Пришёл ответ модели «тот же смысл?» по фразе дрилла (§65)."""
         if session is None or not getattr(session, "is_active", False):
             return False
+        if verdict is None:
+            # §120-B: судья промолчал — не наказываем.
+            return self._meaning_unclear(text)
         if verdict:
             print("👍 Модель: смысл тот же — засчитываю (%r)" % (text or ""))
             return self._drill_pass_single(session, text, want, same=True)
@@ -3251,12 +3254,23 @@ class EnglishTeacherApp:
             return False
         if not getattr(self, "server_ready", False):
             return False
-        if getattr(self, "_meaning_busy", False):
-            return False
         said = str(said or "").strip()
         want = str(want or "").strip()
         if not said or not want:
             return False
+        if getattr(self, "_meaning_busy", False):
+            # §120 (05.12.2026, жалоба ученика «судят слишком строго»): ДВЕ
+            # реплики подряд. Раньше вторая получала промах, не дождавшись
+            # судью, — верный вариант назывался ошибкой. Теперь держим ОДНУ
+            # отложенную проверку: она стартует, когда придёт ответ по первой.
+            self._meaning_pending = (said, want, on_verdict)
+            print("⏳ Судья занят — проверка отложена: %r" % said)
+            return True
+        self._start_meaning_look(said, want, on_verdict)
+        return True
+
+    def _start_meaning_look(self, said, want, on_verdict):
+        """Запустить проверку смысла в ФОНЕ (окно не мерзнет)."""
         self._meaning_busy = True
         print("🤔 Спрашиваю модель, тот же ли смысл: %r / %r" % (said, want))
         messages = [
@@ -3283,12 +3297,34 @@ class EnglishTeacherApp:
                     on_verdict(verdict)
                 except Exception as exc:
                     print("⚠️ Ответ проверки смысла не принят: %s" % exc)
+                self._meaning_pending_flush()
             try:
                 self._dispatch(done)
             except Exception:
                 self._meaning_busy = False
 
         threading.Thread(target=worker, daemon=True).start()
+        return True
+
+    def _meaning_pending_flush(self):
+        """§120-A: запустить ОДНУ отложенную проверку смысла, если она ждала."""
+        pending = getattr(self, "_meaning_pending", None)
+        self._meaning_pending = None
+        if not pending or getattr(self, "_meaning_busy", False):
+            return False
+        said, want, on_verdict = pending
+        self._start_meaning_look(said, want, on_verdict)
+        return True
+
+    def _meaning_unclear(self, text=""):
+        """§120-B: модель НЕ ответила — это не ошибка ученика.
+
+        Попытку НЕ считаем и в базу пробелов НЕ пишем: молчание судьи не
+        должно превращаться в «ты ошибся». Ученик слышит «скажи ещё раз».
+        """
+        self.add_message(self.teacher_name,
+                         "🤏 I could not check that one — say it once more, please.")
+        print("🤷 Судья не ответил — попытку не считаю: %r" % (text or ""))
         return True
 
     # ---------------- урок с переводом РУССКИХ фраз (§82) ----------------
@@ -3602,6 +3638,9 @@ class EnglishTeacherApp:
         """Пришёл ответ модели «тот же смысл?» по фразе перевода."""
         if session is None or not getattr(session, "is_active", False):
             return False
+        if same is None:
+            # §120-B: судья промолчал — не наказываем (ни попытки, ни базы).
+            return self._meaning_unclear(text)
         if same:
             if self._loop_form_miss(session, text, phrase):
                 return self._translate_miss(session, text, phrase)
@@ -4237,6 +4276,9 @@ class EnglishTeacherApp:
         if session is None or not getattr(session, "is_scene", False):
             self._scene_drill = None
             return False
+        if verdict is None:
+            # §120-B: судья промолчал — не наказываем.
+            return self._meaning_unclear()
         if verdict:
             print("👍 Дрилл перед сценой: смысл тот же — засчитываю")
             return self._scene_drill_pass(session, correct)
