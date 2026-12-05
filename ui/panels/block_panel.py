@@ -72,7 +72,7 @@ NUMBER_WIDTH = 30
 WIDTH = 480
 # §80: у урока-петли справа стоит бар усвоения — окно блока с петлёй
 # шире, иначе название урока сжимается в точку.
-LOOP_WIDTH = 560
+LOOP_WIDTH = 620
 HEIGHT = 440
 
 
@@ -338,11 +338,16 @@ class BlockPanel(ctk.CTkToplevel):
         §111: порог бывает ВЫШЕ 80 — если прошлая петля не добрала процент,
         он переносится сюда (80 → 100). Подпись показывает разложение
         «100 (80+20)», иначе цифра выглядела бы ошибкой.
+
+        05.12.2026 (жалоба ученика): подпись была «89 % · 80» — это читалось
+        как «петля сдана на 89 %», а урок при этом закрыт («сначала 1.8»).
+        Число тут — УСВОЕНИЕ ПРАВИЛ (из базы ошибок), а не оценка петли.
+        Теперь словами: «усвоено 89 % · порог 80 %».
         """
         state = self.loop_state or {}
         # §111: если есть перенос, подпись длиннее — место под неё шире.
         extra = int(state.get("carry") or 0) if state else 0
-        width = 104 + (24 if extra else 0)
+        width = 158 + (46 if extra else 0)
         box = ctk.CTkFrame(parent, fg_color="transparent", width=width,
                            height=28)
         box.pack(side="right", padx=(8, 0))
@@ -362,10 +367,10 @@ class BlockPanel(ctk.CTkToplevel):
         mark = ctk.CTkFrame(box, width=2, height=10, fg_color=p["text"])
         mark.place(relx=edge / 100.0, y=15)
         if extra:
-            text = "%d %% · %d (%d+%d)" % (percent, edge,
-                                          int(loop_progress.PASS_PERCENT), extra)
+            text = ("усвоено %d %% · порог %d (%d+%d)"
+                    % (percent, edge, int(loop_progress.PASS_PERCENT), extra))
         else:
-            text = "%d %% · %d" % (percent, edge)
+            text = "усвоено %d %% · порог %d %%" % (percent, edge)
         ctk.CTkLabel(box, text=text, font=theme.FONT_SMALL,
                      text_color=p["muted"]).pack(side="top")
 
