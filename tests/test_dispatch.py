@@ -54,7 +54,7 @@ ui_app.profile_store = types.SimpleNamespace(
 
 FAILED = []
 
-BOUND = ("_dispatch", "_dispatch_learn", "_dispatch_recap", "_dispatch_weak_rules",
+BOUND = ("_route_request", "_dispatch_learn", "_dispatch_recap", "_dispatch_weak_rules",
          "_dispatch_start_now", "_dispatch_cancel", "_dispatch_progress",
          "_dispatch_free", "_dispatch_ask", "_maybe_start_auto_lesson")
 
@@ -150,7 +150,7 @@ def texts(app):
 def test_learn():
     print("\n[1] «давай начнём учиться» — сводка, объявление, пауза")
     app = build()
-    ok = app._dispatch("давай начнём учиться", "Вы")
+    ok = app._route_request("давай начнём учиться", "Вы")
     body = texts(app)
     check("реплику взял диспетчер", ok is True, ok)
     check("урок НЕ начался сразу", not app.started, app.started)
@@ -173,12 +173,12 @@ def test_learn():
 def test_start_now():
     print("\n[3] «Начать сейчас» не ждёт паузы; «Позже» урок не начинает")
     app = build()
-    app._dispatch("давай заниматься", "Вы")
+    app._route_request("давай заниматься", "Вы")
     app._dispatch_start_now()
     check("урок начат кнопкой", app.started == ["1.6"], app.started)
 
     app2 = build()
-    app2._dispatch("начнём урок", "Вы")
+    app2._route_request("начнём урок", "Вы")
     app2._dispatch_cancel()
     check("«Позже» урок не начал", not app2.started, app2.started)
     check("таймер снят", not app2.window.jobs, app2.window.jobs)
@@ -189,7 +189,7 @@ def test_start_now():
 def test_progress():
     print("\n[4] «что у меня по прогрессу» — статистика, урок не начат")
     app = build()
-    ok = app._dispatch("что у меня по прогрессу", "Вы")
+    ok = app._route_request("что у меня по прогрессу", "Вы")
     body = texts(app)
     check("реплику взял диспетчер", ok is True, ok)
     check("урок не начат", not app.started, app.started)
@@ -201,7 +201,7 @@ def test_progress():
 def test_ask():
     print("\n[5] «как сказать привет» — справочник, урок не начат")
     app = build()
-    ok = app._dispatch("как сказать привет по-английски", "Вы")
+    ok = app._route_request("как сказать привет по-английски", "Вы")
     check("реплику взял диспетчер", ok is True, ok)
     check("реплика ушла в модель", app.sent == ["как сказать привет по-английски"],
           app.sent)
@@ -213,7 +213,7 @@ def test_ask():
 def test_free():
     print("\n[6] «давай просто поговорим» — свободное общение")
     app = build()
-    ok = app._dispatch("давай просто поговорим", "Вы")
+    ok = app._route_request("давай просто поговорим", "Вы")
     check("реплику взял диспетчер", ok is True, ok)
     check("режим переключён на free", app.chat.mode == "free", app.chat.mode)
     check("урок не начат", not app.started, app.started)
@@ -224,7 +224,7 @@ def test_plain():
     print("\n[7] Обычная реплика — диспетчер не вмешивается")
     for text in ("good morning", "I study English every day", "как дела"):
         app = build()
-        ok = app._dispatch(text, "Вы")
+        ok = app._route_request(text, "Вы")
         check("«%s» — не наша" % text, ok is False, ok)
         check("«%s» — в чат ничего не писали" % text, not app.messages, app.messages)
 
@@ -242,6 +242,23 @@ def test_no_autostart():
     ok = app._maybe_start_auto_lesson("good morning", "Вы")
     check("автозапуск вернул False", ok is False, ok)
     check("урок не начат", not app.started, app.started)
+
+
+def test_names_dont_collide():
+    """🔴 Живой сбой 05.12.2026: диспетчер занял имя _dispatch(fn) — мостик
+    «фон → главный поток». ВСЕ колбэки из потоков упали (распознавание
+    навсегда осталось «готовлю»), приложение выглядело сломанным.
+    Проверяем, что имена разные и мостик по-прежнему принимает ОДИН аргумент.
+    """
+    import inspect
+    print("\n[10] Имена методов: мостик потоков не перекрыт")
+    bridge = inspect.getfullargspec(EnglishTeacherApp._dispatch).args
+    router = inspect.getfullargspec(EnglishTeacherApp._route_request).args
+    check("_dispatch — мостик (self, fn)", bridge == ["self", "fn"], bridge)
+    check("обработчик реплики — отдельное имя",
+          router[:2] == ["self", "text"], router)
+    check("это разные методы",
+          EnglishTeacherApp._dispatch is not EnglishTeacherApp._route_request)
 
 
 def test_router_units():
@@ -264,6 +281,7 @@ def main():
     print("Чат-диспетчер (05.12.2026): логика без окна")
     print("=" * 62)
     test_router_units()
+    test_names_dont_collide()
     test_learn()
     test_start_now()
     test_progress()
