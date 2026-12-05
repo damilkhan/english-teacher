@@ -70,9 +70,14 @@ def bottom_in_panel(panel, widget):
 print("[1] Секции — в прокрутке, кнопки — вне прокрутки")
 root, panel = build(760)
 check("у панели есть прокручиваемое тело", hasattr(panel, "body"))
-for name, block in (("РЕЖИМ", panel.mode_frame), ("ЗВУКИ", panel.sfx_frame),
+for name, block in (("ОФОРМЛЕНИЕ", panel.theme_frame), ("ЗВУКИ", panel.sfx_frame),
                     ("ОБЛАКО", panel.cloud_frame)):
     check("секция «%s» внутри прокрутки" % name, block.master is panel.body)
+check("переключателей режима в панели НЕТ",
+      not hasattr(panel, "mode_var") and not hasattr(panel, "mode_frame"))
+check("режим панель всё равно помнит", panel.get_mode() == "lesson", panel.get_mode())
+panel.set_values(mode="free")
+check("set_values меняет сохранённый режим", panel.get_mode() == "free", panel.get_mode())
 check("«Сохранить» вне прокрутки", panel.save_btn.master is panel)
 check("«Закрыть» вне прокрутки", panel.close_btn.master is panel)
 root.destroy()

@@ -372,7 +372,7 @@ def test_gui(e2e=False):
     app.open_panel()
     app.window.update()
     check("панель настроек открывается", app.panel_visible)
-    app.right_panel.mode_var.set("free")
+    app.right_panel.set_values(mode="free")   # переключателей в панели нет (05.12)
     app.right_panel.theme_var.set("light")
     app.save_settings()
     for _ in range(10):
@@ -426,8 +426,8 @@ def test_gui(e2e=False):
           "перерыв" not in app.chat_view.get_text().lower(),
           repr(app.chat_view.get_text()[-120:]))
     check("панель настроек показывает текущий режим",
-          app.right_panel.mode_var.get() == app.chat.mode,
-          app.right_panel.mode_var.get())
+          app.right_panel.get_mode() == app.chat.mode,
+          app.right_panel.get_mode())
 
     if e2e:
         print("\n[6] Живой диалог с llama-server")
@@ -440,7 +440,15 @@ def test_gui(e2e=False):
             while app.chat.busy and time.time() < deadline:
                 app.window.update()
                 time.sleep(0.05)
-            for _ in range(40):
+            # Поле ввода освобождается РАНЬШЕ разбора (busy False), а
+            # history заполняется только по его итогу — на этом железе до
+            # 25 с. Раньше тест ждал 0,8 с и «история не заполнена» падало
+            # на живом сервере (проверено: падает и на прежнем коде).
+            deadline2 = time.time() + 60
+            while not app.chat.history and time.time() < deadline2:
+                app.window.update()
+                time.sleep(0.05)
+            for _ in range(10):
                 app.window.update()
                 time.sleep(0.02)
             text = app.chat_view.get_text()

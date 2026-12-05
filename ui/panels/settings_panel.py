@@ -37,10 +37,11 @@ class SettingsPanel(ctk.CTkFrame):
 
 
         # ---------- режим ----------
-        self.mode_frame = self._section("РЕЖИМ РАБОТЫ")
-        self.mode_var = ctk.StringVar(value=mode)
-        self.mode_lesson = self._radio(self.mode_frame, "🎓  Урок", self.mode_var, "lesson")
-        self.mode_free = self._radio(self.mode_frame, "💬  Свободное общение", self.mode_var, "free")
+        # 🔴 05.12.2026 (просьба ученика): переключателей «Урок / Свободное
+        # общение» здесь БОЛЬШЕ НЕТ — режим меняется словами «урок» /
+        # «перерыв» в чате (см. подсказку ниже). Панель только ХРАНИТ
+        # текущий режим: «Сохранить» по-прежнему отправляет его в приложение.
+        self.mode = mode
 
         # ---------- тема ----------
         self.theme_frame = self._section("ОФОРМЛЕНИЕ")
@@ -242,7 +243,8 @@ class SettingsPanel(ctk.CTkFrame):
 
     # ---------- API ----------
     def get_mode(self):
-        return self.mode_var.get()
+        """Текущий режим (хранится здесь, переключателей в панели нет)."""
+        return self.mode
 
     def get_theme(self):
         return self.theme_var.get()
@@ -257,7 +259,7 @@ class SettingsPanel(ctk.CTkFrame):
 
     def set_values(self, mode=None, theme_name=None):
         if mode is not None:
-            self.mode_var.set(mode)
+            self.mode = mode
         if theme_name is not None:
             self.theme_var.set(theme_name)
 
@@ -274,11 +276,11 @@ class SettingsPanel(ctk.CTkFrame):
         except Exception:
             pass
 
-        for block in (self.mode_frame, self.theme_frame, self.model_frame,
+        for block in (self.theme_frame, self.model_frame,
                       self.voice_frame, self.sfx_frame, self.cloud_frame):
             block.configure(fg_color=palette["surface_alt"])
             block.caption.configure(text_color=palette["muted"])
-        for radio in (self.mode_lesson, self.mode_free, self.theme_dark, self.theme_light):
+        for radio in (self.theme_dark, self.theme_light):
             radio.configure(text_color=palette["text"], fg_color=palette["accent"],
                             hover_color=palette["accent_hover"],
                             border_color=palette["muted"])
