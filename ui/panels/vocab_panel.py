@@ -56,7 +56,7 @@ class VocabPanel(ctk.CTkFrame):
                  on_say: Optional[Callable[[str], None]] = None,
                  on_finish: Optional[Callable[[dict], None]] = None,
                  lines=None, title="📚 Повторение слов",
-                 lesson_mode=False):
+                 lesson_mode=False, subtitle=""):
         super().__init__(parent, fg_color=palette["window"])
         self.palette = palette
         self.controller = controller
@@ -68,6 +68,10 @@ class VocabPanel(ctk.CTkFrame):
         self._lines = lines if lines is not None else vocab_lines.LinePicker()
         # Заголовок страницы: урок слов подписывается по-своему (05.12.2026)
         self._title = str(title or "📚 Повторение слов")
+        # 🔴 05.12.2026: подзаголовок — объявление УРОКА на самой странице.
+        # В чат его писать нельзя: вкладку переключаем сразу, текст уезжает
+        # за кадр и ученик не успевает прочитать («Начинаем Урок 1.8»).
+        self._subtitle = str(subtitle or "").strip()
         # lesson_mode: это УРОК слов, а не свободное повторение — итог
         # и подсказки другие (05.12.2026)
         self._lesson_mode = bool(lesson_mode)
@@ -93,6 +97,14 @@ class VocabPanel(ctk.CTkFrame):
         ctk.CTkLabel(card, text=self._title, anchor="w",
                      font=(theme.FONT_PANEL_TITLE[0], 18, "bold"),
                      text_color=p["text_strong"]).pack(anchor="w", padx=18, pady=(16, 2))
+        # Подзаголовок урока (пусто в обычном повторении — виджета нет)
+        self.subtitle_lbl = None
+        if self._subtitle:
+            self.subtitle_lbl = ctk.CTkLabel(
+                card, text=self._subtitle, anchor="w", justify="left",
+                wraplength=520, font=theme.FONT_UI, text_color=p["text"])
+            self.subtitle_lbl.pack(anchor="w", padx=18, pady=(0, 6))
+
         self.counter_lbl = ctk.CTkLabel(card, text="", anchor="w",
                                         font=theme.FONT_SMALL, text_color=p["muted"])
         self.counter_lbl.pack(anchor="w", padx=18)

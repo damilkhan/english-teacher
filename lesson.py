@@ -245,6 +245,15 @@ def is_story_lesson(lesson_type: Any) -> bool:
     return normalize_type(lesson_type) == LISTENING
 
 
+def is_words_lesson(lesson_type: Any) -> bool:
+    """Урок СЛОВ (04.12.2026): этап «учу» или «помню» (words_check).
+
+    Такой урок идёт СТРАНИЦЕЙ во вкладке «Слова», а не в чате, поэтому
+    объявление урока пишется на саму страницу (см. _begin_lesson).
+    """
+    return normalize_type(lesson_type) in (WORDS, WORDS_CHECK)
+
+
 def is_photo_lesson(lesson_type: Any) -> bool:
     """Урок «опиши фото» (§107) — задание ведёт приложение, модель молчит."""
     return normalize_type(lesson_type) == PHOTO

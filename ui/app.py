@@ -1892,6 +1892,15 @@ class EnglishTeacherApp:
                         "(даже перевода). Отвечай вслух по-английски. "
                         "Балл скажу в конце — %d из 10 нужно, чтобы сдать."
                         % (ru_text.questions(exam_mod.QUESTIONS), exam_mod.PASS_SCORE))
+        # 🔴 05.12.2026 (жалоба ученика: «не успеваю прочитать "Начинаем
+        # Урок 1.8"»). Причина: объявление писало в ЧАТ, а через миллисекунды
+        # урок слов переключал вкладку на «Слова» — текст уезжал за кадр.
+        # Теперь для уроков-СТРАНИЦ полное объявление живёт на самой странице
+        # (см. _open_words_lesson_page), а в чат идёт короткая строка.
+        self._lesson_page_note = ""
+        if lesson_mod.is_words_lesson(data.get("type")):
+            self._lesson_page_note = opening
+            opening = ("🎓 %s — урок на вкладке «Слова»." % session.label())
         if session.is_scene:
             # Сцена: по-русски можно — модель в сцене не зовётся, язык урока
             # от русской строки не «переключается».
@@ -3987,7 +3996,10 @@ class EnglishTeacherApp:
                  "🎯 Слова: помню — %d слов. Слова НЕ видно: вспомни сам. "
                  "Порог — %d %%.")
         text = (title % len(items)) if show else (title % (len(items), edge))
-        self.add_message(self.teacher_name, text)
+        # Страница не открылась — урок идёт В ЧАТЕ: объявление нужно здесь,
+        # иначе ученик увидит задание без «Начинаем Урок …» (05.12.2026).
+        note = str(getattr(self, "_lesson_page_note", "") or "").strip()
+        self.add_message(self.teacher_name, (note + "\n" + text) if note else text)
         print("🎯 %s %s: слов %d, порог %d"
               % (kind, point_id, len(items), edge))
         self._words_ask(session)
@@ -4011,6 +4023,18 @@ class EnglishTeacherApp:
             ctrl = WordsLessonController(self, session)
             self._destroy_vocab_panel()
             self._vocab_home_hide()
+            # 🔴 05.12.2026: объявление урока — НА СТРАНИЦЕ (подзаголовок).
+            # В чате оно не читается: вкладку переключаем сразу после старта.
+            total = len(getattr(session, "word_items", []) or [])
+            edge = int(getattr(self, "word_pass", 0) or 0)
+            if show:
+                hint = ("🎯 Учу: %d. Слово видно — назови фразу с ним. "
+                        "Баллов не ставлю: это обучение." % total)
+            else:
+                hint = ("🎯 Помню: %d. Слова не видно — вспомни сам. "
+                        "Порог — %d %%." % (total, edge))
+            note = str(getattr(self, "_lesson_page_note", "") or "").strip()
+            subtitle = (note + "\n" + hint) if note else hint
             panel = VocabPanel(
                 self.vocab_tab, self.palette, ctrl,
                 on_record_start=self._vocab_record_start,
@@ -4018,7 +4042,7 @@ class EnglishTeacherApp:
                 on_say=self._say,
                 on_finish=self._words_page_finished,
                 title=("🎯 Слова: учу" if show else "🎯 Слова: помню"),
-                lesson_mode=True)
+                lesson_mode=True, subtitle=subtitle)
             panel.pack(fill="both", expand=True)
         except Exception as exc:                     # noqa: BLE001
             print("⚠️ Урок слов страницей не открылся: %s" % exc)
