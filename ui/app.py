@@ -943,6 +943,11 @@ class EnglishTeacherApp:
         # 05.12.2026: «Слова» — ВКЛАДКА, а не окно поверх. Модальное окно
         # перехватывало клики, и приложение нельзя было закрыть («не отвечает»).
         self.vocab_tab = self.tabs.add("Слова")
+        # 🔴 05.12.2026 (жалоба ученика): вкладка была ПУСТОЙ. Панель слов
+        # создавалась только кодом, а нажатие на саму вкладку ничего не
+        # делало — ученик видел пустое окно и думал, что приложение сломалось.
+        # Теперь у вкладки есть своя страница: счётчики и кнопка.
+        self._build_vocab_home()
 
         self._ui_ready = False      # до конца сборки на смену вкладок не реагируем
 
@@ -1477,6 +1482,10 @@ class EnglishTeacherApp:
                 self.map_view.refresh(self._active_profile())
         if name == "Профиль":
             self._refresh_profile_tab(force=True)
+        if name == "Слова" and getattr(self, "vocab_panel", None) is None:
+            # 🔴 05.12.2026: вкладка была пустой — нажатие ничего не делало.
+            # Панели нет -> показываем страницу вкладки со счётчиками.
+            self._vocab_home_show()
 
     def _block_is_locked(self, point_id, profile=None):
         """Блок закрыт? (красный жетон: предыдущий блок не пройден)"""
@@ -5679,6 +5688,90 @@ class EnglishTeacherApp:
             return None
         return self._open_vocab_panel(on_demand=on_demand)
 
+    def _build_vocab_home(self):
+        """Домашняя страница вкладки «Слова»: сколько слов и кнопка.
+
+        Нужна, чтобы вкладка НИКОГДА не была пустой. Панель карточек живёт
+        в той же вкладке и заменяет эту страницу на время захода.
+        """
+        p = self.palette
+        self.vocab_home = ctk.CTkFrame(self.vocab_tab, fg_color=p["window"])
+        card = ctk.CTkFrame(self.vocab_home, fg_color=p["surface"],
+                            corner_radius=theme.R["card"])
+        card.pack(fill="both", expand=True, padx=16, pady=16)
+        ctk.CTkLabel(card, text="📚 Слова", anchor="w",
+                     font=(theme.FONT_PANEL_TITLE[0], 20, "bold"),
+                     text_color=p["text_strong"]).pack(
+            anchor="w", padx=20, pady=(18, 6))
+        self.vocab_home_info = ctk.CTkLabel(card, text="Загружаю…",
+                                            anchor="w", justify="left",
+                                            font=theme.FONT_UI,
+                                            text_color=p["muted"])
+        self.vocab_home_info.pack(anchor="w", padx=20)
+        self.vocab_home_btn = ctk.CTkButton(
+            card, text="Повторить слова  ▶", command=self._vocab_home_start,
+            height=40, width=200, cursor="hand2",
+            corner_radius=theme.R["button"],
+            fg_color=p["accent"], hover_color=p["accent_hover"],
+            text_color=p["text"], font=theme.FONT_UI)
+        self.vocab_home_btn.pack(anchor="w", padx=20, pady=(18, 18))
+        self.vocab_home.pack(fill="both", expand=True)
+
+    def _vocab_home_refresh(self):
+        """Обновить счётчики на странице вкладки «Слова» (ошибки не рвут UI)."""
+        label = getattr(self, "vocab_home_info", None)
+        if label is None:
+            return
+        text = "Слов в профиле пока нет."
+        try:
+            cards = [c for c in ((self._active_profile() or {}).get("vocabulary")
+                                 or []) if isinstance(c, dict)]
+            known = vocabulary.stats(cards)
+            text = ("Всего слов: %d · к повторению: %d · выучено: %d"
+                    % (known["total"], known["due"], known["learned"]))
+            if not known["due"]:
+                text += "\nСейчас повторять нечего — новые слова придут с уроками."
+        except Exception as exc:
+            print("⚠️ Счётчики слов не прочитались: %s" % exc)
+        try:
+            label.configure(text=text)
+        except Exception:
+            pass
+
+    def _vocab_home_show(self, refresh=True):
+        """Показать страницу вкладки (панель карточек убрана)."""
+        home = getattr(self, "vocab_home", None)
+        if home is None:
+            return False
+        try:
+            if not home.winfo_manager():
+                home.pack(fill="both", expand=True)
+        except Exception:
+            return False
+        if refresh:
+            self._vocab_home_refresh()
+        return True
+
+    def _vocab_home_hide(self):
+        """Спрятать страницу: в вкладке сейчас карточки."""
+        home = getattr(self, "vocab_home", None)
+        if home is None:
+            return False
+        try:
+            if home.winfo_manager():
+                home.pack_forget()
+        except Exception:
+            return False
+        return True
+
+    def _vocab_home_start(self):
+        """Кнопка «Повторить слова» на странице вкладки — тот же заход."""
+        self._quick_words()
+        # Захода не случилось (нет материала / идёт урок): остаёмся на пустой
+        # странице нельзя — показываем её снова и НЕ оставляем пустую вкладку.
+        if getattr(self, "vocab_panel", None) is None:
+            self._vocab_home_show()
+
     def _open_vocab_panel(self, on_demand=False):
         """Открыть ВКЛАДКУ «Слова» с повторением (05.12.2026).
 
@@ -5699,6 +5792,7 @@ class EnglishTeacherApp:
             self._say_words_empty()
             return None
         self._destroy_vocab_panel()
+        self._vocab_home_hide()
         try:
             self.vocab_panel = VocabPanel(
                 self.vocab_tab, self.palette, self.vocab,
@@ -5710,6 +5804,7 @@ class EnglishTeacherApp:
         except Exception as exc:
             print("⚠️ Панель слов не открылась: %s" % exc)
             self.vocab_panel = None
+            self._vocab_home_show()
             return None
         try:
             self.tabs.set("Слова")
@@ -5733,6 +5828,7 @@ class EnglishTeacherApp:
         except Exception:
             pass
         self.vocab_panel = None
+        self._vocab_home_show()      # вкладка не остаётся пустой
         return True
 
     def _vocab_record_start(self):

@@ -227,6 +227,30 @@ def main():
             app.window.update()
         check("во время урока ряда нет", not app.quick_row.winfo_manager(),
               app.quick_row.winfo_manager())
+
+        print("\n[11] Вкладка «Слова» НЕ пустая (жалоба ученика 05.12)")
+        app.tabs.set("Слова")
+        for _ in range(15):
+            app.window.update()
+        home_texts = all_texts(getattr(app, "vocab_home", app.vocab_tab))
+        check("страница вкладки создана", getattr(app, "vocab_home", None) is not None)
+        check("на вкладке есть надпись «Слова»",
+              any("Слова" in t for t in home_texts), home_texts)
+        check("страница вкладки видна (не пустое окно)",
+              bool(app.vocab_home.winfo_manager()), app.vocab_home.winfo_manager())
+        check("есть кнопка «Повторить слова»",
+              any("Повторить" in t for t in home_texts), home_texts)
+        check("счётчики посчитались (не «Загружаю…»)",
+              "Загружаю" not in str(app.vocab_home_info.cget("text")),
+              app.vocab_home_info.cget("text"))
+
+        print("\n[12] Карточки заменяют страницу, потом возвращают её")
+        app._vocab_home_hide()
+        check("страница ушла — в вкладке карточки",
+              not app.vocab_home.winfo_manager(), app.vocab_home.winfo_manager())
+        app._vocab_home_show()
+        check("страница вернулась",
+              bool(app.vocab_home.winfo_manager()), app.vocab_home.winfo_manager())
     finally:
         try:
             if app is not None:
