@@ -261,6 +261,30 @@ def test_names_dont_collide():
           EnglishTeacherApp._dispatch is not EnglishTeacherApp._route_request)
 
 
+def test_words_without_dict():
+    """Живой сбой 05.12.2026: «то материала нет, то урок закрыт».
+
+    У блока 2 (и 3–9) словаря ещё нет. Раньше урок слов пропускался БЕЗ
+    зачёта, и навигация тут же лезла в следующий урок, который без этого
+    закрыт: «Этот урок ещё закрыт — начни с открытого». Ученик застревал.
+    Теперь: пропуск ЗАСЧИТЫВАЕТСЯ, сказана одна понятная строка, и есть
+    кнопка «Следующий урок».
+    """
+    print("\n[11] Урок слов без словаря: не запирает")
+    body = None
+    with open(os.path.join(ROOT, "ui", "app.py"), encoding="utf-8") as fh:
+        body = fh.read()
+    start = body.find("def _start_words_lesson")
+    end = body.find("def _open_words_lesson_page", start)
+    part = body[start:end]
+    check("пропуск засчитывается (record_lesson_completed)",
+          "record_lesson_completed(" in part)
+    check("навигации на закрытый урок больше нет",
+          "_schedule_nav_after_lesson" not in part)
+    check("сказано по-русски про словарь", "словарь ещё не написан" in part)
+    check("предложена кнопка «Следующий урок»", "Следующий урок" in part)
+
+
 def test_router_units():
     print("\n[9] intent_router: порядок решает спорные фразы")
     cases = [
@@ -282,6 +306,7 @@ def main():
     print("=" * 62)
     test_router_units()
     test_names_dont_collide()
+    test_words_without_dict()
     test_learn()
     test_start_now()
     test_progress()

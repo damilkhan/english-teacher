@@ -3987,21 +3987,45 @@ class EnglishTeacherApp:
             print("🎯 Слова: материал не собрался (%s)" % exc)
             return False
         if not items:
-            # 🔴 05.12.2026: у блока нет слов (словарь ещё не написан). Раньше
-            # урок проваливался в МОДЕЛЬ: «Words: Learn» вёл обычный диалог —
-            # непонятно и долго. Теперь честно пропускаем и идём дальше.
-            print("🎯 Слова: у блока %s нет материала — пропускаю урок"
+            # 🔴 05.12.2026 (живой сбой, ученик: «то материала нет, то урок
+            # закрыт — я ничего не понимаю»). У блока нет своего словаря —
+            # урок слов пропускается, НО раньше он не засчитывался, и навигация
+            # тут же лезла в СЛЕДУЮЩИЙ урок, который без этого закрыт:
+            # «Этот урок ещё закрыт — начни с открытого». Ученик попадал в
+            # петлю из двух непонятных сообщений.
+            # Теперь: засчитываем пропуск (иначе запрёт), объясняем ОДНОЙ
+            # строкой по-русски и предлагаем следующий урок кнопкой.
+            print("🎯 Слова: у блока %s нет словаря — урок пропускаю и ЗАСЧИТЫВАЮ"
                   % point_id)
-            self.add_message(self.teacher_name,
-                             "🎯 В этом уроке слов пока нет материала — "
-                             "пропускаю его и иду дальше.")
             try:
-                session.abort()          # закрыть урок, чтобы не заперло
-                self.lesson.credit_finished()
+                profile_store.record_lesson_completed(
+                    session.lesson_id, (self.current_user or {}).get("id"))
+            except Exception as exc:      # noqa: BLE001
+                print("⚠️ Пропуск урока слов не засчитан: %s" % exc)
+            try:
+                session.abort()           # закрыть урок (балла он не даёт)
             except Exception as exc:      # noqa: BLE001
                 print("⚠️ Урок слов не закрылся: %s" % exc)
-            self._schedule_nav_after_lesson(session, block_done="", delay=0)
-            self._apply_nav_pending()
+            try:
+                self.lesson.reset()
+            except Exception:
+                pass
+            self.add_message(
+                self.teacher_name,
+                "📚 В этом блоке словарь ещё не написан, поэтому урок слов "
+                "пропустил (он не мешает идти дальше).\n"
+                "➡️ Идём к следующему уроку — можешь нажать кнопку ниже.")
+            self._hide_quick()
+            self._refresh_side_views()
+            self._apply_lesson_input_state(None)
+            next_id = ""
+            try:
+                next_id = self._next_lesson_of_block(point_id, session.lesson_id)
+            except Exception:
+                next_id = ""
+            if next_id:
+                self._quick_set([("➡️  Следующий урок", self._quick_lesson)])
+            self._lesson_state("thinking")
             return True
         if not session.start_words(items, show=show):
             return False
