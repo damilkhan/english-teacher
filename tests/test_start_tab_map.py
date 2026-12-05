@@ -127,6 +127,18 @@ def test_live(app):
           getattr(app.map_view, "_active", None))
     check("приветствие на месте", len(app.chat_view.get_text().strip()) > 0,
           repr(app.chat_view.get_text()[:40]))
+    # 🔴 05.12.2026 (живой сбой: «чат пустой, пока не напишу сам»): чат собран
+    # на СКРЫТОЙ вкладке, прокрутка оставалась сдвинутой вниз, и приветствие
+    # уезжало за верхний край. После показа вкладки она обязана стоять сверху.
+    app.chat_view.on_shown()
+    pump(app, 20)
+    first, _last = app.chat_view.canvas.yview()
+    check("чат после показа прокручен к началу", first == 0.0, (first, _last))
+    check("приветствие целиком в видимой части",
+          app.chat_view.list_frame.winfo_reqheight()
+          <= max(1, app.chat_view.canvas.winfo_height()),
+          (app.chat_view.list_frame.winfo_reqheight(),
+           app.chat_view.canvas.winfo_height()))
 
 
 def main():

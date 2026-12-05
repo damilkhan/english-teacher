@@ -1583,6 +1583,14 @@ class EnglishTeacherApp:
         except Exception:
             return
         on_chat = (name == "Чат")
+        if on_chat:
+            # 🔴 05.12.2026: чат собран со СКРЫТОЙ вкладкой (старт с «Карты»),
+            # прокрутка оставалась сдвинутой вниз и приветствие уезжало за
+            # верхний край — ученик видел ПУСТОЙ чат до своего первого слова.
+            try:
+                self.chat_view.on_shown()
+            except Exception as exc:                 # noqa: BLE001
+                print("⚠️ Чат не пересчитался при показе: %s" % exc)
         if getattr(self, "character", None) is not None:
             try:
                 # робот «дышит» только на вкладке «Чат» (карта — без анимаций)
