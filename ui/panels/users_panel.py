@@ -42,7 +42,8 @@ class UsersPanel(ctk.CTkFrame):
 
     def __init__(self, parent, palette, active_id=None,
                  on_add=None, on_edit=None, on_delete=None,
-                 on_select=None, on_close=None, on_test=None):
+                 on_select=None, on_close=None, on_test=None,
+                 on_profile=None):
         super().__init__(parent, fg_color=palette["surface"],
                          corner_radius=theme.R["card"],
                          border_width=1, border_color=palette["border"])
@@ -54,6 +55,12 @@ class UsersPanel(ctk.CTkFrame):
         self.on_select = on_select
         self.on_close = on_close
         self.on_test = on_test
+        # Клик по ИМЕНИ открывает профиль ученика (05.12.2026). Раньше это
+        # была отдельная вкладка «Профиль» сверху; ученик попросил убрать её
+        # и держать сведения там, где живёт ученик, — в «Пользователях».
+        self.on_profile = on_profile
+        self.profile_open = False      # открыта ли страница профиля
+        self._profile_user = None      # чей профиль показан
         self._rows = []
 
         self.title_label = ctk.CTkLabel(self, text="ПОЛЬЗОВАТЕЛИ",
@@ -70,6 +77,27 @@ class UsersPanel(ctk.CTkFrame):
             self, fg_color=palette["surface_alt"],
             corner_radius=theme.R["block"])
         self.list_frame.pack(fill="both", expand=True, padx=16, pady=(4, 10))
+
+        # ---------- страница ПРОФИЛЯ (скрыта, пока имя не нажали) ----------
+        self.profile_frame = ctk.CTkFrame(self, fg_color="transparent")
+        back_row = ctk.CTkFrame(self.profile_frame, fg_color="transparent")
+        back_row.pack(fill="x", padx=2, pady=(0, 4))
+        self.back_btn = ctk.CTkButton(
+            back_row, text="←  К списку", command=self.close_profile,
+            width=110, height=28, cursor="hand2",
+            corner_radius=theme.R["button"],
+            fg_color=palette["btn"], hover_color=palette["btn_hover"],
+            text_color=palette["text"], border_width=1,
+            border_color=palette["border"], font=theme.FONT_SMALL)
+        self.back_btn.pack(side="left")
+        self.profile_who = ctk.CTkLabel(
+            back_row, text="", anchor="w",
+            font=theme.FONT_SMALL, text_color=palette["muted"])
+        self.profile_who.pack(side="left", padx=(10, 0))
+        self.profile_box = ctk.CTkScrollableFrame(
+            self.profile_frame, fg_color=palette["surface_alt"],
+            corner_radius=theme.R["block"])
+        self.profile_box.pack(fill="both", expand=True)
 
         # ---------- кнопки ----------
         self.close_btn = ctk.CTkButton(
@@ -123,6 +151,81 @@ class UsersPanel(ctk.CTkFrame):
             text="Лимит 8 профилей" if full else "+  Добавить пользователя")
 
 
+    # -----------------------------------------------------
+    # Страница профиля (05.12.2026)
+    # -----------------------------------------------------
+    def _show_list(self, visible):
+        """Показать/спрятать список учеников.
+
+        🔴 CTkScrollableFrame.pack() на самом деле пакует СВОЙ КОНТЕЙНЕР
+        (_parent_frame), а pack_forget() забывает НЕ его, а внутренний кадр —
+        список оставался на экране под страницей профиля. Поэтому прячем
+        именно контейнер, а показываем через обычный pack.
+        """
+        try:
+            container = getattr(self.list_frame, "_parent_frame", self.list_frame)
+        except Exception:
+            container = self.list_frame
+        if visible:
+            self.list_frame.pack(fill="both", expand=True, padx=16,
+                                 pady=(4, 10))
+        else:
+            try:
+                container.pack_forget()
+            except Exception:
+                pass
+        return True
+
+    def open_profile(self, user):
+        """Показать профиль ученика ВМЕСТО списка (та же панель).
+
+        Окно поверх чата не открываем: модальные окна в этом проекте уже
+        ломали закрытие приложения (§115). Здесь просто меняем страницу.
+        """
+        if not isinstance(user, dict):
+            return False
+        self._profile_user = user
+        name = str(user.get("name") or "Ученик")
+        try:
+            self.profile_who.configure(text="%s · %s"
+                                       % (name, user_manager.level_label(
+                                           user.get("level"))))
+        except Exception:
+            pass
+        try:
+            self._show_list(False)
+            self.profile_frame.pack(fill="both", expand=True, padx=16,
+                                    pady=(4, 10))
+        except Exception as exc:
+            print("⚠️ Страница профиля не открылась: %s" % exc)
+            return False
+        self.profile_open = True
+        if callable(self.on_profile):
+            try:
+                self.on_profile(user)
+            except Exception as exc:
+                print("⚠️ Профиль не собрался: %s" % exc)
+        return True
+
+    def close_profile(self):
+        """Вернуться к списку учеников."""
+        try:
+            self.profile_frame.pack_forget()
+            self._show_list(True)
+        except Exception:
+            pass
+        self.profile_open = False
+        return True
+
+    def profile_visible(self):
+        """Профиль реально видно (панель открыта И страница профиля)."""
+        if not self.profile_open:
+            return False
+        try:
+            return bool(self.profile_frame.winfo_manager())
+        except Exception:
+            return False
+
     def _build_row(self, user):
         p = self.palette
         active = (user["id"] == self.active_id)
@@ -165,10 +268,16 @@ class UsersPanel(ctk.CTkFrame):
         info.pack(side="left", fill="x", expand=True, padx=(2, 0))
 
         full_name = user.get("name") or "Ученик"
+        # Имя — как кнопка: при наведении меняется тон фона, по клику
+        # открывается профиль ЭТОГО ученика (просьба ученика 05.12.2026).
         name = ctk.CTkLabel(info, text=full_name, anchor="w",
                             font=(theme.FONT_UI[0], self.NAME_SIZE, "bold"),
-                            text_color=p["text_strong"])
+                            text_color=p["text_strong"],
+                            fg_color="transparent", corner_radius=4,
+                            padx=6, pady=1, cursor="hand2")
         name.pack(side="left")
+        name.bind("<Enter>", lambda _e, w=name: self._name_hover(w, True))
+        name.bind("<Leave>", lambda _e, w=name: self._name_hover(w, False))
         # в одну строку «не определён» не помещается — показываем «—»
         level_text = user_manager.level_label(user.get("level"))
         if level_text not in user_manager.LEVELS:
@@ -184,9 +293,19 @@ class UsersPanel(ctk.CTkFrame):
                   self._fit_row_text(box, n, m, full_name, meta_text))
 
         # клик по строке (и по аватар/имя) — сделать активным
-        for widget in (row, avatar, info, name):
+        for widget in (row, avatar, info, meta):
             widget.bind("<Button-1>", lambda _e, uid=user["id"]: self._select(uid))
+        # имя — отдельное действие: показать профиль, НЕ меняя активного
+        name.bind("<Button-1>", lambda _e, u=user: self.open_profile(u))
         return row
+
+    def _name_hover(self, widget, inside):
+        """Тон фона имени при наведении — видно, что по нему можно нажать."""
+        p = self.palette
+        try:
+            widget.configure(fg_color=p["accent_soft"] if inside else "transparent")
+        except Exception:
+            pass
 
     def _icon_button(self, parent, text, command, tip=None):
         """Кнопка-иконка ФИКСИРОВАННОГО размера.

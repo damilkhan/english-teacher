@@ -293,9 +293,12 @@ class ChatController:
         user = user_manager.get_user(self.user_id) or {}
         self.teacher = user_manager.teacher_name(user)   # имя из профиля
         level = user.get("level")
+        # 05.12.2026: цель/интересы из профиля тоже идут в промпт. Раньше их
+        # не было вовсе — ученик заполнял поле, а модель о нём не знала.
         student = {"name": user.get("name"),
                    "name_latin": user.get("name_latin"),
-                   "gender": user.get("gender")}
+                   "gender": user.get("gender"),
+                   "goal": user.get("goal")}
         # методические заметки (RAG) и план урока (Планировщик) — только урок
         context = self._rag_context(user_text) if self.mode == "lesson" else ""
         # план читаем БЕЗ ожидания: если он ещё строится — отвечаем без него

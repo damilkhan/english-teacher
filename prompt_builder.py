@@ -127,6 +127,29 @@ Answer the student's question directly. Do not show your reasoning, plans or inn
 """
 
 
+# ---------- цель и интересы ученика (05.12.2026) ----------
+# Просьба ученика: приложение ориентируется на ДАННЫЕ профиля — уровень,
+# цель/интересы и прочее — а модели подхватывают это сами. Выяснилось, что
+# поле `goal` («саморазвитие, эмиграция») в промпт НЕ попадало вовсе:
+# ученик заполнял его, а модель о нём не знала. Теперь попадает.
+# Пусто у большинства профилей -> блок не добавляется, промпт не меняется.
+GOAL_BLOCK_TEMPLATE = """
+
+\U0001F3AF STUDENT'S GOAL AND INTERESTS (from the profile): {goal}
+When it fits the topic naturally, use these interests for examples and
+questions — the student talks more willingly about their own life.
+Do not mention this line or ask about the goal directly every time.
+"""
+
+
+def _goal_block(student):
+    """Цель/интересы ученика. Пусто, если не заполнено (промпт не меняется)."""
+    goal = str((student or {}).get("goal") or "").strip()
+    if not goal:
+        return ""
+    return GOAL_BLOCK_TEMPLATE.format(goal=goal)
+
+
 def _student_block(student, teacher=None):
     """Блок про личность ученика (имя и род). Пусто, если данных нет.
 
@@ -1063,6 +1086,7 @@ def build_system_prompt(mode, profile, lang="en", level=None, student=None, cont
     """
     return (prompt + _level_block(profile, level)
             + _weak_topics_block(profile) + _student_block(student, teacher)
+            + _goal_block(student)
             + _lesson_block(lesson) + _now_block(now)
             + _variety_block(variety, lesson_mode=(mode == "lesson"))
             + _english_only_block(english_only)

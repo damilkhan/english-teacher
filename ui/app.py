@@ -944,7 +944,9 @@ class EnglishTeacherApp:
         )
         self.chat_tab = self.tabs.add("Чат")
         self.map_tab = self.tabs.add("Карта")
-        self.profile_tab = self.tabs.add("Профиль")
+        # 05.12.2026: вкладки «Профиль» больше НЕТ. Просьба ученика: сведения
+        # об ученике живут там, где живут ученики — в «Пользователях», по
+        # клику на имя. Вкладку не возвращать.
         # 05.12.2026: «Слова» — ВКЛАДКА, а не окно поверх. Модальное окно
         # перехватывало клики, и приложение нельзя было закрыть («не отвечает»).
         self.vocab_tab = self.tabs.add("Слова")
@@ -1069,9 +1071,8 @@ class EnglishTeacherApp:
         self.chat_view.pack(side="top", fill="both", expand=True,
                             padx=6, pady=(0, 8))
 
-        # ---- вкладки «Карта» и «Профиль» ----
+        # ---- вкладка «Карта» ----
         self._build_map_tab()
-        self._build_profile_tab()
 
         # ---------- правая панель «настройки» ----------
         self.right_panel = SettingsPanel(self.base, p,
@@ -1092,7 +1093,10 @@ class EnglishTeacherApp:
                                       on_delete=self.delete_user,
                                       on_select=self.select_user,
                                       on_close=self.close_panel,
-                                      on_test=self.run_level_test)
+                                      on_test=self.run_level_test,
+                                      on_profile=self._show_user_profile)
+        # Профиль рисуется в боксе панели «Пользователи» (вкладки больше нет).
+        self.profile_box = self.users_panel.profile_box
 
         # «Держать кнопку»: отпускание мыши в ЛЮБОМ месте останавливает запись
         # (иначе, уведя курсор и отпустив вне кнопки, запись зависла бы).
@@ -1325,13 +1329,33 @@ class EnglishTeacherApp:
         except Exception:
             pass
 
-    def _build_profile_tab(self):
-        """Вкладка «Профиль»: краткая сводка прогресса ученика."""
-        import customtkinter as _ctk
-        self.profile_box = _ctk.CTkScrollableFrame(self.profile_tab,
-                                                   fg_color="transparent")
-        self.profile_box.pack(fill="both", expand=True, padx=4, pady=4)
-        self._refresh_profile_tab()
+    def _show_user_profile(self, user):
+        """Клик по имени в «Пользователях» -> сводка ЭТОГО ученика.
+
+        Решение ученика 05.12.2026: отдельной вкладки «Профиль» нет, сведения
+        открываются по имени. Данные берём по id выбранного ученика, а не по
+        «активному»: ученик может смотреть профиль другого, не переключаясь.
+        """
+        user = user or {}
+        user_id = user.get("id")
+        try:
+            profile = profile_store.load(user_id) or {}
+        except Exception as exc:
+            print("⚠️ Профиль ученика не прочитался: %s" % exc)
+            profile = {}
+        if isinstance(profile, dict):
+            profile = dict(profile)
+            profile["level"] = user.get("level")
+        # сводка строится по self.current_user: подставляем выбранного,
+        # чтобы цифры были его, и возвращаем как было.
+        saved = self.current_user
+        try:
+            self.current_user = user
+            self._refresh_profile_tab(profile, force=True)
+        finally:
+            self.current_user = saved
+        return True
+
 
     def _active_profile(self):
         """Прогресс активного ученика. Ошибки наружу не пробрасываем."""
@@ -1349,9 +1373,17 @@ class EnglishTeacherApp:
         return profile
 
     def _profile_tab_visible(self):
-        """Открыта ли вкладка «Профиль» прямо сейчас?"""
+        """Видно ли сейчас сводку профиля (страница в «Пользователях»).
+
+        05.12.2026: вкладку «Профиль» убрали, сводка живёт в панели
+        «Пользователи» по клику на имя. Пересборка по-прежнему стоит дорого
+        (читает базу ошибок), поэтому собираем ТОЛЬКО когда её видно.
+        """
+        if getattr(self, "active_panel", None) != "users":
+            return False
+        panel = getattr(self, "users_panel", None)
         try:
-            return str(self.tabs.get()) == "Профиль"
+            return bool(panel is not None and panel.profile_visible())
         except Exception:
             return False
 
@@ -1461,7 +1493,7 @@ class EnglishTeacherApp:
             profile = self._active_profile()
             if getattr(self, "map_view", None) is not None:
                 self.map_view.refresh(profile)
-            self._refresh_profile_tab(profile)
+            self._refresh_profile_tab(profile, force=True)
         except Exception as exc:
             print(f"⚠️ Карта/профиль не обновились: {exc}")
 
@@ -1489,8 +1521,7 @@ class EnglishTeacherApp:
             self.map_view.set_active(name == "Карта")
             if name == "Карта":
                 self.map_view.refresh(self._active_profile())
-        if name == "Профиль":
-            self._refresh_profile_tab(force=True)
+        # 05.12.2026: ветки «Профиль» больше нет — вкладки нет.
         if name == "Слова" and getattr(self, "vocab_panel", None) is None:
             # 🔴 05.12.2026: вкладка была пустой — нажатие ничего не делало.
             # Панели нет -> показываем страницу вкладки со счётчиками.

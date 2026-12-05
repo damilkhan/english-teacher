@@ -201,7 +201,25 @@ def test_mistake_line():
           "You should use Past Simple here" in p2)
 
 
+def test_goal_block():
+    print("\n[N] Цель и интересы из профиля доходят до промпта (05.12.2026)")
+    import prompt_builder
+    base = {"name": "Дамиль", "name_latin": "Damil", "gender": "male"}
+    with_goal = dict(base, goal="саморазвитие, эмиграция в США")
+    without = prompt_builder.build_prompt_parts("lesson", {},
+                                                student=base)["stable"]
+    with_text = prompt_builder.build_prompt_parts("lesson", {},
+                                                  student=with_goal)["stable"]
+    check("без цели блока нет", "GOAL AND INTERESTS" not in without)
+    check("с целью блок есть", "GOAL AND INTERESTS" in with_text)
+    check("цель видна модели", "эмиграция в США" in with_text)
+    check("пустая цель не меняет промпт",
+          without == prompt_builder.build_prompt_parts(
+              "lesson", {}, student=dict(base, goal="  "))["stable"])
+
+
 def main():
+
     print("=" * 60)
     print("Проверка личности ученика и «канала размышлений»")
     print("=" * 60)
@@ -211,6 +229,7 @@ def main():
     test_clean_thought()
     test_controller_identity()
     test_mistake_line()
+    test_goal_block()
 
     print("\n" + "=" * 60)
     if FAILED:
