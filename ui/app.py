@@ -6457,8 +6457,9 @@ class EnglishTeacherApp:
                          "объявление целиком.")
         delay = max(1.0, float(getattr(config, "DISPATCH_START_DELAY_MS", 6000))
                     / 1000.0)
-        lines.append("⏳ Стартую через %d с — успей прочитать."
-                     % int(round(delay)))
+        # 05.12.2026 (ученик: «это тупо»): строку «стартую через 6 с — успей
+        # прочитать» из чата убрали. Пауза осталась, кнопка «Начать сейчас»
+        # на месте — объявлять таймер вслух не нужно, это шум.
         self.add_message(self.teacher_name, "\n".join(lines))
         print("🧭 Диспетчер: урок %s стартует через %.0f с" % (lesson_id, delay))
         self._dispatch_lesson = lesson_id

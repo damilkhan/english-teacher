@@ -157,7 +157,8 @@ def test_learn():
     check("сказано, что делали в прошлый раз", "В прошлый раз" in body, body)
     check("пройдено уроков посчитано", "Всего пройдено уроков: 5" in body, body)
     check("объявлен следующий урок", "Начинаем Урок 1.6" in body, body)
-    check("объявлена пауза", "Стартую через" in body, body)
+    # 05.12.2026: строку про таймер убрали (ученик: «это тупо») —
+    check("в чате НЕТ объявления таймера", "Стартую через" not in body, body)
     check("поставлен таймер", len(app.window.jobs) == 1, app.window.jobs)
     check("показана кнопка «Начать сейчас»",
           any("Начать сейчас" in str(b) for b in app.quick_rows), app.quick_rows)
