@@ -4063,6 +4063,17 @@ class EnglishTeacherApp:
         """
         if session is None:
             return False
+        # 🔴 05.12.2026 (§131): страница зовёт зачёт на КАЖДЫЙ пункт, но
+        # session.replies при этом НЕ рос, и защита от двойного зачёта
+        # (already_credited: «тот же текст + та же реплика») съедала второй
+        # пункт с ТОЙ ЖЕ фразой («see you tomorrow!» и «see you tomorrow.»).
+        # Урок застревал на 19 из 20: не закрывался и НЕ засчитывался —
+        # 1.6 пройден, а 1.7 остался закрытым (живой баг 05.12.2026).
+        # В чате реплику считает register_reply, страница — нет: зовём сами.
+        try:
+            session.register_reply()
+        except Exception:                        # noqa: BLE001
+            pass
         if ok:
             try:
                 session.word_correct = int(

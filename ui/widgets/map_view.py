@@ -868,8 +868,10 @@ class MapView(ctk.CTkFrame):
             child.destroy()
         self._legend_photos = []
         p = self.palette
+        # 05.12.2026 (просьба ученика): ряд «открыто» из легенды убран —
+        # он появился в §95 и читался как статус поверх карты.
         items = [(COMPLETED, "пройдено"), (UNLOCKED, "активный"),
-                 (OPEN, "открыто"), (LOCKED, "закрыто")]
+                 (LOCKED, "закрыто")]
         for state, label in items:
             row = ctk.CTkFrame(self.legend, fg_color="transparent")
             row.pack(side="left", padx=(0, 16))
