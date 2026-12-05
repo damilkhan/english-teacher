@@ -7889,6 +7889,40 @@ class EnglishTeacherApp:
         self._show_greeting()
         self._show_quick()          # чат снова пустой — стартовые кнопки тут
 
+    def _chat_tab_active(self):
+        """Открыта ли вкладка «Чат» (робот «дышит» только на ней)."""
+        try:
+            return self.tabs.get() == "Чат"
+        except Exception:
+            return True
+
+    def _set_robot_visible(self, on):
+        """Спрятать/вернуть робота на время открытой правой панели.
+
+        🔴 05.12.2026, живая проверка: при открытых «Настройках» робот виден
+        НАПОЛОВИНУ. Замер (`logs/_probe_robot_panel.py`): карточка чата
+        становится уже, pack сжимает робота до 100 px, а лицо рисуется в
+        натуральную величину — края срезаны. При окне 1040 робот вообще
+        не показывается (mapped=0). Ученик попросил просто убрать его,
+        пока панель открыта: разговаривать в это время всё равно некогда.
+        """
+        host = getattr(self, "robot_host", None)
+        if host is None:
+            return
+        char = getattr(self, "character", None)
+        try:
+            if on:
+                # возвращаем на прежнее место: справа, прижат к низу строки
+                host.pack(side="right", anchor="s", padx=(ROBOT_GAP, 0))
+                if char is not None and self._chat_tab_active():
+                    char.start_idle()
+            else:
+                host.pack_forget()
+                if char is not None:
+                    char.stop_idle()     # и анимацию тоже: лишний расход
+        except Exception as exc:          # noqa: BLE001
+            print("⚠️ Робот не спрятался: %s" % exc)
+
     def _show_panel(self, name):
         """Показать правую панель: только одну из двух."""
         for panel in (self.right_panel, self.users_panel):
@@ -7898,6 +7932,7 @@ class EnglishTeacherApp:
                 pass
         self.active_panel = name
         self.panel_visible = True
+        self._set_robot_visible(False)     # карточка чата уже — робот не влезает
         self._layout()
 
     def open_panel(self):
@@ -7919,6 +7954,7 @@ class EnglishTeacherApp:
             except Exception:
                 pass
         self._layout()
+        self._set_robot_visible(True)      # панели нет — робот на место
 
     def save_settings(self):
         self._switch_mode(self.right_panel.get_mode())
