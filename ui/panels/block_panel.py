@@ -172,6 +172,7 @@ class BlockPanel(ctk.CTkToplevel):
         p = palette
         card = ctk.CTkFrame(self, fg_color=p["surface"], corner_radius=theme.R["card"])
         card.pack(fill="both", expand=True, padx=16, pady=16)
+        self.card = card
 
         head = block_title(self.point)
         items = lesson_items(self.point)
@@ -191,15 +192,21 @@ class BlockPanel(ctk.CTkToplevel):
                            corner_radius=theme.R["block"])
         box.pack(fill="both", expand=True, padx=16, pady=(0, 10))
         if items:
-            for item in items:
-                self._lesson_row(box, item, p)
+            # 05.12.2026: строке нужен ПРЕДЫДУЩИЙ урок — на закрытой кнопке
+            # теперь написано, какого урока не хватает («сначала 1.8»):
+            # ученик видел «закрыто» и не понимал, что делать.
+            for index, item in enumerate(items):
+                self._lesson_row(box, item, p,
+                                 prev=items[index - 1] if index else None)
         else:
             ctk.CTkLabel(box, text="Содержание появится позже.",
                          font=theme.FONT_UI, text_color=p["muted"]).pack(pady=22)
 
-        ctk.CTkLabel(card, text="Выбери урок — занятие начнётся в чате.",
-                     anchor="w", font=theme.FONT_SMALL,
-                     text_color=p["muted"]).pack(anchor="w", padx=16, pady=(0, 8))
+        # 05.12.2026: подписи «Выбери урок — занятие начнётся в чате»
+        # больше НЕТ. При девяти уроках и баре петли она не влезала в
+        # окно фиксированной высоты и обрезалась по краю (жалоба ученика:
+        # «что за разорванный текст в самом низу»). Кнопки «▶ Начать» и
+        # так говорят сами за себя.
 
         # --- нижний ряд: повторение слов + закрыть ---
         # Повторение не привязано к конкретному уроку, поэтому кнопка ОДНА
@@ -224,22 +231,34 @@ class BlockPanel(ctk.CTkToplevel):
                       border_width=1, border_color=p["border"]
                       ).pack(side="left", fill="x", expand=True, padx=(0, 8))
 
-        self.after(80, self._grab)
+        # Закрыли окно — таймеры не должны срабатывать (05.12.2026):
+        # Tk ругался «invalid command name …» в консоли после закрытия.
+        self._grab_job = self.after(80, self._grab)
+        # 05.12.2026: высота окна — ПО СОДЕРЖИМОМУ, а не 440 px на глаз.
+        # При девяти уроках и баре петли низ окна обрезал подпись.
+        self._fit_job = self.after(30, self._fit_height)
         self.bind("<Escape>", lambda _e: self._close())
 
     # -----------------------------------------------------
-    def _lesson_row(self, parent, item: Dict[str, Any], p) -> None:
+    def _lesson_row(self, parent, item: Dict[str, Any], p, prev=None) -> None:
         """Строка одного урока: номер · название · тип · балл · кнопка «Начать».
 
         Закрытый урок (предыдущий не пройден) начать НЕЛЬЗЯ: кнопка серая,
-        без нажатия. Балл экзамена пишется рядом с кнопкой.
+        без нажатия, и на ней написано, ЧЕГО не хватает: «сначала 1.8».
+        Раньше было просто «закрыто» — ученик (05.12.2026) смотрел на
+        закрытую петлю и не понимал, как до неё дойти.
         """
         row = ctk.CTkFrame(parent, fg_color="transparent")
         row.pack(fill="x", padx=10, pady=3)
 
         locked = self.states.get(item["id"]) == STATE_LOCKED
+        blocked_by = str((prev or {}).get("number") or "").strip()
+        if locked and blocked_by:
+            locked_text = "сначала %s" % blocked_by
+        else:
+            locked_text = LOCKED_TEXT
         start_btn = ctk.CTkButton(
-            row, text=LOCKED_TEXT if locked else ("%s  Начать" % START_ICON),
+            row, text=locked_text if locked else ("%s  Начать" % START_ICON),
             width=104, height=28,
             fg_color=p["btn"] if locked else p["accent"],
             hover_color=p["btn_hover"] if locked else p["accent_hover"],
@@ -361,6 +380,29 @@ class BlockPanel(ctk.CTkToplevel):
         self.result = VOCAB_RESULT
         self._close()
 
+    def _fit_height(self) -> None:
+        """Подогнать высоту окна под содержимое (05.12.2026).
+
+        Раньше высота была жёстко HEIGHT=440: у блока с петлёй (девять
+        строк + бар) низ окна срезался, и ученик видел «разорванный
+        текст» в самом низу. Теперь окно просит высоту у виджетов, но не
+        ниже HEIGHT (иначе окно схлопнется) и не выше экрана.
+        """
+        if self._closed:
+            return
+        try:
+            self.update_idletasks()
+            width = int(self.winfo_width() or WIDTH)
+            need = int(self.winfo_reqheight() or HEIGHT)
+            limit = int(self.winfo_screenheight() or 900) - 80
+            height = max(HEIGHT, min(need, limit))
+            if height <= 0 or width <= 0:
+                return
+            self.geometry("%dx%d+%d+%d"
+                          % (width, height, self.winfo_x(), self.winfo_y()))
+        except Exception as exc:                 # noqa: BLE001
+            print("⚠️ Высота окна блока не подогналась: %s" % exc)
+
     def _center(self, parent, w, h):
         try:
             parent.update_idletasks()
@@ -381,6 +423,13 @@ class BlockPanel(ctk.CTkToplevel):
         if self._closed:
             return
         self._closed = True
+        for job in (getattr(self, "_fit_job", None),
+                    getattr(self, "_grab_job", None)):
+            if job:
+                try:
+                    self.after_cancel(job)
+                except Exception:
+                    pass
         try:
             self.grab_release()
         except Exception:
