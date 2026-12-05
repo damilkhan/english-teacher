@@ -17,6 +17,7 @@
 
 import os
 import sqlite3
+import time
 import threading
 from datetime import datetime
 
@@ -119,10 +120,50 @@ def _row(item, now):
             str(item.get("lesson") or "")[:40])
 
 
+# 05.12.2026: ЗАЩИТА ОТ «КАРУСЕЛИ».
+# 04.12 в живой базе оказалось 134 893 ОДИНАКОВЫХ записи: одна и та же правка
+# писалась в цикле ~37 раз в секунду. Ученик этого не видел, а «Статистика»
+# на экране после этого висела 33 с. Правило: одна и та же ошибка (было → стало,
+# правило, урок, заметка) не пишется чаще одного раза в 20 секунд.
+_RECENT = {}             # ключ → время последней записи
+_RECENT_WARNED = set()   # о чём уже предупредили в лог
+RECENT_SECONDS = 20
+
+
+def _recent_key(item, user_id):
+    """Ключ «та же самая ошибка» для защиты от повторов."""
+    return (str(user_id),
+            str(item.get("wrong") or "").strip().lower(),
+            str(item.get("correct") or "").strip().lower(),
+            str(item.get("rule") or ""),
+            str(item.get("lesson") or ""),
+            str(item.get("note") or ""))
+
+
+def _skip_repeats(rows, user_id):
+    """Убрать повторы той же ошибки, если она уже писалась только что."""
+    now = time.monotonic()
+    out = []
+    for item in rows:
+        key = _recent_key(item, user_id)
+        last = _RECENT.get(key)
+        if last is not None and (now - last) < RECENT_SECONDS:
+            if key not in _RECENT_WARNED:
+                _RECENT_WARNED.add(key)
+                print("🛡️ Статистика: та же правка писалась %.0f с назад — "
+                      "пропускаю повторы (%r → %r)"
+                      % (now - last, key[1][:40], key[2][:40]))
+            continue
+        _RECENT[key] = now
+        out.append(item)
+    return out
+
+
 def add_mistakes(items, user_id=None):
     """Дописать ошибки в базу. Возвращает число записанных строк."""
     rows = [it for it in (items or [])
             if isinstance(it, dict) and (it.get("wrong") or it.get("correct"))]
+    rows = _skip_repeats(rows, user_id)
     if not rows:
         return 0
     now = datetime.now().isoformat()

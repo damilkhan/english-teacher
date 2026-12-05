@@ -1334,9 +1334,24 @@ class EnglishTeacherApp:
             profile["level"] = (self.current_user or {}).get("level")
         return profile
 
-    def _refresh_profile_tab(self, profile=None):
+    def _profile_tab_visible(self):
+        """Открыта ли вкладка «Профиль» прямо сейчас?"""
+        try:
+            return str(self.tabs.get()) == "Профиль"
+        except Exception:
+            return False
+
+    def _refresh_profile_tab(self, profile=None, force=False):
         """Пересобрать сводку профиля (уровень, ошибки, слабые темы…)."""
         box = getattr(self, "profile_box", None)
+        if not force and not self._profile_tab_visible():
+            # 05.12.2026: пересборка «Статистики» читает базу ошибок и на живых
+            # данных стоила 33 с НА ПОТОКЕ ОКНА. А видно её только на вкладке
+            # «Профиль». Поэтому: невидимо — не собираем, помечаем «устарело»
+            # и соберём при открытии вкладки.
+            self._profile_dirty = True
+            return
+        self._profile_dirty = False
         if box is None:
             return
         for child in box.winfo_children():
@@ -1461,7 +1476,7 @@ class EnglishTeacherApp:
             if name == "Карта":
                 self.map_view.refresh(self._active_profile())
         if name == "Профиль":
-            self._refresh_profile_tab()
+            self._refresh_profile_tab(force=True)
 
     def _block_is_locked(self, point_id, profile=None):
         """Блок закрыт? (красный жетон: предыдущий блок не пройден)"""

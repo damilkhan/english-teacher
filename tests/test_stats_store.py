@@ -271,10 +271,44 @@ def main():
     test_clear()
     test_record_analysis_writes_both()
     test_drill_mastered()
+    test_no_repeat_carousel()
     print("\n" + ("ВСЁ ПРОЙДЕНО" if not FAILED else "ПРОВАЛЕНО: %d" % len(FAILED)))
     for name in FAILED:
         print("  - " + name)
     return 1 if FAILED else 0
+
+
+# =========================================================
+# 9. Защита от «карусели»: одна правка не пишется пачками
+# =========================================================
+# Живой случай 04.12.2026: в базе оказалось 134 893 ОДИНАКОВЫХ записи —
+# прогон проверки писал в живую базу в цикле. «Статистика» висела 33 с.
+# Теперь та же ошибка (было, стало, правило, урок, заметка) пишется не чаще
+# одного раза в 20 секунд. Разные правки подряд пишутся как раньше.
+def test_no_repeat_carousel():
+    print("\n[9] Защита от карусели повторов")
+    with temp_profile_dir():
+        uid = 9
+        stats_store._RECENT.clear()
+        stats_store._RECENT_WARNED.clear()
+        same = {"wrong": "i like tea", "correct": "Who is this?",
+                "rule": "word_order", "lesson": "city/4.4"}
+        added = stats_store.add_mistakes([same] * 500, uid)
+        check("500 одинаковых -> записана ОДНА", added == 1, added)
+        check("в базе одна строка", stats_store.count(uid) == 1,
+              stats_store.count(uid))
+        other = dict(same, wrong="we have never eaten such")
+        check("другая правка пишется сразу",
+              stats_store.add_mistakes([other], uid) == 1)
+        check("в базе две строки", stats_store.count(uid) == 2,
+              stats_store.count(uid))
+        # прошло больше окна — та же ошибка снова нормальная запись
+        key = stats_store._recent_key(same, uid)
+        stats_store._RECENT[key] -= stats_store.RECENT_SECONDS + 1
+        check("после паузы та же ошибка пишется",
+              stats_store.add_mistakes([same], uid) == 1)
+        check("в базе три строки", stats_store.count(uid) == 3,
+              stats_store.count(uid))
 
 
 if __name__ == "__main__":

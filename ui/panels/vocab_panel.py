@@ -513,7 +513,7 @@ class VocabPanel(ctk.CTkFrame):
         self._show_lines(
             "Верно: %d · промахи: %d · отложено: %d"
             % (stats.get("good", 0), stats.get("miss", 0), stats.get("skipped", 0)),
-            "Завтра спрошу то, что не получается.", color_key="ok")
+            "В следующий раз спрошу то, что не получается.", color_key="ok")
         # ГЛАВНУЮ кнопку не выключаем: на ней теперь «Готово» (§71)
         for btn in (self.hint_btn, self.later_btn, self.listen_btn):
             try:

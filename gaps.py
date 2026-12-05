@@ -294,12 +294,20 @@ def aggregate(rows=None, user_id=None):
     # Если записи передали СНАРУЖИ и ученик не назван — считаем как дали
     # (отчёты и тесты видят ровно то, что положили).
     done = mastered_ids(user_id) if (rows is None or user_id is not None) else set()
+    pair_cache = {}          # (было, стало) → правило библиотеки (05.12.2026)
     buckets = {}
     for row in data:
         if not isinstance(row, dict):
             continue
         if done:
-            lib = library_rule(row.get("wrong"), row.get("correct"))
+            key = (str(row.get("wrong") or ""), str(row.get("correct") or ""))
+            # 05.12.2026: было 136 058 записей и 0,3 мс на КАЖДУЮ → 33 с
+            # на перерисовке «Статистики». В базе 160 разных пар — кэш решает.
+            if key in pair_cache:
+                lib = pair_cache[key]
+            else:
+                lib = library_rule(row.get("wrong"), row.get("correct"))
+                pair_cache[key] = lib
             if lib and lib in done:
                 continue          # фразы этого правила уже отработаны
         rule = normalize_rule(row.get("rule"))
