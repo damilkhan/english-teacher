@@ -1146,6 +1146,15 @@ class EnglishTeacherApp:
         # (иначе, уведя курсор и отпустив вне кнопки, запись зависла бы).
         self.window.bind("<ButtonRelease-1>", self._on_global_release, add="+")
         self._ui_ready = True      # с этого момента реагируем на смену вкладок
+        # 🔴 05.12.2026 (решение ученика): при запуске открываем сразу «Карту»,
+        # а не чат. Ученик увидел пустое поле ввода и не понял, что делать;
+        # на карте видно, где он в программе и какой урок следующий.
+        # Ставим ПОСЛЕ _ui_ready: до него _on_tab_changed молчит, и карта
+        # осталась бы «спящей» (без отрисовки и пульсации).
+        try:
+            self.tabs.set("Карта")
+        except Exception as exc:
+            print("⚠️ Старт с карты не удался: %s" % exc)
         # 05.12.2026: счётчики на вкладке «Слова» считаем СРАЗУ, ещё до
         # первого захода на вкладку. Иначе страница держала «Загружаю…»
         # до первого переключения вкладок.
@@ -1365,7 +1374,7 @@ class EnglishTeacherApp:
                                 map_obj=self.progress_map,
                                 on_location_change=self._on_location_change)
         self.map_view.pack(fill="both", expand=True, padx=4, pady=4)
-        self.map_view.set_active(False)      # стартовая вкладка — «Чат»
+        self.map_view.set_active(False)      # включим при старте с «Карты»
         self._map_location = start_location  # её же покажет вкладка «Профиль»
 
     def _on_location_change(self, location_id):

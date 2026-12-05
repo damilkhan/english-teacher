@@ -50,6 +50,9 @@ from ui.app import EnglishTeacherApp                                 # noqa: E40
 app = EnglishTeacherApp()
 app.maybe_review_vocabulary = lambda: None
 app._arm_auto_lesson = lambda: False
+# 05.12.2026: приложение стартует с вкладки «Карта», а робот живёт в чате.
+# Открываем чат, как это делает ученик, иначе робота не видно вообще.
+app.tabs.set("Чат")
 pump(app, 40)
 
 host = getattr(app, "robot_host", None)
