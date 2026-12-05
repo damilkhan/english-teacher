@@ -89,11 +89,23 @@ def test_open():
 # 3. Похвала: не больше двух раз за заход
 # =========================================================
 def test_praise():
-    print("\n[3] Похвала: каждый раз разная, одна фраза — не больше 2 раз")
-    # 1) настоящий заход: 10 слов (config.VOCAB_SESSION_SIZE)
-    session = vocab_lines.LinePicker(rng=random.Random(2))
+    print("\n[3] Похвала: РЕДКО, разная, одна фраза — не больше 2 раз")
+    # 0) 05.12.2026 (просьба ученика): похвала больше не на КАЖДЫЙ верный
+    #    ответ — «давай похвалу пореже». Проверяем долю на длинной серии.
+    quiet = vocab_lines.LinePicker(rng=random.Random(21))
+    out = [quiet.praise() for _ in range(200)]
+    share = len([x for x in out if x]) / 200.0
+    check("похвала звучит РЕДКО (не больше половины ответов)", share < 0.5,
+          round(share, 2))
+    check("но и не молчит всегда", share > 0.05, round(share, 2))
+    check("шанс 0 — похвалы нет вовсе",
+          vocab_lines.LinePicker(praise_chance=0.0).praise() == "")
+
+    # 1) настоящий заход: 10 слов (config.VOCAB_SESSION_SIZE).
+    #    chance=1.0 — проверяем ПРАВИЛА ВЫБОРА, а не редкость.
+    session = vocab_lines.LinePicker(rng=random.Random(2), praise_chance=1.0)
     ten = [session.praise() for _ in range(10)]
-    check("за заход 10 слов — 10 похвал", all(ten), ten)
+    check("за заход 10 слов — 10 похвал (шанс 1)", all(ten), ten)
     check("за заход ни одна фраза не звучит больше 2 раз",
           max(ten.count(line) for line in set(ten)) <= vocab_lines.MAX_REPEAT,
           max(ten.count(line) for line in set(ten)))
@@ -102,7 +114,7 @@ def test_praise():
     # 2) запас лимита исчерпан: 14 фраз × 2 = 28, берём 27 —
     #    последний разрешённый повтор отдаётся ДРУГОЙ фразе (не то же подряд)
     capacity = vocab_lines.MAX_REPEAT * len(vocab_lines.PRAISE_LINES) - 1
-    picker = vocab_lines.LinePicker(rng=random.Random(7))
+    picker = vocab_lines.LinePicker(rng=random.Random(7), praise_chance=1.0)
     heard = [picker.praise() for _ in range(capacity)]
     check("все фразы из PRAISE_LINES",
           all(line in vocab_lines.PRAISE_LINES for line in heard), set(heard))
@@ -125,12 +137,13 @@ def test_praise():
           more[:8])
 
     # новый заход — лимит повторов снова свободен
-    fresh = vocab_lines.LinePicker(rng=random.Random(7))
+    fresh = vocab_lines.LinePicker(rng=random.Random(7), praise_chance=1.0)
     check("новый заход начинает счёт заново", fresh.used(heard[0]) == 0,
           fresh.used(heard[0]))
 
     # когда лимит исчерпан у ВСЕХ фраз — по-прежнему говорим, но не то же подряд
-    stingy = vocab_lines.LinePicker(rng=random.Random(3), max_repeat=1)
+    stingy = vocab_lines.LinePicker(rng=random.Random(3), max_repeat=1,
+                                    praise_chance=1.0)
     many = [stingy.praise() for _ in range(40)]
     check("лимит 1: сначала все фразы по разу",
           len(set(many[:len(vocab_lines.PRAISE_LINES)])) == len(vocab_lines.PRAISE_LINES),

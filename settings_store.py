@@ -18,6 +18,8 @@ SETTINGS_PATH = os.path.join(config.BASE_DIR, "settings.json")
 DEFAULTS = {
     "model_id": config.DEFAULT_MODEL_ID,
     "voice_en": "",          # "" → английский голос по умолчанию (см. tts.py)
+    # --- звуки кнопок и ответов (05.12.2026, просьба ученика) ---
+    "sfx_enabled": True,
     # --- облачный разговор (05.12.2026): задаётся в «Настройках» ---
     "cloud_enabled": bool(getattr(config, "CLOUD_CHAT_ENABLED", True)),
     "cloud_base_url": getattr(config, "CLOUD_CHAT_BASE_URL", ""),
@@ -144,6 +146,20 @@ def has_cloud_key():
     """Задан ли ключ (без него развилка не работает)."""
     value = load().get("cloud_api_key")
     return isinstance(value, str) and bool(value.strip())
+
+
+# ---------- звуки (05.12.2026) ----------
+def get_sfx():
+    """Включены ли звуки (по умолчанию — да)."""
+    value = load().get("sfx_enabled")
+    if value is None:
+        return bool(DEFAULTS.get("sfx_enabled", True))
+    return bool(value)
+
+
+def set_sfx(on):
+    """Запомнить включены ли звуки."""
+    return set_value("sfx_enabled", bool(on))
 
 
 def get_voice_en():

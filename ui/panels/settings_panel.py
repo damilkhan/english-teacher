@@ -14,7 +14,7 @@ class SettingsPanel(ctk.CTkFrame):
     def __init__(self, parent, palette, mode="lesson", theme_name="dark",
                  on_save=None, on_close=None, models=None, model=None,
                  voices=None, voice=None, cloud=None, cloud_status="",
-                 on_cloud_check=None):
+                 on_cloud_check=None, sfx_on=True):
         super().__init__(parent, fg_color=palette["surface"],
                          corner_radius=theme.R["card"],
                          border_width=1, border_color=palette["border"])
@@ -69,6 +69,19 @@ class SettingsPanel(ctk.CTkFrame):
             button_hover_color=palette["accent_hover"], text_color=palette["text"],
             dropdown_fg_color=palette["surface_alt"], dropdown_text_color=palette["text"])
         self.voice_menu.pack(fill="x", padx=16, pady=(6, 14))
+
+        # ---------- ЗВУКИ (05.12.2026) ----------
+        # Просьба ученика: звук на кнопки, отдельный на верный ответ и на
+        # промах, отдельный на конец урока. Здесь только выключатель.
+        self.sfx_frame = self._section("ЗВУКИ")
+        self.sfx_var = ctk.BooleanVar(value=bool(sfx_on))
+        self.sfx_chk = ctk.CTkCheckBox(
+            self.sfx_frame, text="Звуки кнопок и ответов",
+            variable=self.sfx_var, onvalue=True, offvalue=False,
+            font=theme.FONT_UI, text_color=palette["text"],
+            fg_color=palette["accent"], hover_color=palette["accent_hover"],
+            border_color=palette["muted"], cursor="hand2")
+        self.sfx_chk.pack(anchor="w", padx=16, pady=(4, 12))
 
         # ---------- ОБЛАЧНЫЙ РАЗГОВОР (05.12.2026) ----------
         # Решение ученика: слабая локальная модель не тянет беседу. Ключ
@@ -200,6 +213,13 @@ class SettingsPanel(ctk.CTkFrame):
                 out[key] = 0.0
         return out
 
+    def get_sfx(self):
+        """Включены ли звуки (галочка в секции «ЗВУКИ»)."""
+        try:
+            return bool(self.sfx_var.get())
+        except Exception:
+            return True
+
     def set_cloud_status(self, text):
         try:
             self.cloud_status_lbl.configure(text=str(text))
@@ -235,7 +255,7 @@ class SettingsPanel(ctk.CTkFrame):
         self.hint.configure(text_color=palette["muted"])
 
         for block in (self.mode_frame, self.theme_frame, self.model_frame,
-                      self.voice_frame, self.cloud_frame):
+                      self.voice_frame, self.sfx_frame, self.cloud_frame):
             block.configure(fg_color=palette["surface_alt"])
             block.caption.configure(text_color=palette["muted"])
         for radio in (self.mode_lesson, self.mode_free, self.theme_dark, self.theme_light):
@@ -255,6 +275,10 @@ class SettingsPanel(ctk.CTkFrame):
                                   dropdown_text_color=palette["text"])
 
         # облачные поля и кнопка проверки баланса
+        self.sfx_chk.configure(text_color=palette["text"],
+                               fg_color=palette["accent"],
+                               hover_color=palette["accent_hover"],
+                               border_color=palette["muted"])
         self.cloud_enabled_chk.configure(text_color=palette["text"],
                                          fg_color=palette["accent"],
                                          hover_color=palette["accent_hover"],

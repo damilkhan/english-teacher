@@ -96,6 +96,10 @@ FREE_LINES = (
 MAX_REPEAT = 2
 # Как часто подбадривать на промах (0.35 = примерно каждый третий промах).
 MOTIVATE_CHANCE = 0.35
+# Как часто ХВАЛИТЬ на верный ответ (05.12.2026, просьба ученика).
+# Раньше похвала звучала на КАЖДЫЙ верный ответ и мешала работать:
+# «давай похвалу пореже». 0.25 — примерно раз на четыре верных.
+PRAISE_CHANCE = 0.25
 
 
 def _pick_not_same(lines, last="", rng=None):
@@ -129,7 +133,8 @@ class LinePicker:
     начинаются с нуля.
     """
 
-    def __init__(self, rng=None, max_repeat=MAX_REPEAT, chance=MOTIVATE_CHANCE):
+    def __init__(self, rng=None, max_repeat=MAX_REPEAT, chance=MOTIVATE_CHANCE,
+                 praise_chance=PRAISE_CHANCE):
         self._rng = rng if rng is not None else random.Random()
         try:
             self._max = max(1, int(max_repeat))
@@ -140,6 +145,11 @@ class LinePicker:
         except (TypeError, ValueError):
             value = MOTIVATE_CHANCE
         self._chance = max(0.0, min(1.0, value))
+        try:
+            value = float(praise_chance)
+        except (TypeError, ValueError):
+            value = PRAISE_CHANCE
+        self._praise_chance = max(0.0, min(1.0, value))
         self._used = {}
         self._last = ""
         self.spoken = []          # что уже звучало (для тестов и разбора)
@@ -167,7 +177,15 @@ class LinePicker:
         return line
 
     def praise(self) -> str:
-        """Похвала на верный ответ (разная, не больше двух раз за заход)."""
+        """Похвала на верный ответ: РЕДКО (PRAISE_CHANCE) и разная.
+
+        Решение ученика 05.12.2026: похвала на каждый верный ответ мешала —
+        теперь она выпадает примерно раз на четыре. Пустая строка = молчим.
+        """
+        if self._praise_chance <= 0.0:
+            return ""
+        if self._rng.random() >= self._praise_chance:
+            return ""
         return self.pick(PRAISE_LINES)
 
     def maybe_motivate(self) -> str:
