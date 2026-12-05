@@ -27,6 +27,7 @@ from typing import Callable, Optional
 
 import customtkinter as ctk
 
+import sfx
 import theme
 import vocabulary
 import vocab_lines
@@ -54,7 +55,8 @@ class VocabPanel(ctk.CTkFrame):
                  on_record_stop: Optional[Callable[[], None]] = None,
                  on_say: Optional[Callable[[str], None]] = None,
                  on_finish: Optional[Callable[[dict], None]] = None,
-                 lines=None):
+                 lines=None, title="📚 Повторение слов",
+                 lesson_mode=False):
         super().__init__(parent, fg_color=palette["window"])
         self.palette = palette
         self.controller = controller
@@ -64,6 +66,11 @@ class VocabPanel(ctk.CTkFrame):
         self._on_finish = on_finish
         # фразы Вербота за ЭТОТ заход (похвала, подбадривание) — vocab_lines
         self._lines = lines if lines is not None else vocab_lines.LinePicker()
+        # Заголовок страницы: урок слов подписывается по-своему (05.12.2026)
+        self._title = str(title or "📚 Повторение слов")
+        # lesson_mode: это УРОК слов, а не свободное повторение — итог
+        # и подсказки другие (05.12.2026)
+        self._lesson_mode = bool(lesson_mode)
         self._main_mode = "record"   # главная кнопка: запись / дальше / готово
         self._skip_release = False   # «Дальше» нажали — отпускание не записываем
         self._open = True
@@ -83,7 +90,7 @@ class VocabPanel(ctk.CTkFrame):
         card.pack(fill="both", expand=True, padx=16, pady=16)
         self.card = card
 
-        ctk.CTkLabel(card, text="📚 Повторение слов", anchor="w",
+        ctk.CTkLabel(card, text=self._title, anchor="w",
                      font=(theme.FONT_PANEL_TITLE[0], 18, "bold"),
                      text_color=p["text_strong"]).pack(anchor="w", padx=18, pady=(16, 2))
         self.counter_lbl = ctk.CTkLabel(card, text="", anchor="w",
@@ -191,7 +198,7 @@ class VocabPanel(ctk.CTkFrame):
                   else "Скажи по-английски:"))
         word = card.get("word") or "—"
         en = str(card.get("en") or "").strip()
-        if phrase and en:
+        if phrase and en and card.get("show_word", True):
             word = "%s  ·  %s" % (word, en)      # слово видно, но ответ — фраза
         self.word_lbl.configure(text=word, text_color=self.palette["text_strong"])
         example = card.get("gap") or card.get("example") or ""
@@ -258,7 +265,7 @@ class VocabPanel(ctk.CTkFrame):
             return
         result = self.controller.answer(text)
         status = result.get("status")
-        print("🧩 Повторение: услышал «%s» → %s" % (text, status))
+        print("🧩 %s: услышал «%s» → %s" % (self._title, text, status))
         if status == "no_card":
             return
         if status == "word_only":
@@ -289,6 +296,11 @@ class VocabPanel(ctk.CTkFrame):
                   % (result.get("heard") or text))
             return
         if status == "empty":
+            return
+        if status == "pending":
+            # Код не уверен: слово за моделью-судьёй, ответ придёт сам.
+            self.verdict_lbl.configure(text="🤔 Проверяю…",
+                                       text_color=self.palette["muted"])
             return
 
         self._answered = True
@@ -321,6 +333,8 @@ class VocabPanel(ctk.CTkFrame):
         praise = self._lines.praise()
         if praise:
             lines.append(praise)          # видно в окне то же, что звучит
+        # Звук ответа: «выучено» — своя трель, обычный верный — светлый тон
+        sfx.play("learned" if result.get("learned") else "good")
         self._show_lines(lines[0], " ".join(lines[1:]), color_key="ok")
         self._set_main("done" if self._at_last() else "next")
         self.hint_lbl.configure(text="Нажми «Дальше» — или скажи слово ещё раз.",
@@ -343,7 +357,13 @@ class VocabPanel(ctk.CTkFrame):
         cheer = self._lines.maybe_motivate()
         if cheer:
             lines.append(cheer)
+        # Промах звучит ПОХОЖЕ, но ниже — ученик слышит разницу не глядя
+        sfx.play("miss")
         self._show_lines(lines[0], " ".join(lines[1:]), color_key="warn")
+        # В уроке слов попытки кончились — эталон показан, можно «Дальше».
+        # В обычном повторении ключа нет: работает как раньше (повторяй).
+        if result.get("can_next"):
+            self._set_main("done" if self._at_last() else "next")
         self.hint_lbl.configure(
             text="Можно повторить: 🔊 послушай и скажи ещё раз, или загляни в 💡 Подсказку.",
             text_color=self.palette["muted"])
@@ -397,6 +417,27 @@ class VocabPanel(ctk.CTkFrame):
             callback()
         except Exception as exc:                       # noqa: BLE001
             print("⚠️ Запись в повторении не сработала: %s" % exc)
+
+    def apply_verdict(self, status, result=None) -> None:
+        """Пришёл ОТЛОЖЕННЫЙ вердикт судьи смысла (05.12.2026).
+
+        Пока модель думала, страница показала «🤔 проверяю…». Теперь
+        ответ пришёл: good — зачёт и «Дальше», miss — пробуй ещё,
+        unclear — судья промолчал (§120-B): попытку НЕ считаем.
+        """
+        if not self._open or self._finished:
+            return
+        data = dict(result or {})
+        if status == "good":
+            self._answered = True
+            self._show_good(data)
+        elif status == "miss":
+            self._answered = True
+            self._show_miss(data, str(data.get("heard") or ""))
+        elif status == "unclear":
+            self._show_lines("🤏 Не смог проверить — скажи ещё раз.",
+                             "", color_key="muted")
+        return
 
     def set_recording(self, recording: bool) -> None:
         """Вид кнопки записи во время записи."""
@@ -507,7 +548,8 @@ class VocabPanel(ctk.CTkFrame):
             self.bar.set(1.0)
         except Exception:
             pass
-        self.counter_lbl.configure(text="Заход закончен")
+        self.counter_lbl.configure(
+            text="Урок закончен" if self._lesson_mode else "Заход закончен")
         self.word_lbl.configure(text="Готово!", text_color=p["text_strong"])
         self.example_lbl.configure(text="", text_color=p["muted"])
         self._show_lines(
@@ -520,8 +562,14 @@ class VocabPanel(ctk.CTkFrame):
                 btn.configure(state="disabled")
             except Exception:
                 pass
-        self.hint_lbl.configure(text="Слова повторяются по лестнице: 1 → 3 → 7 → 21 день.",
-                                text_color=p["muted"])
+        if self._lesson_mode:
+            # Итог урока (проценты, порог) уже сказан в чате — здесь коротко
+            self.hint_lbl.configure(
+                text="Итог урока — в чате. Нажми «Готово».",
+                text_color=p["muted"])
+        else:
+            self.hint_lbl.configure(text="Слова повторяются по лестнице: 1 → 3 → 7 → 21 день.",
+                                    text_color=p["muted"])
 
     def _done(self) -> None:
         """Кнопка «Готово» на итоговом экране."""

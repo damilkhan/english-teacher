@@ -229,9 +229,16 @@ def test_window():
         check("в заходе есть слово", app.vocab.total == 1, app.vocab.total)
         check("окно ещё не закрыто", panel3 is not None and panel3.is_open)
 
+        # 04.12.2026: ответ — ФРАЗА целиком, одно слово — не зачёт.
+        # Ожидание теста отстало от решения (одно слово давало «Похоже»).
         panel3.accept_text("key")
         app.window.update()
-        check("ответ принят окном (вердикт «Похоже»)",
+        check("одно слово — не зачёт, просим фразу",
+              "ФРАЗУ" in panel3.verdict_lbl.cget("text").upper(),
+              panel3.verdict_lbl.cget("text"))
+        panel3.accept_text("open the door with this key")
+        app.window.update()
+        check("ответ фразой принят окном (вердикт «Похоже»)",
               "Похоже" in panel3.verdict_lbl.cget("text"),
               panel3.verdict_lbl.cget("text"))
 

@@ -61,6 +61,7 @@ import word_drill
 import translate_task
 import lesson_material
 import settings_store
+import sfx
 import stt_context
 import story_ru
 import stt_engine
@@ -77,6 +78,7 @@ from controllers.level_test_controller import LevelTestController
 from controllers.recording_controller import RecordingController
 from controllers.server_monitor import ServerMonitor
 from controllers.vocabulary_controller import VocabularyController
+from controllers.words_lesson_controller import WordsLessonController
 from llm_client import LLMClient
 from roles.analyst import Analyst
 from roles.planner import Planner
@@ -429,6 +431,17 @@ class EnglishTeacherApp:
         # при вердикте GOOD именно ей начисляем «+1» (см. _vocabulary_success)
         self._pron_card = None
         self._hero_fonts = {}      # заполним ниже, после создания окна
+
+        # ---------- звуки (просьба ученика 05.12.2026) ----------
+        # Щелчок на кнопках, свой звук на верный ответ и на промах,
+        # отдельный — на конец урока. Выключатель — в «Настройках».
+        # Звуки синтезируются в data/sfx/ сами: в git их нет.
+        try:
+            sfx.set_enabled(settings_store.get_sfx())
+            sfx.install_ctk(ctk)      # перехват ДО создания кнопок
+            sfx.build_all()
+        except Exception as exc:          # noqa: BLE001
+            print("ℹ️ Звуки не подключились: %s" % exc)
 
         # ---------- окно ----------
         self.window = ctk.CTk()
@@ -1083,7 +1096,8 @@ class EnglishTeacherApp:
                                          voices=tts.voices(), voice=tts.VOICE_EN,
                                          cloud=cloud_chat.settings(),
                                          cloud_status=cloud_chat.status_line(),
-                                         on_cloud_check=self._check_cloud)
+                                         on_cloud_check=self._check_cloud,
+                                         sfx_on=settings_store.get_sfx())
 
         # ---------- правая панель «пользователи» ----------
         self.users_panel = UsersPanel(self.base, p,
@@ -2296,6 +2310,9 @@ class EnglishTeacherApp:
         except Exception:
             block_done = ""
         text = lesson_summary.summary_text(session, block_title=block_done)
+        # Звук конца урока: сдан — вверх, не сдан — молчим (промах уже звучал)
+        if passed:
+            sfx.play("done")
         self.add_message(self.teacher_name, text)
         # Голосом — короткая АНГЛИЙСКАЯ похвала: русский итог английским
         # голосом читать нельзя (цель проекта — говорение).
@@ -2495,6 +2512,15 @@ class EnglishTeacherApp:
           • ученик сам вышел («Выйти») → список уроков блока.
         """
         nav = getattr(self, "_nav_pending", None)
+        # 🔴 05.12.2026: урок слов идёт СТРАНИЦЕЙ. Пока страница открыта,
+        # ученик смотрит итог — переключать вкладку из-под него нельзя.
+        if getattr(self, "words_page_ctrl", None) is not None:
+            self._nav_pending = nav
+            try:
+                self.window.after(1500, self._apply_nav_pending)
+            except Exception:
+                self._nav_pending = None
+            return
         self._nav_pending = None
         if not nav:
             return
@@ -3698,8 +3724,14 @@ class EnglishTeacherApp:
         return self._translate_miss(session, text, phrase)
 
     def _translate_pass(self, session, text, phrase, same=False):
-        """Перевод принят: эталон вслух, строка «почему», зачёт задания."""
-        want = str(phrase.get("en") or "")
+        """Перевод принят: эталон вслух, строка «почему», зачёт задания.
+
+        🔴 05.12.2026 (жалоба ученика): в уроке слов эталон — ФРАЗА целиком
+        (`context`), а не одно слово. Раньше здесь бралось `en`, и на верный
+        ответ ученик видел «✅ hi» вместо «Hi, Anna!» — подтверждалась только
+        часть фразы (живой лог: «Перевод засчитан: 'hi, anne.' -> 'hi'»).
+        """
+        want = str(phrase.get("context") or phrase.get("en") or "")
         why = str(phrase.get("why") or "").strip()
         line = ("👍 Same meaning — counted. " if same else "✅ ") + want
         if why:
@@ -3867,6 +3899,11 @@ class EnglishTeacherApp:
             return False
         edge = 0 if show else int(loop_progress.required())
         self.word_pass = edge
+        # 🔴 05.12.2026 (просьба ученика): урок слов идёт СТРАНИЦЕЙ,
+        # как вкладка «Слова», а не сообщениями в чате. Чат остаётся
+        # запасным путём: если страница не открылась, урок не встаёт.
+        if self._open_words_lesson_page(session):
+            return True
         title = ("🎯 Слова: учу — %d слов. Слово видно: собери фразу с ним."
                  if show else
                  "🎯 Слова: помню — %d слов. Слова НЕ видно: вспомни сам. "
@@ -3878,6 +3915,115 @@ class EnglishTeacherApp:
         self._words_ask(session)
         return True
 
+    def _open_words_lesson_page(self, session):
+        """Урок слов СТРАНИЦЕЙ во вкладке «Слова» (05.12.2026).
+
+        Просьба ученика: «не нравится, когда урок слов идёт в формате чата;
+        в формате страницы «слова» намного лучше». Страница та же, что в
+        обычном повторении (ui/panels/vocab_panel.py), но пункты даёт УРОК
+        (controllers/words_lesson_controller.py).
+
+        False — страница не открылась (нет вкладки, ошибка Tk): тогда урок
+        пойдёт в ЧАТЕ, как раньше. Врать «урок идёт на странице» нельзя.
+        """
+        if session is None or getattr(self, "vocab_tab", None) is None:
+            return False
+        show = bool(getattr(session, "word_show", True))
+        try:
+            ctrl = WordsLessonController(self, session)
+            self._destroy_vocab_panel()
+            self._vocab_home_hide()
+            panel = VocabPanel(
+                self.vocab_tab, self.palette, ctrl,
+                on_record_start=self._vocab_record_start,
+                on_record_stop=self._vocab_record_stop,
+                on_say=self._say,
+                on_finish=self._words_page_finished,
+                title=("🎯 Слова: учу" if show else "🎯 Слова: помню"),
+                lesson_mode=True)
+            panel.pack(fill="both", expand=True)
+        except Exception as exc:                     # noqa: BLE001
+            print("⚠️ Урок слов страницей не открылся: %s" % exc)
+            self.vocab_panel = None
+            self.words_page_ctrl = None
+            self._vocab_home_show()
+            return False
+        self.words_page_ctrl = ctrl
+        self.vocab_panel = panel
+        try:
+            ctrl.bind(panel.apply_verdict)      # ответ судьи придёт в страницу
+        except Exception as exc:                     # noqa: BLE001
+            print("⚠️ Страница слов не приняла связь с моделью: %s" % exc)
+        try:
+            self.tabs.set("Слова")
+        except Exception as exc:                     # noqa: BLE001
+            print("⚠️ Вкладка «Слова» не открылась: %s" % exc)
+        # Пока идёт урок слов, ученик говорит по-английски (как в повторении).
+        try:
+            self.stt.set_language("en")
+        except Exception:
+            pass
+        print("🎯 %s %s: страница слов, пунктов %d, порог %d"
+              % (session.lesson_type, session.point_id,
+                 len(getattr(session, "word_items", []) or []),
+                 int(getattr(self, "word_pass", 0) or 0)))
+        return True
+
+    def _words_lesson_credit(self, session, ok, text="", item=None,
+                             revealed=False):
+        """Зачёт пункта урока слов СО СТРАНИЦЫ (05.12.2026).
+
+        Счёт «верно N из M», порог и итог живут в сессии урока — поэтому
+        страница зовёт ЭТОТ метод, а не считает сама.
+        Промах этапа 2 пишем в пробелы (это проверка), этап 1 «учу» — нет
+        (решение ученика 04.12.2026: обучение ошибок не копит).
+        """
+        if session is None:
+            return False
+        if ok:
+            try:
+                session.word_correct = int(
+                    getattr(session, "word_correct", 0) or 0) + 1
+            except Exception:
+                session.word_correct = 1
+        elif text and not getattr(session, "word_show", False):
+            try:
+                self._translate_record(session, text, dict(item or {}))
+            except Exception as exc:                 # noqa: BLE001
+                print("⚠️ Промах слова не записался: %s" % exc)
+        try:
+            session.credit_task(text or "", marked=not ok)
+        except Exception as exc:                     # noqa: BLE001
+            print("⚠️ Пункт урока слов не зачтён: %s" % exc)
+        try:
+            self.lesson_bar.set_progress(session.progress_text())
+        except Exception:
+            pass
+        # Пункты кончились — итог этапа (он же закрывает урок).
+        if session.word_current() is None:
+            return self._words_result(session)
+        return True
+
+    def _words_page_finished(self, summary):
+        """«Готово» на странице урока слов: убрать страницу, вернуть в чат."""
+        self.words_page_ctrl = None
+        self._destroy_vocab_panel()
+        # В обычном чате язык снова определяем сами.
+        try:
+            self.stt.set_language(None)
+        except Exception:
+            pass
+        print("🎯 Урок слов закрыт страницей: %s" % (summary or {}))
+        try:
+            self.tabs.set("Чат")
+        except Exception as exc:                     # noqa: BLE001
+            print("⚠️ Возврат в чат не удался: %s" % exc)
+        self._refresh_side_views()
+        if not self.lesson.is_active:
+            self._show_quick()
+        # Итог уже сказан — можно вести ученика дальше по карте.
+        self._apply_nav_pending()
+        return True
     def _words_ask(self, session):
         """Показать пункт урока слов: русское слово, фраза с пропуском."""
         if session is None or not getattr(session, "is_active", False):
@@ -5884,6 +6030,7 @@ class EnglishTeacherApp:
         05.12.2026: панель — вкладка, а не окно. После «Готово» ученик должен
         оказаться в чате, а не смотреть на пустую вкладку.
         """
+        self.words_page_ctrl = None
         self._destroy_vocab_panel()
         # В обычном чате язык снова определяем сами (русское слово в поле
         # должно уходить в перевод, а не в английскую сверку).
@@ -7222,6 +7369,15 @@ class EnglishTeacherApp:
             return
         # пользователь что-то делает — гасим речь и очередь реплик (§105)
         self._speech_flush("отправка реплики")
+        # 🔴 05.12.2026: урок слов идёт СТРАНИЦЕЙ — напечатанный ответ
+        # принимает она (иначе он ушёл бы в чат-перевод и в модель).
+        _page = getattr(self, "vocab_panel", None)
+        if _page is not None and getattr(self, "words_page_ctrl", None) is not None:
+            try:
+                _page.accept_text(text)
+                return
+            except Exception as exc:             # noqa: BLE001
+                print("⚠️ Страница слов не приняла текст: %s" % exc)
 
         # Голосовых команд режима («урок», «перерыв», «друг») здесь больше нет:
         # это рудимент консольной версии. В окне режим ставят сами — урок
@@ -7618,6 +7774,13 @@ class EnglishTeacherApp:
             self._apply_voice(new_voice)
 
         self._apply_cloud_settings()
+
+        # звуки: включаются/выключаются сразу, перезапуск не нужен
+        try:
+            sfx.set_enabled(self.right_panel.get_sfx())
+            settings_store.set_sfx(self.right_panel.get_sfx())
+        except Exception as exc:          # noqa: BLE001
+            print("⚠️ Настройка звуков не сохранилась: %s" % exc)
 
         self.close_panel()
 
