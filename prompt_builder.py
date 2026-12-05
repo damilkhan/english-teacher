@@ -117,9 +117,13 @@ STUDENT_GENDER_FORMS = {
 STUDENT_BLOCK_TEMPLATE = """
 \U0001F464 STUDENT: {name}
 The student's gender is: {gender}. When you address the student or talk about them in Russian, use {forms}.
-NAME RULE: do NOT put the student's name in every reply. At most once every
-5-6 replies, and never in two replies in a row. Most replies need no name at
-all — start with the answer, not with «{name}, ...».
+NAME RULE (strict, 05.12.2026): do NOT call the student by name. Almost every
+reply must have NO name at all. The name may appear AT MOST ONCE in a whole
+lesson — only in the very first greeting. After that the student is simply
+«you». Never start a reply with «{name}, ...», never thank or praise with a
+name («Thanks, {name}» — no), and never repeat the name just because it is
+written in this prompt. Keeping the name out matters: the student hears every
+reply read aloud by voice, and a name in every line is tiring.
 The student's name has two spellings: «{name}» (Russian) and «{name_latin}» (Latin). Write the Russian form in Russian text and the Latin form in English text. Copy them EXACTLY — a misspelling will be read aloud incorrectly.
 Write Russian correctly: proper cases (падежи), gender, number and word agreement.
 IMPORTANT: in Russian, NEVER use feminine forms about the student — the feminine forms above describe YOU, {teacher_name}, not the student.
@@ -735,8 +739,9 @@ VARIETY_BLOCK_TEMPLATE = """
   "how are you", "what is the weather". Only talk about them if the STUDENT
   starts it.
 - Pick a different topic each time and build on what the student just said.
-- Do NOT use the student's name in every reply: once every 5–6 replies is
-  already a lot, and never in two replies in a row.
+- Do NOT call the student by name at all: no «Hi, {name}», no «Good job,
+  {name}». The name may appear at most ONCE in the whole conversation — in the
+  very first greeting. Every later reply has no name.
 Topic ideas: family, friends, school, hobbies, music, films, games, books,
 sport, pets, travel, dreams, favourite places, funny stories.
 """
@@ -750,8 +755,10 @@ VARIETY_LESSON_BLOCK = """
 - Never ask a question you have already asked in this dialogue.
 - Do NOT use the default textbook small talk: breakfast, food you ate,
   "how are you", "what is the weather".
-- Build on what the student just said. Do NOT put the student's name in
-  every reply — at most once every 5–6 replies, never twice in a row.
+- Build on what the student just said. Do NOT call the student by name at
+  all: the name may appear at most ONCE in the whole lesson, in the first
+  greeting. Every later reply has no name — the student hears the text,
+  and a name in each line is tiring.
 """
 
 
@@ -1212,6 +1219,44 @@ def build_messages(system_prompt, history, user_text, tail=""):
         messages.append({"role": "system", "content": str(tail)})
     messages.append({"role": "user", "content": user_text})
     return messages
+
+
+# ---------- обращение по имени: убираем из ответа (05.12.2026) ----------
+# 🔴 Просьба ученика: «когда бот общается с учеником, не надо чтобы он часто
+# произносил имя». Правило в промпте модель соблюдала плохо: в живом логе имя
+# было в 52 репликах из 87. Поэтому, как и с именами в STT (§124), доводим в
+# КОДЕ: снимаем обращения «Damil,» / «Дамиль,» из текста ответа.
+#
+# Что снимаем (только ОБРАЩЕНИЕ, не смысл):
+#   «Hi, Damil! How are you?»   -> «Hi! How are you?»
+#   «That is correct, Damil.»   -> «That is correct.»
+#   «Damil, tell me…»           -> «Tell me…»   (заглавную восстановим)
+# Не трогаем, если после снятия не остаётся слов или имя — часть фразы урока
+# («My name is Damil» — это не обращение, а ответ по теме).
+def strip_name_call(text, names=()):
+    """Убрать обращение по имени из ответа учителя."""
+    if not text:
+        return ""
+    out = str(text)
+    for raw in names or ():
+        name = str(raw or "").strip()
+        if len(name) < 3:                 # «Ян», «Ли» — слишком легко поймать
+            continue
+        esc = re.escape(name)
+        # 1) имя в начале: «Damil, tell me…» -> «Tell me…»
+        out = re.sub(r"^\s*" + esc + r"\s*[,!.]\s*", "", out, flags=re.IGNORECASE)
+        # 2) имя в конце после запятой: «That is correct, Damil.»
+        out = re.sub(r",\s*" + esc + r"\s*([.!?])", r"\1", out, flags=re.IGNORECASE)
+        # 3) приветствие с именем: «Hi, Damil!» / «Hello Damil,»
+        out = re.sub(r"\b(hi|hello|hey|ok|okay|well)\s*,?\s*" + esc + r"\s*([,!?])",
+                     r"\1\2", out, flags=re.IGNORECASE)
+    # «My name is Damil» и подобное оставляем: это не обращение, а тема урока
+    if not re.search(r"[A-Za-zА-Яа-я]", out):
+        return str(text)                 # после чистки пусто — вернуть как было
+    out = out.strip()
+    if out and out[0].islower():
+        out = out[0].upper() + out[1:]   # «tell me…» -> «Tell me…»
+    return out
 
 
 def clean_response(text):

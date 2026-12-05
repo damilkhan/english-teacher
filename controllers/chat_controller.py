@@ -277,6 +277,19 @@ class ChatController:
             analysis = self._safe_analyze(user_text, payload)
         self._dispatch(lambda: self._finish(user_text, payload, analysis))
 
+    def _student_names(self):
+        """Имена активного ученика (русское и латинское) — для чистки «Damil,»."""
+        try:
+            user = user_manager.get_user(self.user_id) or {}
+        except Exception:
+            return ()
+        names = []
+        for key in ("name", "name_latin"):
+            value = str(user.get(key) or "").strip()
+            if value and value not in names:
+                names.append(value)
+        return tuple(names)
+
     def _request(self, user_text, check=None):
         """Сборка промпта → запрос к модели → чистка ответа."""
         # Язык ответа выбирает САМА модель (мягкая политика в промпте). Здесь
@@ -370,6 +383,11 @@ class ChatController:
         cleaned = prompt_builder.clean_response(raw)
         if not cleaned:
             cleaned = prompt_builder.fallback_response(lang)
+        # 🔴 05.12.2026: обращение по имени убираем в КОДЕ (просьба ученика,
+        # правило в промпте модель соблюдала плохо: имя было в 52 репликах
+        # из 87). Снимаем «Hi, Damil!» / «Отлично, Дамиль!», но не трогаем
+        # «My name is Damil» — это тема урока, а не обращение.
+        cleaned = prompt_builder.strip_name_call(cleaned, self._student_names())
         # §39: на последнем задании (или при закрытии урока) модель любит
         # дописывать вопрос после похвалы — отрезаем его, чтобы после
         # ВЕРНОГО ответа бот не задавал новый вопрос.

@@ -195,9 +195,22 @@ def test_word_drill_contexts():
     first = one[0]
     check("у пункта есть contexts", isinstance(first.get("contexts"), list),
           first.get("contexts"))
-    check("имена живут во всех фразах карточки",
-          any("Tom" in ctx for ctx in first["contexts"])
-          and any("Anna" in ctx for ctx in first["contexts"]),
+    # 05.12.2026: из фраз point_1 имена УБРАНЫ по просьбе ученика (§130),
+    # поэтому «имена во всех фразах» больше не ждём. Важно другое: слово,
+    # которое само про имя, имена сохраняет, а обычные фразы их не несут.
+    named = [w for w in word_drill.stage_one("point_1", "A0")
+             if any("Anna" in ctx for ctx in (w.get("contexts") or []))]
+    check("слово про имя («меня зовут») имена сохранило", bool(named),
+          [w.get("en") for w in word_drill.stage_one("point_1", "A0")][:6])
+    # границы слова обязательны: «Tomorrow is Monday» содержит «Tom» буквами,
+    # но именем не является.
+    import re as _re
+    _name = _re.compile(r"\b(Tom|Anna)\b")
+    check("в обычных фразах имён нет",
+          not any(_name.search(ctx)
+                  for w in word_drill.stage_one("point_1", "A0")
+                  if w.get("en") != "my name is"
+                  for ctx in (w.get("contexts") or [])),
           first["contexts"])
     two = word_drill.stage_two("point_1", "A0")
     check("этап 2 тоже с contexts", isinstance(two[0].get("contexts"), list),
