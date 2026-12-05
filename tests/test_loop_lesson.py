@@ -5,14 +5,16 @@
 #   python tests/test_loop_lesson.py
 #
 # Решение ученика 15.11.2026: 4-й урок блока — не экзамен, а работа над
-# ошибками. Урок идёт, пока loop_progress.progress()["pass"] не станет True.
+# ошибками. Правило 04.12.2026: петля спрашивает ВСЕ пункты, а 80 % —
+# ПРОХОДНОЙ БАЛЛ, а не «стоп, порог взят».
 # Проверяется:
 #   1) материал петли (loop_tasks): фразы по ПРАВИЛУ из трёх файлов;
 #   2) фаза петли в сессии урока (план, текущий пункт, подпись полосы);
 #   3) приложение само показывает пункт и засчитывает ответ;
 #   4) верный ответ двигает серию правила, промах — пишет пробел;
-#   5) порог взят — урок закрывается сразу, лишние пункты не нужны;
-#   6) бар в окне блока: тип «петля», процент и метка порога.
+#   5) петля спрашивает все пункты, итог ставится в конце; недобор — в перенос;
+#   6) бар в окне блока: тип «петля», процент и метка порога;
+#   8) порог не взят — урок не зачтён, недобор уходит в следующую петлю.
 # =========================================================
 
 import os
@@ -144,8 +146,8 @@ class FakeApp(object):
     _loop_form_miss = lambda self, session, text, phrase: False
     _start_loop_lesson = None
     _loop_ask = None
-    _loop_finish = None
-    _loop_exhausted = None
+    _loop_result = None
+    _loop_score = None
     _current_phrase = None
     _after_credit = None
     _translate_reply = None
@@ -206,8 +208,8 @@ class FakeApp(object):
 
 def _bind():
     from ui.app import EnglishTeacherApp as App
-    for name in ("_start_loop_lesson", "_loop_ask", "_loop_finish",
-                 "_loop_exhausted", "_current_phrase", "_after_credit",
+    for name in ("_start_loop_lesson", "_loop_ask", "_loop_score", "_loop_result",
+                 "_loop_score", "_loop_result", "_current_phrase", "_after_credit",
                  "_translate_reply", "_translate_pass", "_translate_miss",
                  "_translate_verdict", "_translate_record"):
         setattr(FakeApp, name, getattr(App, name))
@@ -248,50 +250,62 @@ def test_start():
 
 
 def test_answer():
-    title("[4] Ответ: зачёт двигает серию правила")
+    title("[4] Ответ: серия растёт, петля спрашивает ВСЕ пункты")
+    # 🔴 Правило ученика 04.12.2026: порог 80 % — ПРОХОДНОЙ БАЛЛ, а не «стоп».
+    # Раньше урок закрывался на первом «порог взят», и пункты не спрашивались.
     app = _app()
     original_rules = loop_progress.session_rules
     original_ok = stats_store.drill_ok
     original_fail = stats_store.drill_fail
-    original_progress = loop_progress.progress
+    original_required = loop_progress.required
+    original_carry = loop_progress.carry
     marks = []
     loop_progress.session_rules = lambda *a, **k: [{"rule": "word_order"}]
     stats_store.drill_ok = lambda rule, step=1, user_id=None: (
         marks.append(("ok", rule)) or {"streak": step, "mastered_at": ""})
     stats_store.drill_fail = lambda rule, user_id=None: (
         marks.append(("fail", rule)) or {})
-    loop_progress.progress = lambda *a, **k: {"percent": 33, "pass": False,
-                                              "pass_percent": 80, "rules": []}
+    loop_progress.required = lambda *a, **k: 80
+    loop_progress.carry = lambda *a, **k: 0
     try:
         app._start_loop_lesson(app.lesson.session)
         session = app.lesson.session
+        total = session.tasks_total
         item = session.loop_current()
         app._translate_reply(item["en"])
         check("серия правила выросла", marks == [("ok", "word_order")], marks)
         check("задание засчитано", len(app.credited) == 1, app.credited)
-        check("следующий пункт показан (2/3: одно правило в сессии)",
-              any("2/3" in m for m in app.messages), app.messages[-1])
-        check("урок ещё идёт", session.is_active is True)
-
-        loop_progress.progress = lambda *a, **k: {"percent": 100, "pass": True,
-                                                  "pass_percent": 80,
-                                                  "rules": []}
+        check("следующий пункт показан (2/%d)" % total,
+              any("2/%d" % total in m for m in app.messages), app.messages[-1])
+        check("после 1 верного урок ещё идёт", session.is_active is True)
+        # 2 верных из 3 = 67 % — порог не взят, но спрашиваем ДАЛЬШЕ
+        item = session.loop_current()
+        app._translate_reply(item["en"])
+        check("67 % не закрывают петлю (спрашиваем все пункты)",
+              session.is_active is True)
+        check("3-й пункт показан", any("3/%d" % total in m for m in app.messages),
+              app.messages[-1])
+        # третий верный -> 100 %, итог петли
         item = session.loop_current()
         app.messages = []
         app._translate_reply(item["en"])
-        check("порог объявлен ученику",
-              any("Порог взят" in m for m in app.messages), app.messages[-1])
+        check("петля сдана и это сказано",
+              any("Петля сдана" in m for m in app.messages), app.messages[-1:])
+        check("назван проходной балл",
+              any("проходной" in m for m in app.messages), app.messages[-1:])
         check("урок закрыт", session.finished is True)
         check("итог урока запущен", app.closed == 1, app.closed)
-        check("план сокращён до сделанного (итог не врёт)",
+        check("спрошены все пункты (итог не врёт)",
               session.tasks_total == session.tasks_done,
               (session.tasks_total, session.tasks_done))
-        # §111: порог взят -> перенос обнулён (percent, порог этой петли)
+        check("урок зачтён", app._lesson_failed is False, app._lesson_failed)
+        # §111: порог взят -> перенос обнулён (100, порог этой петли)
         check("перенос записан с порогом этой петли",
               app.remembered == [(100, 80)], app.remembered)
     finally:
         loop_progress.session_rules = original_rules
-        loop_progress.progress = original_progress
+        loop_progress.required = original_required
+        loop_progress.carry = original_carry
         stats_store.drill_ok = original_ok
         stats_store.drill_fail = original_fail
 
@@ -361,20 +375,29 @@ def test_bar():
 def test_exhausted():
     title("[8] Пункты кончились, порог не взят -> недобор в перенос (§111)")
     app = _app()
-    original_progress = loop_progress.progress
-    loop_progress.progress = lambda *a, **k: {"percent": 40, "pass": False,
-                                               "pass_percent": 80,
-                                               "rules": []}
+    session = app.lesson.session
+    original_required = loop_progress.required
+    original_carry = loop_progress.carry
+    loop_progress.required = lambda *a, **k: 80
+    loop_progress.carry = lambda *a, **k: 0
     try:
-        session = app.lesson.session
-        app._loop_exhausted(session)
-        check("перенос = (40, порог 80)", app.remembered == [(40, 80)],
-              app.remembered)
-        check("сказали честно", any("порог ещё не взят" in m
-                                     for m in app.messages), app.messages[-1:])
+        # 9 пунктов, 3 с пометкой (промах) -> 6 верных из 9 = 67 %
+        session.tasks_total = 9
+        session.tasks_done = 9
+        session.tasks_marked = 3
+        app._loop_result(session)
+        check("перенос посчитан (67, порог 80)",
+              app.remembered == [(67, 80)], app.remembered)
+        check("сказали честно, что не сдано",
+              any("Петля не сдана" in m for m in app.messages),
+              app.messages[-1:])
+        check("урок НЕ зачтён (уровень не открыт)",
+              app._lesson_failed is True, app._lesson_failed)
         check("урок закрыт", session.finished is True)
     finally:
-        loop_progress.progress = original_progress
+        loop_progress.required = original_required
+        loop_progress.carry = original_carry
+
 
 def main():
     _bind()

@@ -20,6 +20,7 @@
 import os
 import sys
 import types
+import queue
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
@@ -124,8 +125,22 @@ def make_app(store=None):
     for name in ("_on_lesson_finished", "_run_deferred_finish",
                  "_say_after_current", "_wait_for_speech",
                  "_speech_wait_left", "_lesson_closed_now",
-                 "_finish_without_model"):
+                 "_finish_without_model", "_scene_answer_pending",
+                 "_register_lesson_reply", "_credit_story_retelling"):
         setattr(app, name, types.MethodType(getattr(App, name), app))
+    app._credit_task_by_text = lambda text: None
+    app._start_material_translate = lambda session: False
+    # Б1-38: _scene_answer_pending спрашивает материал сцены — здесь его нет
+    app._material_of = lambda lesson_id: None
+    app._scene_asked_count = lambda session: 0
+    # §107/§111: после итога переход запоминается, кнопки ждут ученика
+    app._schedule_nav_after_lesson = lambda *a, **k: app.steps.append("nav")
+    app._lesson_end_buttons = lambda *a, **k: app.steps.append("buttons")
+    # §103/§101: рассказ и настроение — для порядка итога не нужны
+    app._story_bar_sync = lambda: None
+    app._character_state = lambda state: app.steps.append("state:" + state)
+    app._story_end_at = 0.0
+    app._mood_plan = None
     app.store = store or FakeStore()
     # §39: _send_to_teacher помечает «урок закрывается» — здесь пустышка
     app._mark_lesson_closing = lambda: None
@@ -217,7 +232,7 @@ def test_finish_is_deferred():
     check("итог НЕ показан", app.messages == [], app.messages)
     check("похвала НЕ озвучена", app.said == [], app.said)
     check("урок НЕ закрыт", "end_lesson" not in app.steps, app.steps)
-    check("фото НЕ начато", "picture" not in app.steps, app.steps)
+    check("переход НЕ сработал (ждём ответа)", "nav" not in app.steps, app.steps)
     check("сессия запомнена", app._deferred_finish is session, app._deferred_finish)
     check("страховочный таймер взведён", len(app.window.calls) == 1,
           app.window.calls)
@@ -245,10 +260,10 @@ def test_deferred_runs_once():
           app.store.lessons)
     check("порядок: итог → похвала", first == app.messages and len(first) == 2, first)
     check("похвала озвучена", len(app.said) == 1, app.said)
-    check("фото начато ПОСЛЕ итога",
-          app.steps.index("picture") > app.steps.index("end_lesson"), app.steps)
-    check("сессия очищена", app._deferred_finish is None, app._deferred_finish)
-
+    # §107: фото больше не едет хвостом — после итога только переход
+    check("переход ПОСЛЕ итога", app.steps.index("nav") > app.steps.index("end_lesson"),
+          app.steps)
+    check("кнопки итога показаны", "buttons" in app.steps, app.steps)
 
 def test_exam_untouched():
     print("\n[5] Экзамен не сломан: без флага итог показывается сразу")
@@ -291,46 +306,56 @@ def test_speech_chained():
     check("итог запускается после речи", app.steps[:1] == ["tail"], app.steps)
 
 
-def test_picture_prompt_waits():
-    print("\n[7] Просьба про фото ждёт конца похвалы")
+def test_speech_queued():
+    print("\n[7] §105: реплика идёт в ОЧЕРЕДЬ, порядок держит очередь")
+    # Было: «ждём, пока _speech_busy снимется» через окно. Это ожидание и
+    # создавало баг: приезжал ответ модели с объявлением следующего задания,
+    # и оно звучало ПЕРВЫМ. Теперь _say_after_current просто ставит в очередь.
     app = make_app()
-    app._say = lambda text, **kw: app.said.append(text)
+    q = queue.Queue()
+    app._speech_q = q
+    app._speak_item = lambda item: app.said.append(item["text"])
+    app._say = types.MethodType(App._say, app)
     app._say_after_current = types.MethodType(App._say_after_current, app)
-
-    # речь идёт — говорим НЕ сейчас
-    app._speech_busy = True
     app._say_after_current("Look at the photo and describe it, please.")
-    check("пока идёт речь — молчим", app.said == [], app.said)
-    check("ждём через окно", len(app.window.calls) == 1, app.window.calls)
+    check("пока очередь не взяла — не сказано", app.said == [], app.said)
+    check("в очереди ровно одна реплика", q.qsize() == 1, q.qsize())
+    check("флаг речи поднят", app._speech_busy is True, app._speech_busy)
+    app._speak_item(q.get())
+    check("взяли из очереди — сказано",
+          app.said == ["Look at the photo and describe it, please."], app.said)
 
-    # «речь доиграла» — повторяем попытку
-    app._speech_busy = False
-    app.window.run()
-    check("речь кончилась — сказали", app.said == [
-        "Look at the photo and describe it, please."], app.said)
-
-    # и сразу, если ничего не звучит
+    # порядок: кто раньше поставлен, тот раньше и сказан
     app2 = make_app()
-    app2._say = lambda text, **kw: app2.said.append(text)
-    app2._say_after_current = types.MethodType(App._say_after_current, app2)
-    app2._speech_busy = False
-    app2._say_after_current("Look at the photo and describe it, please.")
-    check("тишина — сразу", app2.said == [
-        "Look at the photo and describe it, please."], app2.said)
+    q2 = queue.Queue()
+    app2._speech_q = q2
+    app2._speak_item = lambda item: app2.said.append(item["text"])
+    app2._say = types.MethodType(App._say, app2)
+    app2._say("first")
+    app2._say("second")
+    while not q2.empty():
+        app2._speak_item(q2.get())
+    check("порядок реплик сохранён", app2.said == ["first", "second"], app2.said)
 
 
 def test_speech_flag_sync():
-    print("\n[8] _speech_busy ставится ДО запуска потока (иначе гонка)")
+    print("\n[8] _say: пустой текст не звучит, флаг ставится ДО очереди")
     body = method_body("_say")
     pos_flag = body.find("self._speech_busy = True")
-    pos_thread = body.find("threading.Thread(target=_worker")
+    pos_queue = body.find("q.put(item)")
     check("флаг в _say есть", pos_flag > 0, pos_flag)
-    check("флаг раньше потока", 0 < pos_flag < pos_thread, (pos_flag, pos_thread))
+    check("флаг раньше очереди (иначе гонка)",
+          0 < pos_flag < pos_queue, (pos_flag, pos_queue))
+    app = make_app()
+    said = []
+    app._speak_item = lambda item: said.append(item["text"])
+    App._say(app, "")
+    check("пустой текст не звучит", said == [], said)
 
 
 def main():
     print("=" * 60)
-    print("ПОРЯДОК ИТОГА УРОКА: ответ → речь → итог → фото")
+    print("ПОРЯДОК ИТОГА УРОКА: ответ → речь → итог (очередь §105)")
     print("=" * 60)
     test_config()
     test_send_marks_in_flight()
@@ -339,7 +364,7 @@ def main():
     test_deferred_runs_once()
     test_exam_untouched()
     test_speech_chained()
-    test_picture_prompt_waits()
+    test_speech_queued()
     test_speech_flag_sync()
     print("\n" + "=" * 60)
     if FAILED:

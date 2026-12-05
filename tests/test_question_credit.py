@@ -330,8 +330,15 @@ check("материала нет — подсказки прежние, без �
       empty._lesson_stt_words())
 
 scene_app = make_stt_app(MATERIAL, scene_lesson=True)
-check("урок-сцена идёт своим списком (не дублируем)",
-      scene_app._lesson_stt_words() == [], scene_app._lesson_stt_words())
+# 24.11.2026: ИМЕНА в сцене теперь НУЖНЫ (замер: с «Ann» имя верно 15/15,
+# без неё 0/15). Раньше здесь ждали пустой список — поведение изменилось.
+check("урок-сцена: имена персонажей идут в подсказку",
+      scene_app._lesson_stt_words() == ["Assistant", "Ann"],
+      scene_app._lesson_stt_words())
+check("сцена не тянет слова темы (у неё свой список по вопросу)",
+      "Comparing" not in scene_app._lesson_stt_words(),
+      scene_app._lesson_stt_words())
+
 
 print("10) §90 (вариант Б): в части «вопросы по сцене» форму НЕ правим")
 

@@ -101,6 +101,9 @@ def make_app(check_lesson=True):
     app._show_translation_hint = lambda t: app.messages.append(("hint", t))
     app._handle_text = lambda t, skip_translate=False: app.messages.append(("handled", t))
     app._refresh_side_views = lambda: None
+    # §107/§111: после итога переход запоминается и ждут кнопки
+    app._schedule_nav_after_lesson = lambda *a, **k: None
+    app._lesson_end_buttons = lambda *a, **k: None
     app._lesson_state = lambda s: app.state_seen.append(s)
     app._end_lesson = lambda: setattr(app, "ended", app.ended + 1)
     app.lesson_bar = types.SimpleNamespace(
@@ -286,11 +289,12 @@ def main():
             self.prompts = []
 
         def complete(self, messages, **kwargs):
-            # в historically-формате промпт лежит первым system-сообщением
-            for m in messages:
-                if m.get("role") == "system":
-                    self.prompts.append(m.get("content") or "")
-                    break
+            # §75 (11.11.2026): промпт идёт ДВУМЯ частями — постоянная в
+            # первом system, а меняющаяся (задание, экзамен) в ХВОСТЕ,
+            # отдельным system-сообщением. Поэтому склеиваем ВСЕ system.
+            parts = [m.get("content") or "" for m in messages
+                     if m.get("role") == "system"]
+            self.prompts.append("\n".join(parts))
             return True, "Tell me about your morning."
 
     ctrl = cc.ChatController(FakeLLM(), dispatch=lambda fn: fn(),

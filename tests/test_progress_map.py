@@ -118,18 +118,22 @@ def main():
     check("урок 1.1 completed", pm.get_lesson_state("1.1", profile) == COMPLETED)
     check("урок 1.2 unlocked после 1.1", pm.get_lesson_state("1.2", profile) == UNLOCKED)
     check("урок 2.1 всё ещё locked", pm.get_lesson_state("2.1", profile) == LOCKED)
-    check("точка 1 ещё не completed (1 из 4 уроков)",
+    block1 = [l["id"] for l in pm.lessons_of("point_1")]
+    types1 = [l.get("type") for l in pm.lessons_of("point_1")]
+    check("точка 1 ещё не completed (1 из %d уроков)" % len(block1),
           pm.get_point_state("point_1", profile) == UNLOCKED)
-    check("прогресс точки 1 — (1, 4)",
-          pm.get_point_progress("point_1", profile) == (1, 4),
+    check("прогресс точки 1 — (1, %d)" % len(block1),
+          pm.get_point_progress("point_1", profile) == (1, len(block1)),
           pm.get_point_progress("point_1", profile))
-    check("в блоке есть проверочное занятие",
-          any(l.get("type") == "check"
-              for l in pm.lessons_of("point_1")),
-          [l.get("type") for l in pm.lessons_of("point_1")])
+    # §111: экзамен убран совсем — ворота блока это петля (§111).
+    check("экзамена в блоке НЕТ (его заменила петля)",
+          "check" not in types1, types1)
+    check("в блоке есть фото, уроки слов и петля",
+          "photo" in types1 and "loop" in types1
+          and "words" in types1 and "words_check" in types1, types1)
 
-    profile = {"completed_lessons": ["1.1", "1.2", "1.3", "1.4"]}
-    check("точка 1 completed (3 урока + проверка)",
+    profile = {"completed_lessons": list(block1)}
+    check("точка 1 completed (пройдены все %d уроков блока)" % len(block1),
           pm.get_point_state("point_1", profile) == COMPLETED,
           pm.get_point_state("point_1", profile))
     check("точка 2 unlocked", pm.get_point_state("point_2", profile) == UNLOCKED,
@@ -141,8 +145,9 @@ def main():
     # ---------- 4. Всё пройдено ----------
     print("\n[4] Полное прохождение")
     all_lessons = [l["id"] for p in pts for l in pm.lessons_of(p["id"])]
-    check("всего 36 уроков в локации (9 блоков × 4)",
-          len(all_lessons) == 36, len(all_lessons))
+    # 77, а не 81: в чётных блоках 3 урока речи, в нечётных — 4
+    check("всего 77 уроков в локации (9 блоков: 5×9 + 4×8)",
+          len(all_lessons) == 77, len(all_lessons))
     done = {"completed_lessons": all_lessons}
     check("все точки completed",
           all(pm.get_point_state(p["id"], done) == COMPLETED for p in pts))

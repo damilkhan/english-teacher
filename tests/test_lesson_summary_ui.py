@@ -32,6 +32,7 @@ for _stream in (sys.stdout, sys.stderr):
     except Exception:
         pass
 
+import config                                                    # noqa: E402
 import lesson                                                    # noqa: E402
 import lesson_summary                                            # noqa: E402
 
@@ -134,7 +135,9 @@ for said in ("I went to the park", "I came home late", "I met my friend"):
 tasks.add_mistakes(1)
 
 task_text = lesson_summary.summary_text(tasks)
-check("заданий 3 из 3", "📋 Заданий: 3 из 3" in task_text, task_text)
+# §70: заданий в уроке 5 (LESSON_TASKS), а не 3 — здесь пройдено 3 из 5
+check("заданий 3 из %d" % config.LESSON_TASKS,
+      "📋 Заданий: 3 из %d" % config.LESSON_TASKS in task_text, task_text)
 check("без пометки «с подсказкой»", "с подсказкой" not in task_text, task_text)
 check("реплики остались справочно", "🗣 Реплик: 3" in task_text, task_text)
 task_praise = lesson_summary.praise_text(tasks)
@@ -145,7 +148,8 @@ marked.register_reply()
 marked.credit_task("nope", marked=True)
 marked_text = lesson_summary.summary_text(marked)
 check("пометка «с подсказкой: 1» видна",
-      "Заданий: 1 из 3 (с подсказкой: 1)" in marked_text, marked_text)
+      "Заданий: 1 из %d (с подсказкой: 1)" % config.LESSON_TASKS in marked_text,
+      marked_text)
 
 print()
 if FAILED:
@@ -154,3 +158,4 @@ if FAILED:
         print("   • " + name)
     sys.exit(1)
 print("✅ Итог урока подключён к окну.")
+import config as lesson_mod_config   # §70: LESSON_TASKS = 5

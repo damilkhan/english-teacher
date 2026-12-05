@@ -135,9 +135,9 @@ def test_curriculum():
     locations = data["locations"]
     lessons = sum(len(p["lessons"]) for loc in locations for p in loc["points"])
     check("13 локаций", len(locations) == 13, len(locations))
-    # §111: проверки убраны, зато в каждом блоке фото и петля
-    check("599 уроков (478 − проверки + 117 фото + 117 петель)",
-          lessons == 599, lessons)
+    # §111: проверки убраны, зато в каждом блоке фото и петля; 04.12 — ещё
+    # два урока слов (Words: Learn и Words: Recall) в каждом блоке.
+    check("833 урока (599 + 117×2 урока слов)", lessons == 833, lessons)
     texts = []
     for loc in locations:
         for pt in loc["points"]:
@@ -150,7 +150,7 @@ def test_curriculum():
     check("блок называется «Saying Hi»",
           "Saying Hi" in texts, [t for t in texts if "Hi" in t][:3])
     check("цвета по-американски",
-          any(t == "Colors" for t in texts) and "Basic colors" in texts)
+          any(t == "Colors & Objects" for t in texts) and "Basic colors" in texts)
     # прогресс ученика не должен поехать: id «Пустыни» остались простыми
     desert = locations[0]
     check("id «Пустыни» простые (прогресс цел)",

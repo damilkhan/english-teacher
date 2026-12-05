@@ -96,13 +96,15 @@ def main():
     check("метка урока", s.label() == "Урок 1.1 · Hello / Hi", s.label())
     # §36 (26.10.2026): у обычного урока счётчик — ЗАДАНИЯ, а не реплики.
     # По репликам теперь считаются только экзамен и аудирование.
-    check("прогресс урока — задания: «Задание 1/3»",
-          s.progress_text() == "Задание 1/3", s.progress_text())
+    check("прогресс урока — задания: «Задание 1/%d»" % L.TASKS_PER_LESSON,
+          s.progress_text() == "Задание 1/%d" % L.TASKS_PER_LESSON,
+          s.progress_text())
+    # §70 (10.11.2026): заданий в уроке 5 (config.LESSON_TASKS), не 3
     check("урок-аудирование — по репликам: «0/12»",
           L.LessonSession("x", lesson_type="listening").progress_text()
           == "0/12"
           and L.LessonSession("x", lesson_type="lecture").progress_text()
-          == "Задание 1/3")
+          == "Задание 1/%d" % L.TASKS_PER_LESSON)
 
     st = s.register_reply()
     check("после реплики — 1", st["replies"] == 1, st)
