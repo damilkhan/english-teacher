@@ -55,6 +55,11 @@ LOCK_BUTTON_TEXT = "🎤 Голосом"
 VOICE_SEND_TEXT = "✔ Отправить озвученное"
 # Подпись кнопки, когда в поле есть русские буквы: это запрос перевода.
 TRANSLATE_TEXT = "💡 Перевести"
+# 05.12.2026: урок слов идёт СТРАНИЦЕЙ во вкладке «Слова» — поле ввода
+# чата на это время закрыто совсем (жалоба ученика: «не красиво, что
+# поле активно во время урока»).
+PAGE_LOCK_HINT = "🎯 Урок идёт на вкладке «Слова»"
+PAGE_LOCK_BUTTON = "Идёт урок"
 
 # Русские буквы (кириллица) — признак «ученик просит перевода», а не ответа.
 _CYRILLIC = re.compile(r"[а-яёА-ЯЁ]")
@@ -87,6 +92,10 @@ class InputBar(ctk.CTkFrame):
         # текст в поле это ОТВЕТ, и кнопка обязана звать «Отправить».
         self._translate_ok = True
         self._hint = ""           # почему отправка недоступна
+        # 05.12.2026: урок слов на странице — поле закрыто ПОЛНОСТЬЮ
+        # (не только отправка): клавиатура и кнопка выключены.
+        self._page_closed = False
+        self._page_hint = PAGE_LOCK_HINT
 
         self.textbox = ctk.CTkTextbox(
             self,
@@ -278,6 +287,24 @@ class InputBar(ctk.CTkFrame):
         self._dict_ok = bool(allow_dictionary)
         self._apply_state()
 
+    def set_page_closed(self, closed, hint=""):
+        """Закрыть поле ЦЕЛИКОМ, пока урок идёт страницей (05.12.2026).
+
+        От set_locked отличается жёсткостью: там печатать МОЖНО (русское
+        слово → перевод), здесь — нельзя ничего. Урок слов отвечают на
+        вкладке «Слова», и живое поле в чате только путало ученика: он
+        видел активное поле и не понимал, где отвечать.
+        """
+        self._page_closed = bool(closed)
+        self._page_hint = str(hint or PAGE_LOCK_HINT)
+        if self._page_closed:
+            self.clear_text()          # старый черновик уроку не нужен
+        self._apply_state()
+
+    @property
+    def is_page_closed(self):
+        return bool(self._page_closed)
+
     def set_translate_enabled(self, on=True):
         """Включить/выключить ПОДСКАЗКУ-ПЕРЕВОД (§106).
 
@@ -319,6 +346,21 @@ class InputBar(ctk.CTkFrame):
         английского текста, а не ввод, и остаётся такой, пока в поле нет
         кириллицы.
         """
+        if self._page_closed:
+            # Урок идёт страницей: и клавиатура, и кнопка выключены.
+            try:
+                self._field.configure(state="disabled")
+            except Exception:
+                pass
+            self.send_btn.configure(state="disabled", text=PAGE_LOCK_BUTTON)
+            self._refresh_placeholder()
+            return
+        try:
+            # урок страницей закончился — поле снова принимает текст
+            if str(self._field.cget("state")) == "disabled":
+                self._field.configure(state="normal")
+        except Exception:
+            pass
         if not self._enabled:
             self.send_btn.configure(state="disabled", text=(self._hint or "Недоступно"))
         elif self._busy:
@@ -348,6 +390,10 @@ class InputBar(ctk.CTkFrame):
     def _refresh_placeholder(self):
         """Показать подсказку по обстановке (обычную, «замок» или ничего).
         """
+        if self._page_closed:
+            if not self._real_text().strip():
+                self._show_placeholder(self._page_hint)
+            return
         if self._locked:
             if not self._real_text().strip():
                 self._show_placeholder(self._lock_hint)

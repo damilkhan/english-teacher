@@ -2946,6 +2946,17 @@ class EnglishTeacherApp:
         следующий урок в этом случае НЕТ — ученик сам решил остановиться.
         """
         self.add_message(self.teacher_name, "⏸ Урок прерван — он не засчитан. Ошибки из разбора сохранены.")
+        # 🔴 05.12.2026: урок слов идёт СТРАНИЦЕЙ — при «Выйти» страницу
+        # надо убрать, иначе она висит поверх будущего урока, а поле ввода
+        # в чате остаётся закрытым.
+        if getattr(self, "words_page_ctrl", None) is not None:
+            self.words_page_ctrl = None
+            self._lock_chat_for_words_page(False)
+            self._destroy_vocab_panel()
+            try:
+                self.tabs.set("Чат")
+            except Exception:
+                pass
         point_id = str(getattr(session, "point_id", "") or "")
         lesson_id = str(getattr(session, "lesson_id", "") or "")
         self._end_lesson()
@@ -2997,9 +3008,18 @@ class EnglishTeacherApp:
             pass
         self.lesson_bar.clear()
         self.input_bar.set_locked(False)
+        # Урок слов закрылся — снять «страничную» блокировку поля. Если
+        # страница ещё на экране (ученик читает итог), поле остаётся
+        # закрытым до «Готово»: иначе текст молча уйдёт в закрытую страницу.
+        if getattr(self, "words_page_ctrl", None) is None:
+            self._lock_chat_for_words_page(False)
         # §106: урок кончился — подсказка-перевод снова обычная
         self._apply_translate_state(None)
         self.control_bar.set_record_enabled(True)
+        # Если урок слов ещё на экране (ученик читает итог) — запись и поле
+        # остаются закрытыми: ответ только на странице.
+        if getattr(self, "words_page_ctrl", None) is not None:
+            self._lock_chat_for_words_page(True)
         try:
             self.chat.set_lesson(None)
         except Exception:
@@ -4002,11 +4022,35 @@ class EnglishTeacherApp:
             self.stt.set_language("en")
         except Exception:
             pass
+        # 🔴 05.12.2026 (просьба ученика): пока урок идёт СТРАНИЦЕЙ, поле
+        # ввода чата закрыто совсем — отвечать надо на вкладке «Слова».
+        # Открывается снова, когда урок сдан («Готово») или прерван («Выйти»).
+        self._lock_chat_for_words_page(True)
         print("🎯 %s %s: страница слов, пунктов %d, порог %d"
               % (session.lesson_type, session.point_id,
                  len(getattr(session, "word_items", []) or []),
                  int(getattr(self, "word_pass", 0) or 0)))
         return True
+
+    def _lock_chat_for_words_page(self, on):
+        """Закрыть/открыть поле ввода чата на время урока-страницы.
+
+        Решение ученика 05.12.2026: «когда идёт урок "слова", поле ввода
+        должно быть активно только если пройти сессию урока или выйти из
+        урока». Закрываем и клавиатуру, и кнопку отправки, и запись —
+        запись у страницы своя. Ошибки не рвут урок: поле — не главное.
+        """
+        try:
+            setter = getattr(self.input_bar, "set_page_closed", None)
+            if setter is not None:
+                setter(bool(on))
+        except Exception as exc:                     # noqa: BLE001
+            print("⚠️ Поле ввода не закрылось на уроке слов: %s" % exc)
+        try:
+            self.control_bar.set_record_enabled(not on)
+        except Exception:
+            pass
+        return bool(on)
 
     def _words_lesson_credit(self, session, ok, text="", item=None,
                              revealed=False):
@@ -4046,6 +4090,7 @@ class EnglishTeacherApp:
     def _words_page_finished(self, summary):
         """«Готово» на странице урока слов: убрать страницу, вернуть в чат."""
         self.words_page_ctrl = None
+        self._lock_chat_for_words_page(False)     # урок сдан — поле свободно
         self._destroy_vocab_panel()
         # В обычном чате язык снова определяем сами.
         try:
@@ -6045,6 +6090,9 @@ class EnglishTeacherApp:
 
     def _destroy_vocab_panel(self):
         """Убрать панель слов из вкладки (новая панель — чистый заход)."""
+        # 05.12.2026: страховка — пока панели нет, поле ввода обязано быть
+        # живым. Без этого «страничная» блокировка могла остаться навсегда.
+        self._lock_chat_for_words_page(False)
         panel = getattr(self, "vocab_panel", None)
         if panel is None:
             return False
