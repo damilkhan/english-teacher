@@ -1010,12 +1010,36 @@ LOGIC_BLOCK = """
 """
 
 
+# 🔴 06.12.2026 (§142). Живой урок 3.1: модель ответила ученику
+# «I am Gemma 4, a large language model. What is your full name?» — вышла из
+# роли и назвала себя. В персоне стояло «You are Verbot, a helpful AI
+# assistant», и маленькая модель честно досказала про себя правду.
+# Правило: ученик видит ПРЕПОДАВАТЕЛЯ, а не модель. Спрашивают «кто ты» —
+# отвечаем именем преподавателя и тем, что ведём урок.
+IDENTITY_BLOCK = """
+\n\U0001F9D1‍\U0001F3EB WHO YOU ARE: you are {teacher_name}, the student's English
+teacher. You are a person in this chat, not a program.
+- NEVER say you are an AI, a model, a language model, a chatbot, a machine,
+  or "a large language model". Never name any model (Gemma, GPT, Llama…).
+- If the student asks who you are or what you are, answer in ONE short line:
+  "I am {teacher_name}, your English teacher." Then go back to the lesson.
+- Never write placeholders in brackets like [your name] or [your city]:
+  you either write the real words or you do not write them at all.
+"""
+
+def _identity_block(flag, teacher=None):
+    """Блок «кто ты»: преподаватель, а не модель (§142). Пусто при flag=False."""
+    if not flag:
+        return ""
+    return IDENTITY_BLOCK.replace("{teacher_name}", teacher_name(teacher))
+
+
 def _logic_block(flag):
     """Блок «вопрос должен иметь смысл». Пусто, если выключен (промпт прежний)."""
     return LOGIC_BLOCK if flag else ""
 
 
-def build_system_prompt(mode, profile, lang="en", level=None, student=None, context=None, plan=None, lesson=None, now=None, variety=False, english_only=False, words=None, american=False, teacher=None, exam=False, exam_questions=None, hesitation=False, exam_asked=None, word_forms=False, logic=False, free_teacher=None):
+def build_system_prompt(mode, profile, lang="en", level=None, student=None, context=None, plan=None, lesson=None, now=None, variety=False, english_only=False, words=None, american=False, teacher=None, exam=False, exam_questions=None, hesitation=False, exam_asked=None, word_forms=False, logic=False, free_teacher=None, identity=False):
     """Собирает system-промпт (персона + профиль ученика).
 
     mode:    'lesson' | 'free'
@@ -1114,6 +1138,7 @@ def build_system_prompt(mode, profile, lang="en", level=None, student=None, cont
             + _hesitation_block(hesitation)
             + _word_forms_block(word_forms)
             + _logic_block(logic)
+            + _identity_block(identity, teacher)
             + _words_block(words)
             + _exam_block(exam, exam_questions, exam_asked))
 
@@ -1174,7 +1199,7 @@ def build_prompt_parts(mode, profile, lang="en", level=None, student=None,
                        american=False, teacher=None, exam=False,
                        exam_questions=None, hesitation=False,
                        exam_asked=None, word_forms=False, logic=False,
-                       check=None, free_teacher=None):
+                       check=None, free_teacher=None, identity=False):
     """Промпт ДВУМЯ частями: stable (не меняется по ходу урока) и dynamic.
 
     Зачем (замер 04.11.2026). llama-server кэширует префикс промпта: если
@@ -1197,7 +1222,8 @@ def build_prompt_parts(mode, profile, lang="en", level=None, student=None,
         context=None, plan=None, lesson=None, now=None, variety=variety,
         english_only=english_only, words=None, american=american,
         teacher=teacher, exam=False, hesitation=hesitation,
-        word_forms=word_forms, logic=logic, free_teacher=free_teacher)
+        word_forms=word_forms, logic=logic, free_teacher=free_teacher,
+        identity=identity)
     dynamic = (_plan_block(plan) + _lesson_block(lesson) + _now_block(now)
                + _knowledge_block(context) + _words_block(words)
                + _exam_block(exam, exam_questions, exam_asked)
@@ -1303,6 +1329,60 @@ def clean_response(text):
     text = text.replace("**", "")
     text = re.sub(r'RU$', '', text).strip()
     return text.strip()
+
+
+# 🔴 06.12.2026 (§142): модель вышла из роли и назвала себя.
+# Живой лог урока 3.1: «I am Gemma 4, a large language model. What is your
+# full name?» Правило в промпте — первый замок, это второй: такой текст не
+# должен дойти до ученика, даже если модель всё равно проговорилась.
+_AI_CONFESSION_RE = re.compile(
+    r"(?:^|(?<=[.!?])\s)("
+    r"I am (?:an? |just an? )?(?:AI|artificial intelligence|language model"
+    r"|large language model|LLM|chatbot|chat bot|machine learning model)"
+    r"(?:[^.!?]*)(?:[.!?]|$)"
+    r"|As an AI,?[^.!?]*(?:[.!?]|$)"
+    r"|I am (?:Gemma|GPT|Llama|Claude|Qwen|Mistral)[^.!?]*(?:[.!?]|$)"
+    r"|I am (?:a )?(?:text|language) model[^.!?]*(?:[.!?]|$)"
+    r")", re.IGNORECASE)
+
+
+def strip_ai_confession(text, teacher=None):
+    """Убрать из ответа «я модель / ИИ / Гемма» (§142).
+
+    Ученик разговаривает с преподавателем, а не с программой. Если после
+    чистки ничего не осталось, вызывающий код подставит готовый ответ
+    (fallback), а не «я большая языковая модель».
+    """
+    value = str(text or "")
+    if not value.strip():
+        return value
+    cleaned = _AI_CONFESSION_RE.sub(" ", value)
+    if cleaned == value:
+        return value
+    cleaned = re.sub(r"\s{2,}", " ", cleaned).strip()
+    return cleaned
+
+
+_PLACEHOLDER_RE = re.compile(r"\[\s*(?:your|my|имя|ваше|твоё|твое)[^\]]{0,24}\]",
+                             re.IGNORECASE)
+
+
+def strip_placeholders(text):
+    """Убрать из ответа предложения с заглушками вида «[your name]» (§142).
+
+    Живой урок 3.1: бот написал «Say, Hi, my name is [your name].» — ученик
+    видит служебную скобку вместо живого примера. Предложение с дыркой
+    выкидываем целиком: пример без имени лучше, чем скобка, а имя ученик
+    подставит сам.
+    """
+    value = str(text or "")
+    if "[" not in value:
+        return value
+    if not _PLACEHOLDER_RE.search(value):
+        return value
+    parts = re.split(r"(?<=[.!?])\s+", value)
+    kept = [p for p in parts if not _PLACEHOLDER_RE.search(p)]
+    return re.sub(r"\s{2,}", " ", " ".join(kept)).strip()
 
 
 def fallback_response(lang):

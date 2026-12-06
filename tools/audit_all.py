@@ -12,6 +12,8 @@
                           УЧЕНИКА, а не сцену: ни имён героев, ни третьего лица);
   3в) счёт вопросов      — tests/test_ask_count_by_material.py (§141: ответ на
                           вопрос модели не съедает место вопроса из файла);
+  3г) личность и переход — tests/test_identity_and_flow.py (§142: «ты
+                          преподаватель, а не модель»; связка перед фразами);
   4) карта и планы      — tests/test_locations.py (833 урока, порядок блоков);
   5) только с --full:   — lesson_audit.py (уроки × 6 характеров).
 
@@ -80,6 +82,7 @@ def main(argv):
                         ("материал уроков", "test_lesson_material.py"),
                         ("вопросы уроков (1.10)", "test_lesson_questions.py"),
                         ("счёт вопросов (§141)", "test_ask_count_by_material.py"),
+                        ("личность и переход (§142)", "test_identity_and_flow.py"),
                         ("карта и планы", "test_locations.py")):
         code, out = run([PY, os.path.join("tests", path)])
         bad = [r.strip() for r in out.splitlines() if "❌" in r]

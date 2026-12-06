@@ -339,6 +339,7 @@ class ChatController:
             hesitation=True,
             word_forms=True,          # lie/lay и прочие слова с двумя значениями
             logic=True,               # вопрос должен иметь смысл (26.10.2026)
+            identity=True,            # «ты преподаватель, а не модель» (§142)
             exam_asked=(self._exam_asked if exam_mode else None),   # повтор — не ошибка
             check=check,          # §87: разбор уже есть — он идёт в промпт
             # Облачная болтовня (05.12.2026): промпт преподавателя из
@@ -388,6 +389,14 @@ class ChatController:
         # из 87). Снимаем «Hi, Damil!» / «Отлично, Дамиль!», но не трогаем
         # «My name is Damil» — это тема урока, а не обращение.
         cleaned = prompt_builder.strip_name_call(cleaned, self._student_names())
+        # 🔴 06.12.2026 (§142): живой урок 3.1 — «I am Gemma 4, a large
+        # language model. What is your full name?» Ученик видит ПРЕПОДАВАТЕЛЯ,
+        # а не модель. Правило в промпте — первый замок, это второй.
+        cleaned = prompt_builder.strip_ai_confession(cleaned)
+        # …и заглушки «[your name]»: бот писал «Say, Hi, my name is [your name].»
+        cleaned = prompt_builder.strip_placeholders(cleaned)
+        if not str(cleaned or "").strip():
+            cleaned = prompt_builder.fallback_response(lang)
         # §39: на последнем задании (или при закрытии урока) модель любит
         # дописывать вопрос после похвалы — отрезаем его, чтобы после
         # ВЕРНОГО ответа бот не задавал новый вопрос.

@@ -1990,6 +1990,8 @@ class EnglishTeacherApp:
         self._story_context = bool(data.get("story"))   # урок-аудирование
         # §101 (01.12.2026): рассказ из материала произносим САМИ один раз
         self._story_narrated = False
+        # §142: связка «поговорили — теперь фразы» говорится ОДИН раз за урок
+        self._phrase_part_announced = False
         self._story_heard = set()      # §102: слова пересказа за весь урок
         self._story_plays = 0          # §103: сколько раз рассказ повторяли
         self._story_retold = False     # §103: пересказ зачтён — кнопку прячем
@@ -3823,8 +3825,19 @@ class EnglishTeacherApp:
         if not phrase:
             return False
         session.start_translate()      # зачёт возвращает фазу в TASK_ASK
+        # 🔴 06.12.2026 (§142): переход с разговора на фразы был РЕЗКИМ —
+        # ученик видел «Task 4/7. Say it in English» сразу после хорошего
+        # диалога и не понимал, что произошло: «зачем он перешёл на таски?
+        # это не красиво». Теперь приложение говорит ОДНУ связку один раз за
+        # урок: сначала разговор, потом фразы — и почему.
+        if not getattr(self, "_phrase_part_announced", False):
+            self._phrase_part_announced = True
+            self.add_message(self.teacher_name,
+                             "🗣 Поговорили — теперь фразы. Я даю фразу "
+                             "по-русски, ты говоришь её по-английски "
+                             "голосом. Это и есть тренировка речи.")
         self.add_message(self.teacher_name,
-                         "🎯 Task %d/%d. Say it in English:\n🇷🇺 %s"
+                         "🎯 Задание %d/%d. Скажи по-английски:\n🇷🇺 %s"
                          % (session.task_index, session.tasks_total,
                             phrase.get("ru")))
         print("🇷🇺 Перевод %d/%d (правило %s): %r"
