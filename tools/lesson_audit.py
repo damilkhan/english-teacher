@@ -314,6 +314,9 @@ class FakeApp:
     _close_lesson_after_credit = app_mod.EnglishTeacherApp._close_lesson_after_credit
     _task_from_analysis = app_mod.EnglishTeacherApp._task_from_analysis
     _off_topic_miss = app_mod.EnglishTeacherApp._off_topic_miss
+    # §141: учёт «какой ВОПРОС ИЗ ФАЙЛА зачтён» (06.12.2026)
+    _note_ask_answered = app_mod.EnglishTeacherApp._note_ask_answered
+    _question_is_material = app_mod.EnglishTeacherApp._question_is_material
 
     teacher_name = "Verbot"
 
@@ -456,6 +459,10 @@ def _driver(app, ctl, session, lesson_id, char, ask, replies, payload, send=None
         answer = scene_answer(char, turns, key, lesson_id)
         student_text = answer["text"]
         if send is None:
+            # §141: ученик отвечает на ЭТОТ вопрос — приложение делает такой
+            # же снимок в _reply до ухода в модель
+            if question:
+                app._question_being_answered = question
             before_done = int(session.tasks_done or 0)
             tries_before = int(session.task_attempts or 0)
             app._task_from_analysis(

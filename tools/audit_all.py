@@ -10,6 +10,8 @@
   3) материал уроков    — tests/test_lesson_material.py (сцены, фразы, правила);
   3б) вопросы уроков     — tests/test_lesson_questions.py (1.10: спрашиваем
                           УЧЕНИКА, а не сцену: ни имён героев, ни третьего лица);
+  3в) счёт вопросов      — tests/test_ask_count_by_material.py (§141: ответ на
+                          вопрос модели не съедает место вопроса из файла);
   4) карта и планы      — tests/test_locations.py (833 урока, порядок блоков);
   5) только с --full:   — lesson_audit.py (уроки × 6 характеров).
 
@@ -77,6 +79,7 @@ def main(argv):
     for title, path in (("материал словарей", "test_words_material.py"),
                         ("материал уроков", "test_lesson_material.py"),
                         ("вопросы уроков (1.10)", "test_lesson_questions.py"),
+                        ("счёт вопросов (§141)", "test_ask_count_by_material.py"),
                         ("карта и планы", "test_locations.py")):
         code, out = run([PY, os.path.join("tests", path)])
         bad = [r.strip() for r in out.splitlines() if "❌" in r]

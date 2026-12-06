@@ -317,9 +317,11 @@ Ask them WORD FOR WORD, one per reply, in this order (the marker shows where
 we are):
 {questions}
 {where}
-Do not invent other questions and do not add new topics. If the student asks
-what something in the situation means, answer in ONE short line using the
-situation itself.
+Do not invent other questions and do not add new topics. 🔴 NEVER ask a
+question that appears in the sample dialogue (for example a line of the
+sample that ends with "?"): the sample is a MODEL, not a question list — only
+the numbered questions below are the lesson's questions. If the student asks what something
+in the situation means, answer in ONE short line using the situation itself.
 """
 
 STORY_TEMPLATE = """

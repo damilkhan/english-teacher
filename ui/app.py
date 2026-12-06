@@ -3593,6 +3593,65 @@ class EnglishTeacherApp:
             print("\u26a0\ufe0f Материал урока не прочитался: %s" % exc)
             return None
 
+    def _note_ask_answered(self, session):
+        """§141: какой ВОПРОС УРОКА получил зачёт (не выдуманный моделью).
+
+        🔴 06.12.2026, живой урок 3.1. Модель спросила «What is your full
+        name?» — это реплика из СЦЕНЫ (Anna: What is your full name?), а не
+        вопрос урока. Ученик ответил, зачёт поставился (2/7), и приложение
+        решило, что вопросов пройдено больше, чем есть: третий вопрос урока
+        («What do you say when you meet someone?») прозвучал, а ответ
+        «i say hi» ПРОПАЛ — урок ушёл на фразы, не дождавшись.
+
+        Теперь считаем зачёты только по вопросам ИЗ ask материала.
+        """
+        material = self._material_of(getattr(session, "lesson_id", "") or "")
+        ask = [str(q) for q in ((material or {}).get("ask") or ())]
+        if not ask:
+            return
+        lid = str(getattr(session, "lesson_id", "") or "")
+        if getattr(self, "_ask_credited_key", "") != lid:
+            self._ask_credited = set()
+            self._ask_credited_key = lid
+        # На КАКОЙ вопрос отвечал ученик (снимок из _reply), а не «какой
+        # вопрос последний»: зачёт приходит после реплики учителя.
+        question = str(getattr(self, "_question_being_answered", "") or "")
+        if not question:
+            try:
+                question = str(getattr(self.chat, "_last_question", "") or "")
+            except Exception:
+                question = ""
+        if not question:
+            return
+        try:
+            import scene_material
+            norm = scene_material.norm_question(question)
+        except Exception as exc:
+            print("⚠️ Вопрос для счёта не сравнился: %s" % exc)
+            return
+        for item in ask:
+            if scene_material.norm_question(item) == norm:
+                self._ask_credited.add(norm)
+
+    def _question_is_material(self, session, question):
+        """Это вопрос ИЗ ФАЙЛА урока (а не выдуманный моделью)?
+
+        §141 (06.12.2026). Живой урок 3.1: модель спросила «What is your full
+        name?» — реплику из СЦЕНЫ. Ученик ответил, зачёт поставился, и
+        приложение посчитало, что вопросов урока пройдено больше, чем есть:
+        третий вопрос прозвучал, а ответ «i say hi» ПРОПАЛ.
+        """
+        material = self._material_of(getattr(session, "lesson_id", "") or "")
+        ask = [str(q) for q in ((material or {}).get("ask") or ())]
+        if not ask or not str(question or "").strip():
+            return True          # судить не по чему — не мешаем
+        try:
+            import scene_material
+            norm = scene_material.norm_question(str(question))
+        except Exception:
+            return True
+        return any(scene_material.norm_question(item) == norm for item in ask)
+
     def _material_ask_left(self, session):
         """Сколько вопросов по сцене осталось (0 — дальше фразы)."""
         material = self._material_of(getattr(session, "lesson_id", ""))
@@ -5496,6 +5555,8 @@ class EnglishTeacherApp:
         # Раньше печаталось по КУМУЛЯТИВНОМУ tasks_marked, и 6/9…9/9 в логе
         # выглядели «с подсказкой», хотя сданы верно (живой урок city/4.2).
         marked_before = getattr(session, "tasks_marked", 0)
+        # §141: запомнить, какой ВОПРОС ИЗ ФАЙЛА получил зачёт (см. ниже)
+        self._note_ask_answered(session)
         try:
             session.credit_task(text, marked=marked)
         except Exception as exc:
@@ -5639,6 +5700,16 @@ class EnglishTeacherApp:
         text = getattr(self, "_last_student_text", "")
         if session.already_credited(text):
             return False          # этот же ответ уже засчитан по тексту (В)
+        # 🔴 §141 (06.12.2026): в части «вопросы по сцене» засчитываем ТОЛЬКО
+        # ответы на вопросы ИЗ ФАЙЛА. Ответ на вопрос, который модель
+        # придумала (или взяла из сцены), — разговор, а не задание: иначе он
+        # съедает место настоящего вопроса и урок уходит на фразы раньше.
+        phase = str(getattr(session, "task_phase", "") or "")
+        answered_q = str(getattr(self, "_question_being_answered", "") or "")
+        if (phase == lesson_mod.TASK_ASK and answered_q
+                and not self._question_is_material(session, answered_q)):
+            print("⏭️ Вопрос не из урока (%r) — зачёт не ставлю" % answered_q)
+            return False
         state = str(result.get("answer_state") or "").strip().lower()
         errors = result.get("errors") or []
         # §85 (16.11.2026): УТОЧНЯЮЩИЙ ВОПРОС — НЕ ОТВЕТ (то же правило, что
@@ -8295,6 +8366,16 @@ class EnglishTeacherApp:
         # урока встанет раньше ответа (живой баг 25.10.2026).
         self._reply_in_flight = True
         self._last_student_text = text       # за какую реплику придёт разбор
+        # 🔴 §141 (06.12.2026): запоминаем, на КАКОЙ вопрос отвечает ученик.
+        # Зачёт приходит ПОСЛЕ реплики учителя, и к этому моменту
+        # `_last_question` уже следующий вопрос. Из-за этого зачёт за «What
+        # is your full name?» (вопрос из СЦЕНЫ) считался ответом на вопрос
+        # урока. Снимок делается ДО ухода в модель.
+        try:
+            self._question_being_answered = str(
+                getattr(self.chat, "_last_question", "") or "")
+        except Exception:
+            self._question_being_answered = ""
         session = self.lesson.current()
         self._register_lesson_reply(text)    # на экзамене текст нужен для балла
         # 🔴 Б1-38 (03.12.2026): этот ответ — на ПОСЛЕДНИЙ вопрос сцены?
