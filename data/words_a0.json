@@ -1,208 +1,3689 @@
 {
-  "version": 1,
-  "level": "A0",
-  "themes": {
-    "point_1": [
-      {
-        "ru": "привет",
-        "en": "hi",
-        "example": "Hi!",
-        "contexts": [
-          "Hi!",
-          "Hi! How are you?",
-          "Hi there!"
-        ]
-      },
-      {
-        "ru": "здравствуйте",
-        "en": "hello",
-        "example": "Hello!",
-        "contexts": [
-          "Hello!",
-          "Hello! Nice to meet you.",
-          "Hello! How are you?"
-        ]
-      },
-      {
-        "ru": "меня зовут",
-        "en": "my name is",
-        "example": "My name is Anna.",
-        "contexts": [
-          "My name is Anna.",
-          "My name is Tom.",
-          "Hello, my name is Anna."
-        ]
-      },
-      {
-        "ru": "доброе утро",
-        "en": "good morning",
-        "example": "Good morning!",
-        "contexts": [
-          "Good morning!",
-          "Good morning! How are you?",
-          "Good morning! See you tomorrow."
-        ]
-      },
-      {
-        "ru": "добрый вечер",
-        "en": "good evening",
-        "example": "Good evening!",
-        "contexts": [
-          "Good evening!",
-          "Good evening! How are you?",
-          "Good evening! See you tomorrow."
-        ]
-      },
-      {
-        "ru": "спокойной ночи",
-        "en": "good night",
-        "example": "Good night!",
-        "contexts": [
-          "Good night!",
-          "Good night! See you tomorrow.",
-          "Good night! Sleep well."
-        ]
-      },
-      {
-        "ru": "рано",
-        "en": "early",
-        "example": "It is early.",
-        "contexts": [
-          "It is early.",
-          "I am early.",
-          "Are you early?"
-        ]
-      },
-      {
-        "ru": "поздно",
-        "en": "late",
-        "example": "It is late.",
-        "contexts": [
-          "It is late.",
-          "I am late.",
-          "Are you late?"
-        ]
-      },
-      {
-        "ru": "как дела",
-        "en": "how are you",
-        "example": "How are you?",
-        "contexts": [
-          "How are you?",
-          "Hi! How are you?",
-          "How are you today?"
-        ]
-      },
-      {
-        "ru": "хорошо",
-        "en": "fine",
-        "example": "I am fine.",
-        "contexts": [
-          "I am fine.",
-          "Fine, thanks.",
-          "Are you fine?"
-        ]
-      },
-      {
-        "ru": "спасибо",
-        "en": "thanks",
-        "example": "Thanks!",
-        "contexts": [
-          "Thanks!",
-          "Fine, thanks.",
-          "Thanks! See you."
-        ]
-      },
-      {
-        "ru": "а ты",
-        "en": "and you",
-        "example": "I am fine, and you?",
-        "contexts": [
-          "I am fine, and you?",
-          "Fine, and you?",
-          "Thanks, and you?"
-        ]
-      },
-      {
-        "ru": "хорошо / ладно",
-        "en": "OK",
-        "example": "OK, thanks.",
-        "contexts": [
-          "OK, thanks.",
-          "I am OK.",
-          "OK! See you."
-        ]
-      },
-      {
-        "ru": "до свидания",
-        "en": "goodbye",
-        "example": "Goodbye!",
-        "contexts": [
-          "Goodbye!",
-          "Goodbye! See you tomorrow.",
-          "Goodbye! Nice to meet you."
-        ]
-      },
-      {
-        "ru": "пока",
-        "en": "bye",
-        "example": "Bye!",
-        "contexts": [
-          "Bye!",
-          "Bye! See you.",
-          "Bye! See you tomorrow."
-        ]
-      },
-      {
-        "ru": "увидимся",
-        "en": "see you",
-        "example": "See you tomorrow!",
-        "contexts": [
-          "See you tomorrow!",
-          "See you soon.",
-          "See you!"
-        ]
-      },
-      {
-        "ru": "завтра",
-        "en": "tomorrow",
-        "example": "See you tomorrow.",
-        "contexts": [
-          "See you tomorrow.",
-          "Tomorrow is Monday.",
-          "I am busy tomorrow."
-        ]
-      },
-      {
-        "ru": "дверь",
-        "en": "door",
-        "example": "Open the door, please.",
-        "contexts": [
-          "Open the door, please.",
-          "The door is open.",
-          "Close the door, please."
-        ]
-      },
-      {
-        "ru": "входите",
-        "en": "come in",
-        "example": "Come in, please.",
-        "contexts": [
-          "Come in, please.",
-          "Please come in.",
-          "Come in and sit down."
-        ]
-      },
-      {
-        "ru": "сегодня",
-        "en": "today",
-        "example": "How are you today?",
-        "contexts": [
-          "How are you today?",
-          "Today is Monday.",
-          "I am fine today."
-        ]
-      }
+ "version": 1,
+ "level": "A0",
+ "themes": {
+  "point_1": [
+   {
+    "ru": "привет",
+    "en": "hi",
+    "example": "Hi!",
+    "contexts": [
+     "Hi!",
+     "Hi! How are you?",
+     "Hi there!"
     ]
-  }
+   },
+   {
+    "ru": "здравствуйте",
+    "en": "hello",
+    "example": "Hello!",
+    "contexts": [
+     "Hello!",
+     "Hello! Nice to meet you.",
+     "Hello! How are you?"
+    ]
+   },
+   {
+    "ru": "меня зовут",
+    "en": "my name is",
+    "example": "My name is Anna.",
+    "contexts": [
+     "My name is Anna.",
+     "My name is Tom.",
+     "Hello, my name is Anna."
+    ]
+   },
+   {
+    "ru": "доброе утро",
+    "en": "good morning",
+    "example": "Good morning!",
+    "contexts": [
+     "Good morning!",
+     "Good morning! How are you?",
+     "Good morning! See you tomorrow."
+    ]
+   },
+   {
+    "ru": "добрый вечер",
+    "en": "good evening",
+    "example": "Good evening!",
+    "contexts": [
+     "Good evening!",
+     "Good evening! How are you?",
+     "Good evening! See you tomorrow."
+    ]
+   },
+   {
+    "ru": "спокойной ночи",
+    "en": "good night",
+    "example": "Good night!",
+    "contexts": [
+     "Good night!",
+     "Good night! See you tomorrow.",
+     "Good night! Sleep well."
+    ]
+   },
+   {
+    "ru": "рано",
+    "en": "early",
+    "example": "It is early.",
+    "contexts": [
+     "It is early.",
+     "I am early.",
+     "Are you early?"
+    ]
+   },
+   {
+    "ru": "поздно",
+    "en": "late",
+    "example": "It is late.",
+    "contexts": [
+     "It is late.",
+     "I am late.",
+     "Are you late?"
+    ]
+   },
+   {
+    "ru": "как дела",
+    "en": "how are you",
+    "example": "How are you?",
+    "contexts": [
+     "How are you?",
+     "Hi! How are you?",
+     "How are you today?"
+    ]
+   },
+   {
+    "ru": "хорошо",
+    "en": "fine",
+    "example": "I am fine.",
+    "contexts": [
+     "I am fine.",
+     "Fine, thanks.",
+     "Are you fine?"
+    ]
+   },
+   {
+    "ru": "спасибо",
+    "en": "thanks",
+    "example": "Thanks!",
+    "contexts": [
+     "Thanks!",
+     "Fine, thanks.",
+     "Thanks! See you."
+    ]
+   },
+   {
+    "ru": "а ты",
+    "en": "and you",
+    "example": "I am fine, and you?",
+    "contexts": [
+     "I am fine, and you?",
+     "Fine, and you?",
+     "Thanks, and you?"
+    ]
+   },
+   {
+    "ru": "хорошо / ладно",
+    "en": "OK",
+    "example": "OK, thanks.",
+    "contexts": [
+     "OK, thanks.",
+     "I am OK.",
+     "OK! See you."
+    ]
+   },
+   {
+    "ru": "до свидания",
+    "en": "goodbye",
+    "example": "Goodbye!",
+    "contexts": [
+     "Goodbye!",
+     "Goodbye! See you tomorrow.",
+     "Goodbye! Nice to meet you."
+    ]
+   },
+   {
+    "ru": "пока",
+    "en": "bye",
+    "example": "Bye!",
+    "contexts": [
+     "Bye!",
+     "Bye! See you.",
+     "Bye! See you tomorrow."
+    ]
+   },
+   {
+    "ru": "увидимся",
+    "en": "see you",
+    "example": "See you tomorrow!",
+    "contexts": [
+     "See you tomorrow!",
+     "See you soon.",
+     "See you!"
+    ]
+   },
+   {
+    "ru": "завтра",
+    "en": "tomorrow",
+    "example": "See you tomorrow.",
+    "contexts": [
+     "See you tomorrow.",
+     "Tomorrow is Monday.",
+     "I am busy tomorrow."
+    ]
+   },
+   {
+    "ru": "дверь",
+    "en": "door",
+    "example": "Open the door, please.",
+    "contexts": [
+     "Open the door, please.",
+     "The door is open.",
+     "Close the door, please."
+    ]
+   },
+   {
+    "ru": "входите",
+    "en": "come in",
+    "example": "Come in, please.",
+    "contexts": [
+     "Come in, please.",
+     "Please come in.",
+     "Come in and sit down."
+    ]
+   },
+   {
+    "ru": "сегодня",
+    "en": "today",
+    "example": "How are you today?",
+    "contexts": [
+     "How are you today?",
+     "Today is Monday.",
+     "I am fine today."
+    ]
+   },
+   {
+    "ru": "добрый день",
+    "en": "good afternoon",
+    "example": "Good afternoon!",
+    "contexts": [
+     "Good afternoon!",
+     "Good afternoon! How are you?"
+    ]
+   },
+   {
+    "ru": "пожалуйста (просьба)",
+    "en": "please",
+    "example": "Say it again, please.",
+    "contexts": [
+     "Say it again, please.",
+     "Come in, please."
+    ]
+   },
+   {
+    "ru": "извините",
+    "en": "sorry",
+    "example": "Sorry, I am late.",
+    "contexts": [
+     "Sorry, I am late.",
+     "Sorry, come again, please."
+    ]
+   },
+   {
+    "ru": "простите (обратиться)",
+    "en": "excuse me",
+    "example": "Excuse me, is this your bag?",
+    "contexts": [
+     "Excuse me, is this your bag?",
+     "Excuse me, come in, please."
+    ]
+   },
+   {
+    "ru": "приятно познакомиться",
+    "en": "nice to meet you",
+    "example": "Nice to meet you!",
+    "contexts": [
+     "Nice to meet you!",
+     "Hello! Nice to meet you."
+    ]
+   },
+   {
+    "ru": "это (есть)",
+    "en": "this is",
+    "example": "This is my door.",
+    "contexts": [
+     "This is my door.",
+     "This is a good day."
+    ]
+   },
+   {
+    "ru": "знакомиться",
+    "en": "meet",
+    "example": "Nice to meet you.",
+    "contexts": [
+     "Nice to meet you.",
+     "I meet my friend at the door."
+    ]
+   },
+   {
+    "ru": "друг",
+    "en": "friend",
+    "example": "This is my friend.",
+    "contexts": [
+     "This is my friend.",
+     "My friend is here."
+    ]
+   },
+   {
+    "ru": "добро пожаловать",
+    "en": "welcome",
+    "example": "Welcome!",
+    "contexts": [
+     "Welcome!",
+     "Welcome to my home."
+    ]
+   },
+   {
+    "ru": "большое спасибо",
+    "en": "thank you very much",
+    "example": "Thank you very much!",
+    "contexts": [
+     "Thank you very much!",
+     "Thank you very much for your help."
+    ]
+   },
+   {
+    "ru": "не за что",
+    "en": "you are welcome",
+    "example": "You are welcome!",
+    "contexts": [
+     "You are welcome!",
+     "You are welcome, come in."
+    ]
+   },
+   {
+    "ru": "хорошего дня",
+    "en": "have a good day",
+    "example": "Have a good day!",
+    "contexts": [
+     "Have a good day!",
+     "Goodbye and have a good day."
+    ]
+   },
+   {
+    "ru": "утро",
+    "en": "morning",
+    "example": "The morning is good.",
+    "contexts": [
+     "The morning is good.",
+     "Good morning!"
+    ]
+   },
+   {
+    "ru": "вечер",
+    "en": "evening",
+    "example": "The evening is late.",
+    "contexts": [
+     "The evening is late.",
+     "Good evening!"
+    ]
+   },
+   {
+    "ru": "ночь",
+    "en": "night",
+    "example": "The night is dark.",
+    "contexts": [
+     "The night is dark.",
+     "Good night!"
+    ]
+   },
+   {
+    "ru": "время",
+    "en": "time",
+    "example": "What time is it?",
+    "contexts": [
+     "What time is it?",
+     "I have time today."
+    ]
+   },
+   {
+    "ru": "сейчас",
+    "en": "now",
+    "example": "Come in now, please.",
+    "contexts": [
+     "Come in now, please.",
+     "It is late now."
+    ]
+   },
+   {
+    "ru": "позже",
+    "en": "later",
+    "example": "See you later!",
+    "contexts": [
+     "See you later!",
+     "I am late, come later, please."
+    ]
+   },
+   {
+    "ru": "скоро",
+    "en": "soon",
+    "example": "See you soon!",
+    "contexts": [
+     "See you soon!",
+     "The evening is soon."
+    ]
+   },
+   {
+    "ru": "ещё раз",
+    "en": "again",
+    "example": "Come again, please.",
+    "contexts": [
+     "Come again, please.",
+     "Say it again, please."
+    ]
+   },
+   {
+    "ru": "повторить",
+    "en": "repeat",
+    "example": "Repeat, please.",
+    "contexts": [
+     "Repeat, please.",
+     "Can you repeat it?"
+    ]
+   },
+   {
+    "ru": "имя",
+    "en": "name",
+    "example": "My name is short.",
+    "contexts": [
+     "My name is short.",
+     "What is your name?"
+    ]
+   },
+   {
+    "ru": "кто",
+    "en": "who",
+    "example": "Who is this?",
+    "contexts": [
+     "Who is this?",
+     "Who is at the door?"
+    ]
+   },
+   {
+    "ru": "как",
+    "en": "how",
+    "example": "How is your day?",
+    "contexts": [
+     "How is your day?",
+     "How are you today?"
+    ]
+   },
+   {
+    "ru": "рад тебя видеть",
+    "en": "good to see you",
+    "example": "Good to see you!",
+    "contexts": [
+     "Good to see you!",
+     "Hello! Good to see you today."
+    ]
+   }
+  ],
+  "point_2": [
+   {
+    "ru": "буква",
+    "en": "letter",
+    "example": "This is the letter B.",
+    "contexts": [
+     "This is the letter B.",
+     "The last letter is Z."
+    ]
+   },
+   {
+    "ru": "алфавит",
+    "en": "alphabet",
+    "example": "The English alphabet has 26 letters.",
+    "contexts": [
+     "The English alphabet has 26 letters.",
+     "Let us say the alphabet."
+    ]
+   },
+   {
+    "ru": "писать по буквам",
+    "en": "spell",
+    "example": "Can you spell your name?",
+    "contexts": [
+     "Can you spell your name?",
+     "Spell it, please."
+    ]
+   },
+   {
+    "ru": "как пишется",
+    "en": "how do you spell",
+    "example": "How do you spell your name?",
+    "contexts": [
+     "How do you spell your name?",
+     "How do you spell your surname?"
+    ]
+   },
+   {
+    "ru": "заглавная буква",
+    "en": "capital letter",
+    "example": "Write it with a capital letter.",
+    "contexts": [
+     "Write it with a capital letter.",
+     "Start with a capital letter."
+    ]
+   },
+   {
+    "ru": "строчная буква",
+    "en": "small letter",
+    "example": "This is a small letter.",
+    "contexts": [
+     "This is a small letter.",
+     "Use a small letter here."
+    ]
+   },
+   {
+    "ru": "первая буква",
+    "en": "first letter",
+    "example": "The first letter is A.",
+    "contexts": [
+     "The first letter is A.",
+     "What is the first letter?"
+    ]
+   },
+   {
+    "ru": "последняя буква",
+    "en": "last letter",
+    "example": "The last letter is E.",
+    "contexts": [
+     "The last letter is E.",
+     "Say the last letter, please."
+    ]
+   },
+   {
+    "ru": "двойная (буква)",
+    "en": "double",
+    "example": "Double S, please.",
+    "contexts": [
+     "Double S, please.",
+     "It is double L."
+    ]
+   },
+   {
+    "ru": "собака (в адресе)",
+    "en": "at sign",
+    "example": "Write an at sign here.",
+    "contexts": [
+     "Write an at sign here.",
+     "My email has an at sign."
+    ]
+   },
+   {
+    "ru": "точка",
+    "en": "dot",
+    "example": "There is a dot here.",
+    "contexts": [
+     "There is a dot here.",
+     "Write a dot, not a comma."
+    ]
+   },
+   {
+    "ru": "дефис",
+    "en": "dash",
+    "example": "Use a dash here.",
+    "contexts": [
+     "Use a dash here.",
+     "It is a dash, not a dot."
+    ]
+   },
+   {
+    "ru": "почта (электронная)",
+    "en": "email",
+    "example": "This is my email.",
+    "contexts": [
+     "This is my email.",
+     "Send me an email, please."
+    ]
+   },
+   {
+    "ru": "адрес почты",
+    "en": "email address",
+    "example": "What is your email address?",
+    "contexts": [
+     "What is your email address?",
+     "Write your email address here."
+    ]
+   },
+   {
+    "ru": "писать",
+    "en": "write",
+    "example": "Write your name.",
+    "contexts": [
+     "Write your name.",
+     "Write it slowly, please."
+    ]
+   },
+   {
+    "ru": "читать",
+    "en": "read",
+    "example": "Read this word.",
+    "contexts": [
+     "Read this word.",
+     "Read it again, please."
+    ]
+   },
+   {
+    "ru": "говорить / сказать",
+    "en": "say",
+    "example": "Say your name.",
+    "contexts": [
+     "Say your name.",
+     "Say it again, please."
+    ]
+   },
+   {
+    "ru": "медленно",
+    "en": "slowly",
+    "example": "Say it slowly, please.",
+    "contexts": [
+     "Say it slowly, please.",
+     "Read it slowly."
+    ]
+   },
+   {
+    "ru": "быстро",
+    "en": "fast",
+    "example": "You speak fast.",
+    "contexts": [
+     "You speak fast.",
+     "Do not speak so fast."
+    ]
+   },
+   {
+    "ru": "правильно",
+    "en": "right",
+    "example": "That is right.",
+    "contexts": [
+     "That is right.",
+     "You are right."
+    ]
+   },
+   {
+    "ru": "неправильно",
+    "en": "wrong",
+    "example": "That is wrong.",
+    "contexts": [
+     "That is wrong.",
+     "No, it is wrong."
+    ]
+   },
+   {
+    "ru": "слово",
+    "en": "word",
+    "example": "This word is new.",
+    "contexts": [
+     "This word is new.",
+     "What does this word mean?"
+    ]
+   },
+   {
+    "ru": "имя (первое)",
+    "en": "first name",
+    "example": "My first name is short.",
+    "contexts": [
+     "My first name is short.",
+     "Write your first name."
+    ]
+   },
+   {
+    "ru": "фамилия",
+    "en": "surname",
+    "example": "My surname is long.",
+    "contexts": [
+     "My surname is long.",
+     "How do you spell your surname?"
+    ]
+   },
+   {
+    "ru": "понимать",
+    "en": "understand",
+    "example": "I understand you.",
+    "contexts": [
+     "I understand you.",
+     "Do you understand me?"
+    ]
+   },
+   {
+    "ru": "я не понимаю",
+    "en": "I do not understand",
+    "example": "Sorry, I do not understand.",
+    "contexts": [
+     "Sorry, I do not understand.",
+     "I do not understand this word."
+    ]
+   },
+   {
+    "ru": "хорошо / ладно",
+    "en": "okay",
+    "example": "Okay, I understand.",
+    "contexts": [
+     "Okay, I understand.",
+     "Okay, let us write it."
+    ]
+   },
+   {
+    "ru": "что это значит",
+    "en": "what does it mean",
+    "example": "What does it mean?",
+    "contexts": [
+     "What does it mean?",
+     "What does it mean in English?"
+    ]
+   },
+   {
+    "ru": "по буквам",
+    "en": "letter by letter",
+    "example": "Say it letter by letter.",
+    "contexts": [
+     "Say it letter by letter.",
+     "Write it letter by letter."
+    ]
+   },
+   {
+    "ru": "короткий",
+    "en": "short",
+    "example": "It is a short word.",
+    "contexts": [
+     "It is a short word.",
+     "My name is short."
+    ]
+   },
+   {
+    "ru": "длинный",
+    "en": "long",
+    "example": "It is a long word.",
+    "contexts": [
+     "It is a long word.",
+     "My surname is long."
+    ]
+   },
+   {
+    "ru": "легко",
+    "en": "easy",
+    "example": "It is easy.",
+    "contexts": [
+     "It is easy.",
+     "This word is easy."
+    ]
+   },
+   {
+    "ru": "трудно",
+    "en": "difficult",
+    "example": "It is difficult for me.",
+    "contexts": [
+     "It is difficult for me.",
+     "Is it difficult?"
+    ]
+   },
+   {
+    "ru": "ещё один раз",
+    "en": "one more time",
+    "example": "One more time, please.",
+    "contexts": [
+     "One more time, please.",
+     "Say it one more time."
+    ]
+   },
+   {
+    "ru": "готов",
+    "en": "ready",
+    "example": "I am ready.",
+    "contexts": [
+     "I am ready.",
+     "Are you ready?"
+    ]
+   },
+   {
+    "ru": "да",
+    "en": "yes",
+    "example": "Yes, please.",
+    "contexts": [
+     "Yes, please.",
+     "Yes, I understand."
+    ]
+   },
+   {
+    "ru": "нет",
+    "en": "no",
+    "example": "No, thank you.",
+    "contexts": [
+     "No, thank you.",
+     "No, it is wrong."
+    ]
+   },
+   {
+    "ru": "буква «а»",
+    "en": "the letter a",
+    "example": "The letter a is first.",
+    "contexts": [
+     "The letter a is first.",
+     "Say the letter a."
+    ]
+   },
+   {
+    "ru": "имя по буквам",
+    "en": "spell your name",
+    "example": "Spell your name, please.",
+    "contexts": [
+     "Spell your name, please.",
+     "I can spell your name."
+    ]
+   },
+   {
+    "ru": "адрес",
+    "en": "address",
+    "example": "My address is short.",
+    "contexts": [
+     "My address is short.",
+     "What is your address?"
+    ]
+   },
+   {
+    "ru": "как это читается",
+    "en": "how do you read it",
+    "example": "How do you read it?",
+    "contexts": [
+     "How do you read it?",
+     "How do you read it in English?"
+    ]
+   },
+   {
+    "ru": "громко",
+    "en": "loud",
+    "example": "Say it loud, please.",
+    "contexts": [
+     "Say it loud, please.",
+     "The word is loud."
+    ]
+   },
+   {
+    "ru": "тихо",
+    "en": "quiet",
+    "example": "Speak quiet, please.",
+    "contexts": [
+     "Speak quiet, please.",
+     "The room is quiet."
+    ]
+   },
+   {
+    "ru": "всё верно",
+    "en": "all right",
+    "example": "All right, thank you.",
+    "contexts": [
+     "All right, thank you.",
+     "All right, let us read."
+    ]
+   },
+   {
+    "ru": "пример",
+    "en": "example",
+    "example": "This is an example.",
+    "contexts": [
+     "This is an example.",
+     "Read the example, please."
+    ]
+   }
+  ],
+  "point_3": [
+   {
+    "ru": "откуда",
+    "en": "where are you from",
+    "example": "Where are you from?",
+    "contexts": [
+     "Where are you from?",
+     "Where are you from, please?"
+    ]
+   },
+   {
+    "ru": "я из",
+    "en": "I am from",
+    "example": "I am from Russia.",
+    "contexts": [
+     "I am from Russia.",
+     "I am from a small city."
+    ]
+   },
+   {
+    "ru": "страна",
+    "en": "country",
+    "example": "My country is big.",
+    "contexts": [
+     "My country is big.",
+     "What country are you from?"
+    ]
+   },
+   {
+    "ru": "город",
+    "en": "city",
+    "example": "My city is small.",
+    "contexts": [
+     "My city is small.",
+     "I live in a big city."
+    ]
+   },
+   {
+    "ru": "Россия",
+    "en": "Russia",
+    "example": "Russia is a big country.",
+    "contexts": [
+     "Russia is a big country.",
+     "I am from Russia."
+    ]
+   },
+   {
+    "ru": "жить",
+    "en": "live",
+    "example": "I live in Russia.",
+    "contexts": [
+     "I live in Russia.",
+     "Where do you live?"
+    ]
+   },
+   {
+    "ru": "я живу в",
+    "en": "I live in",
+    "example": "I live in a small city.",
+    "contexts": [
+     "I live in a small city.",
+     "I live in Russia."
+    ]
+   },
+   {
+    "ru": "язык",
+    "en": "language",
+    "example": "English is a language.",
+    "contexts": [
+     "English is a language.",
+     "I learn one language."
+    ]
+   },
+   {
+    "ru": "английский",
+    "en": "English",
+    "example": "I learn English.",
+    "contexts": [
+     "I learn English.",
+     "English is easy for me."
+    ]
+   },
+   {
+    "ru": "русский",
+    "en": "Russian",
+    "example": "I speak Russian.",
+    "contexts": [
+     "I speak Russian.",
+     "Russian is my first language."
+    ]
+   },
+   {
+    "ru": "говорить (на языке)",
+    "en": "speak",
+    "example": "Do you speak English?",
+    "contexts": [
+     "Do you speak English?",
+     "I speak Russian."
+    ]
+   },
+   {
+    "ru": "немного",
+    "en": "a little",
+    "example": "I speak a little English.",
+    "contexts": [
+     "I speak a little English.",
+     "I know a little English."
+    ]
+   },
+   {
+    "ru": "хорошо (наречие)",
+    "en": "well",
+    "example": "I speak English well.",
+    "contexts": [
+     "I speak English well.",
+     "I know it well."
+    ]
+   },
+   {
+    "ru": "учить",
+    "en": "learn",
+    "example": "I learn new words.",
+    "contexts": [
+     "I learn new words.",
+     "I learn English."
+    ]
+   },
+   {
+    "ru": "учитель",
+    "en": "teacher",
+    "example": "My teacher is kind.",
+    "contexts": [
+     "My teacher is kind.",
+     "The teacher is here."
+    ]
+   },
+   {
+    "ru": "ученик",
+    "en": "student",
+    "example": "I am a student.",
+    "contexts": [
+     "I am a student.",
+     "The student is ready."
+    ]
+   },
+   {
+    "ru": "школа",
+    "en": "school",
+    "example": "This is my school.",
+    "contexts": [
+     "This is my school.",
+     "I go to school."
+    ]
+   },
+   {
+    "ru": "работа",
+    "en": "work",
+    "example": "I go to work.",
+    "contexts": [
+     "I go to work.",
+     "Work is far from my home."
+    ]
+   },
+   {
+    "ru": "я работаю",
+    "en": "I work",
+    "example": "I work in a city.",
+    "contexts": [
+     "I work in a city.",
+     "I work every day."
+    ]
+   },
+   {
+    "ru": "где",
+    "en": "where",
+    "example": "Where is your city?",
+    "contexts": [
+     "Where is your city?",
+     "Where is my bag?"
+    ]
+   },
+   {
+    "ru": "что",
+    "en": "what",
+    "example": "What is this?",
+    "contexts": [
+     "What is this?",
+     "What is your name?"
+    ]
+   },
+   {
+    "ru": "как зовут",
+    "en": "what is your name",
+    "example": "Hello! What is your name?",
+    "contexts": [
+     "Hello! What is your name?",
+     "What is your name?"
+    ]
+   },
+   {
+    "ru": "мой",
+    "en": "my",
+    "example": "My name is short.",
+    "contexts": [
+     "My name is short.",
+     "My city is small."
+    ]
+   },
+   {
+    "ru": "твой",
+    "en": "your",
+    "example": "Your name is nice.",
+    "contexts": [
+     "Your name is nice.",
+     "Your city is big."
+    ]
+   },
+   {
+    "ru": "тоже",
+    "en": "too",
+    "example": "I am a student too.",
+    "contexts": [
+     "I am a student too.",
+     "I speak Russian too."
+    ]
+   },
+   {
+    "ru": "очень",
+    "en": "very",
+    "example": "It is very easy.",
+    "contexts": [
+     "It is very easy.",
+     "I am very glad."
+    ]
+   },
+   {
+    "ru": "рад",
+    "en": "glad",
+    "example": "I am glad.",
+    "contexts": [
+     "I am glad.",
+     "Glad to meet you."
+    ]
+   },
+   {
+    "ru": "новый",
+    "en": "new",
+    "example": "This is a new word.",
+    "contexts": [
+     "This is a new word.",
+     "I have a new teacher."
+    ]
+   },
+   {
+    "ru": "старый",
+    "en": "old",
+    "example": "My city is old.",
+    "contexts": [
+     "My city is old.",
+     "This is an old school."
+    ]
+   },
+   {
+    "ru": "большой",
+    "en": "big",
+    "example": "It is a big city.",
+    "contexts": [
+     "It is a big city.",
+     "My country is big."
+    ]
+   },
+   {
+    "ru": "маленький",
+    "en": "small",
+    "example": "It is a small school.",
+    "contexts": [
+     "It is a small school.",
+     "My city is small."
+    ]
+   },
+   {
+    "ru": "красивый",
+    "en": "beautiful",
+    "example": "My city is beautiful.",
+    "contexts": [
+     "My city is beautiful.",
+     "It is a beautiful country."
+    ]
+   },
+   {
+    "ru": "интересный",
+    "en": "interesting",
+    "example": "English is interesting.",
+    "contexts": [
+     "English is interesting.",
+     "This is an interesting word."
+    ]
+   },
+   {
+    "ru": "скучный",
+    "en": "boring",
+    "example": "This lesson is boring.",
+    "contexts": [
+     "This lesson is boring.",
+     "It is not boring."
+    ]
+   },
+   {
+    "ru": "смешной",
+    "en": "funny",
+    "example": "This word is funny.",
+    "contexts": [
+     "This word is funny.",
+     "It is a funny name."
+    ]
+   },
+   {
+    "ru": "приятный",
+    "en": "nice",
+    "example": "It is a nice city.",
+    "contexts": [
+     "It is a nice city.",
+     "That is nice."
+    ]
+   },
+   {
+    "ru": "приветствие",
+    "en": "greeting",
+    "example": "Hi is a greeting.",
+    "contexts": [
+     "Hi is a greeting.",
+     "This is a greeting."
+    ]
+   },
+   {
+    "ru": "полное имя",
+    "en": "full name",
+    "example": "Write your full name.",
+    "contexts": [
+     "Write your full name.",
+     "My full name is long."
+    ]
+   },
+   {
+    "ru": "дом",
+    "en": "home",
+    "example": "I am at home.",
+    "contexts": [
+     "I am at home.",
+     "My home is small."
+    ]
+   },
+   {
+    "ru": "идти",
+    "en": "go",
+    "example": "I go home.",
+    "contexts": [
+     "I go home.",
+     "Let us go."
+    ]
+   },
+   {
+    "ru": "приходить",
+    "en": "come",
+    "example": "Come in, please.",
+    "contexts": [
+     "Come in, please.",
+     "Come here, please."
+    ]
+   },
+   {
+    "ru": "здесь",
+    "en": "here",
+    "example": "I am here.",
+    "contexts": [
+     "I am here.",
+     "Come here, please."
+    ]
+   },
+   {
+    "ru": "там",
+    "en": "there",
+    "example": "My city is there.",
+    "contexts": [
+     "My city is there.",
+     "It is there."
+    ]
+   },
+   {
+    "ru": "фотография",
+    "en": "photo",
+    "example": "This is my photo.",
+    "contexts": [
+     "This is my photo.",
+     "Take a photo, please."
+    ]
+   },
+   {
+    "ru": "какой (из)",
+    "en": "which",
+    "example": "Which city is it?",
+    "contexts": [
+     "Which city is it?",
+     "Which language do you speak?"
+    ]
+   }
+  ],
+  "point_4": [
+   {
+    "ru": "ноль",
+    "en": "zero",
+    "example": "The number is zero.",
+    "contexts": [
+     "The number is zero.",
+     "Say zero, please."
+    ]
+   },
+   {
+    "ru": "один",
+    "en": "one",
+    "example": "I have one book.",
+    "contexts": [
+     "I have one book.",
+     "The first number is one."
+    ]
+   },
+   {
+    "ru": "два",
+    "en": "two",
+    "example": "I have two books.",
+    "contexts": [
+     "I have two books.",
+     "The number is two."
+    ]
+   },
+   {
+    "ru": "три",
+    "en": "three",
+    "example": "I have three words.",
+    "contexts": [
+     "I have three words.",
+     "The number is three."
+    ]
+   },
+   {
+    "ru": "четыре",
+    "en": "four",
+    "example": "I have four pens.",
+    "contexts": [
+     "I have four pens.",
+     "The number is four."
+    ]
+   },
+   {
+    "ru": "пять",
+    "en": "five",
+    "example": "I have five words.",
+    "contexts": [
+     "I have five words.",
+     "The number is five."
+    ]
+   },
+   {
+    "ru": "шесть",
+    "en": "six",
+    "example": "The number is six.",
+    "contexts": [
+     "The number is six.",
+     "I get up at six."
+    ]
+   },
+   {
+    "ru": "семь",
+    "en": "seven",
+    "example": "The number is seven.",
+    "contexts": [
+     "The number is seven.",
+     "I get up at seven."
+    ]
+   },
+   {
+    "ru": "восемь",
+    "en": "eight",
+    "example": "The number is eight.",
+    "contexts": [
+     "The number is eight.",
+     "I have eight words."
+    ]
+   },
+   {
+    "ru": "девять",
+    "en": "nine",
+    "example": "The number is nine.",
+    "contexts": [
+     "The number is nine.",
+     "The lesson is at nine."
+    ]
+   },
+   {
+    "ru": "десять",
+    "en": "ten",
+    "example": "The number is ten.",
+    "contexts": [
+     "The number is ten.",
+     "I have ten words."
+    ]
+   },
+   {
+    "ru": "одиннадцать",
+    "en": "eleven",
+    "example": "The number is eleven.",
+    "contexts": [
+     "The number is eleven.",
+     "I go to bed at eleven."
+    ]
+   },
+   {
+    "ru": "двенадцать",
+    "en": "twelve",
+    "example": "The number is twelve.",
+    "contexts": [
+     "The number is twelve.",
+     "I have twelve words."
+    ]
+   },
+   {
+    "ru": "тринадцать",
+    "en": "thirteen",
+    "example": "The number is thirteen.",
+    "contexts": [
+     "The number is thirteen.",
+     "The photo needs thirteen letters."
+    ]
+   },
+   {
+    "ru": "двадцать",
+    "en": "twenty",
+    "example": "I am twenty years old.",
+    "contexts": [
+     "I am twenty years old.",
+     "The number is twenty."
+    ]
+   },
+   {
+    "ru": "тридцать",
+    "en": "thirty",
+    "example": "I am thirty years old.",
+    "contexts": [
+     "I am thirty years old.",
+     "The number is thirty."
+    ]
+   },
+   {
+    "ru": "сорок",
+    "en": "forty",
+    "example": "The number is forty.",
+    "contexts": [
+     "The number is forty.",
+     "I have forty words."
+    ]
+   },
+   {
+    "ru": "пятьдесят",
+    "en": "fifty",
+    "example": "The number is fifty.",
+    "contexts": [
+     "The number is fifty.",
+     "I have fifty words."
+    ]
+   },
+   {
+    "ru": "сто",
+    "en": "hundred",
+    "example": "The number is one hundred.",
+    "contexts": [
+     "The number is one hundred.",
+     "I know one hundred words."
+    ]
+   },
+   {
+    "ru": "сколько лет",
+    "en": "how old are you",
+    "example": "How old are you?",
+    "contexts": [
+     "How old are you?",
+     "How old are you now?"
+    ]
+   },
+   {
+    "ru": "лет (о возрасте)",
+    "en": "years old",
+    "example": "My friend is thirty years old.",
+    "contexts": [
+     "My friend is thirty years old.",
+     "I am twenty years old."
+    ]
+   },
+   {
+    "ru": "год",
+    "en": "year",
+    "example": "This year is good.",
+    "contexts": [
+     "This year is good.",
+     "I am twenty years old."
+    ]
+   },
+   {
+    "ru": "возраст",
+    "en": "age",
+    "example": "What is your age?",
+    "contexts": [
+     "What is your age?",
+     "My age is twenty."
+    ]
+   },
+   {
+    "ru": "молодой",
+    "en": "young",
+    "example": "I am young.",
+    "contexts": [
+     "I am young.",
+     "My friend is young."
+    ]
+   },
+   {
+    "ru": "номер телефона",
+    "en": "phone number",
+    "example": "My phone number is long.",
+    "contexts": [
+     "My phone number is long.",
+     "What is your phone number?"
+    ]
+   },
+   {
+    "ru": "телефон",
+    "en": "phone",
+    "example": "My phone is new.",
+    "contexts": [
+     "My phone is new.",
+     "This is my phone."
+    ]
+   },
+   {
+    "ru": "звонить",
+    "en": "call",
+    "example": "Call me, please.",
+    "contexts": [
+     "Call me, please.",
+     "I call my friend."
+    ]
+   },
+   {
+    "ru": "мобильный телефон",
+    "en": "mobile phone",
+    "example": "My mobile phone is small.",
+    "contexts": [
+     "My mobile phone is small.",
+     "This is my mobile phone."
+    ]
+   },
+   {
+    "ru": "номер",
+    "en": "number",
+    "example": "Write the number.",
+    "contexts": [
+     "Write the number.",
+     "This number is big."
+    ]
+   },
+   {
+    "ru": "цифра",
+    "en": "digit",
+    "example": "This digit is five.",
+    "contexts": [
+     "This digit is five.",
+     "Say the digit, please."
+    ]
+   },
+   {
+    "ru": "считать",
+    "en": "count",
+    "example": "Count from one to ten.",
+    "contexts": [
+     "Count from one to ten.",
+     "I can count in English."
+    ]
+   },
+   {
+    "ru": "первый",
+    "en": "first",
+    "example": "This is the first number.",
+    "contexts": [
+     "This is the first number.",
+     "The first number is one."
+    ]
+   },
+   {
+    "ru": "второй",
+    "en": "second",
+    "example": "The second number is two.",
+    "contexts": [
+     "The second number is two.",
+     "This is my second lesson."
+    ]
+   },
+   {
+    "ru": "последний",
+    "en": "last",
+    "example": "The last number is ten.",
+    "contexts": [
+     "The last number is ten.",
+     "This is the last one."
+    ]
+   },
+   {
+    "ru": "много",
+    "en": "many",
+    "example": "I have many words.",
+    "contexts": [
+     "I have many words.",
+     "Many students are here."
+    ]
+   },
+   {
+    "ru": "мало",
+    "en": "few",
+    "example": "I have few words.",
+    "contexts": [
+     "I have few words.",
+     "Few students are here."
+    ]
+   },
+   {
+    "ru": "сколько",
+    "en": "how many",
+    "example": "How many words?",
+    "contexts": [
+     "How many words?",
+     "How many students are here?"
+    ]
+   },
+   {
+    "ru": "больше",
+    "en": "more",
+    "example": "I need more time.",
+    "contexts": [
+     "I need more time.",
+     "Say more, please."
+    ]
+   },
+   {
+    "ru": "меньше",
+    "en": "less",
+    "example": "I need less time.",
+    "contexts": [
+     "I need less time.",
+     "Say less, please."
+    ]
+   },
+   {
+    "ru": "час",
+    "en": "hour",
+    "example": "One hour is long.",
+    "contexts": [
+     "One hour is long.",
+     "I study one hour a day."
+    ]
+   },
+   {
+    "ru": "минута",
+    "en": "minute",
+    "example": "One minute, please.",
+    "contexts": [
+     "One minute, please.",
+     "Wait a minute."
+    ]
+   },
+   {
+    "ru": "ждать",
+    "en": "wait",
+    "example": "Wait a minute, please.",
+    "contexts": [
+     "Wait a minute, please.",
+     "I wait for my friend."
+    ]
+   },
+   {
+    "ru": "это всё",
+    "en": "that is all",
+    "example": "That is all, thank you.",
+    "contexts": [
+     "That is all, thank you.",
+     "That is all for today."
+    ]
+   },
+   {
+    "ru": "старше",
+    "en": "older",
+    "example": "My friend is older.",
+    "contexts": [
+     "My friend is older.",
+     "I am older than my brother."
+    ]
+   },
+   {
+    "ru": "моложе",
+    "en": "younger",
+    "example": "My sister is younger.",
+    "contexts": [
+     "My sister is younger.",
+     "I am younger than my friend."
+    ]
+   }
+  ],
+  "point_5": [
+   {
+    "ru": "цвет",
+    "en": "color",
+    "example": "What color is it?",
+    "contexts": [
+     "What color is it?",
+     "My favorite color is blue."
+    ]
+   },
+   {
+    "ru": "красный",
+    "en": "red",
+    "example": "The pen is red.",
+    "contexts": [
+     "The pen is red.",
+     "I like red."
+    ]
+   },
+   {
+    "ru": "синий",
+    "en": "blue",
+    "example": "The sky is blue.",
+    "contexts": [
+     "The sky is blue.",
+     "This is a blue pen."
+    ]
+   },
+   {
+    "ru": "зелёный",
+    "en": "green",
+    "example": "The door is green.",
+    "contexts": [
+     "The door is green.",
+     "I like green."
+    ]
+   },
+   {
+    "ru": "жёлтый",
+    "en": "yellow",
+    "example": "The sun is yellow.",
+    "contexts": [
+     "The sun is yellow.",
+     "This is a yellow bag."
+    ]
+   },
+   {
+    "ru": "чёрный",
+    "en": "black",
+    "example": "My phone is black.",
+    "contexts": [
+     "My phone is black.",
+     "The bag is black."
+    ]
+   },
+   {
+    "ru": "белый",
+    "en": "white",
+    "example": "The paper is white.",
+    "contexts": [
+     "The paper is white.",
+     "This is a white cup."
+    ]
+   },
+   {
+    "ru": "серый",
+    "en": "grey",
+    "example": "The table is grey.",
+    "contexts": [
+     "The table is grey.",
+     "It is a grey bag."
+    ]
+   },
+   {
+    "ru": "коричневый",
+    "en": "brown",
+    "example": "The bag is brown.",
+    "contexts": [
+     "The bag is brown.",
+     "This is a brown book."
+    ]
+   },
+   {
+    "ru": "оранжевый",
+    "en": "orange",
+    "example": "The pen is orange.",
+    "contexts": [
+     "The pen is orange.",
+     "I like orange."
+    ]
+   },
+   {
+    "ru": "розовый",
+    "en": "pink",
+    "example": "The cup is pink.",
+    "contexts": [
+     "The cup is pink.",
+     "This is a pink bag."
+    ]
+   },
+   {
+    "ru": "фиолетовый",
+    "en": "purple",
+    "example": "The book is purple.",
+    "contexts": [
+     "The book is purple.",
+     "I like purple."
+    ]
+   },
+   {
+    "ru": "ручка",
+    "en": "pen",
+    "example": "This is a pen.",
+    "contexts": [
+     "This is a pen.",
+     "The pen is blue."
+    ]
+   },
+   {
+    "ru": "карандаш",
+    "en": "pencil",
+    "example": "This is a pencil.",
+    "contexts": [
+     "This is a pencil.",
+     "My pencil is short."
+    ]
+   },
+   {
+    "ru": "книга",
+    "en": "book",
+    "example": "This is a book.",
+    "contexts": [
+     "This is a book.",
+     "The book is new."
+    ]
+   },
+   {
+    "ru": "тетрадь",
+    "en": "notebook",
+    "example": "My notebook is green.",
+    "contexts": [
+     "My notebook is green.",
+     "This is my notebook."
+    ]
+   },
+   {
+    "ru": "сумка",
+    "en": "bag",
+    "example": "My bag is brown.",
+    "contexts": [
+     "My bag is brown.",
+     "This is a big bag."
+    ]
+   },
+   {
+    "ru": "стол (мебель)",
+    "en": "table",
+    "example": "This is a table.",
+    "contexts": [
+     "This is a table.",
+     "The table is grey."
+    ]
+   },
+   {
+    "ru": "стул",
+    "en": "chair",
+    "example": "The chair is old.",
+    "contexts": [
+     "The chair is old.",
+     "This is a chair."
+    ]
+   },
+   {
+    "ru": "чашка",
+    "en": "cup",
+    "example": "The cup is white.",
+    "contexts": [
+     "The cup is white.",
+     "This is my cup."
+    ]
+   },
+   {
+    "ru": "бутылка",
+    "en": "bottle",
+    "example": "The bottle is small.",
+    "contexts": [
+     "The bottle is small.",
+     "This is a bottle of water."
+    ]
+   },
+   {
+    "ru": "вода",
+    "en": "water",
+    "example": "I drink water.",
+    "contexts": [
+     "I drink water.",
+     "This is water."
+    ]
+   },
+   {
+    "ru": "чай",
+    "en": "tea",
+    "example": "I like tea.",
+    "contexts": [
+     "I like tea.",
+     "This is tea."
+    ]
+   },
+   {
+    "ru": "кофе",
+    "en": "coffee",
+    "example": "I drink coffee.",
+    "contexts": [
+     "I drink coffee.",
+     "This is coffee."
+    ]
+   },
+   {
+    "ru": "ключ",
+    "en": "key",
+    "example": "This is my key.",
+    "contexts": [
+     "This is my key.",
+     "The key is small."
+    ]
+   },
+   {
+    "ru": "окно",
+    "en": "window",
+    "example": "The window is big.",
+    "contexts": [
+     "The window is big.",
+     "Open the window, please."
+    ]
+   },
+   {
+    "ru": "часы",
+    "en": "clock",
+    "example": "The clock is on the wall.",
+    "contexts": [
+     "The clock is on the wall.",
+     "This clock is old."
+    ]
+   },
+   {
+    "ru": "лампа",
+    "en": "lamp",
+    "example": "The lamp is on.",
+    "contexts": [
+     "The lamp is on.",
+     "This is a lamp."
+    ]
+   },
+   {
+    "ru": "компьютер",
+    "en": "computer",
+    "example": "My computer is new.",
+    "contexts": [
+     "My computer is new.",
+     "This is my computer."
+    ]
+   },
+   {
+    "ru": "очки",
+    "en": "glasses",
+    "example": "My glasses are black.",
+    "contexts": [
+     "My glasses are black.",
+     "These are my glasses."
+    ]
+   },
+   {
+    "ru": "бумага",
+    "en": "paper",
+    "example": "I need paper.",
+    "contexts": [
+     "I need paper.",
+     "The paper is white."
+    ]
+   },
+   {
+    "ru": "картинка",
+    "en": "picture",
+    "example": "This is a picture.",
+    "contexts": [
+     "This is a picture.",
+     "The picture is nice."
+    ]
+   },
+   {
+    "ru": "что это",
+    "en": "what is this",
+    "example": "What is this?",
+    "contexts": [
+     "What is this?",
+     "What is this in English?"
+    ]
+   },
+   {
+    "ru": "эти",
+    "en": "these",
+    "example": "These are my books.",
+    "contexts": [
+     "These are my books.",
+     "These are pens."
+    ]
+   },
+   {
+    "ru": "вещь",
+    "en": "thing",
+    "example": "This thing is small.",
+    "contexts": [
+     "This thing is small.",
+     "What is this thing?"
+    ]
+   },
+   {
+    "ru": "светлый",
+    "en": "light",
+    "example": "It is light blue.",
+    "contexts": [
+     "It is light blue.",
+     "This color is light."
+    ]
+   },
+   {
+    "ru": "тёмный",
+    "en": "dark",
+    "example": "It is dark blue.",
+    "contexts": [
+     "It is dark blue.",
+     "The room is dark."
+    ]
+   },
+   {
+    "ru": "любимый",
+    "en": "favorite",
+    "example": "My favorite color is green.",
+    "contexts": [
+     "My favorite color is green.",
+     "This is my favorite pen."
+    ]
+   },
+   {
+    "ru": "носить",
+    "en": "carry",
+    "example": "I carry a bag.",
+    "contexts": [
+     "I carry a bag.",
+     "I carry my notebook."
+    ]
+   },
+   {
+    "ru": "открыть",
+    "en": "open",
+    "example": "Open the book.",
+    "contexts": [
+     "Open the book.",
+     "Open the bag, please."
+    ]
+   },
+   {
+    "ru": "закрыть",
+    "en": "close",
+    "example": "Close the door.",
+    "contexts": [
+     "Close the door.",
+     "Close your notebook."
+    ]
+   },
+   {
+    "ru": "взять",
+    "en": "take",
+    "example": "Take a pen.",
+    "contexts": [
+     "Take a pen.",
+     "Take your book, please."
+    ]
+   },
+   {
+    "ru": "дать",
+    "en": "give",
+    "example": "Give me the pen, please.",
+    "contexts": [
+     "Give me the pen, please.",
+     "Give me the book."
+    ]
+   },
+   {
+    "ru": "карман",
+    "en": "pocket",
+    "example": "The key is in my pocket.",
+    "contexts": [
+     "The key is in my pocket.",
+     "My phone is in my pocket."
+    ]
+   },
+   {
+    "ru": "коробка",
+    "en": "box",
+    "example": "The box is small.",
+    "contexts": [
+     "The box is small.",
+     "This is a box."
+    ]
+   }
+  ],
+  "point_6": [
+   {
+    "ru": "в (внутри)",
+    "en": "in",
+    "example": "The pen is in the bag.",
+    "contexts": [
+     "The pen is in the bag.",
+     "I am in the room."
+    ]
+   },
+   {
+    "ru": "на",
+    "en": "on",
+    "example": "The book is on the table.",
+    "contexts": [
+     "The book is on the table.",
+     "The cup is on the table."
+    ]
+   },
+   {
+    "ru": "под",
+    "en": "under",
+    "example": "The bag is under the table.",
+    "contexts": [
+     "The bag is under the table.",
+     "The cat is under the chair."
+    ]
+   },
+   {
+    "ru": "рядом с",
+    "en": "next to",
+    "example": "The chair is next to the table.",
+    "contexts": [
+     "The chair is next to the table.",
+     "My bag is next to the door."
+    ]
+   },
+   {
+    "ru": "около",
+    "en": "near",
+    "example": "The school is near my home.",
+    "contexts": [
+     "The school is near my home.",
+     "The phone is near the cup."
+    ]
+   },
+   {
+    "ru": "между",
+    "en": "between",
+    "example": "The pen is between the books.",
+    "contexts": [
+     "The pen is between the books.",
+     "The chair is between the table and the door."
+    ]
+   },
+   {
+    "ru": "за",
+    "en": "behind",
+    "example": "The bag is behind the door.",
+    "contexts": [
+     "The bag is behind the door.",
+     "The box is behind the chair."
+    ]
+   },
+   {
+    "ru": "перед",
+    "en": "in front of",
+    "example": "The chair is in front of the table.",
+    "contexts": [
+     "The chair is in front of the table.",
+     "The bag is in front of the door."
+    ]
+   },
+   {
+    "ru": "где находится",
+    "en": "where is",
+    "example": "Where is my phone?",
+    "contexts": [
+     "Where is my phone?",
+     "Where is the book?"
+    ]
+   },
+   {
+    "ru": "внутри",
+    "en": "inside",
+    "example": "The key is inside the bag.",
+    "contexts": [
+     "The key is inside the bag.",
+     "It is inside."
+    ]
+   },
+   {
+    "ru": "снаружи",
+    "en": "outside",
+    "example": "The bag is outside.",
+    "contexts": [
+     "The bag is outside.",
+     "Wait outside, please."
+    ]
+   },
+   {
+    "ru": "наверху",
+    "en": "above",
+    "example": "The lamp is above the table.",
+    "contexts": [
+     "The lamp is above the table.",
+     "The picture is above the door."
+    ]
+   },
+   {
+    "ru": "внизу",
+    "en": "below",
+    "example": "The bag is below the table.",
+    "contexts": [
+     "The bag is below the table.",
+     "The box is below the chair."
+    ]
+   },
+   {
+    "ru": "комната",
+    "en": "room",
+    "example": "My room is small.",
+    "contexts": [
+     "My room is small.",
+     "This is my room."
+    ]
+   },
+   {
+    "ru": "кухня",
+    "en": "kitchen",
+    "example": "The cup is in the kitchen.",
+    "contexts": [
+     "The cup is in the kitchen.",
+     "My kitchen is small."
+    ]
+   },
+   {
+    "ru": "спальня",
+    "en": "bedroom",
+    "example": "My bedroom is small.",
+    "contexts": [
+     "My bedroom is small.",
+     "The book is in the bedroom."
+    ]
+   },
+   {
+    "ru": "ванная",
+    "en": "bathroom",
+    "example": "The bathroom is near the bedroom.",
+    "contexts": [
+     "The bathroom is near the bedroom.",
+     "The door is in the bathroom."
+    ]
+   },
+   {
+    "ru": "квартира",
+    "en": "flat",
+    "example": "My flat is small.",
+    "contexts": [
+     "My flat is small.",
+     "I live in a flat."
+    ]
+   },
+   {
+    "ru": "стена",
+    "en": "wall",
+    "example": "The clock is on the wall.",
+    "contexts": [
+     "The clock is on the wall.",
+     "The picture is on the wall."
+    ]
+   },
+   {
+    "ru": "пол",
+    "en": "floor",
+    "example": "The bag is on the floor.",
+    "contexts": [
+     "The bag is on the floor.",
+     "The floor is cold."
+    ]
+   },
+   {
+    "ru": "потолок",
+    "en": "ceiling",
+    "example": "The ceiling is white.",
+    "contexts": [
+     "The ceiling is white.",
+     "The lamp is under the ceiling."
+    ]
+   },
+   {
+    "ru": "угол",
+    "en": "corner",
+    "example": "The chair is in the corner.",
+    "contexts": [
+     "The chair is in the corner.",
+     "The table is in the corner."
+    ]
+   },
+   {
+    "ru": "найти",
+    "en": "find",
+    "example": "Find the key, please.",
+    "contexts": [
+     "Find the key, please.",
+     "I can not find my phone."
+    ]
+   },
+   {
+    "ru": "искать",
+    "en": "look for",
+    "example": "I look for my key.",
+    "contexts": [
+     "I look for my key.",
+     "Look for your phone."
+    ]
+   },
+   {
+    "ru": "я потерял",
+    "en": "I lost",
+    "example": "I lost my key.",
+    "contexts": [
+     "I lost my key.",
+     "I lost my phone."
+    ]
+   },
+   {
+    "ru": "положить",
+    "en": "put",
+    "example": "Put the book on the table.",
+    "contexts": [
+     "Put the book on the table.",
+     "Put your bag here, please."
+    ]
+   },
+   {
+    "ru": "где-то",
+    "en": "somewhere",
+    "example": "My key is somewhere here.",
+    "contexts": [
+     "My key is somewhere here.",
+     "The book is somewhere in the room."
+    ]
+   },
+   {
+    "ru": "везде",
+    "en": "everywhere",
+    "example": "Books are everywhere.",
+    "contexts": [
+     "Books are everywhere.",
+     "I look everywhere."
+    ]
+   },
+   {
+    "ru": "смотреть",
+    "en": "look",
+    "example": "Look at the table.",
+    "contexts": [
+     "Look at the table.",
+     "Look here, please."
+    ]
+   },
+   {
+    "ru": "видеть",
+    "en": "see",
+    "example": "I see a book.",
+    "contexts": [
+     "I see a book.",
+     "Can you see the key?"
+    ]
+   },
+   {
+    "ru": "я не вижу",
+    "en": "I can not see",
+    "example": "I can not see my phone.",
+    "contexts": [
+     "I can not see my phone.",
+     "I can not see the door."
+    ]
+   },
+   {
+    "ru": "ящик",
+    "en": "drawer",
+    "example": "The key is in the drawer.",
+    "contexts": [
+     "The key is in the drawer.",
+     "Open the drawer, please."
+    ]
+   },
+   {
+    "ru": "полка",
+    "en": "shelf",
+    "example": "The book is on the shelf.",
+    "contexts": [
+     "The book is on the shelf.",
+     "The shelf is high."
+    ]
+   },
+   {
+    "ru": "холодильник",
+    "en": "fridge",
+    "example": "The water is in the fridge.",
+    "contexts": [
+     "The water is in the fridge.",
+     "Open the fridge, please."
+    ]
+   },
+   {
+    "ru": "кровать",
+    "en": "bed",
+    "example": "My phone is on the bed.",
+    "contexts": [
+     "My phone is on the bed.",
+     "The box is under the bed."
+    ]
+   },
+   {
+    "ru": "свет",
+    "en": "light",
+    "example": "Turn on the light.",
+    "contexts": [
+     "Turn on the light.",
+     "The light is on."
+    ]
+   },
+   {
+    "ru": "рядом (о месте)",
+    "en": "nearby",
+    "example": "The shop is nearby.",
+    "contexts": [
+     "The shop is nearby.",
+     "My home is nearby."
+    ]
+   },
+   {
+    "ru": "далеко",
+    "en": "far",
+    "example": "The shop is far.",
+    "contexts": [
+     "The shop is far.",
+     "Is it far?"
+    ]
+   },
+   {
+    "ru": "чистый",
+    "en": "clean",
+    "example": "My room is clean.",
+    "contexts": [
+     "My room is clean.",
+     "The table is clean."
+    ]
+   },
+   {
+    "ru": "грязный",
+    "en": "dirty",
+    "example": "The floor is dirty.",
+    "contexts": [
+     "The floor is dirty.",
+     "My bag is dirty."
+    ]
+   },
+   {
+    "ru": "место",
+    "en": "place",
+    "example": "This place is nice.",
+    "contexts": [
+     "This place is nice.",
+     "The key is in this place."
+    ]
+   },
+   {
+    "ru": "помоги",
+    "en": "help",
+    "example": "Help me, please.",
+    "contexts": [
+     "Help me, please.",
+     "Can you help me?"
+    ]
+   },
+   {
+    "ru": "вверх",
+    "en": "up",
+    "example": "Look up, please.",
+    "contexts": [
+     "Look up, please.",
+     "Put it up."
+    ]
+   },
+   {
+    "ru": "вниз",
+    "en": "down",
+    "example": "Look down, please.",
+    "contexts": [
+     "Look down, please.",
+     "Put it down."
+    ]
+   },
+   {
+    "ru": "туда",
+    "en": "over there",
+    "example": "Put it over there.",
+    "contexts": [
+     "Put it over there.",
+     "The box is over there."
+    ]
+   }
+  ],
+  "point_7": [
+   {
+    "ru": "семья",
+    "en": "family",
+    "example": "This is my family.",
+    "contexts": [
+     "This is my family.",
+     "I love my family."
+    ]
+   },
+   {
+    "ru": "мама",
+    "en": "mother",
+    "example": "My mother is here.",
+    "contexts": [
+     "My mother is here.",
+     "This is my mother."
+    ]
+   },
+   {
+    "ru": "папа",
+    "en": "father",
+    "example": "My father works here.",
+    "contexts": [
+     "My father works here.",
+     "This is my father."
+    ]
+   },
+   {
+    "ru": "родители",
+    "en": "parents",
+    "example": "My parents live here.",
+    "contexts": [
+     "My parents live here.",
+     "These are my parents."
+    ]
+   },
+   {
+    "ru": "брат",
+    "en": "brother",
+    "example": "My brother is young.",
+    "contexts": [
+     "My brother is young.",
+     "This is my brother."
+    ]
+   },
+   {
+    "ru": "сестра",
+    "en": "sister",
+    "example": "My sister is small.",
+    "contexts": [
+     "My sister is small.",
+     "This is my sister."
+    ]
+   },
+   {
+    "ru": "бабушка",
+    "en": "grandmother",
+    "example": "My grandmother is old.",
+    "contexts": [
+     "My grandmother is old.",
+     "This is my grandmother."
+    ]
+   },
+   {
+    "ru": "дедушка",
+    "en": "grandfather",
+    "example": "My grandfather is old.",
+    "contexts": [
+     "My grandfather is old.",
+     "This is my grandfather."
+    ]
+   },
+   {
+    "ru": "сын",
+    "en": "son",
+    "example": "My son is small.",
+    "contexts": [
+     "My son is small.",
+     "This is my son."
+    ]
+   },
+   {
+    "ru": "дочь",
+    "en": "daughter",
+    "example": "My daughter is a student.",
+    "contexts": [
+     "My daughter is a student.",
+     "This is my daughter."
+    ]
+   },
+   {
+    "ru": "дети",
+    "en": "children",
+    "example": "My children are here.",
+    "contexts": [
+     "My children are here.",
+     "The children are young."
+    ]
+   },
+   {
+    "ru": "ребёнок",
+    "en": "child",
+    "example": "The child is small.",
+    "contexts": [
+     "The child is small.",
+     "This child is my son."
+    ]
+   },
+   {
+    "ru": "муж",
+    "en": "husband",
+    "example": "My husband works here.",
+    "contexts": [
+     "My husband works here.",
+     "This is my husband."
+    ]
+   },
+   {
+    "ru": "жена",
+    "en": "wife",
+    "example": "My wife is here.",
+    "contexts": [
+     "My wife is here.",
+     "This is my wife."
+    ]
+   },
+   {
+    "ru": "тётя",
+    "en": "aunt",
+    "example": "My aunt lives here.",
+    "contexts": [
+     "My aunt lives here.",
+     "This is my aunt."
+    ]
+   },
+   {
+    "ru": "дядя",
+    "en": "uncle",
+    "example": "My uncle works here.",
+    "contexts": [
+     "My uncle works here.",
+     "This is my uncle."
+    ]
+   },
+   {
+    "ru": "двоюродный брат",
+    "en": "cousin",
+    "example": "My cousin is young.",
+    "contexts": [
+     "My cousin is young.",
+     "This is my cousin."
+    ]
+   },
+   {
+    "ru": "друзья",
+    "en": "friends",
+    "example": "My friends are here.",
+    "contexts": [
+     "My friends are here.",
+     "These are my friends."
+    ]
+   },
+   {
+    "ru": "человек",
+    "en": "person",
+    "example": "This person is my father.",
+    "contexts": [
+     "This person is my father.",
+     "The person is here."
+    ]
+   },
+   {
+    "ru": "люди",
+    "en": "people",
+    "example": "Many people are here.",
+    "contexts": [
+     "Many people are here.",
+     "The people are nice."
+    ]
+   },
+   {
+    "ru": "мужчина",
+    "en": "man",
+    "example": "This man is my father.",
+    "contexts": [
+     "This man is my father.",
+     "The man is old."
+    ]
+   },
+   {
+    "ru": "женщина",
+    "en": "woman",
+    "example": "This woman is my mother.",
+    "contexts": [
+     "This woman is my mother.",
+     "The woman is young."
+    ]
+   },
+   {
+    "ru": "мальчик",
+    "en": "boy",
+    "example": "The boy is small.",
+    "contexts": [
+     "The boy is small.",
+     "This boy is my son."
+    ]
+   },
+   {
+    "ru": "девочка",
+    "en": "girl",
+    "example": "The girl is small.",
+    "contexts": [
+     "The girl is small.",
+     "This girl is my daughter."
+    ]
+   },
+   {
+    "ru": "взрослый",
+    "en": "adult",
+    "example": "This person is an adult.",
+    "contexts": [
+     "This person is an adult.",
+     "The adults are here."
+    ]
+   },
+   {
+    "ru": "высокий",
+    "en": "tall",
+    "example": "My brother is tall.",
+    "contexts": [
+     "My brother is tall.",
+     "The man is tall."
+    ]
+   },
+   {
+    "ru": "невысокий",
+    "en": "not tall",
+    "example": "My sister is not tall.",
+    "contexts": [
+     "My sister is not tall.",
+     "The woman is not tall."
+    ]
+   },
+   {
+    "ru": "он",
+    "en": "he",
+    "example": "He is my brother.",
+    "contexts": [
+     "He is my brother.",
+     "He is here."
+    ]
+   },
+   {
+    "ru": "она",
+    "en": "she",
+    "example": "She is my sister.",
+    "contexts": [
+     "She is my sister.",
+     "She is here."
+    ]
+   },
+   {
+    "ru": "они",
+    "en": "they",
+    "example": "They are my parents.",
+    "contexts": [
+     "They are my parents.",
+     "They are here."
+    ]
+   },
+   {
+    "ru": "его",
+    "en": "his",
+    "example": "His name is short.",
+    "contexts": [
+     "His name is short.",
+     "This is his bag."
+    ]
+   },
+   {
+    "ru": "её",
+    "en": "her",
+    "example": "Her name is short.",
+    "contexts": [
+     "Her name is short.",
+     "This is her book."
+    ]
+   },
+   {
+    "ru": "наш",
+    "en": "our",
+    "example": "Our family is big.",
+    "contexts": [
+     "Our family is big.",
+     "This is our home."
+    ]
+   },
+   {
+    "ru": "их",
+    "en": "their",
+    "example": "Their family is small.",
+    "contexts": [
+     "Their family is small.",
+     "This is their home."
+    ]
+   },
+   {
+    "ru": "фото семьи",
+    "en": "family photo",
+    "example": "This is my family photo.",
+    "contexts": [
+     "This is my family photo.",
+     "Look at the family photo."
+    ]
+   },
+   {
+    "ru": "вместе",
+    "en": "together",
+    "example": "We are together.",
+    "contexts": [
+     "We are together.",
+     "We live together."
+    ]
+   },
+   {
+    "ru": "живёт",
+    "en": "lives",
+    "example": "My family lives here.",
+    "contexts": [
+     "My family lives here.",
+     "She lives in a city."
+    ]
+   },
+   {
+    "ru": "работает",
+    "en": "works",
+    "example": "My mother works in a school.",
+    "contexts": [
+     "My mother works in a school.",
+     "He works every day."
+    ]
+   },
+   {
+    "ru": "учится",
+    "en": "studies",
+    "example": "My sister studies English.",
+    "contexts": [
+     "My sister studies English.",
+     "She studies at school."
+    ]
+   },
+   {
+    "ru": "похож",
+    "en": "looks like",
+    "example": "He looks like his father.",
+    "contexts": [
+     "He looks like his father.",
+     "She looks like her mother."
+    ]
+   },
+   {
+    "ru": "любить",
+    "en": "love",
+    "example": "I love my mother.",
+    "contexts": [
+     "I love my mother.",
+     "I love my family."
+    ]
+   },
+   {
+    "ru": "заботиться",
+    "en": "take care of",
+    "example": "I take care of my family.",
+    "contexts": [
+     "I take care of my family.",
+     "I take care of my children."
+    ]
+   },
+   {
+    "ru": "помогает",
+    "en": "helps",
+    "example": "My brother helps me.",
+    "contexts": [
+     "My brother helps me.",
+     "She helps her mother."
+    ]
+   },
+   {
+    "ru": "родственник",
+    "en": "relative",
+    "example": "My relative lives here.",
+    "contexts": [
+     "My relative lives here.",
+     "This is my relative."
+    ]
+   },
+   {
+    "ru": "у меня есть",
+    "en": "I have",
+    "example": "I have a big family.",
+    "contexts": [
+     "I have a big family.",
+     "I have a brother."
+    ]
+   }
+  ],
+  "point_8": [
+   {
+    "ru": "день",
+    "en": "day",
+    "example": "This day is good.",
+    "contexts": [
+     "This day is good.",
+     "My day starts at seven."
+    ]
+   },
+   {
+    "ru": "неделя",
+    "en": "week",
+    "example": "This week is long.",
+    "contexts": [
+     "This week is long.",
+     "I have a plan for the week."
+    ]
+   },
+   {
+    "ru": "месяц",
+    "en": "month",
+    "example": "This month is good.",
+    "contexts": [
+     "This month is good.",
+     "One month is long."
+    ]
+   },
+   {
+    "ru": "понедельник",
+    "en": "Monday",
+    "example": "I work on Monday.",
+    "contexts": [
+     "I work on Monday.",
+     "Monday is a working day."
+    ]
+   },
+   {
+    "ru": "вторник",
+    "en": "Tuesday",
+    "example": "I study on Tuesday.",
+    "contexts": [
+     "I study on Tuesday.",
+     "Tuesday is a good day."
+    ]
+   },
+   {
+    "ru": "среда",
+    "en": "Wednesday",
+    "example": "I work on Wednesday.",
+    "contexts": [
+     "I work on Wednesday.",
+     "Wednesday is a long day."
+    ]
+   },
+   {
+    "ru": "четверг",
+    "en": "Thursday",
+    "example": "I read on Thursday.",
+    "contexts": [
+     "I read on Thursday.",
+     "Thursday is a good day."
+    ]
+   },
+   {
+    "ru": "пятница",
+    "en": "Friday",
+    "example": "Friday is my favorite day.",
+    "contexts": [
+     "Friday is my favorite day.",
+     "I rest on Friday."
+    ]
+   },
+   {
+    "ru": "суббота",
+    "en": "Saturday",
+    "example": "I walk on Saturday.",
+    "contexts": [
+     "I walk on Saturday.",
+     "Saturday is a day off."
+    ]
+   },
+   {
+    "ru": "воскресенье",
+    "en": "Sunday",
+    "example": "I rest on Sunday.",
+    "contexts": [
+     "I rest on Sunday.",
+     "Sunday is my day off."
+    ]
+   },
+   {
+    "ru": "который час",
+    "en": "what time is it",
+    "example": "What time is it?",
+    "contexts": [
+     "What time is it?",
+     "What time is it now?"
+    ]
+   },
+   {
+    "ru": "в ... часов",
+    "en": "o'clock",
+    "example": "I get up at seven o'clock.",
+    "contexts": [
+     "I get up at seven o'clock.",
+     "The lesson is at nine o'clock."
+    ]
+   },
+   {
+    "ru": "половина (времени)",
+    "en": "half past",
+    "example": "It is half past six.",
+    "contexts": [
+     "It is half past six.",
+     "The lesson starts at half past nine."
+    ]
+   },
+   {
+    "ru": "четверть (времени)",
+    "en": "quarter past",
+    "example": "It is a quarter past five.",
+    "contexts": [
+     "It is a quarter past five.",
+     "A quarter past seven."
+    ]
+   },
+   {
+    "ru": "утром",
+    "en": "in the morning",
+    "example": "I study in the morning.",
+    "contexts": [
+     "I study in the morning.",
+     "In the morning I drink coffee."
+    ]
+   },
+   {
+    "ru": "днём",
+    "en": "in the afternoon",
+    "example": "I work in the afternoon.",
+    "contexts": [
+     "I work in the afternoon.",
+     "In the afternoon I read."
+    ]
+   },
+   {
+    "ru": "вечером",
+    "en": "in the evening",
+    "example": "I read in the evening.",
+    "contexts": [
+     "I read in the evening.",
+     "In the evening I am at home."
+    ]
+   },
+   {
+    "ru": "ночью",
+    "en": "at night",
+    "example": "I sleep at night.",
+    "contexts": [
+     "I sleep at night.",
+     "At night it is dark."
+    ]
+   },
+   {
+    "ru": "вовремя",
+    "en": "on time",
+    "example": "I am on time.",
+    "contexts": [
+     "I am on time.",
+     "Come on time, please."
+    ]
+   },
+   {
+    "ru": "я опоздал",
+    "en": "I am late",
+    "example": "I am late.",
+    "contexts": [
+     "I am late.",
+     "Sorry, I am late."
+    ]
+   },
+   {
+    "ru": "расписание",
+    "en": "timetable",
+    "example": "This is my timetable.",
+    "contexts": [
+     "This is my timetable.",
+     "My timetable is full."
+    ]
+   },
+   {
+    "ru": "занятие",
+    "en": "lesson",
+    "example": "The lesson starts now.",
+    "contexts": [
+     "The lesson starts now.",
+     "This lesson is easy."
+    ]
+   },
+   {
+    "ru": "перерыв",
+    "en": "break",
+    "example": "We have a break.",
+    "contexts": [
+     "We have a break.",
+     "A short break, please."
+    ]
+   },
+   {
+    "ru": "начало",
+    "en": "start",
+    "example": "The start is at nine.",
+    "contexts": [
+     "The start is at nine.",
+     "This is the start."
+    ]
+   },
+   {
+    "ru": "конец",
+    "en": "end",
+    "example": "This is the end.",
+    "contexts": [
+     "This is the end.",
+     "The end is at ten."
+    ]
+   },
+   {
+    "ru": "до",
+    "en": "before",
+    "example": "I read before the lesson.",
+    "contexts": [
+     "I read before the lesson.",
+     "Before work I drink coffee."
+    ]
+   },
+   {
+    "ru": "после",
+    "en": "after",
+    "example": "After the lesson I go home.",
+    "contexts": [
+     "After the lesson I go home.",
+     "After work I rest."
+    ]
+   },
+   {
+    "ru": "потом",
+    "en": "then",
+    "example": "Then I go home.",
+    "contexts": [
+     "Then I go home.",
+     "Then we read."
+    ]
+   },
+   {
+    "ru": "сначала",
+    "en": "at first",
+    "example": "At first I drink coffee.",
+    "contexts": [
+     "At first I drink coffee.",
+     "At first we read."
+    ]
+   },
+   {
+    "ru": "обычно",
+    "en": "usually",
+    "example": "I usually get up at seven.",
+    "contexts": [
+     "I usually get up at seven.",
+     "I usually read in the evening."
+    ]
+   },
+   {
+    "ru": "каждый день",
+    "en": "every day",
+    "example": "I study every day.",
+    "contexts": [
+     "I study every day.",
+     "I read every day."
+    ]
+   },
+   {
+    "ru": "выходной",
+    "en": "day off",
+    "example": "I rest on my day off.",
+    "contexts": [
+     "I rest on my day off.",
+     "Sunday is my day off."
+    ]
+   },
+   {
+    "ru": "рабочий день",
+    "en": "working day",
+    "example": "It is a working day.",
+    "contexts": [
+     "It is a working day.",
+     "A working day is long."
+    ]
+   },
+   {
+    "ru": "свободный",
+    "en": "free",
+    "example": "I am free in the evening.",
+    "contexts": [
+     "I am free in the evening.",
+     "Are you free now?"
+    ]
+   },
+   {
+    "ru": "занят",
+    "en": "busy",
+    "example": "I am busy now.",
+    "contexts": [
+     "I am busy now.",
+     "Are you busy?"
+    ]
+   },
+   {
+    "ru": "делать",
+    "en": "do",
+    "example": "I do my work.",
+    "contexts": [
+     "I do my work.",
+     "What do you do on Monday?"
+    ]
+   },
+   {
+    "ru": "план",
+    "en": "plan",
+    "example": "This is my plan.",
+    "contexts": [
+     "This is my plan.",
+     "I have a plan for the week."
+    ]
+   },
+   {
+    "ru": "встреча",
+    "en": "meeting",
+    "example": "I have a meeting.",
+    "contexts": [
+     "I have a meeting.",
+     "The meeting is at nine."
+    ]
+   },
+   {
+    "ru": "звонок (телефонный)",
+    "en": "phone call",
+    "example": "I have a phone call at ten.",
+    "contexts": [
+     "I have a phone call at ten.",
+     "This phone call is short."
+    ]
+   },
+   {
+    "ru": "завтрак",
+    "en": "breakfast",
+    "example": "Breakfast is at eight.",
+    "contexts": [
+     "Breakfast is at eight.",
+     "I have breakfast at home."
+    ]
+   },
+   {
+    "ru": "обед",
+    "en": "lunch",
+    "example": "Lunch is at one.",
+    "contexts": [
+     "Lunch is at one.",
+     "I have lunch at work."
+    ]
+   },
+   {
+    "ru": "ужин",
+    "en": "dinner",
+    "example": "Dinner is at seven.",
+    "contexts": [
+     "Dinner is at seven.",
+     "I have dinner at home."
+    ]
+   },
+   {
+    "ru": "спать",
+    "en": "sleep",
+    "example": "I sleep eight hours.",
+    "contexts": [
+     "I sleep eight hours.",
+     "I sleep at night."
+    ]
+   },
+   {
+    "ru": "просыпаться",
+    "en": "wake up",
+    "example": "I wake up at seven.",
+    "contexts": [
+     "I wake up at seven.",
+     "I wake up early."
+    ]
+   },
+   {
+    "ru": "ложиться спать",
+    "en": "go to bed",
+    "example": "I go to bed at eleven.",
+    "contexts": [
+     "I go to bed at eleven.",
+     "I go to bed late."
+    ]
+   }
+  ],
+  "point_9": [
+   {
+    "ru": "нравиться",
+    "en": "like",
+    "example": "I like tea.",
+    "contexts": [
+     "I like tea.",
+     "I like this book."
+    ]
+   },
+   {
+    "ru": "не нравиться",
+    "en": "do not like",
+    "example": "I do not like coffee.",
+    "contexts": [
+     "I do not like coffee.",
+     "I do not like this word."
+    ]
+   },
+   {
+    "ru": "хотеть",
+    "en": "want",
+    "example": "I want water.",
+    "contexts": [
+     "I want water.",
+     "I want to read."
+    ]
+   },
+   {
+    "ru": "есть (кушать)",
+    "en": "eat",
+    "example": "I eat at home.",
+    "contexts": [
+     "I eat at home.",
+     "I eat breakfast at eight."
+    ]
+   },
+   {
+    "ru": "пить",
+    "en": "drink",
+    "example": "I drink water.",
+    "contexts": [
+     "I drink water.",
+     "I drink tea in the morning."
+    ]
+   },
+   {
+    "ru": "гулять",
+    "en": "walk",
+    "example": "I walk in the park.",
+    "contexts": [
+     "I walk in the park.",
+     "I walk every day."
+    ]
+   },
+   {
+    "ru": "слушать",
+    "en": "listen",
+    "example": "I listen to English.",
+    "contexts": [
+     "I listen to English.",
+     "I listen to music."
+    ]
+   },
+   {
+    "ru": "петь",
+    "en": "sing",
+    "example": "I sing in the morning.",
+    "contexts": [
+     "I sing in the morning.",
+     "I like to sing."
+    ]
+   },
+   {
+    "ru": "танцевать",
+    "en": "dance",
+    "example": "I dance at home.",
+    "contexts": [
+     "I dance at home.",
+     "I like to dance."
+    ]
+   },
+   {
+    "ru": "готовить",
+    "en": "cook",
+    "example": "I cook dinner.",
+    "contexts": [
+     "I cook dinner.",
+     "I cook at home."
+    ]
+   },
+   {
+    "ru": "играть",
+    "en": "play",
+    "example": "I play football.",
+    "contexts": [
+     "I play football.",
+     "I play on my phone."
+    ]
+   },
+   {
+    "ru": "смотреть телевизор",
+    "en": "watch TV",
+    "example": "I watch TV in the evening.",
+    "contexts": [
+     "I watch TV in the evening.",
+     "I do not watch TV."
+    ]
+   },
+   {
+    "ru": "читать книгу",
+    "en": "read a book",
+    "example": "I read a book every day.",
+    "contexts": [
+     "I read a book every day.",
+     "I read a book at night."
+    ]
+   },
+   {
+    "ru": "отдыхать",
+    "en": "rest",
+    "example": "I rest in the evening.",
+    "contexts": [
+     "I rest in the evening.",
+     "I rest on Sunday."
+    ]
+   },
+   {
+    "ru": "вставать",
+    "en": "get up",
+    "example": "I get up at seven.",
+    "contexts": [
+     "I get up at seven.",
+     "I get up early."
+    ]
+   },
+   {
+    "ru": "принимать душ",
+    "en": "take a shower",
+    "example": "I take a shower in the morning.",
+    "contexts": [
+     "I take a shower in the morning.",
+     "I take a shower every day."
+    ]
+   },
+   {
+    "ru": "чистить зубы",
+    "en": "brush my teeth",
+    "example": "I brush my teeth in the morning.",
+    "contexts": [
+     "I brush my teeth in the morning.",
+     "I brush my teeth at night."
+    ]
+   },
+   {
+    "ru": "завтракать",
+    "en": "have breakfast",
+    "example": "I have breakfast at eight.",
+    "contexts": [
+     "I have breakfast at eight.",
+     "I have breakfast at home."
+    ]
+   },
+   {
+    "ru": "обедать",
+    "en": "have lunch",
+    "example": "I have lunch at work.",
+    "contexts": [
+     "I have lunch at work.",
+     "I have lunch at one."
+    ]
+   },
+   {
+    "ru": "ужинать",
+    "en": "have dinner",
+    "example": "I have dinner at seven.",
+    "contexts": [
+     "I have dinner at seven.",
+     "We have dinner at home."
+    ]
+   },
+   {
+    "ru": "музыка",
+    "en": "music",
+    "example": "I like music.",
+    "contexts": [
+     "I like music.",
+     "I listen to music."
+    ]
+   },
+   {
+    "ru": "фильм",
+    "en": "film",
+    "example": "I like this film.",
+    "contexts": [
+     "I like this film.",
+     "I watch a film in the evening."
+    ]
+   },
+   {
+    "ru": "спорт",
+    "en": "sport",
+    "example": "I like sport.",
+    "contexts": [
+     "I like sport.",
+     "Sport is good."
+    ]
+   },
+   {
+    "ru": "футбол",
+    "en": "football",
+    "example": "I watch football.",
+    "contexts": [
+     "I watch football.",
+     "I play football."
+    ]
+   },
+   {
+    "ru": "парк",
+    "en": "park",
+    "example": "The park is near.",
+    "contexts": [
+     "The park is near.",
+     "I walk in the park."
+    ]
+   },
+   {
+    "ru": "магазин",
+    "en": "shop",
+    "example": "I go to the shop.",
+    "contexts": [
+     "I go to the shop.",
+     "The shop is near."
+    ]
+   },
+   {
+    "ru": "покупать",
+    "en": "buy",
+    "example": "I buy bread.",
+    "contexts": [
+     "I buy bread.",
+     "I buy tea at the shop."
+    ]
+   },
+   {
+    "ru": "хлеб",
+    "en": "bread",
+    "example": "I like bread.",
+    "contexts": [
+     "I like bread.",
+     "I buy bread."
+    ]
+   },
+   {
+    "ru": "молоко",
+    "en": "milk",
+    "example": "I drink milk.",
+    "contexts": [
+     "I drink milk.",
+     "Milk is in the fridge."
+    ]
+   },
+   {
+    "ru": "яблоко",
+    "en": "apple",
+    "example": "I eat an apple.",
+    "contexts": [
+     "I eat an apple.",
+     "This apple is green."
+    ]
+   },
+   {
+    "ru": "мясо",
+    "en": "meat",
+    "example": "I eat meat.",
+    "contexts": [
+     "I eat meat.",
+     "I do not like meat."
+    ]
+   },
+   {
+    "ru": "рыба",
+    "en": "fish",
+    "example": "I like fish.",
+    "contexts": [
+     "I like fish.",
+     "We eat fish on Friday."
+    ]
+   },
+   {
+    "ru": "вкусный",
+    "en": "tasty",
+    "example": "It is tasty.",
+    "contexts": [
+     "It is tasty.",
+     "This bread is tasty."
+    ]
+   },
+   {
+    "ru": "голодный",
+    "en": "hungry",
+    "example": "I am hungry.",
+    "contexts": [
+     "I am hungry.",
+     "Are you hungry?"
+    ]
+   },
+   {
+    "ru": "устал",
+    "en": "tired",
+    "example": "I am tired.",
+    "contexts": [
+     "I am tired.",
+     "I am tired in the evening."
+    ]
+   },
+   {
+    "ru": "счастлив",
+    "en": "happy",
+    "example": "I am happy.",
+    "contexts": [
+     "I am happy.",
+     "She is happy."
+    ]
+   },
+   {
+    "ru": "весело",
+    "en": "fun",
+    "example": "It is fun.",
+    "contexts": [
+     "It is fun.",
+     "English is fun."
+    ]
+   },
+   {
+    "ru": "всегда",
+    "en": "always",
+    "example": "I always drink coffee.",
+    "contexts": [
+     "I always drink coffee.",
+     "I always read at night."
+    ]
+   },
+   {
+    "ru": "никогда",
+    "en": "never",
+    "example": "I never drink coffee.",
+    "contexts": [
+     "I never drink coffee.",
+     "I never watch TV."
+    ]
+   },
+   {
+    "ru": "часто",
+    "en": "often",
+    "example": "I often walk in the park.",
+    "contexts": [
+     "I often walk in the park.",
+     "I often read books."
+    ]
+   },
+   {
+    "ru": "иногда",
+    "en": "sometimes",
+    "example": "I sometimes cook.",
+    "contexts": [
+     "I sometimes cook.",
+     "Sometimes I rest."
+    ]
+   },
+   {
+    "ru": "распорядок дня",
+    "en": "daily routine",
+    "example": "This is my daily routine.",
+    "contexts": [
+     "This is my daily routine.",
+     "My daily routine is simple."
+    ]
+   },
+   {
+    "ru": "мой день",
+    "en": "my day",
+    "example": "My day starts at seven.",
+    "contexts": [
+     "My day starts at seven.",
+     "My day is long."
+    ]
+   },
+   {
+    "ru": "любимое блюдо",
+    "en": "favorite food",
+    "example": "My favorite food is fish.",
+    "contexts": [
+     "My favorite food is fish.",
+     "This is my favorite food."
+    ]
+   },
+   {
+    "ru": "вкусно",
+    "en": "delicious",
+    "example": "It is delicious.",
+    "contexts": [
+     "It is delicious.",
+     "This tea is delicious."
+    ]
+   }
+  ]
+ }
 }
