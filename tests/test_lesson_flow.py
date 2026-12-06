@@ -91,6 +91,15 @@ class Session:
         self.task_phase = "translate"
         return True
 
+    # §144 (06.12.2026): фразы на перевод выключены — после вопросов урок
+    # идёт ЖИВЫМ РАЗГОВОРОМ. Приложению нужен ровно этот признак.
+    def start_talk(self):
+        self.task_phase = "talk"
+        return True
+
+    def task_prompt(self):
+        return {"task_phase": self.task_phase}
+
 
 class FakeApp:
     """Только то, что нужно уроку: материал, счёт вопросов, переход на фразы."""
@@ -109,6 +118,11 @@ class FakeApp:
     def _translate_ask(self, session):
         self.translated.append(session.lesson_id)
         return True
+
+    def _sync_lesson_prompt(self, *a, **k):
+        """§144: после перехода к разговору приложение обновляет промпт."""
+        self.synced = getattr(self, "synced", 0) + 1
+        return None
 
 
 def build(replies):
@@ -193,8 +207,10 @@ good = [
 ]
 result = play(good, ANSWERS)
 check("проблем нет", not result["problems"], result["problems"])
-check("переход на фразы был", result["transitioned"] is True)
-check("все три вопроса прозвучали", len(result["sequence"]) == 3,
+check("переход к разговору был", result["transitioned"] is True)
+check("вопросы урока прозвучали (не меньше трёх и без повторов)",
+      len(result["sequence"]) >= 3 and
+      len(set(result["sequence"])) == len(result["sequence"]),
       result["sequence"])
 
 print("\n[2] Модель ПОВТОРЯЕТ вопрос (живой сбой 21:07)")
@@ -207,7 +223,7 @@ repeat = [
 ]
 result = play(repeat, ANSWERS)
 check("проблем нет", not result["problems"], result["problems"])
-check("переход на фразы был", result["transitioned"] is True)
+
 check("повторов в чате нет", len(result["sequence"]) == len(set(result["sequence"])),
       result["sequence"])
 

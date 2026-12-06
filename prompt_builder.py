@@ -354,6 +354,28 @@ def _story_block(lesson):
     return STORY_TEMPLATE.format(story="\r\n".join(lines))
 
 
+# §144: разговор после вопросов. Ученик говорит своими словами — это и есть
+# тренировка речи (его слова: «мы и так тренируем говорение по пути диалога»).
+TALK_CYCLE = (
+    "\n\U0001F5E3 TALK MODE: the lesson questions are done. Do not count tasks,"
+    " do not give phrases to translate and do not ask the student to repeat."
+    " React in one short sentence and ask ONE follow-up question about what"
+    " the student just said.")
+
+
+SCENE_TALK_TEMPLATE = """
+\n\U0001F5E3 NOW TALK WITH THE STUDENT. The questions above are done — do not ask
+them again and do not ask about the person in the sample.
+- React to the student's own words in ONE short sentence, then ask ONE short
+  follow-up question about the SAME topic of this lesson: his name, where he
+  is from, his city, his work, how he feels about it.
+- Build every question on a word he just said ("I work at a library" -
+  "Do you like your library?"). No new topics, no films, no weekend plans.
+- Do not correct the form and do not ask him to repeat: just keep talking.
+- Short replies only: one sentence, 12 words at most.
+"""
+
+
 def _scene_block(lesson):
     """Блок «готовый материал урока»: сцена и вопросы по ней (§86).
 
@@ -392,6 +414,14 @@ def _scene_block(lesson):
         else:
             rows.append("%d. %s" % (i + 1, q))
     numbered = "\r\n".join(rows)
+    # 🔴 §144 (06.12.2026): фаза ЖИВОГО РАЗГОВОРА. Вопросы из файла
+    # прозвучали — дальше обычный разговор: бот спрашивает по СЛОВАМ ученика
+    # и по теме урока. Никаких «Task 4/7. Say it in English».
+    if str(lesson.get("task_phase") or "").strip().lower() == "talk":
+        return SCENE_TALK_TEMPLATE.format(
+            lines="\r\n".join(lines) or "-",
+            questions="\r\n".join(rows),
+            left=max(0, int(lesson.get("tasks_left") or 0)) or "")
     if lesson.get("scene_answer_in"):
         # Б1-38 (03.12.2026). Ученик уже ответил на ПОСЛЕДНИЙ вопрос сцены,
         # и приложение саму реплику отдало модели, чтобы ответ оценили.
@@ -602,6 +632,11 @@ def _task_cycle_block(lesson):
     # дело не дошло бы. Поэтому здесь молчим.
     if lesson.get("story") and not lesson.get("ask"):
         return ""
+    # 🔴 §144 (06.12.2026): фаза ЖИВОГО РАЗГОВОРА. Счётчик «Task 4 of 6»
+    # здесь только путал: ученик видел «Задание 4/7» тогда, когда разговор
+    # шёл хорошо. Оставляем ОДНУ строку про разговор.
+    if str(lesson.get("task_phase") or "").strip().lower() == "talk":
+        return TALK_CYCLE
     try:
         total = int(lesson.get("tasks_total") or 0)
     except (TypeError, ValueError):

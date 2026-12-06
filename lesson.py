@@ -127,6 +127,11 @@ TASK_DRILL = "drill"
 # ученик отвечает; шаг считается пройденным, когда отвечен его последний
 # вопрос. Задание урока = ШАГ сцены (6 шагов = 6 заданий).
 TASK_SCENE = "scene"
+# §144 (06.12.2026): фаза ЖИВОГО РАЗГОВОРА. Вопросы урока прозвучали —
+# дальше бот просто разговаривает с учеником: спрашивает по его словам и по
+# теме урока, ученик отвечает голосом. Решение ученика: «убрать таски, мы и
+# так тренируем говорение по пути диалога».
+TASK_TALK = "talk"
 # Сколько раз повторяем ОДИН вопрос сцены, если ответа на английском нет
 # (молчание или русский текст), прежде чем идти дальше с пометкой.
 SCENE_TRIES = 1
@@ -1464,6 +1469,9 @@ class LessonSession:
         if self.all_tasks_done:
             self.task_phase = TASK_DONE
             self.finished = True
+        elif self.task_phase == TASK_TALK:
+            # §144: зачёт реплики разговора НЕ возвращает урок к вопросам
+            self.task_phase = TASK_TALK
         else:
             self.task_phase = TASK_ASK
         return self.state()
@@ -1498,6 +1506,25 @@ class LessonSession:
         if value <= 0:
             return False
         self.tasks_total = value
+        return True
+
+
+    def start_talk(self) -> bool:
+        """§144: перейти к ЖИВОМУ РАЗГОВОРУ (вместо фраз на перевод).
+
+        Решение ученика 06.12.2026: таски убрать, разговором и так
+        тренируется говорение. Вопросы урока прозвучали — дальше бот
+        спрашивает по словам ученика, ученик отвечает голосом.
+        Каждая реплика-ответ засчитывается как шаг разговора.
+        """
+        if not self.is_active or not self.has_tasks:
+            return False
+        if self.all_tasks_done:
+            return False
+        self.task_phase = TASK_TALK
+        self.task_attempts = 0
+        self.repeat_expected = []
+        self.repeat_wrong = []
         return True
 
 

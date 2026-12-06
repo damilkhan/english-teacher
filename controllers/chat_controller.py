@@ -699,7 +699,11 @@ class ChatController:
         # модель получала CORRECTION FIRST («повтори фразу») вместо «ты не
         # ответил на вопрос». Приоритет решает _check_block (§89).
         if (pre.get("question_ok") is False
-                and not bool((self._lesson or {}).get("task_done_now"))):
+                and not bool((self._lesson or {}).get("task_done_now"))
+                # 🔴 §144: в фазе РАЗГОВОРА «не на вопрос» нет — вопроса из
+                # файла не существует, ученик говорит своими словами.
+                and str((self._lesson or {}).get("task_phase") or "").strip().lower()
+                != lesson_mod.TASK_TALK):
             check = dict(check or {})
             check["question"] = pre.get("question")
             check["question_ok"] = False
@@ -1131,13 +1135,24 @@ class ChatController:
                 # Оставляем только промах по СЛОВУ: его проверяет строгий
                 # is_word_miss (слово правки обязано быть в материале урока),
                 # и он же лечится словарём, а не правилом (§90.1).
-                # Оставляем ошибку, только если она ОПИРАЕТСЯ НА МАТЕРИАЛ
-                # урока: либо это промах по СЛОВУ (строгий is_word_miss),
-                # либо в исправлении есть слово, которое урок УЧИЛ.
-                # «worker -> a worker» / «hi -> hello» / «student -> learner»
-                # таких слов в уроке 3.1 не было — это фантазии Аналитика.
+                # В фазе вопросов ошибку оставляем, только если она
+                # ОПИРАЕТСЯ НА МАТЕРИАЛ урока:
+                #   * промах по СЛОВУ (строгий is_word_miss), или
+                #   * правило не про выбор слова (verb_form, word_order,
+                #     preposition, aux_verb, plural) — такое не выдумаешь,
+                #   * или в исправлении есть слово, которое урок УЧИЛ.
+                # «worker -> a worker», «hi -> hello», «student -> learner»
+                # таких слов в уроке 3.1 не было — это фантазии Аналитика
+                # (§143). А «he don't -> he doesn't» остаётся: это форма.
+                rule = str(item.get("rule") or "").strip().lower()
+                # артикль в фазе сцены — ОТДЕЛЬНЫЙ случай (§90, 22.11.2026):
+                # «the expensive phone» — ТА САМАЯ трубка из сцены, менять её
+                # на «an» нельзя, а Аналитик всё равно придумывает правку.
+                structured = rule not in ("word_choice", "spelling", "",
+                                          "article", "determiner")
                 if (lesson_mod.word_misses([item], lesson)
-                        or self._correction_in_material(item, lesson)):
+                        or self._correction_in_material(item, lesson)
+                        or structured):
                     keep.append(item)
                 else:
                     dropped.append(item)

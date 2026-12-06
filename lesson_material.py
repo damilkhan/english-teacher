@@ -14,6 +14,7 @@ data/lessons_<уровень>.json (a0, a1, a2 …): короткая сцена
 их читает translate_task — приложение само сверяет ответ с эталоном.
 """
 
+import config as _config
 import json
 import os
 
@@ -187,6 +188,11 @@ def scene_bridge(lesson_id):
     return ("🧩 Это образец разговора — так говорят двое между собой. "
             "Дальше я спрошу про ТЕБЯ: отвечай про себя, по-английски.")
 
+def _phrases_on():
+    """Идут ли в уроке ФРАЗЫ НА ПЕРЕВОД после вопросов (§144)."""
+    return bool(getattr(_config, "LESSON_PHRASES", True))
+
+
 def tasks_count(lesson_id):
     """Сколько заданий в уроке: вопросы по сцене + фразы на перевод.
 
@@ -197,6 +203,11 @@ def tasks_count(lesson_id):
     """
     count = len(ask(lesson_id)) + len(phrases(lesson_id))
     if count:
+        # §144 (06.12.2026): фразы на перевод выключены — урок идёт диалогом.
+        # Заданий столько же, сколько ВОПРОСОВ, плюс реплики разговора.
+        if not _phrases_on():
+            talk = int(getattr(_config, "LESSON_TALK_TURNS", 0) or 0)
+            return len(ask(lesson_id)) + max(0, talk)
         return count
     material = get(lesson_id) or {}
     if material.get("story") and not material.get("scene"):

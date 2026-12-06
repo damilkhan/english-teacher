@@ -99,10 +99,16 @@ def main():
     print("\n[3] Настоящая ошибка остаётся")
     real = {"wrong": "I is a student", "correct": "I am a student",
             "rule": "verb_form", "note": "wrong form of be"}
+    real2 = {"wrong": "he don't like it", "correct": "he doesn't like it",
+             "rule": "verb_form", "note": "third person -s"}
     ctl = controller(phase=lesson_mod.TASK_TRANSLATE)
     got = ctl._clean_analysis(analysis([real]))
     check("verb_form осталась", len(got.get("errors") or []) == 1,
           got.get("errors"))
+    got = controller(phase=lesson_mod.TASK_TRANSLATE)._clean_analysis(
+        analysis([real2]))
+    check("he don't -> he doesn't осталась",
+          len(got.get("errors") or []) == 1, got.get("errors"))
 
     print("\n[3б] Настоящая ошибка в фазе сцены остаётся")
     ctl = controller()          # фаза «вопросы по сцене»

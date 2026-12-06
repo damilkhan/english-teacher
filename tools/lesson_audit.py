@@ -49,6 +49,11 @@ for _stream in (sys.stdout, sys.stderr):
 LOGS = os.path.join(ROOT, "logs")
 LIVE_TIMEOUT = 180          # сколько ждём реплику учителя (живой режим)
 LIVE_ANALYSIS_WAIT = 3.0    # сколько ждём разбор Аналитика после реплики
+TALK_ANSWERS = ("my name is damil", "i am from russia",
+                "i live in a small city", "i work at a library",
+                "nice to meet you too")
+
+
 MAX_TURNS = 60              # страховка от вечного цикла
 
 # 🔴 ГЛАВНОЕ ПРАВИЛО ИНСТРУМЕНТА: запись в профиль и статистику ВЫКЛЮЧЕНА.
@@ -349,6 +354,27 @@ class FakeApp:
         return None
 
     def _sync_lesson_prompt(self, *a, **k):
+        """§144: промпт должен знать ФАЗУ (вопросы / разговор).
+
+        Раньше здесь стояла заглушка «return None» — контроллер до конца
+        урока считал, что идёт фаза вопросов, и подсовывал вопросы из файла
+        даже в живом разговоре. Теперь передаём настоящий словарь урока.
+        """
+        session = getattr(self, "session", None)
+        payload = getattr(self, "_lesson_payload", None)
+        if session is None or self.chat is None:
+            return None
+        merged = dict(payload or {})
+        try:
+            merged.update(session.task_prompt())
+        except Exception:
+            return None
+        if merged.get("ask"):
+            merged["ask_done"] = int(getattr(session, "tasks_done", 0) or 0)
+        try:
+            self.chat.set_lesson(merged)
+        except Exception:
+            pass
         return None
 
     def _meaning_second_look(self, *a, **k):
@@ -479,19 +505,40 @@ def _driver(app, ctl, session, lesson_id, char, ask, replies, payload, send=None
             if analyses is not None:
                 wait_analysis(analyses, turns)
 
-    # ---- часть 2: русские фразы на перевод ----
+    # ---- часть 2: ЖИВОЙ РАЗГОВОР (§144) ----
+    # Ответы робота в разговоре — обычные фразы ученика A0 (а не «I would
+    # take this one» из части вопросов: там это проверка «не на вопрос»).
+    # 🔴 06.12.2026: фраз на перевод больше нет (LESSON_PHRASES = False).
+    # После вопросов урок идёт разговором: ученик отвечает своими словами,
+    # приложение засчитывает реплику, модель спрашивает по его словам.
     if out["transitioned"]:
         guard = 0
         while getattr(session, "is_active", False) and guard < MAX_TURNS:
             guard += 1
-            phrase = app._current_phrase(session) or {}
-            text = phrase_answer(char, guard, phrase)
+            text = TALK_ANSWERS[(guard - 1) % len(TALK_ANSWERS)]
             app._last_student_text = text
+            if question:
+                pass
             try:
                 session.register_reply()
             except Exception:
                 pass
-            app._translate_reply(text)
+            phase = str(getattr(session, "task_phase", "") or "")
+            if phase == lesson_mod.TASK_TALK:
+                if send is None:
+                    app._question_being_answered = ""
+                    app._task_from_analysis(
+                        {"ok": True, "answer_state": "correct", "errors": [],
+                         "question_ok": True})
+                else:
+                    _say(app, ctl, replies, text, send)
+            elif phase in (lesson_mod.TASK_TRANSLATE, lesson_mod.TASK_LOOP,
+                           lesson_mod.TASK_WORDS):
+                # фразы включены (LESSON_PHRASES = True) — прежний путь
+                phrase = app._current_phrase(session) or {}
+                app._translate_reply(phrase_answer(char, guard, phrase))
+            else:
+                break
         if not getattr(session, "finished", False):
             out["problems"].append(
                 "урок НЕ закрылся: %d/%d" % (session.tasks_done,
@@ -526,6 +573,7 @@ def run_fast(lesson_id, char):
     ctl.on_response = lambda user_text, reply: replies.append(reply)
     app = FakeApp(session)
     app.chat = ctl
+    app._lesson_payload = dict(payload)
     return _driver(app, ctl, session, lesson_id, char, ask, replies, payload)
 
 
@@ -544,6 +592,7 @@ def run_live(lesson_id, char):
     ctl.on_response = lambda user_text, reply: replies.append(reply)
     app = FakeApp(session)
     app.chat = ctl
+    app._lesson_payload = dict(payload)
 
     def _on_analysis(result):
         analyses[0] += 1
@@ -551,7 +600,7 @@ def run_live(lesson_id, char):
             return None
         # Фразы на перевод засчитывает ПРИЛОЖЕНИЕ по эталону (§82); разбор
         # Аналитика к ним не применяем, иначе зачёт придёт дважды.
-        if str(getattr(session, "task_phase", "")) != lesson_mod.TASK_ASK:
+        if str(getattr(session, "task_phase", "")) not in (lesson_mod.TASK_ASK, lesson_mod.TASK_TALK):
             return None
         return app._task_from_analysis(result)
 

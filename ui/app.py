@@ -3768,6 +3768,24 @@ class EnglishTeacherApp:
         material = self._material_of(session.lesson_id)
         if not material or not material.get("phrases"):
             return False
+        # 🔴 §144 (06.12.2026): ученик — «давай нахер уберём эти таски, мы и
+        # так тренируем говорение по пути диалога». Фразы на перевод
+        # выключены: после вопросов урок идёт ЖИВЫМ РАЗГОВОРОМ.
+        if not bool(getattr(config, "LESSON_PHRASES", True)):
+            if self._material_ask_left(session):
+                return False             # ещё не все вопросы по сцене
+            # getattr: у заглушек в тестах метода может не быть (§85).
+            talk = getattr(session, "start_talk", None)
+            if talk is not None and talk():
+                print("🗣 §144: вопросы прозвучали — дальше живой разговор"
+                      " (реплик разговора: %s)"
+                      % (int(getattr(session, "tasks_total", 0) or 0)
+                         - int(getattr(session, "tasks_done", 0) or 0)))
+                # промпт обязан узнать о разговоре СРАЗУ: иначе модель
+                # продолжит спрашивать вопросы из файла (§144).
+                self._sync_lesson_prompt()
+                return True
+            return False
         if self._material_ask_left(session):
             return False                 # ещё не все вопросы по сцене
         try:
@@ -5689,6 +5707,10 @@ class EnglishTeacherApp:
         # красным и задание уходило в «ждём повтор». Поэтому смотрим ещё и
         # ФАЗУ: пока идёт часть «вопросы по сцене», форма не правится.
         try:
+            # §144: в фазе ЖИВОГО РАЗГОВОРА форму тоже не правим — цель
+            # разговора говорить, ошибки уходят в базу и в разбор в конце.
+            if str(getattr(session, "task_phase", "") or "") == lesson_mod.TASK_TALK:
+                return True
             ask = (self._material_of(session.lesson_id) or {}).get("ask") or []
             done = int(getattr(session, "tasks_done", 0) or 0)
             if (str(getattr(session, "task_phase", "") or "")
@@ -5718,6 +5740,15 @@ class EnglishTeacherApp:
         # придумала (или взяла из сцены), — разговор, а не задание: иначе он
         # съедает место настоящего вопроса и урок уходит на фразы раньше.
         phase = str(getattr(session, "task_phase", "") or "")
+        # §144 (06.12.2026): фаза ЖИВОГО РАЗГОВОРА. Вопросов из файла больше
+        # нет — засчитываем ту реплику, которая вообще похожа на ответ:
+        # ученик говорит своими словами, и это и есть тренировка.
+        if phase == lesson_mod.TASK_TALK:
+            if lesson_mod.answer_or_confirmed(text, result.get("question_ok")):
+                return self._credit_task(session, text, marked=False)
+            if session.note_task_attempt() >= lesson_mod.MAX_TASK_ATTEMPTS:
+                return self._credit_task(session, text, marked=True)
+            return False
         answered_q = str(getattr(self, "_question_being_answered", "") or "")
         if (phase == lesson_mod.TASK_ASK and answered_q
                 and not self._question_is_material(session, answered_q)):
