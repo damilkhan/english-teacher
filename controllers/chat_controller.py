@@ -1087,8 +1087,25 @@ class ChatController:
                   "sounds better", "sounds more", "optional", "you could",
                   "может быть", "лучше звучит", "более естественно")
 
+    @staticmethod
+    def _correction_in_material(item, lesson):
+        """Правка опирается на материал урока? (§143)
+
+        Ученик на A0 говорит простыми словами, а материал урока — короткий
+        список слов блока. Если исправление вводит слово, которого урок не
+        учил («worker», «learner», «hello» в уроке 3.1), это не ошибка
+        ученика, а выдумка Аналитика: живые «worker -> a worker» и
+        «hi -> hello» ушли в базу и в итог на верных ответах.
+        """
+        known = lesson_mod.lesson_words(lesson) if lesson else set()
+        if not known:
+            return True          # материала нет — судить не по чему
+        text = str((item or {}).get("correct") or "").lower()
+        words = [w for w in re.findall(r"[a-z']+", text) if len(w) > 1]
+        return any(w in known for w in words)
+
     def _drop_soft_errors(self, analysis):
-        """Убрать из разбора ПОДСКАЗКИ и артикли в фазе вопросов по сцене."""
+        """Убрать из разбора ПОДСКАЗКИ и всю ФОРМУ в фазе вопросов по сцене (§143)."""
         errors = list((analysis or {}).get("errors") or [])
         if not errors:
             return analysis
@@ -1105,17 +1122,30 @@ class ChatController:
             if any(word in note for word in self.SOFT_NOTES):
                 dropped.append(item)      # подсказка, а не ошибка
                 continue
-            if scene_ask and rule in ("article", "determiner"):
-                # §90: в части «вопросы по сцене» форму не правим. Артикль
-                # там судить нечем: «the expensive phone» — ТА САМАЯ трубка
-                # из сцены, и менять её на «an» нельзя. Аналитик этого не
-                # видит и придумывает правку (5 ложных из 5 за 22.11.2026).
-                dropped.append(item)
+            if scene_ask:
+                # §90: в части «вопросы по сцене» форму НЕ правим — значит и
+                # ошибкой её писать некуда. 🔴 06.12.2026 (§143): ученик
+                # верно ответил на все вопросы, а в базу и в итог ушли
+                # «worker -> a worker», «hi -> hello», «student -> learner».
+                # Аналитик придумывает правку, когда правки НЕТ.
+                # Оставляем только промах по СЛОВУ: его проверяет строгий
+                # is_word_miss (слово правки обязано быть в материале урока),
+                # и он же лечится словарём, а не правилом (§90.1).
+                # Оставляем ошибку, только если она ОПИРАЕТСЯ НА МАТЕРИАЛ
+                # урока: либо это промах по СЛОВУ (строгий is_word_miss),
+                # либо в исправлении есть слово, которое урок УЧИЛ.
+                # «worker -> a worker» / «hi -> hello» / «student -> learner»
+                # таких слов в уроке 3.1 не было — это фантазии Аналитика.
+                if (lesson_mod.word_misses([item], lesson)
+                        or self._correction_in_material(item, lesson)):
+                    keep.append(item)
+                else:
+                    dropped.append(item)
                 continue
             keep.append(item)
         if len(keep) == len(errors):
             return analysis
-        print("🧹 Подсказки/артикли в базу не пишем: %d -> %d (%s)"
+        print("🧹 В базу и в итог не пишем подсказки/форму: %d -> %d (%s)"
               % (len(errors), len(keep),
                  ", ".join("%s->%s" % (d.get("wrong"), d.get("correct"))
                            for d in dropped[:3])))
@@ -1123,16 +1153,36 @@ class ChatController:
         data["errors"] = keep
         return data
 
+    def _clean_analysis(self, analysis):
+        """Разбор, готовый И для базы, И для итога урока (§143).
+
+        🔴 06.12.2026, живой урок 3.1. Ученик ВЕРНО ответил на все вопросы, а
+        в итоге урока появилось «📝 Ошибок: 3»: student->learner,
+        i-m-worker (артикль), i-say-hello->hello. Это подсказки и артикли —
+        ровно то, что `_drop_soft_errors()` в базу НЕ пишет (в логе «🧹
+        Подсказки/артикли в базу не пишем: 1 -> 0»).
+
+        Причина: `_record()` чистил разбор у СЕБЯ (локальная переменная), а
+        `_finish()` отдавал приложению ОРИГИНАЛ. Итог считал то, что база
+        отказалась принимать. Теперь чистка одна и общая: и в базу, и в
+        итог идёт ОДИН разбор.
+        """
+        if not (analysis and analysis.get("ok")):
+            return analysis
+        try:
+            analysis = self._only_target_errors(analysis)
+            analysis = self._drop_soft_errors(analysis)
+            # §90.1: промах по СЛОВУ пишем как vocabulary — его лечит
+            # словарь, а не правило (иначе он идёт в пробелы по грамматике).
+            analysis = lesson_mod.mark_word_misses(analysis, self._lesson)
+        except Exception as exc:
+            print(f"⚠️ Чистка разбора не удалась: {exc}")
+        return analysis
+
     def _record(self, user_text, response, analysis):
         """Прогресс: есть разбор Аналитика → структурно, иначе — прежняя эвристика."""
         if analysis and analysis.get("ok"):
             try:
-                analysis = self._only_target_errors(analysis)
-                # 22.11.2026: подсказки и артикли в фазе вопросов — НЕ ошибки
-                analysis = self._drop_soft_errors(analysis)
-                # §90.1: промах по СЛОВУ пишем как vocabulary — его лечит
-                # словарь, а не правило (иначе он идёт в пробелы по грамматике).
-                analysis = lesson_mod.mark_word_misses(analysis, self._lesson)
                 return profile_store.record_analysis(
                     self._with_origin(analysis), user_text, response, self.user_id)
             except Exception as exc:
@@ -1158,6 +1208,10 @@ class ChatController:
             self._emit(self.on_status, "● Готов", "ok")
             return
 
+        # §143 (06.12.2026): чистка разбора ОДНА — и для базы, и для ИТОГА.
+        # Раньше _record чистил разбор у себя, а итог получал оригинал и
+        # считал подсказки ошибками: верные ответы давали «Ошибок: 3».
+        analysis = self._clean_analysis(analysis)
         notes = self._record(user_text, response, analysis)
         if notes:
             _log.debug("прогресс: %s", notes)

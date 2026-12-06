@@ -83,6 +83,7 @@ def main(argv):
                         ("вопросы уроков (1.10)", "test_lesson_questions.py"),
                         ("счёт вопросов (§141)", "test_ask_count_by_material.py"),
                         ("личность и переход (§142)", "test_identity_and_flow.py"),
+                        ("ошибки не выдуманы (§143)", "test_mistakes_not_invented.py"),
                         ("карта и планы", "test_locations.py")):
         code, out = run([PY, os.path.join("tests", path)])
         bad = [r.strip() for r in out.splitlines() if "❌" in r]
