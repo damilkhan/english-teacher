@@ -175,7 +175,12 @@ def play(replies, answers, max_turns=8):
             pass
 
         if left == 0:
-            transitioned = app._start_material_translate(app.session)
+            # §144.1 (06.12.2026): после вопросов урок уходит в ЖИВОЙ РАЗГОВОР.
+            # Функция теперь возвращает False (реплику ведёт модель), поэтому
+            # переход определяем по ФАЗЕ, а не по возвращаемому значению.
+            app._start_material_translate(app.session)
+            transitioned = (str(getattr(app.session, "task_phase", ""))
+                            == "talk")
             break
         student_text = answers.get(key, "I think the black phone is better.")
         app.session.tasks_done += 1

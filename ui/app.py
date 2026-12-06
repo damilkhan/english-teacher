@@ -3774,6 +3774,15 @@ class EnglishTeacherApp:
         if not bool(getattr(config, "LESSON_PHRASES", True)):
             if self._material_ask_left(session):
                 return False             # ещё не все вопросы по сцене
+            # 🔴 06.12.2026 (§144.1). ДИАЛОГ ЗАСТРЕВАЛ: переход в разговор
+            # срабатывал на КАЖДОЙ реплике. Функция возвращала True, а
+            # `_reply` на True делает `return` — и реплика ученика не уходила
+            # в модель. В живом логе: «🗣 вопросы прозвучали — дальше живой
+            # разговор» дважды подряд, после второго — тишина.
+            # Правило: переключаемся ОДИН раз, и реплику НЕ съедаем —
+            # пусть модель ответит (она уже знает про TALK MODE).
+            if str(getattr(session, "task_phase", "") or "") == lesson_mod.TASK_TALK:
+                return False             # уже разговариваем — ведёт модель
             # getattr: у заглушек в тестах метода может не быть (§85).
             talk = getattr(session, "start_talk", None)
             if talk is not None and talk():
@@ -3784,8 +3793,7 @@ class EnglishTeacherApp:
                 # промпт обязан узнать о разговоре СРАЗУ: иначе модель
                 # продолжит спрашивать вопросы из файла (§144).
                 self._sync_lesson_prompt()
-                return True
-            return False
+            return False                 # реплика идёт в модель, не в пустоту
         if self._material_ask_left(session):
             return False                 # ещё не все вопросы по сцене
         try:
@@ -3809,6 +3817,8 @@ class EnglishTeacherApp:
         а перевод РУССКОЙ фразы: ученик строит английскую сам. Фраза лежит
         в data/tasks_a2.json, поэтому от урока к уроку не меняется.
         """
+        if not bool(getattr(config, "LESSON_PHRASES", True)):
+            return False             # §144: фразы на перевод выключены
         if session is None or not translate_task.has(session.lesson_id):
             return False
         try:

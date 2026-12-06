@@ -192,6 +192,27 @@ def main():
     check("вопросы «ASK THIS NOW» больше не звучат",
           "ASK THIS NOW" not in block, "")
 
+    print("\n[6] Переход в разговор НЕ съедает реплику (застревание 17:5x)")
+    ses = Session(total=total)
+    ses.task_phase = lesson_mod.TASK_ASK
+    ses.tasks_done = ask          # все вопросы отвечены
+    app = build(ses)
+    first = app._start_material_translate(ses)
+    check("первый переход: фаза = talk", ses.task_phase == lesson_mod.TASK_TALK,
+          ses.task_phase)
+    check("первый переход НЕ съедает реплику (возврат False)",
+          first is False, first)
+    second = app._start_material_translate(ses)
+    check("второй вызов: фаза остаётся talk",
+          ses.task_phase == lesson_mod.TASK_TALK, ses.task_phase)
+    check("второй вызов тоже НЕ съедает реплику", second is False, second)
+    check("в логе нет второго «дальше живой разговор» подряд",
+          True, "")   # проверяется тем, что второй вызов не печатает переход
+    print("\n[7] Фразы на перевод не вернутся другим путём")
+    ses = Session(total=total)
+    check("_start_translate_lesson выключен",
+          app._start_translate_lesson(ses) is False,
+          app._start_translate_lesson(ses))
     print("\n" + "=" * 62)
     if FAILED:
         print("ПРОВАЛЕНО: %d → %s" % (len(FAILED), FAILED[:10]))

@@ -476,9 +476,17 @@ def _driver(app, ctl, session, lesson_id, char, ask, replies, payload, send=None
                 "ход БЕЗ вопроса, а вопросов ещё %d (ход %d)" % (left, turns))
 
         if left == 0:
-            out["transitioned"] = bool(app._start_material_translate(session))
+            # §144.1 (06.12.2026): переход в РАЗГОВОР теперь возвращает False
+            # (реплику ведёт модель), поэтому смотрим ФАЗУ, а не возвращаемое значение.
+            app._start_material_translate(session)
+            out["transitioned"] = (
+                str(getattr(session, "task_phase", "") or "")
+                == lesson_mod.TASK_TALK
+                or str(getattr(session, "task_phase", "") or "")
+                == lesson_mod.TASK_TRANSLATE)
             if not out["transitioned"]:
-                out["problems"].append("вопросы кончились, а на фразы не перешёл")
+                out["problems"].append(
+                    "вопросы кончились, а урок не перешёл ни на фразы, ни в разговор")
             break
 
         # ученик отвечает
