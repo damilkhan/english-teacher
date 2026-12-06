@@ -4438,7 +4438,17 @@ class EnglishTeacherApp:
                         .get("level") or "").strip().upper()
         except Exception as exc:
             print("🔁 Петля: уровень карты не определился (%s)" % exc)
-        items = loop_tasks.plan(rules, level=level)
+        # §135.1 (06.12.2026): фразы берём из ТЕКУЩЕГО блока, а то, что
+        # ученик уже сказал верно в прошлых петлях, не спрашиваем заново.
+        # Раньше план всегда брал первые три пункта каждого правила — во втором
+        # блоке звучали ровно те же 9 фраз, что в первом (живой прогон 06.12).
+        block, done = "", set()
+        try:
+            block = loop_tasks.lesson_block(getattr(session, "lesson_id", ""))
+            done = list(profile_store.loop_done())
+        except Exception as exc:
+            print("🔁 Петля: память фраз не прочиталась (%s)" % exc)
+        items = loop_tasks.plan(rules, level=level, block=block, done=done)
         items = items + self._loop_traps(items)
         missing = loop_tasks.missing(rules, level=level)
         if missing:
@@ -4488,6 +4498,25 @@ class EnglishTeacherApp:
             self.lesson_bar.set_progress(session.progress_text())
         except Exception:
             pass
+        return True
+
+    def _loop_done_note(self, phrase):
+        """§135.1: фраза сказана верно — в следующую петлю её не берём.
+
+        Отдельный метод, чтобы тесты подменяли запись в профиль и не трогали
+        живые данные (как _loop_remember и _continue_after_drill).
+        """
+        try:
+            key = loop_tasks.item_key(phrase)
+        except Exception:
+            return False
+        if not key:
+            return False
+        try:
+            profile_store.mark_loop_done(key)
+        except Exception as exc:
+            print("⚠️ Отработанная фраза петли не записалась: %s" % exc)
+            return False
         return True
 
     def _loop_remember(self, percent, pass_percent=None):
@@ -4672,6 +4701,7 @@ class EnglishTeacherApp:
                 print("⚠️ Отметка правила в петле не записалась: %s" % exc)
         if ok:
             self._loop_pain_win(phrase)
+            self._loop_done_note(phrase)
         # Счёт по ОТВЕТАМ этой петли. Досрочно НЕ закрываем: спрашиваем все
         # пункты, а оценку ставим в конце (правило ученика 04.12.2026).
         score = self._loop_score(session)

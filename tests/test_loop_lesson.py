@@ -142,6 +142,7 @@ class FakeApp(object):
     # tests/test_loop_form.py.
     _loop_traps = lambda self, items: []
     _loop_pain_win = lambda self, phrase: False
+    _loop_done_note = lambda self, phrase: False
     _note_pain_point = lambda self, session, phrase, text: ""
     _loop_form_miss = lambda self, session, text, phrase: False
     _start_loop_lesson = None

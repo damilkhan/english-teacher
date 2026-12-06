@@ -150,6 +150,36 @@
           "ru": "Я говорю немного по-русски.",
           "en": "I speak a little Russian."
         }
+      },
+      {
+        "ru": "Она не работает сегодня.",
+        "en": "She doesn't work today.",
+        "why": "doesn't — для she/he/it, дальше глагол БЕЗ -s."
+      },
+      {
+        "ru": "Он играет в футбол.",
+        "en": "He plays football.",
+        "why": "he → глагол с -s: plays."
+      },
+      {
+        "ru": "Я умею плавать.",
+        "en": "I can swim.",
+        "why": "После can глагол без to и без -s."
+      },
+      {
+        "ru": "Я хочу спать.",
+        "en": "I want to sleep.",
+        "why": "После want нужен to: want to sleep."
+      },
+      {
+        "ru": "Мы не знаем.",
+        "en": "We don't know.",
+        "why": "we → don't, глагол без -s."
+      },
+      {
+        "ru": "Она живёт в Москве.",
+        "en": "She lives in Moscow.",
+        "why": "she → lives (с -s)."
       }
     ],
     "article": [
@@ -221,6 +251,26 @@
           "ru": "Дай мне книгу, пожалуйста.",
           "en": "Give me a book, please."
         }
+      },
+      {
+        "ru": "Я врач.",
+        "en": "I am a doctor.",
+        "why": "Профессия — с артиклем a: a doctor."
+      },
+      {
+        "ru": "Она студентка.",
+        "en": "She is a student.",
+        "why": "Одна профессия — a student."
+      },
+      {
+        "ru": "У меня есть кот.",
+        "en": "I have a cat.",
+        "why": "Один кот — a cat; во множественном числа артикля нет."
+      },
+      {
+        "ru": "Солнце светит.",
+        "en": "The sun is shining.",
+        "why": "Солнце одно на свете — the sun."
       }
     ],
     "word_order": [

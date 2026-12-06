@@ -711,6 +711,39 @@ def mark_picture_shown(key, user_id=None):
     profile["pictures_used"] = used[-keep:]
     _write(profile, progress_path(user_id))
 
+LOOP_DONE_KEEP = 400      # сколько отработанных фраз петли помнить
+
+
+def loop_done(user_id=None):
+    """§135.1: фразы петли, которые ученик уже сказал ВЕРНО (правило+ru+en).
+
+    Ученик 06.12.2026: «я в 1 петле их правильно ответил и нахера они
+    появились во 2?» Петля — работа над ошибками, поэтому отработанное в
+    план следующей петли не идёт, пока есть свежий материал.
+    """
+    profile = load(user_id)
+    rows = profile.get("loop_done")
+    if not isinstance(rows, list):
+        return []
+    return [str(k) for k in rows if str(k).strip()]
+
+
+def mark_loop_done(key, user_id=None):
+    """Запомнить отработанную фразу петли. НЕ трогает счётчик занятий."""
+    key = str(key or "").strip()
+    profile = load(user_id)
+    rows = profile.get("loop_done")
+    if not isinstance(rows, list):
+        rows = []
+    if not key:
+        return [str(k) for k in rows]
+    rows = [str(k) for k in rows if str(k) != key]
+    rows.append(key)
+    profile["loop_done"] = rows[-int(LOOP_DONE_KEEP):]
+    _write(profile, progress_path(user_id))
+    return profile["loop_done"]
+
+
 def loop_carry(user_id=None):
     """§111: перенос процента петли — сколько не добрано в прошлый раз.
 
