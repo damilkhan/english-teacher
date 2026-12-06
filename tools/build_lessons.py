@@ -35,6 +35,7 @@ for _stream in (sys.stdout, sys.stderr):
     except Exception:
         pass
 
+import level_spec                                              # noqa: E402
 import progress_map                                            # noqa: E402
 
 MIN_WORDS = 8
@@ -111,7 +112,7 @@ def _fill_block_words(built, items, plan, pm, level):
         print("   добор слов %s: +%d из словаря блока" % (point_id, added))
 
 
-def build_lesson(lid, spec, valid_rules):
+def build_lesson(lid, spec, valid_rules, level="A0"):
     topic = str(spec.get("topic") or "").strip()
     if not topic:
         bad(lid, "нет topic")
@@ -221,7 +222,7 @@ def main(argv):
         row = plan[lid] or {}
         spec = dict(lessons[lid])
         spec.setdefault("title", row.get("title") or "")
-        built[lid] = build_lesson(lid, spec, valid_rules)
+        built[lid] = build_lesson(lid, spec, valid_rules, level)
         print("%-6s %-40s слов:%2d фраз:%d сцена:%d вопросов:%d"
               % (lid, (built[lid].get("title") or "")[:40],
                  len(built[lid]["words"]), len(built[lid]["phrases"]),
