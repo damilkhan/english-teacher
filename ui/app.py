@@ -1888,6 +1888,15 @@ class EnglishTeacherApp:
         # §86 (17.11.2026): у урока есть готовый материал (data/lessons_a2.json)
         # — сцена, вопросы по ней и фразы. Заданий тогда больше обычного:
         # сначала вопросы по сцене (ведёт модель), потом фразы (приложение).
+        # 🔴 §146 (06.12.2026): у урока-РАССКАЗА есть БАНК вопросов. Каждый
+        # запуск задаём N случайных из банка — до того, как считать задания.
+        try:
+            picked = lesson_material.new_run(data.get("id"))
+            if picked:
+                print("\U0001F3B2 §146: вопросов на этот запуск: %d"
+                      % len(picked))
+        except Exception as exc:
+            print("\u26a0\ufe0f Вопросы урока не выбрались: %s" % exc)
         material = self._material_of(data.get("id"))
         # фото после урока берётся ПО ТЕМЕ этого урока (§86, шаг 3)
         # §108: у фото-урока картинка задана ПЛАНОМ — она важнее темы.
@@ -1939,9 +1948,15 @@ class EnglishTeacherApp:
         # §86: материал уходит в промпт — модель спрашивает по СЦЕНЕ, а не
         # выдумывает («какое самое большое здание рядом», живой урок 4.1).
         if material:
-            lesson_payload["scene"] = material.get("scene")
+            # 🔴 §146: у урока-рассказа сцены в промпте НЕТ. Сцена сбивала
+            # модель: она спрашивала «What is your full name?» про Тома и
+            # Анну, приложение такой вопрос не засчитывало.
+            if not material.get("quiz"):
+                lesson_payload["scene"] = material.get("scene")
             lesson_payload["ask"] = material.get("ask")
             lesson_payload["ask_done"] = 0
+            if material.get("quiz"):
+                lesson_payload["quiz"] = True
             # §90.1: слова темы — фильтр «промах по слову или выдумка модели»
             lesson_payload["words"] = material.get("words")
         # §97.2 (30.11.2026): урок-аудирование идёт по ГОТОВОМУ рассказу из
@@ -2018,9 +2033,29 @@ class EnglishTeacherApp:
         if auto:
             self._say("Урок %s. %s." % (getattr(session, "code", "") or "",
                                          data.get("title") or ""))
+        # 🔴 §146 (06.12.2026): РАССКАЗ говорит ПРИЛОЖЕНИЕ — слово в слово из
+        # файла. Модель рассказ НЕ сочиняет и НЕ пересказывает: на живой
+        # истории 1.5 она ушла в допрос про завтрак и работу.
+        try:
+            story_now = lesson_material.story_lines(data.get("id"))
+        except Exception as exc:
+            print("\u26a0\ufe0f Рассказ урока не прочитался: %s" % exc)
+            story_now = []
+        quiz_mode = bool(story_now) and lesson_material.has_quiz(data.get("id"))
+        if quiz_mode:
+            self.add_message(self.teacher_name,
+                             "\U0001F4D6 Рассказ урока:\n" + "\n".join(story_now))
+            self.add_message(self.teacher_name,
+                             "\U0001F9E9 Слушай внимательно — потом я задам "
+                             "вопросы по рассказу. Отвечай по-английски.")
+            self._say_after_current(" ".join(story_now))
+            print("\U0001F4D6 §146: рассказ из файла (%d строк), вопросов на "
+                  "запуск: %d" % (len(story_now),
+                                  len(lesson_material.ask(data.get("id")))))
         # §86: то, о чём будем говорить, ученик видит ДО вопроса: сцену
         # пишет человек, модель её не пересказывает (иначе переврёт).
-        if material and material.get("scene"):
+        if material and material.get("scene") and not (
+                story_now and lesson_material.has_quiz(data.get("id"))):
             self.add_message(self.teacher_name,
                              "🎬 Сцена урока:\n" +
                              lesson_material.scene_text(data.get("id")))

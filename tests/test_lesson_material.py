@@ -109,10 +109,31 @@ def main():
                   bool(str(ph.get("why") or "").strip()))
 
         if kind != lesson_mod.LISTENING:
-            scene = mat.get("scene") or []
-            check("%s: сцена из 4+ реплик" % lid, len(scene) >= 4, len(scene))
-            ask = [str(q) for q in (mat.get("ask") or ()) if str(q).strip()]
-            check("%s: три вопроса по сцене" % lid, len(ask) == 3, len(ask))
+            quiz = [str(q).strip() for q in (mat.get("quiz") or ())
+                    if str(q).strip()]
+            if quiz:
+                # 🔴 §146 (06.12.2026): урок-РАССКАЗ. Вместо сцены —
+                # рассказ (его говорит приложение) и БАНК вопросов
+                # по нему; за запуск берётся N случайных.
+                story = mat.get("story") or []
+                check("%s: рассказ из 4+ фраз" % lid, len(story) >= 4,
+                      len(story))
+                check("%s: банк вопросов 10+" % lid, len(quiz) >= 10,
+                      len(quiz))
+                no_q = [q for q in quiz if not q.endswith("?")]
+                check("%s: у всех вопросов банка «?»" % lid, not no_q,
+                      no_q[:3])
+                same = len(set(quiz)) != len(quiz)
+                check("%s: вопросов в банке без повторов" % lid,
+                      not same, len(quiz) - len(set(quiz)))
+            else:
+                scene = mat.get("scene") or []
+                check("%s: сцена из 4+ реплик" % lid, len(scene) >= 4,
+                      len(scene))
+                ask = [str(q) for q in (mat.get("ask") or ())
+                       if str(q).strip()]
+                check("%s: три вопроса по сцене" % lid, len(ask) == 3,
+                      len(ask))
 
     print("\n[-] Слова в блоках (правило 1.8)")
     for point in pm.points_of(LOCATION):

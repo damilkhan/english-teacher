@@ -37,7 +37,9 @@ import lesson as lesson_mod                                    # noqa: E402
 import lesson_material                                         # noqa: E402
 
 FAILED = []
-LESSON = "3.1"
+# 🔴 §146 (06.12.2026): 3.1 стал уроком-РАССКАЗОМ (вопросы из банка).
+# Счёт вопросов по материалу проверяем на обычном уроке 3.2.
+LESSON = "3.2"
 
 
 def check(name, ok, detail=""):
@@ -56,6 +58,7 @@ class QuietSession:
     task_phase = lesson_mod.TASK_ASK
     tasks_done = 1
     tasks_total = 7
+    task_index = 2
     tasks_marked = 0
     task_attempts = 0
     all_tasks_done = False
@@ -130,7 +133,7 @@ def main():
     check("пустой вопрос не судим",
           app._question_is_material(QuietSession(), ""), "пусто")
 
-    print("\n[2] Живой сценарий урока 3.1 — ответ на вопрос из сцены")
+    print("\n[2] Живой сценарий урока 3.2 — ответ на выдуманный вопрос")
     ses = QuietSession()
     app = build(ses)
     app._question_being_answered = "That is correct. What is your full name?"

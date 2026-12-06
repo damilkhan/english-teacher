@@ -768,33 +768,53 @@
      "why": "And you? — вернуть вопрос собеседнику."
     }
    ],
-   "scene": [
-    {
-     "who": "Tom",
-     "en": "My name is Tom."
-    },
-    {
-     "who": "Anna",
-     "en": "My name is Anna. Nice to meet you."
-    },
-    {
-     "who": "Tom",
-     "en": "Nice to meet you too."
-    },
-    {
-     "who": "Anna",
-     "en": "What is your full name?"
-    },
-    {
-     "who": "Tom",
-     "en": "My full name is Tom Smith."
-    }
+   "ask": [],
+   "story": [
+    "It is the first day at a new school.",
+    "A girl says: Hello! My name is Anna.",
+    "A boy says: Hi, Anna. I am Tom.",
+    "Tom says: Nice to meet you.",
+    "Anna asks: What is your full name?",
+    "Tom says: My full name is Tom Smith.",
+    "Anna says: I am from this city. And you?",
+    "Tom says: I am from a small town near the sea.",
+    "Now Tom and Anna are friends."
    ],
-   "ask": [
-    "What is your name?",
-    "Are you a student?",
-    "What do you say when you meet someone?"
-   ]
+   "quiz": [
+    "What is the girl's name?",
+    "What is the boy's name?",
+    "Is it the first day at school?",
+    "What is Tom's full name?",
+    "Where is Anna from?",
+    "Where is Tom from?",
+    "Is Tom's town near the sea?",
+    "What does Tom say to Anna?",
+    "Are Tom and Anna friends now?",
+    "Does Anna ask about Tom's full name?",
+    "Is Tom's full name Tom Smith?",
+    "Where are you from?",
+    "Is your town near the sea?",
+    "Do you say nice to meet you?",
+    "Do you have a new friend at school?"
+   ],
+   "note": "§146 (06.12.2026): урок-РАССКАЗ. Рассказ говорит приложение, вопросы (банк 15, за запуск 5) — из файла, модель их не сочиняет.",
+   "answers": {
+    "What is the girl's name?": "Her name is Anna.",
+    "What is the boy's name?": "His name is Tom.",
+    "Is it the first day at school?": "Yes, it is the first day.",
+    "What is Tom's full name?": "His full name is Tom Smith.",
+    "Where is Anna from?": "She is from this city.",
+    "Where is Tom from?": "He is from a small town near the sea.",
+    "Is Tom's town near the sea?": "Yes, it is near the sea.",
+    "Are Tom and Anna friends now?": "Yes, they are friends now.",
+    "Does Anna ask about Tom's full name?": "Yes, she asks about it.",
+    "Where are you from?": "I am from Russia.",
+    "Is your town near the sea?": "No, it is far from the sea.",
+    "Do you have a new friend at school?": "Yes, I have a new friend.",
+    "What does Tom say to Anna?": "He says nice to meet you.",
+    "Do you say nice to meet you?": "Yes, I say it.",
+    "Is Tom's full name Tom Smith?": "Yes, his full name is Tom Smith."
+   }
   },
   "3.2": {
    "topic": "I'm from",

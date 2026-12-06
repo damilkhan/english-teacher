@@ -146,16 +146,34 @@ GENERIC_GOOD = "I would take this one, it looks good."
 
 # ---------- материал ----------
 def lessons_with_scene():
-    """Все уроки, где есть «вопросы по сцене». Список НЕ хардкодим."""
+    """Все уроки, где есть вопросы из файла. Список НЕ хардкодим.
+
+    🔴 §146 (06.12.2026): урок-РАССКАЗ проверяем так же — у него нет
+    сцены, зато есть БАНК вопросов (поле quiz) и приложение выбирает
+    из него N на запуск.
+    """
     out = []
     for lesson_id in lesson_material.covered_lessons():
         material = lesson_material.get(lesson_id) or {}
-        if material.get("scene") and material.get("ask"):
+        if material.get("quiz") and material.get("story"):
+            try:
+                lesson_material.new_run(lesson_id)
+            except Exception:
+                pass
+            material = lesson_material.get(lesson_id) or {}
+        if material.get("ask") and (material.get("scene")
+                                    or material.get("quiz")):
             out.append(lesson_id)
     return out
 
 
 def make_session(lesson_id):
+    # 🔴 §146 (06.12.2026): у урока-рассказа вопросы берутся из БАНКА.
+    # Без нового запуска выбранных вопросов нет и заданий будет ноль.
+    try:
+        lesson_material.new_run(lesson_id)
+    except Exception:
+        pass
     material = lesson_material.get(lesson_id) or {}
     session = lesson_mod.LessonSession(
         lesson_id, lesson_type=lesson_mod.SPEAKING,
@@ -173,6 +191,9 @@ def make_payload(lesson_id):
         "scene": material.get("scene"),
         "ask": [str(x) for x in (material.get("ask") or [])],
         "words": material.get("words"),
+        # §146: урок-рассказ — модель НЕ пересказывает и НЕ сочиняет
+        "quiz": bool(material.get("quiz")),
+        "story": material.get("story"),
         "ask_done": 0, "task_phase": "ask",
     }
 
@@ -191,9 +212,30 @@ def _break_form(want):
     return want + " Please."
 
 
+def material_answer(lesson_id, question_key):
+    """Готовый ответ робота из материала урока (§146: поле answers).
+
+    У урока-рассказа вопросы по тексту («What is the girl's name?»), и
+    общая фраза GENERIC_GOOD на них не ответ — аудит честно валился.
+    """
+    answers = (lesson_material.get(lesson_id) or {}).get("answers") or {}
+    if not answers:
+        return ""
+    try:
+        import scene_material
+        norm = scene_material.norm_question(question_key)
+        for q, a in answers.items():
+            if scene_material.norm_question(q) == norm:
+                return str(a or "").strip()
+    except Exception:
+        return ""
+    return ""
+
+
 def scene_answer(char, turn, question_key, lesson_id):
     """Что робот отвечает в части «вопросы по сцене»."""
-    good = (LIVE_ANSWERS.get(lesson_id) or {}).get(question_key) or GENERIC_GOOD
+    good = ((LIVE_ANSWERS.get(lesson_id) or {}).get(question_key)
+            or material_answer(lesson_id, question_key) or GENERIC_GOOD)
     if char == "excellent":
         return {"text": good, "clarify": False}
     if char == "average":
@@ -476,6 +518,11 @@ def _driver(app, ctl, session, lesson_id, char, ask, replies, payload, send=None
                 "ход БЕЗ вопроса, а вопросов ещё %d (ход %d)" % (left, turns))
 
         if left == 0:
+            # 🔴 §146 (06.12.2026): у урока-РАССКАЗА после вопросов ничего нет —
+            # урок закрывается сам (разговора в нём не бывает). Перехода не ждём.
+            if (lesson_material.get(lesson_id) or {}).get("quiz"):
+                out["transitioned"] = True
+                break
             # §144.1 (06.12.2026): переход в РАЗГОВОР теперь возвращает False
             # (реплику ведёт модель), поэтому смотрим ФАЗУ, а не возвращаемое значение.
             app._start_material_translate(session)

@@ -934,15 +934,26 @@ class ChatController:
         if not getattr(config, "LESSON_ASK_MATERIAL_ONLY", True):
             return reply
         lesson = self._lesson if isinstance(self._lesson, dict) else {}
-        if not lesson.get("scene") or not lesson.get("ask"):
-            return reply          # нет материала — трогать нечего (сцены, чат)
+        if not lesson.get("ask"):
+            return reply          # нет материала — трогать нечего (чат)
         phase = str(lesson.get("task_phase") or "").strip().lower()
         if phase != lesson_mod.TASK_ASK:
             return reply          # ждём исправление/повтор — там свои правила
         question = self._question_of(reply)
         if not question:
             return reply
-        bad, culprit = scene_material.outside_material(question, lesson)
+        if lesson.get("quiz"):
+            # 🔴 §146 (06.12.2026): урок-РАССКАЗ. Вопросов ровно столько,
+            # сколько выбрано из банка. Живой урок 3.1: модель спросила
+            # «What is your full name?» (реплику из сцены) — приложение такой
+            # вопрос не засчитывало, ход и зачёт ученика ПРОПАДАЛИ. Теперь
+            # любой вопрос не из списка заменяем вопросом из файла.
+            bad = not any(scene_material.norm_question(q)
+                          == scene_material.norm_question(question)
+                          for q in (lesson.get("ask") or ()))
+            culprit = question if bad else ""
+        else:
+            bad, culprit = scene_material.outside_material(question, lesson)
         if not bad:
             return reply
         head = scene_material.without_question(reply)

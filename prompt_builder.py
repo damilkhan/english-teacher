@@ -333,6 +333,28 @@ what he heard in Russian or in English:\n{story}
 listening: only the story above and the retelling.\nThe RETOLD story IS the\nonly task of this lesson (task 1 of 1). When the student retells it, praise\nhim in ONE short line and do NOT ask anything else and do NOT start a new\nstory: the lesson ends by itself.\n"""
 
 
+# 🔥 §146 (06.12.2026). УРОК-РАССКАЗ: рассказ уже прозвучал, модель
+# задаёт ВОПРОСЫ ИЗ БАНКА. Решение ученика: «если не получается диалог, может
+# вместо него короткий рассказ, а потом я отвечаю на вопросы бота».
+# Рассказ говорит ПРИЛОЖЕНИЕ (слово в слово из файла), вопросы выбраны из банка
+# случайно. Модель не сочиняет ни рассказа, ни вопросов — иначе она спрашивает
+# «What is your full name?» вместо вопроса урока (живой урок 3.1, 06.12.2026).
+STORY_QUIZ_TEMPLATE = """
+\n🎧 THE STORY of this lesson is ALREADY TOLD: the application read it
+to the student word by word. Do NOT tell it again, do NOT retell it and do NOT
+add facts that are not in it. The text below is for YOU only, to check his
+answers:
+{story}
+Ask ONLY these questions, WORD FOR WORD, one per reply, in this order:
+{questions}
+{where}
+Do not invent other questions and do not add new topics. Do not ask about the
+student's family, job, food or morning unless such a question is in the list.
+After his answer react in ONE short line (praise, or correct one thing) and go
+on with the next question from the list.
+"""
+
+
 def _story_block(lesson):
     """Блок «готовый рассказ урока-аудирования» (§97.2).
 
@@ -343,6 +365,12 @@ def _story_block(lesson):
     сама и по теме не удержалась.
     """
     if not isinstance(lesson, dict):
+        return ""
+    if lesson.get("quiz"):
+        # 🔴 §146 (06.12.2026): у урока-РАССКАЗА свой блок (STORY_QUIZ).
+        # Здесь стоял старый текст для аудирования: «The RETOLD story IS
+        # the only task of this lesson… do NOT ask anything else» — модель
+        # честно переставала спрашивать, и урок вставал на 4/5.
         return ""
     lines = []
     for row in (lesson.get("story") or ()):
@@ -440,6 +468,25 @@ def _scene_block(lesson):
                  "short sentences in English and the application gives them "
                  "itself: do not ask about the situation any more and do not "
                  "ask for a repeat.")
+    if lesson.get("quiz"):
+        # 🔴 §146: урок-рассказ. Рассказ уже прозвучал от приложения,
+        # вопросы выбраны из БАНКА — модель спрашивает только их.
+        if lesson.get("scene_answer_in"):
+            where_quiz = ("The student has just answered the LAST question. "
+                          "Confirm it in ONE short line and ask NOTHING: the "
+                          "lesson ends by itself.")
+        elif done < len(questions):
+            where_quiz = ("The student has answered %d of %d. Ask number %d "
+                          "now and wait." % (done, len(questions), done + 1))
+        else:
+            where_quiz = ("All questions are answered. Do not ask anything: "
+                          "the lesson ends by itself.")
+        story_rows = ["- %s" % str(row.get("en") if isinstance(row, dict)
+                                  else row).strip()
+                      for row in (lesson.get("story") or ())]
+        return STORY_QUIZ_TEMPLATE.format(
+            story="\r\n".join([r for r in story_rows if r != "- "]) or "-",
+            questions=numbered or "-", where=where_quiz)
     return SCENE_TEMPLATE.format(
         lines="\r\n".join(lines) or "-",
         questions=numbered or "1. Ask one question about the situation.",

@@ -41,7 +41,9 @@ import lesson_material                                         # noqa: E402
 import prompt_builder                                          # noqa: E402
 
 FAILED = []
-LESSON = "3.1"
+# 🔴 §146 (06.12.2026): 3.1 стал уроком-РАССКАЗОМ (банк вопросов, без
+# разговора). Фаза разговора проверяется на обычном уроке 3.2.
+LESSON = "3.2"
 
 
 def check(name, ok, detail=""):

@@ -17,6 +17,7 @@ data/lessons_<уровень>.json (a0, a1, a2 …): короткая сцена
 import config as _config
 import json
 import os
+import random
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(ROOT, "data")
@@ -24,6 +25,37 @@ DATA_DIR = os.path.join(ROOT, "data")
 LESSONS_PATH = os.path.join(DATA_DIR, "lessons_a2.json")
 
 _cache = {"stamp": None, "lessons": {}}
+# §146 (06.12.2026): вопросы, выбранные из БАНКА (quiz) на ЭТОТ запуск урока.
+# {id урока: [вопрос, ...]}. Пусто — урок идёт на всём банке.
+_runs = {}
+
+
+def new_run(lesson_id):
+    """Новый запуск урока: из БАНКА случайно выбираем N вопросов (§146).
+
+    Банк вопросов лежит в файле урока (поле quiz), N — config.LESSON_QUIZ_COUNT.
+    Банк короче N — берём весь. Нет банка — ничего не делаем (прежнее
+    поведение: вопросы из поля ask, все и по порядку).
+    """
+    lid = str(lesson_id or "")
+    material = load().get(lid) or {}
+    bank = [str(q).strip() for q in (material.get("quiz") or ())
+            if str(q).strip()]
+    if not bank:
+        _runs.pop(lid, None)
+        return []
+    try:
+        count = int(getattr(_config, "LESSON_QUIZ_COUNT", 0) or 0)
+    except (TypeError, ValueError):
+        count = 0
+    picked = random.sample(bank, count) if 0 < count < len(bank) else list(bank)
+    _runs[lid] = picked
+    return list(picked)
+
+
+def clear_runs():
+    """Забыть выбор вопросов (тесты)."""
+    _runs.clear()
 
 
 def material_files():
@@ -69,6 +101,10 @@ def _parse_file(path):
                 scene.append({"who": str(line.get("who") or "").strip(),
                               "en": en})
         ask = [str(q).strip() for q in (item.get("ask") or ()) if str(q).strip()]
+        # §146 (06.12.2026): БАНК вопросов по РАССКАЗУ. Из него каждый
+        # запуск урока берёт N случайных (см. new_run).
+        quiz = [str(q).strip() for q in (item.get("quiz") or ())
+                if str(q).strip()]
         phrases = []
         for row in (item.get("phrases") or ()):
             if not isinstance(row, dict):
@@ -91,7 +127,7 @@ def _parse_file(path):
                 text = str(line or "").strip()
             if text:
                 story.append(text)
-        if not scene and not ask and not story:
+        if not scene and not ask and not story and not quiz:
             continue        # ни сцены, ни вопросов, ни рассказа — как раньше
         out[str(lesson_id)] = {
             "topic": str(item.get("topic") or "").strip(),
@@ -100,6 +136,10 @@ def _parse_file(path):
                       if str(w).strip()],
             "scene": scene,
             "ask": ask,
+            "quiz": quiz,
+            # §146: готовые ответы на вопросы банка (для аудита уроков)
+            "answers": {str(k).strip(): str(v).strip()
+                        for k, v in (item.get("answers") or {}).items()},
             "phrases": phrases,
             "story": story,
             "picture": str(item.get("picture") or "").strip(),
@@ -133,8 +173,23 @@ def load(force=False):
 
 
 def get(lesson_id):
-    """Материал урока или None (урок идёт как раньше)."""
-    return load().get(str(lesson_id or ""))
+    """Материал урока или None (урок идёт как раньше).
+
+    §146 (06.12.2026): если урок уже ЗАПУЩЕН и из банка выбраны вопросы,
+    поле ask отдаём ВЫБРАННЫМ списком. Тогда весь прежний механизм (промпт,
+    ask_done, зачёт только за вопрос из файла, счёт заданий) работает без
+    правок, а вопросы каждый запуск разные.
+    """
+    lid = str(lesson_id or "")
+    material = load().get(lid)
+    if material is None:
+        return None
+    picked = _runs.get(lid)
+    if picked is None:
+        return material
+    merged = dict(material)
+    merged["ask"] = list(picked)
+    return merged
 
 
 def has(lesson_id):
@@ -148,8 +203,20 @@ def scene_lines(lesson_id):
 
 
 def ask(lesson_id):
-    """Вопросы ТОЛЬКО по сцене."""
-    return list((get(lesson_id) or {}).get("ask") or [])
+    """Вопросы урока: для урока с банком — выбранные на этот запуск (§146)."""
+    return [str(q).strip() for q in ((get(lesson_id) or {}).get("ask") or ())
+            if str(q).strip()]
+
+
+def story_lines(lesson_id):
+    """Рассказ урока (текст пишет человек, модель его НЕ сочиняет)."""
+    return [str(x).strip() for x in ((get(lesson_id) or {}).get("story") or ())
+            if str(x).strip()]
+
+
+def has_quiz(lesson_id):
+    """У урока есть БАНК вопросов по рассказу (§146)."""
+    return bool(((load().get(str(lesson_id or "")) or {}).get("quiz") or ()))
 
 
 def phrases(lesson_id):
@@ -203,6 +270,11 @@ def tasks_count(lesson_id):
     """
     count = len(ask(lesson_id)) + len(phrases(lesson_id))
     if count:
+        # 🔴 §146 (06.12.2026): урок-РАССКАЗ. Заданий ровно столько,
+        # сколько вопросов выбрано из банка: рассказ услышал —
+        # отвечаешь на вопросы по нему. Живого разговора тут нет.
+        if has_quiz(lesson_id):
+            return len(ask(lesson_id))
         # §144 (06.12.2026): фразы на перевод выключены — урок идёт диалогом.
         # Заданий столько же, сколько ВОПРОСОВ, плюс реплики разговора.
         if not _phrases_on():
