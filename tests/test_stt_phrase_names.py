@@ -92,6 +92,22 @@ def test_fix():
 # =========================================================
 # 3. Служебные слова не портятся
 # =========================================================
+# =========================================================
+# 2б. СВОЁ имя не подменяется именем из сцены (06.12.2026)
+# =========================================================
+def test_own_name():
+    print("\n[2б] «my name is damil» — это Damil, а не Tom")
+    names = ["Tom", "Anna"]
+    for heard in ("my name is damil", "damil", "i am damil",
+                  "my name is maxim", "my name is dimitri"):
+        fixed, fixes = stt_context.fix(heard, names, [], "What is your name?")
+        check("%-22s не стало Tom" % heard, "Tom" not in fixed,
+              (fixed, fixes))
+    for heard in ("hi dam", "hi dum", "hi domo", "hi dorm", "hi doom"):
+        fixed, _fixes = stt_context.fix(heard, names, [], "Hi, Tom!")
+        check("%-10s по-прежнему Tom" % heard, "Tom" in fixed, fixed)
+
+
 def test_protected():
     print("\n[3] Служебные слова не превращаются в имена")
     names = ["Tom", "Anna"]
@@ -249,6 +265,7 @@ def main():
     test_names()
     test_fix()
     test_protected()
+    test_own_name()
     test_app_source()
     test_vocab_repeat()
     test_word_drill_contexts()

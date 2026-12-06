@@ -76,12 +76,19 @@ def _score(token, name):
     first, second = token.lower(), name.lower()
     if first == second:
         return 1.0
-    if abs(len(first) - len(second)) > 2:
+    diff = abs(len(first) - len(second))
+    if diff > 2:
         return 0.0
-    if _key(first) and _key(first) == _key(second):
+    key_one, key_two = _key(first), _key(second)
+    # 🔴 06.12.2026 (§140). Живой урок 3.1: ученик сказал «My name is
+    # Damil» — приложение записало «damil -> Tom». Скелет слова у «damil»
+    # тоже «m» (damil -> amil -> m: гласные и r/l выброшены), как у «tom»
+    # и «dam». ОДНА буква в скелете — слишком слабая улика.
+    # Правило: скелет из ОДНОЙ буквы верим только при почти той же длине
+    # слова (dam/dum/domo/dorm/doom -> Tom, но damil -> не Tom).
+    if key_one and key_one == key_two and (len(key_one) > 1 or diff <= 1):
         return SAME_KEY_SCORE
     return SequenceMatcher(None, first, second).ratio()
-
 
 def tokens(text):
     """Слова текста по порядку (без знаков)."""

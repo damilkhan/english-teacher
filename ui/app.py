@@ -7808,6 +7808,18 @@ class EnglishTeacherApp:
         except Exception:
             question = ""
         names, words = stt_context.collect(material, question, phrases)
+        # 🔴 06.12.2026 (§140): СВОЁ имя ученика неприкосновенно. Живой урок
+        # 3.1: он сказал «My name is Damil», а приложение записало
+        # «damil -> Tom» — имя ученика подменилось именем из сцены.
+        # Имя берём из ПРОФИЛЯ (name_latin), а не из кода: у каждого своё.
+        try:
+            own = user_manager.get_user(
+                (self.current_user or {}).get("id")) or {}
+            own_name = str(own.get("name_latin") or "").strip()
+            if own_name:
+                words = list(words) + [own_name]
+        except Exception as exc:
+            print("⚠️ Своё имя для STT не прочиталось: %s" % exc)
         fixed, fixes = stt_context.fix(value, names, words, question)
         if fixes:
             print("🔧 Контекст урока: %s"
