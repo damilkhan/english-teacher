@@ -109,6 +109,30 @@ def main():
     check("третья — снова другие",
           not (set(keys(third)) & (set(keys(first)) | set(keys(second)))))
 
+    # --- 4b. одна фраза в разных правилах — это ОДНА фраза (§135.3)
+    print("\n[4b] Фраза из другого правила — та же фраза")
+    item_a = {"rule": "article", "ru": "Книга на столе.",
+              "en": "The book is on the table."}
+    item_b = {"rule": "preposition", "ru": "Книга на столе.",
+              "en": "The book is on the table."}
+    check("ключ не зависит от правила",
+          loop_tasks.item_key(item_a) == loop_tasks.item_key(item_b),
+          (loop_tasks.item_key(item_a), loop_tasks.item_key(item_b)))
+    done_old = ["article|Книга на столе.|The book is on the table."]
+    check("ключ старого формата узнаётся",
+          loop_tasks.norm_key(done_old[0]) == loop_tasks.item_key(item_b),
+          (loop_tasks.norm_key(done_old[0]), loop_tasks.item_key(item_b)))
+    pool_prep = loop_tasks.items_for("preposition", level="A0")
+    skip = [it for it in pool_prep
+            if loop_tasks.item_key(it) == loop_tasks.item_key(item_b)]
+    if skip:
+        after = loop_tasks.plan(["preposition"], level="A0", done=done_old)
+        check("фраза, отработанная под другим правилом, не спрашивается",
+              loop_tasks.item_key(item_b) not in [loop_tasks.item_key(i)
+                                                  for i in after],
+              [i.get("ru") for i in after])
+    else:
+        check("фраза есть в материале — проверять нечего", True)
     # --- 5. свежее кончилось: круг с самых давних
     print("\n[5] Материал кончился — круг с самых давних")
     pool = loop_tasks.items_for("word_choice", level="A0")

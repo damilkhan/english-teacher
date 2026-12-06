@@ -260,12 +260,56 @@ def lesson_block(lesson):
 
 
 def item_key(item):
-    """Ключ пункта для памяти «эту фразу уже спрашивали» (правило + фраза)."""
-    item = item or {}
-    return "%s|%s|%s" % (str(item.get("rule") or "").strip(),
-                         str(item.get("ru") or "").strip(),
-                         str(item.get("en") or "").strip())
+    """Ключ пункта для памяти «эту фразу уже спрашивали» (ФРАЗА, без правила).
 
+    §135.3 (06.12.2026). Раньше ключ был «правило|рус|англ», и одна и та же
+    фраза приходила из разных источников с РАЗНЫМ правилом: «Книга на столе.»
+    в петле 1.9 была `article` (из урока), а в плане блока 3 — `preposition`
+    (из loop_a0.json). Ученик сказал её верно, а петля спрашивала снова:
+    ключ не совпал. Правило — свойство МАТЕРИАЛА, а память — про фразу.
+    """
+    item = item or {}
+    return "%s|%s" % (str(item.get("ru") or "").strip(),
+                      str(item.get("en") or "").strip())
+
+
+def norm_key(key):
+    """Старый ключ «правило|рус|англ» → новый «рус|англ» (память совместима).
+
+    В профиле лежат ключи, записанные до §135.3. Переписывать профиль не
+    нужно: сверяем по хвосту — «фраза» есть в любом формате.
+    """
+    parts = str(key or "").split("|")
+    if len(parts) >= 3:
+        return "|".join(parts[-2:])
+    return "|".join(parts)
+
+
+def block_number(value):
+    """Номер блока числом: '3' -> 3, 'city/2.1' -> 2. Не число -> None."""
+    try:
+        return int(str(value or "").strip())
+    except (TypeError, ValueError):
+        return None
+
+
+def not_ahead(items, block=None):
+    """Убрать фразы БУДУЩИХ блоков: петля блока 3 не спрашивает материал 5-го.
+
+    §135.4 (06.12.2026). Замер на A0: у правила `preposition` в блоках 1–2
+    нет своих фраз, и в петлю попадали «Чашка на столе.» / «Часы на стене.»
+    из урока 5.3 — то, чего ученик ещё не проходил. Фразы без адреса
+    (общий loop_a0.json) остаются: это материал любого блока.
+    """
+    want = block_number(block)
+    if want is None:
+        return list(items or ())
+    out = []
+    for item in (items or ()):
+        num = block_number(lesson_block((item or {}).get("lesson")))
+        if num is None or num <= want:
+            out.append(item)
+    return out
 
 def order_items(items, block=None, done=()):
     """Порядок пунктов: фразы ТЕКУЩЕГО блока первыми, отработанные — в конец.
@@ -279,12 +323,12 @@ def order_items(items, block=None, done=()):
     петля не повторяется сразу после себя. Пустой петли не бывает.
     """
     want = str(block or "").strip()
-    keys = [str(k) for k in (done or ())]
+    keys = [norm_key(k) for k in (done or ())]
     when = {key: index for index, key in enumerate(keys)}
     fresh, used = [], []
     for index, item in enumerate(items or ()):
         same = 0 if (want and lesson_block(item.get("lesson")) == want) else 1
-        key = item_key(item)
+        key = norm_key(item_key(item))
         if key in when:
             used.append(((same, when[key], index), item))
         else:
@@ -313,7 +357,8 @@ def plan(rules, per_rule=PER_RULE, level=None, block=None, done=None):
     buckets = []
     for rule in (rules or ()):
         take = max(1, int(per_rule or PER_RULE))
-        items = order_items(items_for(rule, level), block, done)[:take]
+        pool = not_ahead(items_for(rule, level), block)
+        items = order_items(pool, block, done)[:take]
         if items:
             buckets.append((str(rule), items))
     if not buckets:
