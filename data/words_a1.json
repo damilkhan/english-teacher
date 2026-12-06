@@ -1,0 +1,2796 @@
+{
+ "version": 1,
+ "level": "A1",
+ "themes": {
+  "forest/point_1": [
+   {
+    "ru": "вставать",
+    "en": "wake up",
+    "example": "I wake up at seven.",
+    "contexts": [
+     "I wake up at seven.",
+     "I wake up early."
+    ]
+   },
+   {
+    "ru": "просыпаться (после звонка)",
+    "en": "get up",
+    "example": "I get up at half past seven.",
+    "contexts": [
+     "I get up at half past seven.",
+     "I get up late on Sunday."
+    ]
+   },
+   {
+    "ru": "чистить зубы",
+    "en": "brush my teeth",
+    "example": "I brush my teeth in the morning.",
+    "contexts": [
+     "I brush my teeth in the morning.",
+     "I brush my teeth twice a day."
+    ]
+   },
+   {
+    "ru": "принимать душ",
+    "en": "have a shower",
+    "example": "I have a shower before breakfast.",
+    "contexts": [
+     "I have a shower before breakfast.",
+     "I have a shower every morning."
+    ]
+   },
+   {
+    "ru": "завтракать",
+    "en": "have breakfast",
+    "example": "I have breakfast at eight.",
+    "contexts": [
+     "I have breakfast at eight.",
+     "We have breakfast together."
+    ]
+   },
+   {
+    "ru": "проснуться (не спать)",
+    "en": "awake",
+    "example": "I am awake at six.",
+    "contexts": [
+     "I am awake at six.",
+     "Are you awake now?"
+    ]
+   },
+   {
+    "ru": "будильник",
+    "en": "alarm clock",
+    "example": "My alarm clock rings at six.",
+    "contexts": [
+     "My alarm clock rings at six.",
+     "I do not hear my alarm clock."
+    ]
+   },
+   {
+    "ru": "звонит (будильник)",
+    "en": "ring",
+    "example": "The alarm clock rings at six.",
+    "contexts": [
+     "The alarm clock rings at six.",
+     "My phone rings in the morning."
+    ]
+   },
+   {
+    "ru": "обычно",
+    "en": "usually",
+    "example": "I usually get up at seven.",
+    "contexts": [
+     "I usually get up at seven.",
+     "I usually have coffee."
+    ]
+   },
+   {
+    "ru": "рано",
+    "en": "early",
+    "example": "I get up early.",
+    "contexts": [
+     "I get up early.",
+     "It is early for me."
+    ]
+   },
+   {
+    "ru": "поздно",
+    "en": "late",
+    "example": "Do not be late again.",
+    "contexts": [
+     "Do not be late again.",
+     "I get up late on Sunday."
+    ]
+   },
+   {
+    "ru": "половина (времени)",
+    "en": "half past",
+    "example": "I leave at half past eight.",
+    "contexts": [
+     "I leave at half past eight.",
+     "The lesson starts at half past nine."
+    ]
+   },
+   {
+    "ru": "четверть (времени)",
+    "en": "quarter to",
+    "example": "It is quarter to eight.",
+    "contexts": [
+     "It is quarter to eight.",
+     "I get up at quarter to seven."
+    ]
+   },
+   {
+    "ru": "без двадцати",
+    "en": "twenty to",
+    "example": "It is twenty to nine.",
+    "contexts": [
+     "It is twenty to nine.",
+     "I leave at twenty to eight."
+    ]
+   },
+   {
+    "ru": "через (время)",
+    "en": "in",
+    "example": "I leave in ten minutes.",
+    "contexts": [
+     "I leave in ten minutes.",
+     "The bus comes in five minutes."
+    ]
+   },
+   {
+    "ru": "сначала",
+    "en": "first",
+    "example": "First I brush my teeth.",
+    "contexts": [
+     "First I brush my teeth.",
+     "First we have breakfast."
+    ]
+   },
+   {
+    "ru": "потом",
+    "en": "then",
+    "example": "Then I have breakfast.",
+    "contexts": [
+     "Then I have breakfast.",
+     "Then I go to work."
+    ]
+   },
+   {
+    "ru": "после этого",
+    "en": "after that",
+    "example": "After that I go to work.",
+    "contexts": [
+     "After that I go to work.",
+     "After that we leave."
+    ]
+   },
+   {
+    "ru": "одеваться",
+    "en": "get dressed",
+    "example": "I get dressed after a shower.",
+    "contexts": [
+     "I get dressed after a shower.",
+     "I get dressed quickly."
+    ]
+   },
+   {
+    "ru": "быстро",
+    "en": "quickly",
+    "example": "He eats quickly.",
+    "contexts": [
+     "He eats quickly.",
+     "I get dressed quickly."
+    ]
+   },
+   {
+    "ru": "медленно",
+    "en": "slowly",
+    "example": "She drinks coffee slowly.",
+    "contexts": [
+     "She drinks coffee slowly.",
+     "Please speak slowly."
+    ]
+   },
+   {
+    "ru": "выходить из дома",
+    "en": "leave home",
+    "example": "I leave home at eight.",
+    "contexts": [
+     "I leave home at eight.",
+     "I leave home early."
+    ]
+   },
+   {
+    "ru": "на работу",
+    "en": "to work",
+    "example": "I go to work by bus.",
+    "contexts": [
+     "I go to work by bus.",
+     "She walks to work."
+    ]
+   },
+   {
+    "ru": "готовить завтрак",
+    "en": "make breakfast",
+    "example": "I make breakfast for my family.",
+    "contexts": [
+     "I make breakfast for my family.",
+     "I make breakfast every day."
+    ]
+   },
+   {
+    "ru": "кофе с молоком",
+    "en": "coffee with milk",
+    "example": "I drink coffee with milk.",
+    "contexts": [
+     "I drink coffee with milk.",
+     "She likes coffee with milk."
+    ]
+   },
+   {
+    "ru": "стакан",
+    "en": "glass",
+    "example": "I drink a glass of water.",
+    "contexts": [
+     "I drink a glass of water.",
+     "Two glasses of milk, please."
+    ]
+   },
+   {
+    "ru": "утренний",
+    "en": "morning",
+    "example": "I have a morning walk.",
+    "contexts": [
+     "I have a morning walk.",
+     "My morning is busy."
+    ]
+   },
+   {
+    "ru": "расписание",
+    "en": "schedule",
+    "example": "My schedule is full today.",
+    "contexts": [
+     "My schedule is full today.",
+     "What is your schedule?"
+    ]
+   },
+   {
+    "ru": "свободное время",
+    "en": "free time",
+    "example": "I read in my free time.",
+    "contexts": [
+     "I read in my free time.",
+     "Do you have free time?"
+    ]
+   },
+   {
+    "ru": "отдыхать",
+    "en": "relax",
+    "example": "I relax in the evening.",
+    "contexts": [
+     "I relax in the evening.",
+     "We relax on Sunday."
+    ]
+   },
+   {
+    "ru": "поздно ложиться",
+    "en": "go to bed late",
+    "example": "I go to bed late on Friday.",
+    "contexts": [
+     "I go to bed late on Friday.",
+     "Do not go to bed late."
+    ]
+   },
+   {
+    "ru": "спать восемь часов",
+    "en": "sleep eight hours",
+    "example": "I sleep eight hours every night.",
+    "contexts": [
+     "I sleep eight hours every night.",
+     "They sleep eight hours too."
+    ]
+   },
+   {
+    "ru": "проверять телефон",
+    "en": "check my phone",
+    "example": "I check my phone after breakfast.",
+    "contexts": [
+     "I check my phone after breakfast.",
+     "I check my phone in the morning."
+    ]
+   },
+   {
+    "ru": "зарядка",
+    "en": "exercise",
+    "example": "I do exercise every morning.",
+    "contexts": [
+     "I do exercise every morning.",
+     "Exercise is good for you."
+    ]
+   }
+  ],
+  "forest/point_2": [
+   {
+    "ru": "еда",
+    "en": "food",
+    "example": "I like healthy food.",
+    "contexts": [
+     "I like healthy food.",
+     "This food is fresh."
+    ]
+   },
+   {
+    "ru": "завтрак",
+    "en": "breakfast",
+    "example": "Breakfast is at eight.",
+    "contexts": [
+     "Breakfast is at eight.",
+     "I have a big breakfast."
+    ]
+   },
+   {
+    "ru": "обед",
+    "en": "lunch",
+    "example": "I have lunch at one.",
+    "contexts": [
+     "I have lunch at one.",
+     "Lunch is in the bag."
+    ]
+   },
+   {
+    "ru": "ужин",
+    "en": "dinner",
+    "example": "We have dinner at seven.",
+    "contexts": [
+     "We have dinner at seven.",
+     "Dinner is ready."
+    ]
+   },
+   {
+    "ru": "хлеб",
+    "en": "bread",
+    "example": "I buy fresh bread.",
+    "contexts": [
+     "I buy fresh bread.",
+     "Do you want some bread?"
+    ]
+   },
+   {
+    "ru": "масло",
+    "en": "butter",
+    "example": "I put butter on bread.",
+    "contexts": [
+     "I put butter on bread.",
+     "There is no butter."
+    ]
+   },
+   {
+    "ru": "сыр",
+    "en": "cheese",
+    "example": "This cheese is very salty.",
+    "contexts": [
+     "This cheese is very salty.",
+     "I like cheese on bread."
+    ]
+   },
+   {
+    "ru": "яйцо",
+    "en": "egg",
+    "example": "I eat two eggs for breakfast.",
+    "contexts": [
+     "I eat two eggs for breakfast.",
+     "Boil an egg, please."
+    ]
+   },
+   {
+    "ru": "омлет",
+    "en": "omelette",
+    "example": "I make an omelette with cheese.",
+    "contexts": [
+     "I make an omelette with cheese.",
+     "The omelette is ready."
+    ]
+   },
+   {
+    "ru": "каша",
+    "en": "porridge",
+    "example": "I eat porridge in the morning.",
+    "contexts": [
+     "I eat porridge in the morning.",
+     "This porridge is hot."
+    ]
+   },
+   {
+    "ru": "сок",
+    "en": "juice",
+    "example": "I drink orange juice.",
+    "contexts": [
+     "I drink orange juice.",
+     "A glass of juice, please."
+    ]
+   },
+   {
+    "ru": "сахар",
+    "en": "sugar",
+    "example": "I do not take sugar in tea.",
+    "contexts": [
+     "I do not take sugar in tea.",
+     "Two spoons of sugar, please."
+    ]
+   },
+   {
+    "ru": "соль",
+    "en": "salt",
+    "example": "There is too much salt here.",
+    "contexts": [
+     "There is too much salt here.",
+     "Pass the salt, please."
+    ]
+   },
+   {
+    "ru": "перец",
+    "en": "pepper",
+    "example": "I like pepper on eggs.",
+    "contexts": [
+     "I like pepper on eggs.",
+     "Salt and pepper, please."
+    ]
+   },
+   {
+    "ru": "курица",
+    "en": "chicken",
+    "example": "We have chicken for dinner.",
+    "contexts": [
+     "We have chicken for dinner.",
+     "This chicken is tasty."
+    ]
+   },
+   {
+    "ru": "мясо",
+    "en": "meat",
+    "example": "I do not eat meat.",
+    "contexts": [
+     "I do not eat meat.",
+     "The meat is very good."
+    ]
+   },
+   {
+    "ru": "овощи",
+    "en": "vegetables",
+    "example": "Eat more vegetables.",
+    "contexts": [
+     "Eat more vegetables.",
+     "I buy vegetables in the market."
+    ]
+   },
+   {
+    "ru": "фрукты",
+    "en": "fruit",
+    "example": "Fruit is good for you.",
+    "contexts": [
+     "Fruit is good for you.",
+     "We have fruit for dessert."
+    ]
+   },
+   {
+    "ru": "картофель",
+    "en": "potato",
+    "example": "I cook potatoes for dinner.",
+    "contexts": [
+     "I cook potatoes for dinner.",
+     "One potato is enough."
+    ]
+   },
+   {
+    "ru": "помидор",
+    "en": "tomato",
+    "example": "I put a tomato in the salad.",
+    "contexts": [
+     "I put a tomato in the salad.",
+     "These tomatoes are red."
+    ]
+   },
+   {
+    "ru": "огурец",
+    "en": "cucumber",
+    "example": "Add a cucumber to the salad.",
+    "contexts": [
+     "Add a cucumber to the salad.",
+     "The cucumber is fresh."
+    ]
+   },
+   {
+    "ru": "салат",
+    "en": "salad",
+    "example": "I make a green salad.",
+    "contexts": [
+     "I make a green salad.",
+     "Do you want some salad?"
+    ]
+   },
+   {
+    "ru": "суп",
+    "en": "soup",
+    "example": "The soup is hot.",
+    "contexts": [
+     "The soup is hot.",
+     "I have soup for lunch."
+    ]
+   },
+   {
+    "ru": "готовить (еду)",
+    "en": "cook",
+    "example": "I cook dinner every day.",
+    "contexts": [
+     "I cook dinner every day.",
+     "Who cooks in your family?"
+    ]
+   },
+   {
+    "ru": "вкусный",
+    "en": "tasty",
+    "example": "The soup is tasty.",
+    "contexts": [
+     "The soup is tasty.",
+     "It is a tasty lunch."
+    ]
+   },
+   {
+    "ru": "свежий",
+    "en": "fresh",
+    "example": "These vegetables are fresh.",
+    "contexts": [
+     "These vegetables are fresh.",
+     "I buy fresh bread."
+    ]
+   },
+   {
+    "ru": "сладкий",
+    "en": "sweet",
+    "example": "This tea is too sweet.",
+    "contexts": [
+     "This tea is too sweet.",
+     "I do not like sweet coffee."
+    ]
+   },
+   {
+    "ru": "солёный",
+    "en": "salty",
+    "example": "The cheese is salty.",
+    "contexts": [
+     "The cheese is salty.",
+     "The soup is very salty."
+    ]
+   },
+   {
+    "ru": "горячий",
+    "en": "hot",
+    "example": "Be careful, the tea is hot.",
+    "contexts": [
+     "Be careful, the tea is hot.",
+     "I like hot soup."
+    ]
+   },
+   {
+    "ru": "холодный",
+    "en": "cold",
+    "example": "Cold water is good in summer.",
+    "contexts": [
+     "Cold water is good in summer.",
+     "The dinner is cold."
+    ]
+   },
+   {
+    "ru": "голодный",
+    "en": "hungry",
+    "example": "I am hungry after school.",
+    "contexts": [
+     "I am hungry after school.",
+     "Are you hungry now?"
+    ]
+   },
+   {
+    "ru": "чашка",
+    "en": "cup",
+    "example": "I drink a cup of tea.",
+    "contexts": [
+     "I drink a cup of tea.",
+     "Two cups of coffee, please."
+    ]
+   },
+   {
+    "ru": "сахарница",
+    "en": "sugar bowl",
+    "example": "The sugar bowl is on the table.",
+    "contexts": [
+     "The sugar bowl is on the table.",
+     "Where is the sugar bowl?"
+    ]
+   },
+   {
+    "ru": "блюдо",
+    "en": "dish",
+    "example": "This dish is very tasty.",
+    "contexts": [
+     "This dish is very tasty.",
+     "My favorite dish is fish with rice."
+    ]
+   }
+  ],
+  "forest/point_3": [
+   {
+    "ru": "сколько стоит",
+    "en": "how much",
+    "example": "How much is it?",
+    "contexts": [
+     "How much is it?",
+     "How much is this bread?"
+    ]
+   },
+   {
+    "ru": "цена",
+    "en": "price",
+    "example": "What is the price of this bag?",
+    "contexts": [
+     "What is the price of this bag?",
+     "The price is good."
+    ]
+   },
+   {
+    "ru": "дорогой",
+    "en": "expensive",
+    "example": "This jacket is too expensive.",
+    "contexts": [
+     "This jacket is too expensive.",
+     "It is an expensive shop."
+    ]
+   },
+   {
+    "ru": "дешёвый",
+    "en": "cheap",
+    "example": "The bread is cheap here.",
+    "contexts": [
+     "The bread is cheap here.",
+     "I want a cheap phone."
+    ]
+   },
+   {
+    "ru": "деньги",
+    "en": "money",
+    "example": "I have no money now.",
+    "contexts": [
+     "I have no money now.",
+     "How much money do you need?"
+    ]
+   },
+   {
+    "ru": "доллар",
+    "en": "dollar",
+    "example": "It costs five dollars.",
+    "contexts": [
+     "It costs five dollars.",
+     "Ten dollars is too much."
+    ]
+   },
+   {
+    "ru": "рубль",
+    "en": "rouble",
+    "example": "It costs one hundred roubles.",
+    "contexts": [
+     "It costs one hundred roubles.",
+     "I have fifty roubles."
+    ]
+   },
+   {
+    "ru": "стоить",
+    "en": "cost",
+    "example": "How much does it cost?",
+    "contexts": [
+     "How much does it cost?",
+     "It costs two dollars."
+    ]
+   },
+   {
+    "ru": "я хотел бы",
+    "en": "I would like",
+    "example": "I would like some bread.",
+    "contexts": [
+     "I would like some bread.",
+     "I would like a cup of tea."
+    ]
+   },
+   {
+    "ru": "пожалуйста (при заказе)",
+    "en": "please",
+    "example": "Two kilos, please.",
+    "contexts": [
+     "Two kilos, please.",
+     "A bag of apples, please."
+    ]
+   },
+   {
+    "ru": "килограмм",
+    "en": "kilo",
+    "example": "One kilo of apples, please.",
+    "contexts": [
+     "One kilo of apples, please.",
+     "How much is a kilo?"
+    ]
+   },
+   {
+    "ru": "бутылка",
+    "en": "bottle",
+    "example": "A bottle of water, please.",
+    "contexts": [
+     "A bottle of water, please.",
+     "This bottle is small."
+    ]
+   },
+   {
+    "ru": "пачка",
+    "en": "packet",
+    "example": "A packet of tea, please.",
+    "contexts": [
+     "A packet of tea, please.",
+     "I need a packet of sugar."
+    ]
+   },
+   {
+    "ru": "банка",
+    "en": "jar",
+    "example": "A jar of jam, please.",
+    "contexts": [
+     "A jar of jam, please.",
+     "The jar is big."
+    ]
+   },
+   {
+    "ru": "магазин",
+    "en": "shop",
+    "example": "The shop is near my home.",
+    "contexts": [
+     "The shop is near my home.",
+     "This shop is open."
+    ]
+   },
+   {
+    "ru": "супермаркет",
+    "en": "supermarket",
+    "example": "I go to the supermarket once a week.",
+    "contexts": [
+     "I go to the supermarket once a week.",
+     "The supermarket is big."
+    ]
+   },
+   {
+    "ru": "рынок",
+    "en": "market",
+    "example": "The market is open on Saturday.",
+    "contexts": [
+     "The market is open on Saturday.",
+     "I buy fruit at the market."
+    ]
+   },
+   {
+    "ru": "касса",
+    "en": "checkout",
+    "example": "The checkout is over there.",
+    "contexts": [
+     "The checkout is over there.",
+     "Pay at the checkout, please."
+    ]
+   },
+   {
+    "ru": "платить",
+    "en": "pay",
+    "example": "I pay by card.",
+    "contexts": [
+     "I pay by card.",
+     "Can I pay now?"
+    ]
+   },
+   {
+    "ru": "карта (банковская)",
+    "en": "card",
+    "example": "Where is my card?",
+    "contexts": [
+     "Where is my card?",
+     "I pay by card."
+    ]
+   },
+   {
+    "ru": "наличные",
+    "en": "cash",
+    "example": "I have no cash with me.",
+    "contexts": [
+     "I have no cash with me.",
+     "Do you take cash?"
+    ]
+   },
+   {
+    "ru": "сдача",
+    "en": "change",
+    "example": "Here is your change.",
+    "contexts": [
+     "Here is your change.",
+     "I have two dollars change."
+    ]
+   },
+   {
+    "ru": "скидка",
+    "en": "discount",
+    "example": "Is there a discount today?",
+    "contexts": [
+     "Is there a discount today?",
+     "This shirt has a discount."
+    ]
+   },
+   {
+    "ru": "чек",
+    "en": "receipt",
+    "example": "Can I have a receipt, please?",
+    "contexts": [
+     "Can I have a receipt, please?",
+     "Here is your receipt."
+    ]
+   },
+   {
+    "ru": "сумка (для покупок)",
+    "en": "shopping bag",
+    "example": "I have a big shopping bag.",
+    "contexts": [
+     "I have a big shopping bag.",
+     "Take a shopping bag, please."
+    ]
+   },
+   {
+    "ru": "покупатель",
+    "en": "customer",
+    "example": "The customer is waiting.",
+    "contexts": [
+     "The customer is waiting.",
+     "A customer asks about bread."
+    ]
+   },
+   {
+    "ru": "продавец",
+    "en": "shop assistant",
+    "example": "The shop assistant is very kind.",
+    "contexts": [
+     "The shop assistant is very kind.",
+     "Ask the shop assistant."
+    ]
+   },
+   {
+    "ru": "открыто",
+    "en": "open",
+    "example": "The shop is open.",
+    "contexts": [
+     "The shop is open.",
+     "We are open until nine."
+    ]
+   },
+   {
+    "ru": "закрыто",
+    "en": "closed",
+    "example": "The shop is closed today.",
+    "contexts": [
+     "The shop is closed today.",
+     "The market is closed on Monday."
+    ]
+   },
+   {
+    "ru": "ещё",
+    "en": "else",
+    "example": "Do you need anything else?",
+    "contexts": [
+     "Do you need anything else?",
+     "Nothing else, thank you."
+    ]
+   },
+   {
+    "ru": "всего",
+    "en": "total",
+    "example": "The total is ten dollars.",
+    "contexts": [
+     "The total is ten dollars.",
+     "What is the total?"
+    ]
+   },
+   {
+    "ru": "купюра",
+    "en": "banknote",
+    "example": "I have one banknote.",
+    "contexts": [
+     "I have one banknote.",
+     "This banknote is old."
+    ]
+   },
+   {
+    "ru": "монета",
+    "en": "coin",
+    "example": "I have a small coin.",
+    "contexts": [
+     "I have a small coin.",
+     "Put a coin in the bag."
+    ]
+   },
+   {
+    "ru": "заодно (тоже)",
+    "en": "as well",
+    "example": "I would like bread as well.",
+    "contexts": [
+     "I would like bread as well.",
+     "Take some milk as well."
+    ]
+   }
+  ],
+  "forest/point_4": [
+   {
+    "ru": "рубашка",
+    "en": "shirt",
+    "example": "This shirt is blue.",
+    "contexts": [
+     "This shirt is blue.",
+     "I wear a white shirt."
+    ]
+   },
+   {
+    "ru": "футболка",
+    "en": "T-shirt",
+    "example": "My T-shirt is white.",
+    "contexts": [
+     "My T-shirt is white.",
+     "I like this T-shirt."
+    ]
+   },
+   {
+    "ru": "джинсы",
+    "en": "jeans",
+    "example": "These jeans are new.",
+    "contexts": [
+     "These jeans are new.",
+     "I wear jeans every day."
+    ]
+   },
+   {
+    "ru": "брюки",
+    "en": "trousers",
+    "example": "The trousers are too long.",
+    "contexts": [
+     "The trousers are too long.",
+     "I need black trousers."
+    ]
+   },
+   {
+    "ru": "куртка",
+    "en": "jacket",
+    "example": "Put on your jacket, it is cold.",
+    "contexts": [
+     "Put on your jacket, it is cold.",
+     "This jacket is warm."
+    ]
+   },
+   {
+    "ru": "пальто",
+    "en": "coat",
+    "example": "My coat is very warm.",
+    "contexts": [
+     "My coat is very warm.",
+     "Where is my coat?"
+    ]
+   },
+   {
+    "ru": "ботинки",
+    "en": "boots",
+    "example": "My boots are wet.",
+    "contexts": [
+     "My boots are wet.",
+     "I wear boots in winter."
+    ]
+   },
+   {
+    "ru": "туфли",
+    "en": "shoes",
+    "example": "These shoes are new.",
+    "contexts": [
+     "These shoes are new.",
+     "Take off your shoes, please."
+    ]
+   },
+   {
+    "ru": "кроссовки",
+    "en": "trainers",
+    "example": "I run in trainers.",
+    "contexts": [
+     "I run in trainers.",
+     "My trainers are old."
+    ]
+   },
+   {
+    "ru": "шапка",
+    "en": "hat",
+    "example": "He wears a hat in winter.",
+    "contexts": [
+     "He wears a hat in winter.",
+     "My hat is red."
+    ]
+   },
+   {
+    "ru": "шарф",
+    "en": "scarf",
+    "example": "A scarf is good for winter.",
+    "contexts": [
+     "A scarf is good for winter.",
+     "This scarf is warm."
+    ]
+   },
+   {
+    "ru": "перчатки",
+    "en": "gloves",
+    "example": "I need gloves today.",
+    "contexts": [
+     "I need gloves today.",
+     "My gloves are black."
+    ]
+   },
+   {
+    "ru": "платье",
+    "en": "dress",
+    "example": "She wears a nice dress.",
+    "contexts": [
+     "She wears a nice dress.",
+     "This dress is for a party."
+    ]
+   },
+   {
+    "ru": "юбка",
+    "en": "skirt",
+    "example": "The skirt is long.",
+    "contexts": [
+     "The skirt is long.",
+     "I like this skirt."
+    ]
+   },
+   {
+    "ru": "рубашка с коротким рукавом",
+    "en": "short sleeve",
+    "example": "A short sleeve shirt is good in summer.",
+    "contexts": [
+     "A short sleeve shirt is good in summer.",
+     "This is a short sleeve T-shirt."
+    ]
+   },
+   {
+    "ru": "размер",
+    "en": "size",
+    "example": "What size do you need?",
+    "contexts": [
+     "What size do you need?",
+     "This size is small."
+    ]
+   },
+   {
+    "ru": "маленький",
+    "en": "small",
+    "example": "The small size is better.",
+    "contexts": [
+     "The small size is better.",
+     "I need a small shirt."
+    ]
+   },
+   {
+    "ru": "большой",
+    "en": "big",
+    "example": "This jacket is too big.",
+    "contexts": [
+     "This jacket is too big.",
+     "Do you have a big bag?"
+    ]
+   },
+   {
+    "ru": "носить",
+    "en": "wear",
+    "example": "I wear jeans at home.",
+    "contexts": [
+     "I wear jeans at home.",
+     "What do you wear to work?"
+    ]
+   },
+   {
+    "ru": "надевать",
+    "en": "put on",
+    "example": "Put on your hat.",
+    "contexts": [
+     "Put on your hat.",
+     "I put on my jacket."
+    ]
+   },
+   {
+    "ru": "снимать",
+    "en": "take off",
+    "example": "Take off your boots.",
+    "contexts": [
+     "Take off your boots.",
+     "I take off my shoes."
+    ]
+   },
+   {
+    "ru": "примерять",
+    "en": "try on",
+    "example": "Can I try on this shirt?",
+    "contexts": [
+     "Can I try on this shirt?",
+     "I want to try on these shoes."
+    ]
+   },
+   {
+    "ru": "подходит (размер)",
+    "en": "fit",
+    "example": "These shoes do not fit me.",
+    "contexts": [
+     "These shoes do not fit me.",
+     "This jacket fits well."
+    ]
+   },
+   {
+    "ru": "идёт (внешне)",
+    "en": "looks good",
+    "example": "This shirt looks good on you.",
+    "contexts": [
+     "This shirt looks good on you.",
+     "The blue dress looks good."
+    ]
+   },
+   {
+    "ru": "цвет",
+    "en": "color",
+    "example": "What color is your jacket?",
+    "contexts": [
+     "What color is your jacket?",
+     "I like this color."
+    ]
+   },
+   {
+    "ru": "полосатый",
+    "en": "striped",
+    "example": "I wear a striped T-shirt.",
+    "contexts": [
+     "I wear a striped T-shirt.",
+     "The striped shirt is nice."
+    ]
+   },
+   {
+    "ru": "в клетку",
+    "en": "checked",
+    "example": "He wears a checked shirt.",
+    "contexts": [
+     "He wears a checked shirt.",
+     "This checked shirt is warm."
+    ]
+   },
+   {
+    "ru": "однотонный",
+    "en": "plain",
+    "example": "A plain shirt is easy to wear.",
+    "contexts": [
+     "A plain shirt is easy to wear.",
+     "I like plain colors."
+    ]
+   },
+   {
+    "ru": "тёплый",
+    "en": "warm",
+    "example": "This coat is warm.",
+    "contexts": [
+     "This coat is warm.",
+     "The scarf is warm."
+    ]
+   },
+   {
+    "ru": "лёгкий (об одежде)",
+    "en": "light",
+    "example": "A light jacket is good in summer.",
+    "contexts": [
+     "A light jacket is good in summer.",
+     "This is a light scarf."
+    ]
+   },
+   {
+    "ru": "грязный",
+    "en": "dirty",
+    "example": "My shirt is dirty.",
+    "contexts": [
+     "My shirt is dirty.",
+     "These jeans are dirty."
+    ]
+   },
+   {
+    "ru": "чистый",
+    "en": "clean",
+    "example": "I need a clean shirt.",
+    "contexts": [
+     "I need a clean shirt.",
+     "My shoes are clean."
+    ]
+   },
+   {
+    "ru": "стирать",
+    "en": "wash",
+    "example": "I wash my clothes on Sunday.",
+    "contexts": [
+     "I wash my clothes on Sunday.",
+     "Wash this shirt, please."
+    ]
+   },
+   {
+    "ru": "гладить",
+    "en": "iron",
+    "example": "I iron my shirts.",
+    "contexts": [
+     "I iron my shirts.",
+     "Do you iron your clothes?"
+    ]
+   }
+  ],
+  "forest/point_5": [
+   {
+    "ru": "есть (один)",
+    "en": "there is",
+    "example": "There is a table in the kitchen.",
+    "contexts": [
+     "There is a table in the kitchen.",
+     "There is no milk in the fridge."
+    ]
+   },
+   {
+    "ru": "есть (много)",
+    "en": "there are",
+    "example": "There are two chairs in the room.",
+    "contexts": [
+     "There are two chairs in the room.",
+     "There are no apples."
+    ]
+   },
+   {
+    "ru": "кухня",
+    "en": "kitchen",
+    "example": "The kitchen is small.",
+    "contexts": [
+     "The kitchen is small.",
+     "Where is the kitchen?"
+    ]
+   },
+   {
+    "ru": "гостиная",
+    "en": "living room",
+    "example": "The living room is big.",
+    "contexts": [
+     "The living room is big.",
+     "We watch TV in the living room."
+    ]
+   },
+   {
+    "ru": "спальня",
+    "en": "bedroom",
+    "example": "My bedroom is upstairs.",
+    "contexts": [
+     "My bedroom is upstairs.",
+     "There are two bedrooms."
+    ]
+   },
+   {
+    "ru": "ванная",
+    "en": "bathroom",
+    "example": "The bathroom is next to the bedroom.",
+    "contexts": [
+     "The bathroom is next to the bedroom.",
+     "Is there a bathroom here?"
+    ]
+   },
+   {
+    "ru": "прихожая",
+    "en": "hall",
+    "example": "The shoes are in the hall.",
+    "contexts": [
+     "The shoes are in the hall.",
+     "There is a mirror in the hall."
+    ]
+   },
+   {
+    "ru": "этаж",
+    "en": "floor",
+    "example": "My flat is on the third floor.",
+    "contexts": [
+     "My flat is on the third floor.",
+     "Which floor do you live on?"
+    ]
+   },
+   {
+    "ru": "лестница",
+    "en": "stairs",
+    "example": "The stairs are on the left.",
+    "contexts": [
+     "The stairs are on the left.",
+     "Go up the stairs."
+    ]
+   },
+   {
+    "ru": "дверь",
+    "en": "door",
+    "example": "Close the door, please.",
+    "contexts": [
+     "Close the door, please.",
+     "There is a door near the kitchen."
+    ]
+   },
+   {
+    "ru": "окно",
+    "en": "window",
+    "example": "Open the window, please.",
+    "contexts": [
+     "Open the window, please.",
+     "There are two windows here."
+    ]
+   },
+   {
+    "ru": "стена",
+    "en": "wall",
+    "example": "The picture is on the wall.",
+    "contexts": [
+     "The picture is on the wall.",
+     "The walls are white."
+    ]
+   },
+   {
+    "ru": "подъезд",
+    "en": "entrance",
+    "example": "The entrance is on the left.",
+    "contexts": [
+     "The entrance is on the left.",
+     "Wait at the entrance."
+    ]
+   },
+   {
+    "ru": "потолок",
+    "en": "ceiling",
+    "example": "The ceiling is high.",
+    "contexts": [
+     "The ceiling is high.",
+     "There is a lamp on the ceiling."
+    ]
+   },
+   {
+    "ru": "шкаф",
+    "en": "cupboard",
+    "example": "The plates are in the cupboard.",
+    "contexts": [
+     "The plates are in the cupboard.",
+     "There is a big cupboard."
+    ]
+   },
+   {
+    "ru": "полка",
+    "en": "shelf",
+    "example": "The books are on the shelf.",
+    "contexts": [
+     "The books are on the shelf.",
+     "There is a shelf in the corner."
+    ]
+   },
+   {
+    "ru": "диван",
+    "en": "sofa",
+    "example": "The cat is on the sofa.",
+    "contexts": [
+     "The cat is on the sofa.",
+     "There is a sofa near the window."
+    ]
+   },
+   {
+    "ru": "кресло",
+    "en": "armchair",
+    "example": "My father sits in the armchair.",
+    "contexts": [
+     "My father sits in the armchair.",
+     "There is an armchair in the corner."
+    ]
+   },
+   {
+    "ru": "стол",
+    "en": "table",
+    "example": "We have dinner at the table.",
+    "contexts": [
+     "We have dinner at the table.",
+     "There is a table in the middle."
+    ]
+   },
+   {
+    "ru": "стул",
+    "en": "chair",
+    "example": "There are four chairs.",
+    "contexts": [
+     "There are four chairs.",
+     "Sit on the chair, please."
+    ]
+   },
+   {
+    "ru": "кровать",
+    "en": "bed",
+    "example": "My bed is near the window.",
+    "contexts": [
+     "My bed is near the window.",
+     "There is a bed in the bedroom."
+    ]
+   },
+   {
+    "ru": "лампа",
+    "en": "lamp",
+    "example": "Turn on the lamp, please.",
+    "contexts": [
+     "Turn on the lamp, please.",
+     "There is a lamp on the table."
+    ]
+   },
+   {
+    "ru": "зеркало",
+    "en": "mirror",
+    "example": "Look in the mirror.",
+    "contexts": [
+     "Look in the mirror.",
+     "There is a mirror in the hall."
+    ]
+   },
+   {
+    "ru": "ковёр",
+    "en": "carpet",
+    "example": "The carpet is on the floor.",
+    "contexts": [
+     "The carpet is on the floor.",
+     "There is a big carpet."
+    ]
+   },
+   {
+    "ru": "холодильник",
+    "en": "fridge",
+    "example": "The milk is in the fridge.",
+    "contexts": [
+     "The milk is in the fridge.",
+     "There is a new fridge."
+    ]
+   },
+   {
+    "ru": "плита",
+    "en": "cooker",
+    "example": "The soup is on the cooker.",
+    "contexts": [
+     "The soup is on the cooker.",
+     "There is a cooker in the kitchen."
+    ]
+   },
+   {
+    "ru": "раковина",
+    "en": "sink",
+    "example": "The cups are in the sink.",
+    "contexts": [
+     "The cups are in the sink.",
+     "There is a sink near the window."
+    ]
+   },
+   {
+    "ru": "кран",
+    "en": "tap",
+    "example": "Turn off the tap, please.",
+    "contexts": [
+     "Turn off the tap, please.",
+     "The tap is broken."
+    ]
+   },
+   {
+    "ru": "мусор",
+    "en": "rubbish",
+    "example": "Take out the rubbish, please.",
+    "contexts": [
+     "Take out the rubbish, please.",
+     "There is rubbish under the table."
+    ]
+   },
+   {
+    "ru": "убирать",
+    "en": "clean",
+    "example": "I clean my room on Saturday.",
+    "contexts": [
+     "I clean my room on Saturday.",
+     "Clean the kitchen, please."
+    ]
+   },
+   {
+    "ru": "порядок",
+    "en": "tidy",
+    "example": "My room is tidy.",
+    "contexts": [
+     "My room is tidy.",
+     "Keep your room tidy."
+    ]
+   },
+   {
+    "ru": "беспорядок",
+    "en": "mess",
+    "example": "There is a mess in the kitchen.",
+    "contexts": [
+     "There is a mess in the kitchen.",
+     "What a mess!"
+    ]
+   },
+   {
+    "ru": "светло",
+    "en": "light",
+    "example": "The room is light.",
+    "contexts": [
+     "The room is light.",
+     "Is it light in the kitchen?"
+    ]
+   },
+   {
+    "ru": "уютно",
+    "en": "cosy",
+    "example": "Our living room is cosy.",
+    "contexts": [
+     "Our living room is cosy.",
+     "It is a cosy flat."
+    ]
+   },
+   {
+    "ru": "балкон",
+    "en": "balcony",
+    "example": "There is a balcony in my flat.",
+    "contexts": [
+     "There is a balcony in my flat.",
+     "The balcony is small."
+    ]
+   }
+  ],
+  "forest/point_6": [
+   {
+    "ru": "погода",
+    "en": "weather",
+    "example": "The weather is nice today.",
+    "contexts": [
+     "The weather is nice today.",
+     "What is the weather like?"
+    ]
+   },
+   {
+    "ru": "солнечно",
+    "en": "sunny",
+    "example": "It is sunny today.",
+    "contexts": [
+     "It is sunny today.",
+     "The weather is sunny."
+    ]
+   },
+   {
+    "ru": "дождливо",
+    "en": "rainy",
+    "example": "It is rainy in autumn.",
+    "contexts": [
+     "It is rainy in autumn.",
+     "It is a rainy day."
+    ]
+   },
+   {
+    "ru": "облачно",
+    "en": "cloudy",
+    "example": "It is cloudy outside.",
+    "contexts": [
+     "It is cloudy outside.",
+     "The sky is cloudy."
+    ]
+   },
+   {
+    "ru": "ветрено",
+    "en": "windy",
+    "example": "It is windy near the river.",
+    "contexts": [
+     "It is windy near the river.",
+     "It is a windy day."
+    ]
+   },
+   {
+    "ru": "снежно",
+    "en": "snowy",
+    "example": "It is snowy in winter.",
+    "contexts": [
+     "It is snowy in winter.",
+     "It is a snowy morning."
+    ]
+   },
+   {
+    "ru": "жарко",
+    "en": "hot",
+    "example": "It is hot in summer.",
+    "contexts": [
+     "It is hot in summer.",
+     "I do not like hot weather."
+    ]
+   },
+   {
+    "ru": "холодно",
+    "en": "cold",
+    "example": "It is cold today.",
+    "contexts": [
+     "It is cold today.",
+     "It is very cold in winter."
+    ]
+   },
+   {
+    "ru": "тепло",
+    "en": "warm",
+    "example": "It is warm in May.",
+    "contexts": [
+     "It is warm in May.",
+     "The weather is warm."
+    ]
+   },
+   {
+    "ru": "мороз",
+    "en": "frost",
+    "example": "There is frost on the windows.",
+    "contexts": [
+     "There is frost on the windows.",
+     "It is a frosty morning."
+    ]
+   },
+   {
+    "ru": "дождь",
+    "en": "rain",
+    "example": "I like rain in summer.",
+    "contexts": [
+     "I like rain in summer.",
+     "There is a lot of rain."
+    ]
+   },
+   {
+    "ru": "снег",
+    "en": "snow",
+    "example": "The snow is white.",
+    "contexts": [
+     "The snow is white.",
+     "Children play in the snow."
+    ]
+   },
+   {
+    "ru": "ветер",
+    "en": "wind",
+    "example": "The wind is strong today.",
+    "contexts": [
+     "The wind is strong today.",
+     "There is no wind."
+    ]
+   },
+   {
+    "ru": "небо",
+    "en": "sky",
+    "example": "The sky is blue.",
+    "contexts": [
+     "The sky is blue.",
+     "Look at the sky."
+    ]
+   },
+   {
+    "ru": "солнце",
+    "en": "sun",
+    "example": "The sun is hot.",
+    "contexts": [
+     "The sun is hot.",
+     "The sun is in the sky."
+    ]
+   },
+   {
+    "ru": "градус",
+    "en": "degree",
+    "example": "It is twenty degrees today.",
+    "contexts": [
+     "It is twenty degrees today.",
+     "It is five degrees below zero."
+    ]
+   },
+   {
+    "ru": "время года",
+    "en": "season",
+    "example": "My favorite season is summer.",
+    "contexts": [
+     "My favorite season is summer.",
+     "There are four seasons."
+    ]
+   },
+   {
+    "ru": "весна",
+    "en": "spring",
+    "example": "Spring is warm.",
+    "contexts": [
+     "Spring is warm.",
+     "In spring the weather is nice."
+    ]
+   },
+   {
+    "ru": "лето",
+    "en": "summer",
+    "example": "In summer I swim.",
+    "contexts": [
+     "In summer I swim.",
+     "Summer is hot here."
+    ]
+   },
+   {
+    "ru": "осень",
+    "en": "autumn",
+    "example": "In autumn it is rainy.",
+    "contexts": [
+     "In autumn it is rainy.",
+     "Autumn is my favorite season."
+    ]
+   },
+   {
+    "ru": "зима",
+    "en": "winter",
+    "example": "In winter it is cold.",
+    "contexts": [
+     "In winter it is cold.",
+     "Winter is long here."
+    ]
+   },
+   {
+    "ru": "январь",
+    "en": "January",
+    "example": "January is cold.",
+    "contexts": [
+     "January is cold.",
+     "I start in January."
+    ]
+   },
+   {
+    "ru": "февраль",
+    "en": "February",
+    "example": "February is short.",
+    "contexts": [
+     "February is short.",
+     "It is cold in February."
+    ]
+   },
+   {
+    "ru": "март",
+    "en": "March",
+    "example": "March is warm.",
+    "contexts": [
+     "March is warm.",
+     "Spring starts in March."
+    ]
+   },
+   {
+    "ru": "апрель",
+    "en": "April",
+    "example": "It rains in April.",
+    "contexts": [
+     "It rains in April.",
+     "April is a nice month."
+    ]
+   },
+   {
+    "ru": "май",
+    "en": "May",
+    "example": "May is warm.",
+    "contexts": [
+     "May is warm.",
+     "I like May."
+    ]
+   },
+   {
+    "ru": "июнь",
+    "en": "June",
+    "example": "June is hot.",
+    "contexts": [
+     "June is hot.",
+     "Summer starts in June."
+    ]
+   },
+   {
+    "ru": "июль",
+    "en": "July",
+    "example": "July is very hot.",
+    "contexts": [
+     "July is very hot.",
+     "We swim in July."
+    ]
+   },
+   {
+    "ru": "август",
+    "en": "August",
+    "example": "August is hot too.",
+    "contexts": [
+     "August is hot too.",
+     "I rest in August."
+    ]
+   },
+   {
+    "ru": "сентябрь",
+    "en": "September",
+    "example": "September is cool.",
+    "contexts": [
+     "September is cool.",
+     "School starts in September."
+    ]
+   },
+   {
+    "ru": "октябрь",
+    "en": "October",
+    "example": "October is rainy.",
+    "contexts": [
+     "October is rainy.",
+     "The trees are yellow in October."
+    ]
+   },
+   {
+    "ru": "ноябрь",
+    "en": "November",
+    "example": "November is cold.",
+    "contexts": [
+     "November is cold.",
+     "It rains in November."
+    ]
+   },
+   {
+    "ru": "декабрь",
+    "en": "December",
+    "example": "December is cold and snowy.",
+    "contexts": [
+     "December is cold and snowy.",
+     "Winter starts in December."
+    ]
+   },
+   {
+    "ru": "прогноз погоды",
+    "en": "weather forecast",
+    "example": "The weather forecast is good.",
+    "contexts": [
+     "The weather forecast is good.",
+     "I watch the weather forecast."
+    ]
+   }
+  ],
+  "forest/point_7": [
+   {
+    "ru": "свободное время",
+    "en": "free time",
+    "example": "I have free time on Sunday.",
+    "contexts": [
+     "I have free time on Sunday.",
+     "What do you do in your free time?"
+    ]
+   },
+   {
+    "ru": "хобби",
+    "en": "hobby",
+    "example": "My hobby is music.",
+    "contexts": [
+     "My hobby is music.",
+     "Do you have a hobby?"
+    ]
+   },
+   {
+    "ru": "играть в (игру)",
+    "en": "play",
+    "example": "I play football with friends.",
+    "contexts": [
+     "I play football with friends.",
+     "Children play in the park."
+    ]
+   },
+   {
+    "ru": "играть на (инструменте)",
+    "en": "play the guitar",
+    "example": "I play the guitar.",
+    "contexts": [
+     "I play the guitar.",
+     "I can play the guitar."
+    ]
+   },
+   {
+    "ru": "гитара",
+    "en": "guitar",
+    "example": "This guitar is old.",
+    "contexts": [
+     "This guitar is old.",
+     "I play the guitar."
+    ]
+   },
+   {
+    "ru": "пианино",
+    "en": "piano",
+    "example": "She plays the piano well.",
+    "contexts": [
+     "She plays the piano well.",
+     "There is a piano in the room."
+    ]
+   },
+   {
+    "ru": "петь",
+    "en": "sing",
+    "example": "I sing in the shower.",
+    "contexts": [
+     "I sing in the shower.",
+     "We sing together."
+    ]
+   },
+   {
+    "ru": "танцевать",
+    "en": "dance",
+    "example": "She dances every day.",
+    "contexts": [
+     "She dances every day.",
+     "Do you like to dance?"
+    ]
+   },
+   {
+    "ru": "рисовать",
+    "en": "draw",
+    "example": "I draw pictures.",
+    "contexts": [
+     "I draw pictures.",
+     "He draws very well."
+    ]
+   },
+   {
+    "ru": "плавать",
+    "en": "swim",
+    "example": "I swim in the river.",
+    "contexts": [
+     "I swim in the river.",
+     "Can you swim?"
+    ]
+   },
+   {
+    "ru": "бегать",
+    "en": "run",
+    "example": "I run in the morning.",
+    "contexts": [
+     "I run in the morning.",
+     "He runs every day."
+    ]
+   },
+   {
+    "ru": "велосипед",
+    "en": "bike",
+    "example": "I ride my bike in the park.",
+    "contexts": [
+     "I ride my bike in the park.",
+     "This bike is new."
+    ]
+   },
+   {
+    "ru": "кататься на велосипеде",
+    "en": "ride a bike",
+    "example": "I ride a bike on Sunday.",
+    "contexts": [
+     "I ride a bike on Sunday.",
+     "I can ride a bike."
+    ]
+   },
+   {
+    "ru": "рыбалка",
+    "en": "fishing",
+    "example": "Fishing is my hobby.",
+    "contexts": [
+     "Fishing is my hobby.",
+     "We go fishing in summer."
+    ]
+   },
+   {
+    "ru": "готовить",
+    "en": "cook",
+    "example": "I like to cook.",
+    "contexts": [
+     "I like to cook.",
+     "My father cooks well."
+    ]
+   },
+   {
+    "ru": "читать",
+    "en": "read",
+    "example": "I read in the evening.",
+    "contexts": [
+     "I read in the evening.",
+     "She reads a lot."
+    ]
+   },
+   {
+    "ru": "фотографии",
+    "en": "photos",
+    "example": "I take photos in the forest.",
+    "contexts": [
+     "I take photos in the forest.",
+     "These photos are old."
+    ]
+   },
+   {
+    "ru": "компьютерная игра",
+    "en": "computer game",
+    "example": "I play computer games on Sunday.",
+    "contexts": [
+     "I play computer games on Sunday.",
+     "He likes computer games."
+    ]
+   },
+   {
+    "ru": "музыка",
+    "en": "music",
+    "example": "I listen to music.",
+    "contexts": [
+     "I listen to music.",
+     "Music is my hobby."
+    ]
+   },
+   {
+    "ru": "фильм",
+    "en": "film",
+    "example": "We watch a film together.",
+    "contexts": [
+     "We watch a film together.",
+     "This film is funny."
+    ]
+   },
+   {
+    "ru": "книга",
+    "en": "book",
+    "example": "This book is interesting.",
+    "contexts": [
+     "This book is interesting.",
+     "I read a book every week."
+    ]
+   },
+   {
+    "ru": "спорт",
+    "en": "sport",
+    "example": "Sport is good for you.",
+    "contexts": [
+     "Sport is good for you.",
+     "I like sport."
+    ]
+   },
+   {
+    "ru": "команда",
+    "en": "team",
+    "example": "Our team plays on Saturday.",
+    "contexts": [
+     "Our team plays on Saturday.",
+     "He is in my team."
+    ]
+   },
+   {
+    "ru": "матч",
+    "en": "match",
+    "example": "The match starts at seven.",
+    "contexts": [
+     "The match starts at seven.",
+     "It was a good match."
+    ]
+   },
+   {
+    "ru": "выйти (погулять)",
+    "en": "go out",
+    "example": "I go out with friends.",
+    "contexts": [
+     "I go out with friends.",
+     "Do you want to go out?"
+    ]
+   },
+   {
+    "ru": "погулять",
+    "en": "go for a walk",
+    "example": "We go for a walk in the park.",
+    "contexts": [
+     "We go for a walk in the park.",
+     "I go for a walk after lunch."
+    ]
+   },
+   {
+    "ru": "встречаться (с друзьями)",
+    "en": "meet friends",
+    "example": "I meet friends on Friday.",
+    "contexts": [
+     "I meet friends on Friday.",
+     "Let us meet friends today."
+    ]
+   },
+   {
+    "ru": "интересно",
+    "en": "interesting",
+    "example": "This game is interesting.",
+    "contexts": [
+     "This game is interesting.",
+     "It is an interesting hobby."
+    ]
+   },
+   {
+    "ru": "скучно",
+    "en": "boring",
+    "example": "This film is boring.",
+    "contexts": [
+     "This film is boring.",
+     "The weather is boring today."
+    ]
+   },
+   {
+    "ru": "весело",
+    "en": "fun",
+    "example": "It is fun to play together.",
+    "contexts": [
+     "It is fun to play together.",
+     "We have fun."
+    ]
+   },
+   {
+    "ru": "потому что",
+    "en": "because",
+    "example": "I like summer because it is warm.",
+    "contexts": [
+     "I like summer because it is warm.",
+     "I run because it is healthy."
+    ]
+   },
+   {
+    "ru": "часто",
+    "en": "often",
+    "example": "I often play football.",
+    "contexts": [
+     "I often play football.",
+     "She often reads."
+    ]
+   },
+   {
+    "ru": "редко",
+    "en": "rarely",
+    "example": "I rarely watch TV.",
+    "contexts": [
+     "I rarely watch TV.",
+     "He rarely sings."
+    ]
+   },
+   {
+    "ru": "иногда",
+    "en": "sometimes",
+    "example": "Sometimes I draw.",
+    "contexts": [
+     "Sometimes I draw.",
+     "Sometimes we go fishing."
+    ]
+   }
+  ],
+  "forest/point_8": [
+   {
+    "ru": "автобус",
+    "en": "bus",
+    "example": "I go by bus.",
+    "contexts": [
+     "I go by bus.",
+     "The bus is late."
+    ]
+   },
+   {
+    "ru": "машина",
+    "en": "car",
+    "example": "My father has a car.",
+    "contexts": [
+     "My father has a car.",
+     "We go by car."
+    ]
+   },
+   {
+    "ru": "поезд",
+    "en": "train",
+    "example": "The train is fast.",
+    "contexts": [
+     "The train is fast.",
+     "I go by train."
+    ]
+   },
+   {
+    "ru": "метро",
+    "en": "underground",
+    "example": "I go by underground.",
+    "contexts": [
+     "I go by underground.",
+     "The underground is quick."
+    ]
+   },
+   {
+    "ru": "велосипед",
+    "en": "bike",
+    "example": "I go by bike.",
+    "contexts": [
+     "I go by bike.",
+     "The bike is in the yard."
+    ]
+   },
+   {
+    "ru": "пешком",
+    "en": "on foot",
+    "example": "I go to school on foot.",
+    "contexts": [
+     "I go to school on foot.",
+     "It is ten minutes on foot."
+    ]
+   },
+   {
+    "ru": "на автобусе",
+    "en": "by bus",
+    "example": "I go to work by bus.",
+    "contexts": [
+     "I go to work by bus.",
+     "Do you go by bus?"
+    ]
+   },
+   {
+    "ru": "на машине",
+    "en": "by car",
+    "example": "We go to the forest by car.",
+    "contexts": [
+     "We go to the forest by car.",
+     "She goes by car."
+    ]
+   },
+   {
+    "ru": "остановка",
+    "en": "bus stop",
+    "example": "The bus stop is near.",
+    "contexts": [
+     "The bus stop is near.",
+     "Wait at the bus stop."
+    ]
+   },
+   {
+    "ru": "станция",
+    "en": "station",
+    "example": "The station is in the centre.",
+    "contexts": [
+     "The station is in the centre.",
+     "The train station is big."
+    ]
+   },
+   {
+    "ru": "билет",
+    "en": "ticket",
+    "example": "I buy a ticket.",
+    "contexts": [
+     "I buy a ticket.",
+     "Two tickets, please."
+    ]
+   },
+   {
+    "ru": "стоимость проезда",
+    "en": "fare",
+    "example": "The fare is fifty roubles.",
+    "contexts": [
+     "The fare is fifty roubles.",
+     "What is the fare?"
+    ]
+   },
+   {
+    "ru": "расписание",
+    "en": "timetable",
+    "example": "The timetable is on the wall.",
+    "contexts": [
+     "The timetable is on the wall.",
+     "Look at the timetable."
+    ]
+   },
+   {
+    "ru": "опаздывать",
+    "en": "late",
+    "example": "I am late for work.",
+    "contexts": [
+     "I am late for work.",
+     "The bus is late."
+    ]
+   },
+   {
+    "ru": "успевать",
+    "en": "in time",
+    "example": "I am in time for the bus.",
+    "contexts": [
+     "I am in time for the bus.",
+     "We are in time."
+    ]
+   },
+   {
+    "ru": "добираться",
+    "en": "get to",
+    "example": "How do you get to school?",
+    "contexts": [
+     "How do you get to school?",
+     "I get to work at nine."
+    ]
+   },
+   {
+    "ru": "занимает (время)",
+    "en": "take",
+    "example": "It takes twenty minutes.",
+    "contexts": [
+     "It takes twenty minutes.",
+     "How long does it take?"
+    ]
+   },
+   {
+    "ru": "минута",
+    "en": "minute",
+    "example": "It takes ten minutes.",
+    "contexts": [
+     "It takes ten minutes.",
+     "Wait a minute."
+    ]
+   },
+   {
+    "ru": "далеко",
+    "en": "far",
+    "example": "My school is far.",
+    "contexts": [
+     "My school is far.",
+     "Is it far from here?"
+    ]
+   },
+   {
+    "ru": "близко",
+    "en": "near",
+    "example": "The shop is near.",
+    "contexts": [
+     "The shop is near.",
+     "Is the station near?"
+    ]
+   },
+   {
+    "ru": "поворот",
+    "en": "turn",
+    "example": "Take the first turn.",
+    "contexts": [
+     "Take the first turn.",
+     "It is after the turn."
+    ]
+   },
+   {
+    "ru": "направо",
+    "en": "right",
+    "example": "Turn right here.",
+    "contexts": [
+     "Turn right here.",
+     "The shop is on the right."
+    ]
+   },
+   {
+    "ru": "налево",
+    "en": "left",
+    "example": "Turn left at the lights.",
+    "contexts": [
+     "Turn left at the lights.",
+     "The bank is on the left."
+    ]
+   },
+   {
+    "ru": "прямо",
+    "en": "straight",
+    "example": "Go straight for two minutes.",
+    "contexts": [
+     "Go straight for two minutes.",
+     "Go straight and turn left."
+    ]
+   },
+   {
+    "ru": "перекрёсток",
+    "en": "crossroads",
+    "example": "Turn left at the crossroads.",
+    "contexts": [
+     "Turn left at the crossroads.",
+     "Wait at the crossroads."
+    ]
+   },
+   {
+    "ru": "светофор",
+    "en": "traffic lights",
+    "example": "Stop at the traffic lights.",
+    "contexts": [
+     "Stop at the traffic lights.",
+     "The traffic lights are red."
+    ]
+   },
+   {
+    "ru": "дорога",
+    "en": "road",
+    "example": "The road is long.",
+    "contexts": [
+     "The road is long.",
+     "Cross the road carefully."
+    ]
+   },
+   {
+    "ru": "улица",
+    "en": "street",
+    "example": "My street is quiet.",
+    "contexts": [
+     "My street is quiet.",
+     "The street is very long."
+    ]
+   },
+   {
+    "ru": "угол (улицы)",
+    "en": "corner",
+    "example": "The shop is on the corner.",
+    "contexts": [
+     "The shop is on the corner.",
+     "Turn at the corner."
+    ]
+   },
+   {
+    "ru": "центр",
+    "en": "centre",
+    "example": "The centre is busy.",
+    "contexts": [
+     "The centre is busy.",
+     "The station is in the centre."
+    ]
+   },
+   {
+    "ru": "пробка",
+    "en": "traffic jam",
+    "example": "There is a traffic jam.",
+    "contexts": [
+     "There is a traffic jam.",
+     "We are in a traffic jam."
+    ]
+   },
+   {
+    "ru": "бензин",
+    "en": "petrol",
+    "example": "I need petrol.",
+    "contexts": [
+     "I need petrol.",
+     "Where is the petrol station?"
+    ]
+   },
+   {
+    "ru": "водитель",
+    "en": "driver",
+    "example": "The driver is kind.",
+    "contexts": [
+     "The driver is kind.",
+     "My father is a driver."
+    ]
+   },
+   {
+    "ru": "пассажир",
+    "en": "passenger",
+    "example": "The passengers are waiting.",
+    "contexts": [
+     "The passengers are waiting.",
+     "There are ten passengers."
+    ]
+   }
+  ],
+  "forest/point_9": [
+   {
+    "ru": "вчера",
+    "en": "yesterday",
+    "example": "Yesterday I went to the forest.",
+    "contexts": [
+     "Yesterday I went to the forest.",
+     "I was at home yesterday."
+    ]
+   },
+   {
+    "ru": "позавчера",
+    "en": "the day before yesterday",
+    "example": "The day before yesterday it rained.",
+    "contexts": [
+     "The day before yesterday it rained.",
+     "I met him the day before yesterday."
+    ]
+   },
+   {
+    "ru": "на прошлой неделе",
+    "en": "last week",
+    "example": "Last week I visited my parents.",
+    "contexts": [
+     "Last week I visited my parents.",
+     "I was ill last week."
+    ]
+   },
+   {
+    "ru": "в прошлом году",
+    "en": "last year",
+    "example": "Last year we went to the sea.",
+    "contexts": [
+     "Last year we went to the sea.",
+     "I started English last year."
+    ]
+   },
+   {
+    "ru": "был / была",
+    "en": "was",
+    "example": "I was at home.",
+    "contexts": [
+     "I was at home.",
+     "She was very tired."
+    ]
+   },
+   {
+    "ru": "были",
+    "en": "were",
+    "example": "We were in the park.",
+    "contexts": [
+     "We were in the park.",
+     "They were late."
+    ]
+   },
+   {
+    "ru": "ходил (пешком)",
+    "en": "went",
+    "example": "I went to school on foot.",
+    "contexts": [
+     "I went to school on foot.",
+     "We went to the park."
+    ]
+   },
+   {
+    "ru": "ездил",
+    "en": "went to",
+    "example": "I went to the city by bus.",
+    "contexts": [
+     "I went to the city by bus.",
+     "She went to the sea."
+    ]
+   },
+   {
+    "ru": "видел",
+    "en": "saw",
+    "example": "I saw a big bird.",
+    "contexts": [
+     "I saw a big bird.",
+     "We saw a film yesterday."
+    ]
+   },
+   {
+    "ru": "ел",
+    "en": "ate",
+    "example": "I ate soup for lunch.",
+    "contexts": [
+     "I ate soup for lunch.",
+     "We ate fish yesterday."
+    ]
+   },
+   {
+    "ru": "пил",
+    "en": "drank",
+    "example": "I drank tea in the morning.",
+    "contexts": [
+     "I drank tea in the morning.",
+     "She drank coffee."
+    ]
+   },
+   {
+    "ru": "делал",
+    "en": "did",
+    "example": "What did you do yesterday?",
+    "contexts": [
+     "What did you do yesterday?",
+     "I did my homework."
+    ]
+   },
+   {
+    "ru": "встречал",
+    "en": "met",
+    "example": "I met my friend yesterday.",
+    "contexts": [
+     "I met my friend yesterday.",
+     "We met at the station."
+    ]
+   },
+   {
+    "ru": "покупал",
+    "en": "bought",
+    "example": "I bought bread.",
+    "contexts": [
+     "I bought bread.",
+     "She bought a new dress."
+    ]
+   },
+   {
+    "ru": "читал",
+    "en": "read",
+    "example": "I read a book yesterday.",
+    "contexts": [
+     "I read a book yesterday.",
+     "He read the letter."
+    ]
+   },
+   {
+    "ru": "писал",
+    "en": "wrote",
+    "example": "I wrote a message.",
+    "contexts": [
+     "I wrote a message.",
+     "She wrote a letter."
+    ]
+   },
+   {
+    "ru": "говорил",
+    "en": "said",
+    "example": "He said hello.",
+    "contexts": [
+     "He said hello.",
+     "She said nothing."
+    ]
+   },
+   {
+    "ru": "спал",
+    "en": "slept",
+    "example": "I slept eight hours.",
+    "contexts": [
+     "I slept eight hours.",
+     "The child slept well."
+    ]
+   },
+   {
+    "ru": "встал",
+    "en": "got up",
+    "example": "I got up at seven.",
+    "contexts": [
+     "I got up at seven.",
+     "She got up late."
+    ]
+   },
+   {
+    "ru": "пошёл домой",
+    "en": "went home",
+    "example": "I went home at six.",
+    "contexts": [
+     "I went home at six.",
+     "We went home together."
+    ]
+   },
+   {
+    "ru": "погулял",
+    "en": "went for a walk",
+    "example": "We went for a walk.",
+    "contexts": [
+     "We went for a walk.",
+     "I went for a walk after dinner."
+    ]
+   },
+   {
+    "ru": "было весело",
+    "en": "was fun",
+    "example": "It was fun.",
+    "contexts": [
+     "It was fun.",
+     "The day was fun."
+    ]
+   },
+   {
+    "ru": "было скучно",
+    "en": "was boring",
+    "example": "The film was boring.",
+    "contexts": [
+     "The film was boring.",
+     "The lesson was boring."
+    ]
+   },
+   {
+    "ru": "хорошо провёл время",
+    "en": "had a good time",
+    "example": "I had a good time yesterday.",
+    "contexts": [
+     "I had a good time yesterday.",
+     "We had a good time."
+    ]
+   },
+   {
+    "ru": "потом",
+    "en": "then",
+    "example": "Then we went home.",
+    "contexts": [
+     "Then we went home.",
+     "Then I had dinner."
+    ]
+   },
+   {
+    "ru": "сначала",
+    "en": "at first",
+    "example": "At first I was afraid.",
+    "contexts": [
+     "At first I was afraid.",
+     "At first we waited."
+    ]
+   },
+   {
+    "ru": "вчера вечером",
+    "en": "last night",
+    "example": "Last night I watched a film.",
+    "contexts": [
+     "Last night I watched a film.",
+     "I slept badly last night."
+    ]
+   },
+   {
+    "ru": "вчера утром",
+    "en": "yesterday morning",
+    "example": "Yesterday morning it was cold.",
+    "contexts": [
+     "Yesterday morning it was cold.",
+     "I ran yesterday morning."
+    ]
+   },
+   {
+    "ru": "вчера днём",
+    "en": "yesterday afternoon",
+    "example": "Yesterday afternoon I was at work.",
+    "contexts": [
+     "Yesterday afternoon I was at work.",
+     "We met yesterday afternoon."
+    ]
+   },
+   {
+    "ru": "готовил",
+    "en": "cooked",
+    "example": "I cooked dinner yesterday.",
+    "contexts": [
+     "I cooked dinner yesterday.",
+     "She cooked soup."
+    ]
+   },
+   {
+    "ru": "смотрел",
+    "en": "watched",
+    "example": "I watched TV in the evening.",
+    "contexts": [
+     "I watched TV in the evening.",
+     "We watched a match."
+    ]
+   },
+   {
+    "ru": "играл",
+    "en": "played",
+    "example": "I played football yesterday.",
+    "contexts": [
+     "I played football yesterday.",
+     "The children played outside."
+    ]
+   },
+   {
+    "ru": "гулял",
+    "en": "walked",
+    "example": "I walked in the forest.",
+    "contexts": [
+     "I walked in the forest.",
+     "We walked for two hours."
+    ]
+   },
+   {
+    "ru": "устал",
+    "en": "tired",
+    "example": "I was tired after the walk.",
+    "contexts": [
+     "I was tired after the walk.",
+     "She was tired yesterday."
+    ]
+   },
+   {
+    "ru": "поздно вернулся",
+    "en": "came back late",
+    "example": "I came back late yesterday.",
+    "contexts": [
+     "I came back late yesterday.",
+     "We came back late."
+    ]
+   }
+  ]
+ }
+}

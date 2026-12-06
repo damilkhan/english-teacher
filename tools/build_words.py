@@ -38,7 +38,9 @@ for _stream in (sys.stdout, sys.stderr):
     except Exception:
         pass
 
-TARGET = 45
+import level_spec                                            # noqa: E402
+
+TARGET = 45          # значение по умолчанию; для уровня берётся из level_spec
 NAMES = re.compile(r"\b(Anna|Tom|Damil|John|Mary|Jane|Bill|Kate|Mike|Sarah)\b")
 # Карточки, которые уже лежали в файле ДО автора (первый блок Пустыни):
 # при повторной сборке их не дублируем.
@@ -97,13 +99,20 @@ def build_block(point_id, rows, seen_en=None, used_ctx=None):
 
 def main(argv):
     if len(argv) < 3:
-        print("Запуск: python tools\\build_words.py <источник.py> <уровень>")
+        print("Запуск: python tools\\build_words.py <источник.py> <уровень> [карта]")
         return 2
     source, level = argv[1], argv[2].strip().lower()
+    # Карта (локация) нужна для префикса ключа: у первой локации id урока
+    # «1.1» без префикса, у остальных — «forest/point_1». Без явной карты
+    # словарь A1 попал бы в ключи point_1 и уроки его не увидели (живой
+    # прогон 06.12.2026: «учу: 0» на всех блоках).
+    location = argv[3].strip().lower() if len(argv) > 3 else ""
     name = os.path.basename(source)
     if name.endswith(".py"):
         name = name[:-3]
     module = __import__(name)
+    target = int(level_spec.of(level)["per_block"])
+    print("цель уровня %s: %d карточек в блоке" % (level.upper(), target))
     path = os.path.join(ROOT, "data", "words_%s.json" % level)
     with open(path, encoding="utf-8") as fh:
         data = json.load(fh)
@@ -114,6 +123,8 @@ def main(argv):
         if not attr.startswith("POINT_"):
             continue
         point_id = attr.lower()
+        if location and location != "desert":
+            point_id = "%s/%s" % (location, point_id)
         rows = list(getattr(module, attr) or ())
         plan[point_id] = rows
     # POINT_1_MORE — доборка к уже существующему блоку
@@ -137,8 +148,8 @@ def main(argv):
             themes[point_id] = build_block(point_id, value)
         n = len(themes.get(point_id) or [])
         print("%-12s карточек: %d" % (point_id, n))
-        if n < TARGET:
-            bad(point_id, "меньше цели: %d из %d" % (n, TARGET))
+        if n < target:
+            bad(point_id, "меньше цели: %d из %d" % (n, target))
 
     if PROBLEMS:
         print("\n❌ НЕ ЗАПИСАНО. Проблемы (%d):" % len(PROBLEMS))
