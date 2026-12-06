@@ -2022,6 +2022,18 @@ class EnglishTeacherApp:
             self.add_message(self.teacher_name,
                              "🎬 Сцена урока:\n" +
                              lesson_material.scene_text(data.get("id")))
+            # 🔴 06.12.2026 (§138): сцена — ОБРАЗЕЦ, а вопросы урока — про
+            # жизнь ученика (правило 1.10). Без связки вопрос «What is your
+            # name?» после сцены про Тома и Анну выглядел ошибкой: «почему бот
+            # спрашивает, как меня зовут, а текст про Тома и Анну?» Связку
+            # говорит ПРИЛОЖЕНИЕ: модель её не перепишет и не забудет.
+            bridge = ""
+            try:
+                bridge = lesson_material.scene_bridge(data.get("id"))
+            except Exception as exc:
+                print("⚠️ Связка сцены не собралась: %s" % exc)
+            if bridge:
+                self.add_message(self.teacher_name, bridge)
         try:
             self.tabs.set("Чат")          # урок идёт в чате — покажем его
         except Exception:

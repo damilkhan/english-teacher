@@ -300,16 +300,26 @@ and give the NEXT task in the SAME reply — one task per reply, never two.
 # вопросы про «самое большое здание рядом». Теперь у урока из
 # data/lessons_a2.json есть готовая мини-сцена и 2-3 вопроса ТОЛЬКО по ней.
 # Урока нет в файле — блока нет, вывод промпта прежний байт-в-байт.
+# 🔴 06.12.2026 (§138). Раньше здесь стояло «Never ask about the student's
+# street, city, building, job, weekend or plans» — и модель честно спрашивала
+# только про Тома и Анну («What is Anna's name?»). Теперь вопросы урока
+# обращены к УЧЕНИКУ (правило 1.10), а сцена — ОБРАЗЕЦ разговора. Запрет снят,
+# роль сцены объяснена: в сцене двое говорят ДРУГ С ДРУГОМ, а вопросы ниже —
+# про жизнь ученика, и это НАРОЧНО.
 SCENE_TEMPLATE = """
 \n\U0001F3AC SITUATION of this lesson. This is ready material: do not change it,
 do not add facts and do not move it to another topic.
 {lines}
-These questions go ONE per reply, in this order (the marker shows where we are):
+The situation is a SAMPLE dialogue: two people talk to each other, and it
+shows the phrase of this lesson. The questions below ask the STUDENT about
+HIMSELF — that is intended: he answers with his own sentence about his life.
+Ask them WORD FOR WORD, one per reply, in this order (the marker shows where
+we are):
 {questions}
 {where}
-Do not invent other questions. Never ask about the student's street, city,
-building, job, weekend or plans. If the student asks what something in the
-situation means, answer in ONE short line using the situation itself.
+Do not invent other questions and do not add new topics. If the student asks
+what something in the situation means, answer in ONE short line using the
+situation itself.
 """
 
 STORY_TEMPLATE = """

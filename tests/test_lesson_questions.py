@@ -100,6 +100,32 @@ def main():
                       not first or first == lid, q)
                 seen.setdefault(q.lower(), lid)
 
+    print("\n[2] Сцена — ОБРАЗЕЦ, вопросы — про ученика (§138)")
+    import lesson_material
+    import prompt_builder
+    bridged = 0
+    for path, level in FILES:
+        for lid, mat in lessons_of(path).items():
+            if not isinstance(mat, dict) or not mat.get("ask"):
+                continue
+            bridge = lesson_material.scene_bridge(lid)
+            check("%s: есть связка между сценой и вопросом" % lid,
+                  bool(bridge.strip()), "пусто")
+            check("%s: связка говорит «про себя»" % lid,
+                  "про себя" in bridge.lower(), bridge)
+            bridged += 1
+    check("связка есть у всех уроков с вопросами: %d" % bridged, bridged >= 30,
+          bridged)
+
+    block = prompt_builder._scene_block({
+        "scene": [{"who": "Tom", "en": "My name is Tom."}],
+        "ask": ["What is your name?"], "ask_done": 0})
+    check("промпт называет сцену ОБРАЗЦОМ", "SAMPLE" in block, block[:80])
+    check("промпт разрешает вопросы про ученика",
+          "HIMSELF" in block, block[:80])
+    check("запрета спрашивать про жизнь ученика больше нет",
+          "Never ask about the student" not in block, "старый запрет на месте")
+
     print("\n[-] Итог")
     check("вопросов проверено: %d" % total, total >= 90, total)
     check("в старом материале не осталось вопросов про имя героя",
