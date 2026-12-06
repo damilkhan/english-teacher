@@ -262,28 +262,45 @@ def test_names_dont_collide():
           EnglishTeacherApp._dispatch is not EnglishTeacherApp._route_request)
 
 
-def test_words_without_dict():
-    """Живой сбой 05.12.2026: «то материала нет, то урок закрыт».
+def test_lesson_that_cannot_run():
+    """ПРАВИЛО 06.12.2026: урок без материала не объявляем и не начинаем.
 
-    У блока 2 (и 3–9) словаря ещё нет. Раньше урок слов пропускался БЕЗ
-    зачёта, и навигация тут же лезла в следующий урок, который без этого
-    закрыт: «Этот урок ещё закрыт — начни с открытого». Ученик застревал.
-    Теперь: пропуск ЗАСЧИТЫВАЕТСЯ, сказана одна понятная строка, и есть
-    кнопка «Следующий урок».
+    Живое противоречие: бот писал «словарь ещё не написан, урок пропустил»,
+    а полоса внизу висела «Урок 2.5 · Words: Learn · Задание 1/5». Теперь
+    проверка стоит ДО создания сессии: такого урока просто не будет.
     """
-    print("\n[11] Урок слов без словаря: не запирает")
-    body = None
+    print("\n[11] Урок, который провести нечем, не объявляется")
     with open(os.path.join(ROOT, "ui", "app.py"), encoding="utf-8") as fh:
         body = fh.read()
-    start = body.find("def _start_words_lesson")
-    end = body.find("def _open_words_lesson_page", start)
-    part = body[start:end]
-    check("пропуск засчитывается (record_lesson_completed)",
-          "record_lesson_completed(" in part)
-    check("навигации на закрытый урок больше нет",
-          "_schedule_nav_after_lesson" not in part)
-    check("сказано по-русски про словарь", "словарь ещё не написан" in part)
-    check("предложена кнопка «Следующий урок»", "Следующий урок" in part)
+    for name in ("_words_items_for", "_lesson_can_run", "_viable_lesson",
+                 "_remember_skipped_lessons"):
+        check("есть %s" % name, ("def %s(" % name) in body)
+
+    # start_lesson проверяет материал ДО создания сессии
+    start = body.find("def start_lesson(")
+    begin = body.find("def _begin_lesson(", start)
+    part = body[start:begin]
+    check("start_lesson зовёт _lesson_can_run", "_lesson_can_run(" in part)
+    check("отказ стоит ДО _begin_lesson",
+          part.find("_lesson_can_run(") < part.find("_begin_lesson("),
+          (part.find("_lesson_can_run("), part.find("_begin_lesson(")))
+
+    # диспетчер объявляет только годный урок
+    d0 = body.find("def _dispatch_learn(")
+    d1 = body.find("def _dispatch_recap(", d0)
+    dpart = body[d0:d1]
+    check("диспетчер берёт урок через _viable_lesson",
+          "_viable_lesson()" in dpart)
+    check("диспетчер не берёт урок напрямую из next_lesson",
+          "progress_map.next_lesson" not in dpart)
+
+    # урок слов больше НЕ стартует пустым (материал проверяется до сессии)
+    w0 = body.find("def _start_words_lesson(")
+    w1 = body.find("def _open_words_lesson_page(", w0)
+    wpart = body[w0:w1]
+    check("материал берётся из ОДНОЙ функции", "_words_items_for(" in wpart)
+    check("нет страшного сообщения «закрыт/пропускаю»",
+          "Этот урок ещё закрыт" not in wpart)
 
 
 def test_router_units():
@@ -307,7 +324,7 @@ def main():
     print("=" * 62)
     test_router_units()
     test_names_dont_collide()
-    test_words_without_dict()
+    test_lesson_that_cannot_run()
     test_learn()
     test_start_now()
     test_progress()

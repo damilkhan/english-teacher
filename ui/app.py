@@ -1273,7 +1273,9 @@ class EnglishTeacherApp:
             self.add_message(self.teacher_name, SETUP_HINT)
             return
         try:
-            lesson_id = self.progress_map.next_lesson(self._active_profile())
+            # 06.12.2026: берём урок, который реально можно провести (без
+            # материала не объявляем и не начинаем — правило ученика).
+            lesson_id = self._viable_lesson()
         except Exception as exc:
             print("⚠️ Следующий урок не определён: %s" % exc)
             lesson_id = None
@@ -1712,6 +1714,24 @@ class EnglishTeacherApp:
             return None
 
         # урок «голосом» невозможен без микрофона и без распознавания
+        # 🔴 06.12.2026 (правило ученика): урок, который провести НЕЧЕМ,
+        # не объявляем и не начинаем. Живое противоречие: бот писал
+        # «словарь ещё не написан, урок пропустил», а полоса внизу висела
+        # «Урок 2.5 · Задание 1/5». Проверка стоит ДО создания сессии,
+        # поэтому полосы и объявления не будет вовсе.
+        can_run, why = self._lesson_can_run(data["id"], data)
+        if not can_run:
+            print("🧭 Урок %s не начинаю: %s" % (data["id"], why))
+            nxt = self._viable_lesson(data["id"])
+            if nxt and nxt != data["id"]:
+                print("🧭 Вместо него беру %s" % nxt)
+                return self.start_lesson(nxt, auto=auto)
+            self.add_message(self.teacher_name,
+                             "📚 Этот урок пока провести нечем — материала нет. "
+                             "Идём дальше по карте.")
+            return None
+
+        # урок «голосом» невозможен без микрофона и без распознавания
         if lesson_mod.needs_microphone(data["type"]):
             ready, message = self._microphone_ready()
             if not ready:
@@ -1948,7 +1968,13 @@ class EnglishTeacherApp:
         # Счёт вопросов для промпта: затравка УЖЕ содержит первый вопрос,
         # поэтому перед первым ответом ученика задан 1 вопрос.
         self._sync_exam_asked()
-        self.add_message(self.teacher_name, opening)
+        # 🔴 06.12.2026: если урок уже ОБЪЯВЛЕН диспетчером (сводка +
+        # «Начинаем Урок 2.6»), второй раз не пишем — иначе одна и та же
+        # строка висит в чате дважды.
+        if getattr(self, "_lesson_announced", False):
+            self._lesson_announced = False
+        else:
+            self.add_message(self.teacher_name, opening)
         # §107 (02.12.2026): при АВТОПЕРЕХОДЕ называем урок голосом —
         # «Урок 1.2. Good morning / Good evening». Ученик должен слышать,
         # куда попал, а не догадываться по реплике модели.
@@ -3947,6 +3973,140 @@ class EnglishTeacherApp:
 
     # ---------------- урок-петля: работа над ошибками (§80) ----------------
     # ---------------- уроки слов: два этапа (04.12.2026) ----------------
+    # -----------------------------------------------------
+    # ПРАВИЛО 06.12.2026: урок, который НЕ МОЖЕТ идти, не объявляем
+    # -----------------------------------------------------
+    # Живое противоречие: бот писал «словарь ещё не написан, урок пропустил»,
+    # а полоса внизу продолжала показывать «Урок 2.5 · Задание 1/5». То есть
+    # урок объявляли и начинали, хотя провести его нечем. Правило: сначала
+    # ПРОВЕРЯЕМ, есть ли у урока материал, и только потом объявляем/стартуем.
+    # Без материала — урок молча пропускается (запись в профиле
+    # skipped_no_material), а берётся следующий, который реально можно вести.
+    def _words_items_for(self, point_id, show):
+        """Пункты урока слов для блока ([] — словаря нет).
+
+        Один источник для «можно ли провести урок» и для самого урока:
+        раньше проверка и запуск собирали материал по отдельности, и они
+        могли разойтись.
+        """
+        point_id = str(point_id or "")
+        if not point_id:
+            return []
+        level = ""
+        try:
+            loc_id = self.progress_map.location_of(point_id)
+            level = str((self.progress_map.get_location(loc_id) or {})
+                        .get("level") or "").strip().upper()
+        except Exception as exc:                     # noqa: BLE001
+            print("🎯 Слова: уровень карты не определился (%s)" % exc)
+        rounds = 0
+        try:
+            rounds = int(profile_store.vocab_session_rounds(
+                (self.current_user or {}).get("id")) or 0)
+        except Exception:
+            rounds = 0
+        try:
+            if show:
+                return list(word_drill.stage_one(point_id, level, rounds=rounds))
+            return list(word_drill.stage_two(point_id, level, rounds=rounds))
+        except Exception as exc:                     # noqa: BLE001
+            print("🎯 Слова: материал не собрался (%s)" % exc)
+            return []
+
+    def _lesson_can_run(self, lesson_id, data=None):
+        """Может ли урок реально пройти → (да/нет, причина).
+
+        Сейчас проверяем только уроки слов: без словаря блока задания нет,
+        и вести такой урок нечем. Остальные типы проверять не нужно —
+        у них материал не обязателен (ведёт модель или приложение).
+        """
+        data = data if data is not None else (self._lesson_data(lesson_id) or {})
+        try:
+            kind = lesson_mod.normalize_type(data.get("type"))
+        except Exception:                            # noqa: BLE001
+            kind = str(data.get("type") or "")
+        if kind not in (lesson_mod.WORDS, lesson_mod.WORDS_CHECK):
+            return True, ""
+        point_id = str(data.get("point_id") or self._point_of_lesson(lesson_id) or "")
+        show = (kind == lesson_mod.WORDS)
+        if self._words_items_for(point_id, show):
+            return True, ""
+        return False, "у блока %s нет словаря" % (point_id or "?")
+
+    def _viable_lesson(self, lesson_id=None):
+        """Первый урок по плану, который РЕАЛЬНО можно провести (06.12.2026).
+
+        Возвращает id. Уроки без материала помечаются в профиле
+        (skipped_no_material) и НЕ засчитываются как пройденные: когда
+        словарь будет написан, ученик пройдёт их по-настоящему.
+        """
+        profile = self._active_profile() or {}
+        if not lesson_id:
+            try:
+                lesson_id = self.progress_map.next_lesson(profile)
+            except Exception as exc:                 # noqa: BLE001
+                print("⚠️ Следующий урок не определён: %s" % exc)
+                return ""
+        if not lesson_id:
+            return ""
+        order = list(getattr(self.progress_map, "_lesson_order", []) or [])
+        if lesson_id not in order:
+            return lesson_id
+        skipped = []
+        for cand in order[order.index(lesson_id):]:
+            ok, why = self._lesson_can_run(cand)
+            if ok:
+                if skipped:
+                    # Засчитываем пропуск: иначе следующий урок остаётся
+                    # ЗАКРЫТЫМ (закрытость считается по предыдущему), и
+                    # ученик упрётся в «начни с открытого». Сами id помним
+                    # в профиле: когда словари напишем, эти уроки можно
+                    # вернуть — они не «пройдены», а «пропущены».
+                    print("🧭 Пропускаю уроки без материала: %s" % ", ".join(skipped))
+                    self._remember_skipped_lessons(skipped)
+                    user_id = (self.current_user or {}).get("id")
+                    for sk in skipped:
+                        try:
+                            profile_store.record_lesson_completed(sk, user_id)
+                        except Exception as exc:         # noqa: BLE001
+                            print("⚠️ Пропуск %s не засчитан: %s" % (sk, exc))
+                return cand
+            print("🧭 Урок %s провести нечем (%s) — не объявляю" % (cand, why))
+            skipped.append(cand)
+        if skipped:
+            self._remember_skipped_lessons(skipped)
+            user_id = (self.current_user or {}).get("id")
+            for sk in skipped:
+                try:
+                    profile_store.record_lesson_completed(sk, user_id)
+                except Exception:
+                    pass
+        return ""
+
+    def _remember_skipped_lessons(self, lesson_ids):
+        """Запомнить пропущенные «без материала» уроки в профиле ученика.
+
+        Нужно, чтобы потом (когда словарь написан) было видно, какие уроки
+        ученик не проходил по-настоящему. Ошибка записи не ломает урок.
+        """
+        try:
+            user_id = (self.current_user or {}).get("id")
+            profile = profile_store.load(user_id) or {}
+            known = list(profile.get("skipped_no_material") or [])
+            for lid in lesson_ids or ():
+                lid = str(lid or "")
+                if lid and lid not in known:
+                    known.append(lid)
+            if known == (profile.get("skipped_no_material") or []):
+                return False
+            profile["skipped_no_material"] = known
+            profile_store.save(profile, user_id)
+            return True
+        except Exception as exc:                     # noqa: BLE001
+            print("⚠️ Пропущенные уроки не записались в профиль: %s" % exc)
+            return False
+
+
     def _start_words_lesson(self, session):
         """Этап 1 «учу» (слово видно) или этап 2 «помню» (слово скрыто).
 
@@ -3964,69 +4124,14 @@ class EnglishTeacherApp:
         if kind not in (lesson_mod.WORDS, lesson_mod.WORDS_CHECK):
             return False
         point_id = str(getattr(session, "point_id", "") or "")
-        level = ""
-        try:
-            loc_id = self.progress_map.location_of(point_id)
-            level = str((self.progress_map.get_location(loc_id) or {})
-                        .get("level") or "").strip().upper()
-        except Exception as exc:                     # noqa: BLE001
-            print("🎯 Слова: уровень карты не определился (%s)" % exc)
         show = (kind == lesson_mod.WORDS)
-        rounds = 0
-        try:
-            rounds = int(profile_store.vocab_session_rounds(
-                (self.current_user or {}).get("id")) or 0)
-        except Exception:
-            rounds = 0
-        try:
-            if show:
-                items = word_drill.stage_one(point_id, level, rounds=rounds)
-            else:
-                items = word_drill.stage_two(point_id, level, rounds=rounds)
-        except Exception as exc:                     # noqa: BLE001
-            print("🎯 Слова: материал не собрался (%s)" % exc)
-            return False
+        # 06.12.2026: материал собирает ОДНА функция — та же, что отвечает на
+        # вопрос «можно ли вести этот урок» (_lesson_can_run). Иначе проверка
+        # и запуск могли разойтись, и урок объявлялся пустым.
+        items = self._words_items_for(point_id, show)
         if not items:
-            # 🔴 05.12.2026 (живой сбой, ученик: «то материала нет, то урок
-            # закрыт — я ничего не понимаю»). У блока нет своего словаря —
-            # урок слов пропускается, НО раньше он не засчитывался, и навигация
-            # тут же лезла в СЛЕДУЮЩИЙ урок, который без этого закрыт:
-            # «Этот урок ещё закрыт — начни с открытого». Ученик попадал в
-            # петлю из двух непонятных сообщений.
-            # Теперь: засчитываем пропуск (иначе запрёт), объясняем ОДНОЙ
-            # строкой по-русски и предлагаем следующий урок кнопкой.
-            print("🎯 Слова: у блока %s нет словаря — урок пропускаю и ЗАСЧИТЫВАЮ"
-                  % point_id)
-            try:
-                profile_store.record_lesson_completed(
-                    session.lesson_id, (self.current_user or {}).get("id"))
-            except Exception as exc:      # noqa: BLE001
-                print("⚠️ Пропуск урока слов не засчитан: %s" % exc)
-            try:
-                session.abort()           # закрыть урок (балла он не даёт)
-            except Exception as exc:      # noqa: BLE001
-                print("⚠️ Урок слов не закрылся: %s" % exc)
-            try:
-                self.lesson.reset()
-            except Exception:
-                pass
-            self.add_message(
-                self.teacher_name,
-                "📚 В этом блоке словарь ещё не написан, поэтому урок слов "
-                "пропустил (он не мешает идти дальше).\n"
-                "➡️ Идём к следующему уроку — можешь нажать кнопку ниже.")
-            self._hide_quick()
-            self._refresh_side_views()
-            self._apply_lesson_input_state(None)
-            next_id = ""
-            try:
-                next_id = self._next_lesson_of_block(point_id, session.lesson_id)
-            except Exception:
-                next_id = ""
-            if next_id:
-                self._quick_set([("➡️  Следующий урок", self._quick_lesson)])
-            self._lesson_state("thinking")
-            return True
+            print("🎯 Слова: блока %s нет в словаре — урок НЕ начинаю" % point_id)
+            return False
         if not session.start_words(items, show=show):
             return False
         edge = 0 if show else int(loop_progress.required())
@@ -6282,7 +6387,8 @@ class EnglishTeacherApp:
         if not self.server_ready:
             return False            # модель грузится — взведём, когда будет готова
         try:
-            lesson_id = self.progress_map.next_lesson(self._active_profile())
+            # 06.12.2026: только тот урок, который реально можно провести
+            lesson_id = self._viable_lesson()
         except Exception as exc:
             print("⚠️ Следующий урок не определён: %s" % exc)
             return False
@@ -6438,8 +6544,12 @@ class EnglishTeacherApp:
         """
         self.add_message(sender, text)
         self._hide_quick()
+        # 🔴 06.12.2026 (правило ученика): объявляем ТОЛЬКО тот урок, который
+        # реально пойдёт. Раньше объявляли 2.5 «Words: Learn», потом бот
+        # писал «словаря нет, пропускаю», а полоса внизу висела «Задание 1/5».
+        # _viable_lesson пропускает уроки без материала ДО объявления.
         try:
-            lesson_id = self.progress_map.next_lesson(self._active_profile())
+            lesson_id = self._viable_lesson()
         except Exception as exc:                     # noqa: BLE001
             print("⚠️ Диспетчер: следующий урок не определён (%s)" % exc)
             lesson_id = None
@@ -6488,12 +6598,19 @@ class EnglishTeacherApp:
             done = [str(x) for x in (profile.get("completed_lessons") or [])]
         except Exception:
             done = []
-        if done:
-            last_id = done[-1]
+        # 06.12.2026: «в прошлый раз» не может быть уроком, который мы
+        # ПРОПУСТИЛИ (нет материала) — ученик его не проходил.
+        try:
+            skipped = set(profile.get("skipped_no_material") or [])
+        except Exception:
+            skipped = set()
+        done_real = [lid for lid in done if lid not in skipped]
+        if done_real:
+            last_id = done_real[-1]
             data = self._lesson_data(last_id) or {}
             title = data.get("title") or last_id
             out.append("🕘 В прошлый раз: %s (%s). Всего пройдено уроков: %d."
-                       % (title, data.get("code") or last_id, len(done)))
+                       % (title, data.get("code") or last_id, len(done_real)))
         else:
             out.append("🕘 Это твой первый урок — начнём с самого начала.")
         weak = self._dispatch_weak_rules()
@@ -6550,6 +6667,7 @@ class EnglishTeacherApp:
         self._auto_lesson_used = True
         self._quick_reset()
         print("🧭 Диспетчер: старт урока %s" % lesson_id)
+        self._lesson_announced = True        # урок уже объявлен в сводке
         self.start_lesson(lesson_id, auto=True)
         return True
 
@@ -6673,7 +6791,7 @@ class EnglishTeacherApp:
         if self.lesson.is_active or not self.profile_ready:
             return False
         try:
-            lesson_id = self.progress_map.next_lesson(self._active_profile())
+            lesson_id = self._viable_lesson()
         except Exception as exc:
             print("⚠️ Автозапуск: урок не определён (%s)" % exc)
             return False

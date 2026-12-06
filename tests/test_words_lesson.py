@@ -235,22 +235,23 @@ def test_learning_no_mistakes(root):
 
 
 def test_no_words(root):
-    print("\n[5] У блока нет слов — урок пропускается, модель НЕ зовётся")
+    print("\n[5] У блока нет слов — урок НЕ начинается вовсе (правило 06.12.2026)")
+
+    # Живой сбой 05.12.2026: бот писал «словарь ещё не написан, урок пропустил»,
+    # а полоса урока висела «Урок 2.5 · Задание 1/5». Решение ученика:
+    # урок, который провести нечем, НЕ объявляем и НЕ начинаем.
+    # Поэтому _start_words_lesson для пустого блока просто отказывается
+    # (False), а решение принимает start_lesson ДО создания сессии.
     app, root = build()
     session = lesson_mod.LessonSession("desert/1.6", lesson_type=lesson_mod.WORDS,
                                        title="Words: Learn", code="1.6",
                                        point_id="point_9")
     app.lesson = FakeLesson(session)
-    app._schedule_nav_after_lesson = lambda *a, **k: app.closed.append("nav")
-    app._apply_nav_pending = lambda: app.closed.append("apply")
     ok = app._start_words_lesson(session)
-    check("урок ПРОПУЩЕН (не ушёл в модель)", ok is True, ok)
-    check("ученику сказали честно",
-          any("нет материала" in m for m in app.messages), app.messages[-1:])
-    check("урок закрыт, чтобы не заперло", session.is_active is False,
-          session.is_active)
-    check("переход к следующему уроку запланирован",
-          "nav" in app.closed and "apply" in app.closed, app.closed)
+    check("урок НЕ пошёл в модель (вернул False)", ok is False, ok)
+    check("в чат ничего не писали", not app.messages, app.messages[-2:])
+    check("урок не засчитан молча", not app.store.completed,
+          app.store.completed)
     root.destroy()
 
 
