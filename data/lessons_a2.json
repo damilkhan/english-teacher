@@ -76,10 +76,10 @@
         }
       ],
       "ask": [
-        "Which house is bigger, the blue one or the yellow one?",
-        "Which house has the biggest garden?",
-        "Which house would you take and why?"
-      ],
+   "Is your flat bigger than your friend's flat?",
+   "What is the biggest thing in your home?",
+   "Which house would you take and why?"
+  ],
       "picture": "a2/mountain-village"
     },
     "city/4.2": {
@@ -158,10 +158,10 @@
         }
       ],
       "ask": [
-        "Which phone would you take and why?",
-        "What is worse about the cheap phone?",
-        "Was Ann's old phone better or worse than these two?"
-      ],
+   "Is your phone better than your old phone?",
+   "What is worse about your phone?",
+   "Which phone do you like more and why?"
+  ],
       "picture": "a2/store-inside"
     },
     "city/4.3": {
@@ -177,16 +177,16 @@
       ],
       "phrases": [
         {
-          "ru": "Какой из них лучше?",
-          "en": "Which one is better?",
+          "ru": "Ты возьмёшь этот?",
+          "en": "Will you take this one?",
           "rule": "comparison",
-          "why": "Which one is better? — вопрос про выбор из двух."
+          "why": "Will you take…? — вежливый вопрос о выборе."
         },
         {
-          "ru": "Он дороже, чем тот.",
-          "en": "It is more expensive than that one.",
+          "ru": "Чёрный дороже.",
+          "en": "The black one is more expensive.",
           "rule": "comparison",
-          "why": "more expensive than that one — длинное слово: more."
+          "why": "more expensive — длинное прилагательное: more + expensive."
         },
         {
           "ru": "Маленький дешевле.",
@@ -240,10 +240,10 @@
         }
       ],
       "ask": [
-        "Which phone did Ann take?",
-        "What is worse about the small phone?",
-        "Would you take the expensive phone or the cheap one?"
-      ],
+   "Which phone would you take, the expensive one or the cheap one?",
+   "Is a better camera important for you?",
+   "Is your phone cheaper than your friend's phone?"
+  ],
       "picture": "a2/phones-shop"
     }
   }

@@ -34,7 +34,8 @@ for _stream in (sys.stdout, sys.stderr):
     except Exception:
         pass
 
-import lesson_material                                    # noqa: E402
+import lesson_material
+import level_spec                                    # noqa: E402
 import loop_tasks                                         # noqa: E402
 import progress_map                                       # noqa: E402
 import stt_context                                        # noqa: E402
@@ -54,6 +55,50 @@ that these those there here what who where when why how which whose say says
 said tell tells name names year old many much some any can could will would
 shall should may might must have has had one two three four five six seven
 eight nine ten first last""".split())
+
+
+# Правило 1.10 (06.12.2026): вопрос урока — УЧЕНИКУ, а не викторина по
+# сцене. Живой урок 3.1: бот показал сцену, где Анна говорит «My name is
+# Anna», и следом спросил «What is Anna's name?» — ответ стоял строкой выше.
+# Решение ученика: «я такое проходить не буду».
+TASK_VERBS = frozenset("say tell ask put count spell open give show listen "
+                       "read repeat".split())
+THIRD_PERSON = frozenset("he she his her they them their".split())
+HERE_NOW = frozenset("you your now today here".split())
+
+
+def ask_problems(question, speakers, level="A0"):
+    """Замечания к вопросу урока по правилу 1.10 (пусто — годный).
+
+    Робот НЕ судит смысл: только формальные признаки викторины по сцене —
+    имя героя, третье лицо, отсутствие обращения к ученику, длина.
+    """
+    import level_spec
+    q = str(question or "").strip()
+    words = [w.lower() for w in re.findall(r"[A-Za-z']+", q)]
+    out = []
+    is_task = bool(words) and words[0] in TASK_VERBS
+    # «?» обязателен: приложение узнаёт вопрос только по нему
+    # (reply_checks.question_of). Задание без «?» = вопрос не прозвучал.
+    if not q.endswith("?"):
+        out.append("вопрос без «?» (приложение такой не увидит): %r" % q)
+    names = [str(n).strip().lower() for n in (speakers or ())
+             if str(n).strip()]
+    hit = [w for w in words if w in names]
+    if hit:
+        out.append("вопрос про ГЕРОЯ сцены, а не про ученика (1.10): %r - %s"
+                   % (q, ", ".join(hit)))
+    third = [w for w in words if w in THIRD_PERSON]
+    if third:
+        out.append("вопрос про третье лицо - это викторина по сцене (1.10): "
+                   "%r - %s" % (q, ", ".join(third)))
+    if not any(w in HERE_NOW for w in words) and not is_task:
+        out.append("вопрос не обращён к ученику (нет you/your, 1.10): %r" % q)
+    cap = int(level_spec.of(level).get("max_phrase") or 6) + 2
+    if len(words) > cap:
+        out.append("вопрос длиннее уровня %s: %d слов (потолок %d): %r"
+                   % (level, len(words), cap, q))
+    return out
 
 
 def problem(lesson_id, text):
@@ -290,6 +335,7 @@ def check_words():
 # 3. Вопросы по сцене (правила 1.3, 1.4)
 # =========================================================
 def check_questions():
+    seen_questions = {}
     for loc_id, point, row in plan_rows():
         lid = str(row.get("id"))
         mat = lesson_material.get(lid)
@@ -305,6 +351,7 @@ def check_questions():
         # слова материала: реплики + подписи + рассказ + список слов урока
         corpus = " ".join([body] + [str(w or "") for w in (mat.get("words") or [])])
         low_tokens = set(re.findall(r"[a-z]+", corpus.lower()))
+        level = str((MAP.get_location(loc_id) or {}).get("level") or "A0")
         speakers = []
         for line in scene:
             who = str(line.get("who") or "").strip()
@@ -317,8 +364,12 @@ def check_questions():
             # Первое слово вопроса - служебное (Does/Is/Was/What):
             # имя ищем ТОЛЬКО со второго слова.
             tail = " ".join(q.split()[1:])
+            # 06.12.2026: «Hello! Are you a student?» — «Are» после «!»
+            # попадает в шаблон имени. Имя — только слово, которого нет среди
+            # служебных (STOP) и «вопросных».
             names = [w for w in re.findall(r"\b[A-Z][a-z]{2,}\b", tail)
-                     if w.lower() not in QUESTION_WORDS]
+                     if w.lower() not in QUESTION_WORDS
+                     and w.lower() not in STOP]
             missing = [n for n in names if n.lower() not in low]
             if missing:
                 problem(lid, "вопрос про то, чего нет в материале (§91.7): "
@@ -328,14 +379,22 @@ def check_questions():
             # Грубая, но честная сверка: слово вопроса ищем по началу
             # (letters / letter, spells / spell) - иначе робот ругался бы на
             # любую форму и его перестали бы читать.
-            gone = [w for w in content if not _seen(w, low_tokens)]
-            if content and len(gone) * 2 > len(content):
-                warning(lid, "в вопросе больше половины слов не из материала: "
-                             "%r (нет: %s)" % (q, ", ".join(gone[:4])))
+            # 06.12.2026: проверку «слова вопроса есть в материале» для
+            # ЛИЧНЫХ вопросов убрал. Правило 1.10 требует спрашивать ученика
+            # («Is your phone better than your old phone?»), а слов его жизни
+            # в материале урока не будет никогда. Слова о СЦЕНЕ по-прежнему
+            # ловит проверка имён выше.
             # Б1-40: смысл робот не судит, поэтому здесь ПРЕДУПРЕЖДЕНИЕ:
             # при двух говорящих «Who …?» слишком легко получает два верных
             # ответа (в сцене 2.2 и Том, и Анна пишут имя по буквам, а вопрос
             # был «Who spells the name?»). Проверить глазами - одно действие.
+            first = seen_questions.get(q.lower())
+            if first and first != lid:
+                problem(lid, "этот вопрос уже есть в уроке %s (один вопрос — "
+                             "одна ситуация): %r" % (first, q))
+            seen_questions.setdefault(q.lower(), lid)
+            for why in ask_problems(q, speakers, level):
+                problem(lid, why)
             if q.lower().startswith("who ") and len(speakers) >= 2:
                 warning(lid, "«Who ...?» при двух говорящих (%s) - проверь, "
                              "один ли верный ответ (Б1-40): %r"
@@ -345,13 +404,23 @@ def check_questions():
 # =========================================================
 # 4. Фразы урока (правило 1.5)
 # =========================================================
+GLOBAL_PHRASES = {}
+
+
 def check_phrases():
     for loc_id, point, row in plan_rows():
         lid = str(row.get("id"))
         mat = lesson_material.get(lid)
         if not mat:
             continue
+        level = str((MAP.get_location(loc_id) or {}).get("level") or "A0")
         seen = {}
+        # Правило 1.6 (уровень): длина фразы сверяется с лестницей уровней.
+        # 06.12.2026 выяснилось, что level_spec.check_phrases() написана, но
+        # НИ ОДНОЙ проверкой не вызывалась: у Пустыни (потолок A0 — 6 слов)
+        # висели фразы на 7-8 слов. Теперь вызов есть.
+        for why in level_spec.check_phrases(level, mat.get("phrases") or ()):
+            problem(lid, why)
         for phrase in mat.get("phrases") or ():
             en = str(phrase.get("en") or "").strip()
             ru = str(phrase.get("ru") or "").strip()
@@ -362,6 +431,13 @@ def check_phrases():
                 problem(lid, "фраза повторяется - счёт добирается повтором "
                              "(Б1-11): %r" % en)
             seen[key] = True
+            # 06.12.2026: одна и та же английская фраза в ДВУХ уроках —
+            # ученик учит одно и то же дважды («My name is Tom.» в 2.1 и 3.1).
+            first = GLOBAL_PHRASES.get(key)
+            if first and first != lid:
+                warning(lid, "фраза уже есть в уроке %s (один смысл - один "
+                             "урок): %r" % (first, en))
+            GLOBAL_PHRASES.setdefault(key, lid)
             if en.lower() == ru.lower():
                 warning(lid, "фраза-эталон = русский текст: %r" % en)
             if not str(phrase.get("rule") or "").strip():

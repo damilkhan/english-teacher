@@ -8,6 +8,8 @@
   1) grabli            — правила уроков, слова по норме уровня (1.8), вопросы;
   2) материал словарей  — tests/test_words_material.py (структура карточек);
   3) материал уроков    — tests/test_lesson_material.py (сцены, фразы, правила);
+  3б) вопросы уроков     — tests/test_lesson_questions.py (1.10: спрашиваем
+                          УЧЕНИКА, а не сцену: ни имён героев, ни третьего лица);
   4) карта и планы      — tests/test_locations.py (833 урока, порядок блоков);
   5) только с --full:   — lesson_audit.py (уроки × 6 характеров).
 
@@ -74,6 +76,7 @@ def main(argv):
     # 2-4) тесты
     for title, path in (("материал словарей", "test_words_material.py"),
                         ("материал уроков", "test_lesson_material.py"),
+                        ("вопросы уроков (1.10)", "test_lesson_questions.py"),
                         ("карта и планы", "test_locations.py")):
         code, out = run([PY, os.path.join("tests", path)])
         bad = [r.strip() for r in out.splitlines() if "❌" in r]

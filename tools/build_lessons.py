@@ -21,6 +21,7 @@
 """
 import json
 import os
+import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -112,6 +113,56 @@ def _fill_block_words(built, items, plan, pm, level):
         print("   добор слов %s: +%d из словаря блока" % (point_id, added))
 
 
+# Правило 1.10 (06.12.2026): вопрос урока — УЧЕНИКУ, а не викторина
+# по сцене. Живой урок 3.1: бот показал сцену, где Анна говорит «My name is
+# Anna», и следом спросил «What is Anna's name?». Ответ стоял строкой выше.
+# Вопросы «про Тома и Анну» — не speaking, а проверка памяти на текст.
+#
+# Что проверяем (всё — машинно, без суждений о смысле):
+#   * форма: вопрос «?» ИЛИ задание с «please» («Say hello to me, please.»);
+#   * нет имён героев сцены;
+#   * нет третьего лица (he/she/his/her/they/their) — признак викторины;
+#   * обращён к ученику: you/your, или задание, или now/today/here;
+#   * длина не больше потолка уровня + 2 слова.
+TASK_VERBS = ("say", "tell", "ask", "put", "count", "spell", "open", "give",
+              "show", "listen", "read", "repeat")
+THIRD_PERSON = ("he", "she", "his", "her", "they", "them", "their")
+HERE_NOW = ("you", "your", "now", "today", "here")
+
+
+def _words(text):
+    return re.findall(r"[A-Za-z']+", str(text or "").lower())
+
+
+def check_ask(question, speakers, level="A0"):
+    """Замечания к вопросу урока (пусто — вопрос годный). Правило 1.10."""
+    q = str(question or "").strip()
+    words = _words(q)
+    out = []
+    is_task = bool(words) and words[0] in TASK_VERBS
+    # 06.12.2026: «?» обязателен, даже для задания. Приложение узнаёт вопрос
+    # по «?» (reply_checks.question_of), поэтому «Say hello to me, please.»
+    # для него НЕ вопрос: не считается заданным и не идёт в счёт 3 из 3.
+    if not q.endswith("?"):
+        out.append("вопрос без «?» (приложение такой не увидит): %r" % q)
+    names = [str(n).strip().lower() for n in (speakers or ()) if str(n).strip()]
+    hit = [w for w in words if w in names]
+    if hit:
+        out.append("вопрос про ГЕРОЯ сцены, а не про ученика (1.10): %r — %s"
+                   % (q, ", ".join(hit)))
+    third = [w for w in words if w in THIRD_PERSON]
+    if third:
+        out.append("вопрос про третье лицо — это викторина по сцене (1.10): "
+                   "%r — %s" % (q, ", ".join(third)))
+    if not any(w in HERE_NOW for w in words) and not is_task:
+        out.append("вопрос не обращён к ученику (нет you/your, 1.10): %r" % q)
+    cap = int(level_spec.of(level).get("max_phrase") or 6) + 2
+    if len(words) > cap:
+        out.append("вопрос длиннее уровня %s: %d слов (потолок %d): %r"
+                   % (level, len(words), cap, q))
+    return out
+
+
 def build_lesson(lid, spec, valid_rules, level="A0"):
     topic = str(spec.get("topic") or "").strip()
     if not topic:
@@ -177,11 +228,13 @@ def build_lesson(lid, spec, valid_rules, level="A0"):
         q = str(q or "").strip()
         if not q:
             continue
-        if q.lower().startswith("who ") and len(speakers) >= 2:
-            bad(lid, "вопрос «Who …?» при двух говорящих (Б1-40): %r" % q)
+        for why in check_ask(q, speakers, level):
+            bad(lid, why)
         ask.append(q)
     if len(ask) != QUESTIONS:
         bad(lid, "вопросов %d, нужно %d" % (len(ask), QUESTIONS))
+    if len(set(ask)) != len(ask):
+        bad(lid, "вопросы повторяются")
 
     return {"topic": topic, "title": spec.get("title") or "",
             "words": words, "phrases": phrases,

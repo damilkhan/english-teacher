@@ -2,7 +2,7 @@
 """МАТЕРИАЛ УРОКОВ ПУСТЫНИ (A0) — блоки 3–9 (06.12.2026).
 
 Урок = topic, words, phrases (ru/en/rule/why), scene (реплики, двое
-говорящих), ask (3 вопроса по сцене). Слова — из словаря блока
+говорящих), ask (3 вопроса УЧЕНИКУ — не викторина по сцене, правило 1.10). Слова — из словаря блока
 (data/words_a0.json), чтобы урок и урок слов учили одно и то же.
 Пересобрать: python tools\build_lessons.py tools\lessons_desert_a0.py a0
 """
@@ -35,9 +35,9 @@ LESSONS["3.1"] = {
         ("Tom", "My full name is Tom Smith."),
     ],
     "ask": [
-        "What is Anna's name?",
-        "What does Anna say first?",
-        "Is Tom a student?",
+        "What is your name?",
+        "Are you a student?",
+        "What do you say when you meet someone?",
     ],
 }
 
@@ -64,9 +64,9 @@ LESSONS["3.2"] = {
         ("Tom", "My country is big and beautiful."),
     ],
     "ask": [
-        "Where is Anna from?",
-        "Is her city big?",
-        "Does Tom live in a city?",
+        "Where are you from?",
+        "Do you live in a big city?",
+        "Is your city big or small?",
     ],
 }
 
@@ -93,9 +93,9 @@ LESSONS["3.3"] = {
         ("Tom", "Welcome! Here is my photo."),
     ],
     "ask": [
-        "Is Anna a friend?",
-        "What does Anna learn?",
-        "Is English interesting for Anna?",
+        "Is English interesting for you?",
+        "Can you tell me about your friend?",
+        "What do you say to a new friend?",
     ],
 }
 
@@ -121,9 +121,9 @@ LESSONS["3.4"] = {
         ("Tom", "Yes. I speak English a little. I learn every day."),
     ],
     "ask": [
-        "Is Anna a student?",
-        "Does Tom work in a school?",
-        "Does Tom speak English well?",
+        "Do you work in a school?",
+        "Do you speak English well?",
+        "Are you a student or a teacher?",
     ],
 }
 
@@ -152,9 +152,9 @@ LESSONS["4.1"] = {
         ("Tom", "Zero is a number too."),
     ],
     "ask": [
-        "What does Anna count first?",
-        "How many books does Anna have?",
-        "Is zero a number?",
+        "Can you count from one to ten?",
+        "How many books do you have?",
+        "Can you say zero, please?",
     ],
 }
 
@@ -180,9 +180,9 @@ LESSONS["4.2"] = {
         ("Tom", "Yes. I need more time and more words."),
     ],
     "ask": [
-        "How many words does Anna know?",
-        "Is one hundred a small number?",
-        "What does Tom need?",
+        "Can you say eleven, twelve, thirteen?",
+        "How many words do you know?",
+        "Do you need more time?",
     ],
 }
 
@@ -208,9 +208,9 @@ LESSONS["4.3"] = {
         ("Tom", "Wait a minute. Is she your sister?"),
     ],
     "ask": [
-        "How old is Anna?",
-        "Is Tom's brother older than Tom?",
-        "How old is Anna's sister?",
+        "How old are you?",
+        "Are you older than your brother?",
+        "Can you wait a minute, please?",
     ],
 }
 
@@ -239,9 +239,9 @@ LESSONS["5.1"] = {
         ("Tom", "My phone is black and white."),
     ],
     "ask": [
-        "What is Anna's favorite color?",
-        "Is Anna's bag light brown?",
-        "What colors does Tom like?",
+        "What is your favorite color?",
+        "Is the sky blue today?",
+        "What color is your bag?",
     ],
 }
 
@@ -267,9 +267,9 @@ LESSONS["5.2"] = {
         ("Tom", "This is a purple notebook."),
     ],
     "ask": [
-        "What color is the pen?",
-        "Are the things white?",
-        "What is purple?",
+        "What color is your pen?",
+        "Do you have a pink pen?",
+        "What color are your things?",
     ],
 }
 
@@ -282,7 +282,7 @@ LESSONS["5.3"] = {
          "Один предмет: a cup."),
         ("Чашка на столе.", "The cup is on the table.", "preposition",
          "on — «на» поверхности."),
-        ("Это не чай, это вода.", "This is not tea. This is water.",
+        ("Это вода, а не чай.", "This is water, not tea.",
          "word_order", "Отрицание: is not."),
         ("Часы на стене.", "The clock is on the wall.", "preposition",
          "На стене — on the wall."),
@@ -295,9 +295,9 @@ LESSONS["5.3"] = {
         ("Tom", "The clock is on the wall, and the lamp is on the table."),
     ],
     "ask": [
-        "Is the cup on the table?",
-        "Is the bottle full of tea?",
-        "Where is the clock?",
+        "Is your cup on the table?",
+        "Do you drink tea or water?",
+        "Is there a clock on your wall?",
     ],
 }
 
@@ -306,7 +306,7 @@ LESSONS["5.4"] = {
     "words": ["book", "bag", "key", "computer", "glasses", "carry", "open",
               "close", "take", "give", "pocket", "favorite", "picture"],
     "phrases": [
-        ("В моей сумке книга и ключ.", "My bag has a book and a key.",
+        ("В моей сумке книга.", "My bag has a book.",
          "word_order", "has — «имеет» для he/she/it."),
         ("Дай мне ручку, пожалуйста.", "Give me the pen, please.", "article",
          "Конкретная ручка: the pen."),
@@ -323,9 +323,9 @@ LESSONS["5.4"] = {
         ("Tom", "Here it is. The key is in my pocket."),
     ],
     "ask": [
-        "What is in Tom's bag?",
-        "Does Tom carry his computer?",
-        "Where is the key?",
+        "What is in your bag?",
+        "Is the key in your pocket?",
+        "Can you open your bag, please?",
     ],
 }
 
@@ -343,7 +343,7 @@ LESSONS["6.1"] = {
          "На поверхности — on."),
         ("Сумка под столом.", "The bag is under the table.", "preposition",
          "Под — under."),
-        ("Стул рядом со столом.", "The chair is next to the table.",
+        ("Стул рядом с ней.", "The chair is next to it.",
          "preposition", "next to — «рядом с», два слова."),
     ],
     "scene": [
@@ -354,9 +354,9 @@ LESSONS["6.1"] = {
         ("Tom", "The chair is next to the table, and the box is behind it."),
     ],
     "ask": [
-        "Where is the pen?",
-        "Is the book on the table?",
-        "Where is the box?",
+        "Where is your pen?",
+        "Where is your book?",
+        "Is your chair next to the table?",
     ],
 }
 
@@ -383,9 +383,9 @@ LESSONS["6.2"] = {
         ("Tom", "My keys are in the bedroom. My phone is somewhere here."),
     ],
     "ask": [
-        "What is Tom looking for?",
-        "Does Anna see the phone?",
-        "Where are Tom's keys?",
+        "Where are your keys?",
+        "Can you see your phone?",
+        "Did you lose your key?",
     ],
 }
 
@@ -411,9 +411,9 @@ LESSONS["6.3"] = {
         ("Tom", "The shop is far, but my home is nearby."),
     ],
     "ask": [
-        "Where does Tom put the book?",
-        "Is the shelf in the corner?",
-        "Is the shop near Tom's home?",
+        "Is your home nearby?",
+        "Is your shop far or near?",
+        "Can you put your book here?",
     ],
 }
 
@@ -443,9 +443,9 @@ LESSONS["7.1"] = {
         ("Tom", "My sister. We live together."),
     ],
     "ask": [
-        "What does Tom have in the photo?",
-        "Are these Tom's parents?",
-        "Does Tom live with his sister?",
+        "Do you have a big family?",
+        "Do you live with your parents?",
+        "Can you tell me about your family?",
     ],
 }
 
@@ -471,9 +471,9 @@ LESSONS["7.2"] = {
         ("Tom", "They are my friends. Their names are Tom and Anna."),
     ],
     "ask": [
-        "Is Tom's brother tall?",
-        "Whose name is Anna?",
-        "Are the people Tom's friends?",
+        "Do you have a brother?",
+        "Is your brother tall?",
+        "Do you have many friends?",
     ],
 }
 
@@ -500,9 +500,9 @@ LESSONS["7.3"] = {
         ("Tom", "Your family is big. My relatives live far."),
     ],
     "ask": [
-        "Is the woman in the photo Anna's aunt?",
-        "Does the boy look like Anna?",
-        "Are Anna's relatives near?",
+        "Do you look like your father?",
+        "Do you have an aunt?",
+        "Are there children in your family?",
     ],
 }
 
@@ -528,9 +528,9 @@ LESSONS["7.4"] = {
         ("Tom", "My family helps me every day."),
     ],
     "ask": [
-        "Does Tom have a brother?",
-        "Where does Tom's brother work?",
-        "Does Anna take care of her daughter?",
+        "Do you have a sister?",
+        "Does your sister study?",
+        "Do you take care of your family?",
     ],
 }
 
@@ -561,8 +561,8 @@ LESSONS["8.1"] = {
     ],
     "ask": [
         "What day is it today?",
-        "Is Saturday a working day for Tom?",
-        "Is Tom free on Sunday?",
+        "Do you rest on Saturday?",
+        "Is Sunday your day off?",
     ],
 }
 
@@ -589,9 +589,9 @@ LESSONS["8.2"] = {
         ("Tom", "Come on time tomorrow, please."),
     ],
     "ask": [
-        "What time is it first?",
-        "Is it early or late?",
-        "What does Tom drink in the morning?",
+        "What time is it now?",
+        "What do you drink in the morning?",
+        "Are you late today?",
     ],
 }
 
@@ -618,9 +618,9 @@ LESSONS["8.3"] = {
         ("Tom", "Yes. Every day I have a plan and a meeting."),
     ],
     "ask": [
-        "What time does Tom's lesson start?",
-        "What does Tom do after the lesson?",
-        "Is Tom busy every day?",
+        "When does your lesson start?",
+        "Do you go home after the lesson?",
+        "Do you read every day?",
     ],
 }
 
@@ -649,9 +649,9 @@ LESSONS["9.1"] = {
         ("Tom", "I want bread and an apple."),
     ],
     "ask": [
-        "What does Tom drink in the morning?",
-        "Does Anna like fish?",
-        "What does Tom want?",
+        "Do you like tea?",
+        "What do you want now?",
+        "Do you eat apples?",
     ],
 }
 
@@ -678,9 +678,9 @@ LESSONS["9.2"] = {
         ("Tom", "Let us walk in the park. It is fun."),
     ],
     "ask": [
-        "Does Tom drink coffee?",
-        "What does Anna not like?",
-        "Is Anna hungry?",
+        "Do you like coffee?",
+        "Are you hungry now?",
+        "Are you tired today?",
     ],
 }
 
@@ -696,7 +696,7 @@ LESSONS["9.3"] = {
          "he/she/it → Does, а like без -s."),
         ("Да, нравится.", "Yes, I do.", "aux_verb",
          "Короткий ответ повторяет do, а не like."),
-        ("Я слушаю музыку вечером.", "I listen to music in the evening.",
+        ("Я слушаю музыку каждый день.", "I listen to music every day.",
          "preposition", "listen TO music — с предлогом to."),
     ],
     "scene": [
@@ -707,9 +707,9 @@ LESSONS["9.3"] = {
         ("Tom", "I like sport. I play football and I dance."),
     ],
     "ask": [
-        "Does Anna like music?",
-        "Does Anna's brother like football?",
-        "What does Tom play?",
+        "Do you like music?",
+        "When do you listen to music?",
+        "Does your friend like football?",
     ],
 }
 
@@ -737,8 +737,8 @@ LESSONS["9.4"] = {
         ("Tom", "My day is long. I rest on Sunday."),
     ],
     "ask": [
-        "Does Tom get up at seven?",
-        "Where does Anna have breakfast?",
-        "What does Anna do in the evening?",
+        "What time do you get up?",
+        "Where do you have breakfast?",
+        "What do you do in the evening?",
     ],
 }

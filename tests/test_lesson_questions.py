@@ -1,0 +1,116 @@
+# -*- coding: utf-8 -*-
+# =========================================================
+# TESTS/TEST_LESSON_QUESTIONS.PY — вопросы уроков обращены К УЧЕНИКУ (06.12.2026)
+# =========================================================
+#   python tests\test_lesson_questions.py     (без окна, без модели, ~1 с)
+#
+# Живой урок 3.1 (06.12.2026). Бот показал сцену:
+#     Tom: My name is Tom.
+#     Anna: My name is Anna. Nice to meet you.
+# и сразу спросил: «What is Anna's name?» — ответ стоял строкой выше.
+# Ученик: «я такую хуйню даже проходить не буду».
+#
+# Причина — не приложение, а МАТЕРИАЛ: все 96 вопросов во всех 32 уроках
+# были викториной по сцене («Does Tom…?», «Is Anna…?»), почти всегда про
+# имена героев, и почти всегда с ответом, который лежит перед глазами.
+#
+# Правило 1.10 (docs/GRABLI.md): вопрос урока — УЧЕНИКУ. Понимание сцены
+# проверяют уроки-аудирования, у speaking-урока другая задача — заставить
+# ученика сказать фразу о СЕБЕ.
+#
+# Проверяем (машинно, без суждений о смысле):
+#   1) форма: «?» или задание с please;
+#   2) нет имён героев сцены этого урока;
+#   3) нет третьего лица (he/she/his/her/they/their);
+#   4) вопрос обращён к ученику: you/your, или задание, или now/today/here;
+#   5) длина не больше потолка уровня + 2 слова;
+#   6) один и тот же вопрос не стоит в двух уроках.
+# =========================================================
+
+import json
+import os
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+os.chdir(ROOT)
+
+for _stream in (sys.stdout, sys.stderr):
+    try:
+        if _stream.encoding and _stream.encoding.lower() != "utf-8":
+            _stream.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
+
+import build_lessons                                          # noqa: E402
+
+FAILED = []
+FILES = (("data/lessons_a0.json", "A0"),
+         ("data/lessons_a1.json", "A1"),
+         ("data/lessons_a2.json", "A2"))
+
+
+def check(name, ok, detail=""):
+    print(("  ✅ " if ok else "  ❌ ") + name + ("" if ok else "  ← " + str(detail)))
+    if not ok:
+        FAILED.append(name)
+    return ok
+
+
+def lessons_of(path):
+    try:
+        with open(path, encoding="utf-8") as fh:
+            data = json.load(fh)
+    except OSError:
+        return {}
+    return (data.get("lessons") or {}) if isinstance(data, dict) else {}
+
+
+def main():
+    print("=" * 62)
+    print("Вопросы уроков: обращены к УЧЕНИКУ, а не к сцене (1.10)")
+    print("=" * 62)
+
+    total = 0
+    seen = {}
+    for path, level in FILES:
+        lessons = lessons_of(path)
+        if not lessons:
+            continue
+        with_ask = {lid: mat for lid, mat in lessons.items()
+                    if isinstance(mat, dict) and mat.get("ask")}
+        print("\n[%s] %s: уроков с вопросами %d" % (level, path, len(with_ask)))
+        check("%s: вопросы есть хоть у одного урока" % level, bool(with_ask),
+              len(with_ask))
+        for lid in sorted(with_ask):
+            mat = with_ask[lid]
+            speakers = [str((row or {}).get("who") or "")
+                        for row in (mat.get("scene") or ())
+                        if isinstance(row, dict)]
+            ask = [str(q) for q in (mat.get("ask") or ()) if str(q).strip()]
+            total += len(ask)
+            check("%s: 3 вопроса" % lid, len(ask) == 3, len(ask))
+            for q in ask:
+                problems = build_lessons.check_ask(q, speakers, level)
+                check("%s: %s" % (lid, q), not problems,
+                      "; ".join(problems))
+                first = seen.get(q.lower())
+                check("%s: вопрос не повторяет урок %s" % (lid, first or "—"),
+                      not first or first == lid, q)
+                seen.setdefault(q.lower(), lid)
+
+    print("\n[-] Итог")
+    check("вопросов проверено: %d" % total, total >= 90, total)
+    check("в старом материале не осталось вопросов про имя героя",
+          not [q for q in seen if "anna" in q or "tom" in q], seen)
+
+    print("\n" + "=" * 62)
+    if FAILED:
+        print("ПРОВАЛЕНО: %d → %s" % (len(FAILED), FAILED[:10]))
+        sys.exit(1)
+    print("ВСЁ ЗЕЛЁНОЕ")
+
+
+if __name__ == "__main__":
+    main()
