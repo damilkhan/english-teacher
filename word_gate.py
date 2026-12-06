@@ -28,6 +28,13 @@ CONFIRMED_LEVEL = 2
 
 # Проходной балл ворот: 80 % слов карты (та же цифра, что у петли).
 PASS_PERCENT = 80
+# Решение ученика 06.12.2026 (вариант 2): недобор переносится в следующую
+# карту, как в петле (§111) — там порог выше. Но есть и жёсткий пол: если
+# усвоено МЕНЬШЕ FLOOR_PERCENT, карта закрыта (слова явно не учили).
+# Между полом и порогом карта открывается «с долгом»: следующий порог выше.
+FLOOR_PERCENT = 40
+# Перенос не может быть больше: порог и так не выше 100 %.
+MAX_CARRY = 20
 
 
 def _key(text):
@@ -84,6 +91,44 @@ def block_report(profile, point_id, level=None):
             "percent": percent, "need": need, "passed": confirmed >= need,
             "has_words": True}
 
+
+def location_gate(profile, locations, target_id):
+    """Ворота ОДНОЙ карты с переносом недобора из прошлых карт.
+
+    locations — карты по порядку: [{"id", "points", "level", "completed"}]
+    (completed — все уроки карты пройдены). Проходим цепочкой: недобор
+    ПРОЙДЕННОЙ карты поднимает порог следующей (как в петле), но не выше
+    100 %. Перенос не хранится в профиле: он каждый раз выводится из данных,
+    поэтому его нельзя «потерять» или задвоить при перерисовке карты.
+
+    Возвращает {"percent","required","carry_in","floor","passed","carry_out",
+               "blocked_by_words"} или None, если карты нет в плане.
+    """
+    carry = 0
+    result = None
+    for loc in locations or ():
+        percent = int(location_report(profile, loc.get("points"),
+                                      loc.get("level")).get("percent", 0))
+        required = max(1, min(100, PASS_PERCENT + int(carry)))
+        # Долг поднимает не только цель, но и МИНИМУМ: карта с долгом
+        # открывается не с 40 %, а с 40 % + перенос. Иначе перенос был бы
+        # только надписью и ни на что не влиял.
+        floor = max(1, min(100, FLOOR_PERCENT + int(carry)))
+        passed = percent >= required
+        soft = percent >= floor
+        if str(loc.get("id")) == str(target_id):
+            result = {"location": str(target_id), "percent": percent,
+                      "required": required, "carry_in": int(carry),
+                      "floor": floor, "passed": passed,
+                      "soft": soft, "blocked_by_words": not soft,
+                      "carry_out": 0 if passed else min(MAX_CARRY,
+                                                       required - percent)}
+            break
+        if not loc.get("completed"):
+            carry = 0            # карту ещё проходят — переносить нечего
+            continue
+        carry = 0 if passed else min(MAX_CARRY, required - percent)
+    return result
 
 def location_report(profile, point_ids, level=None):
     """Сводка ворот по карте: суммарно по блокам, у которых есть словарь."""

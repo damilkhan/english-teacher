@@ -1629,8 +1629,18 @@ class EnglishTeacherApp:
             import word_gate
             report = word_gate.block_report(self._active_profile(), point_id,
                                             level)
+            gate = word_gate.location_gate(
+                self._active_profile(),
+                self.progress_map.location_gates(self._active_profile()),
+                loc_id)
         except Exception:                            # noqa: BLE001
             return LESSON_LOCKED_NOTE
+        # Сначала — карта ЦЕЛИКОМ: если закрыта она, блок тем более.
+        if gate and gate.get("blocked_by_words"):
+            return ("🔒 Эта карта закрыта по СЛОВАМ: усвоено %d %%, а минимум "
+                    "сейчас %d %% (80 %% — норма, плюс перенос долга). Открой "
+                    "вкладку «Слова» и повтори — тогда откроется."
+                    % (gate.get("percent", 0), gate.get("floor", 0)))
         if report.get("has_words") and not report.get("passed"):
             return ("🔒 Сначала слова этого блока: усвоено %d из %d, нужно %d "
                     "(80 %%). Открой вкладку «Слова» и повтори — тогда урок "

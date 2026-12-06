@@ -115,16 +115,41 @@ def main():
     done = {"completed_lessons": all_lessons}
     check("без словаря — как раньше (открыто)",
           pm.get_location_state("forest", done) == progress_map.UNLOCKED)
+    # Вариант 2 (решение ученика 06.12.2026): порог 80 % + перенос долга,
+    # и жёсткий ПОЛ 40 %: ниже пола карта закрыта.
     few = dict(done)
     few["vocabulary"] = [{"en": w, "level": 3} for w in all_words[:100]]
-    check("100 слов из %d — следующая карта ЗАКРЫТА" % len(all_words),
+    check("100 слов из %d (25 %%) — ниже пола, карта ЗАКРЫТА" % len(all_words),
           pm.get_location_state("forest", few) == progress_map.LOCKED,
           pm.get_location_state("forest", few))
+
+    half = dict(done)
+    half["vocabulary"] = [{"en": w, "level": 3} for w in all_words[:200]]
+    check("200 слов (49 %%) — выше пола, карта открыта С ДОЛГОМ",
+          pm.get_location_state("forest", half) == progress_map.UNLOCKED,
+          pm.get_location_state("forest", half))
+
     many = dict(done)
     many["vocabulary"] = [{"en": w, "level": 3} for w in all_words]
-    check("все слова подтверждены — карта открыта",
+    check("все слова подтверждены — карта открыта без долга",
           pm.get_location_state("forest", many) == progress_map.UNLOCKED,
           pm.get_location_state("forest", many))
+
+    # --- 5b. ПЕРЕНОС: долг поднимает порог следующей карты
+    print("\n[5b] Перенос долга в следующую карту")
+    gates = pm.location_gates(half)
+    dead = word_gate.location_gate(half, gates, "desert")
+    forest = word_gate.location_gate(half, gates, "forest")
+    check("Пустыня: 49 %%, порог 80, пол 40",
+          dead["required"] == 80 and dead["floor"] == 40, dead)
+    check("Лес унаследовал долг (перенос > 0)", forest["carry_in"] > 0, forest)
+    check("порог Леса поднят до 100 %", forest["required"] == 100, forest)
+    check("пол Леса тоже поднят (60 %)", forest["floor"] == 60, forest)
+
+    full_gates = pm.location_gates(many)
+    clean = word_gate.location_gate(many, full_gates, "forest")
+    check("без долга порог Леса снова 80 %",
+          clean["required"] == 80 and clean["carry_in"] == 0, clean)
 
     # --- 7. блок без словаря не запирает
     print("\n[6] Блок без словаря в воротах не участвует")

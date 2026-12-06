@@ -378,6 +378,23 @@ class ProgressMap:
         previous = order[idx - 1]
         return UNLOCKED if self.get_point_state(previous, profile) == COMPLETED else LOCKED
 
+    def location_gates(self, profile: Optional[Dict[str, Any]]) -> List[Dict[str, Any]]:
+        """Карты плана по порядку для цепочки порогов (см. word_gate).
+
+        Каждая карта: id, блоки, уровень и «пройдена ли по урокам». Нужно,
+        чтобы недобор шёл от карты к карте, как в петле (§111).
+        """
+        done = self.done_lessons(profile)
+        out: List[Dict[str, Any]] = []
+        for loc_id in self._location_order:
+            loc = self._locations.get(loc_id) or {}
+            lessons = self._location_lessons.get(loc_id) or []
+            out.append({"id": loc_id,
+                        "points": [p.get("id") for p in self.points_of(loc_id)],
+                        "level": str(loc.get("level") or ""),
+                        "completed": bool(lessons)
+                                       and all(lid in done for lid in lessons)})
+        return out
     def location_words_passed(self, location_id: str,
                               profile: Optional[Dict[str, Any]]) -> bool:
         """Усвоены ли слова карты (ворота word_gate). True — можно дальше.
@@ -390,14 +407,17 @@ class ProgressMap:
             return True
         try:
             import word_gate
-            level = str((self._locations.get(str(location_id)) or {})
-                        .get("level") or "")
-            points = [p.get("id") for p in self.points_of(location_id)]
-            report = word_gate.location_report(profile, points, level)
+            gate = word_gate.location_gate(
+                profile, self.location_gates(profile), location_id)
         except Exception as exc:                     # noqa: BLE001
             print("⚠️ Ворота по словам не посчитались: %s" % exc)
             return True                              # не запираем из-за сбоя
-        return bool(report.get("passed"))
+        if not gate:
+            return True
+        # Вариант 2 (решение ученика 06.12.2026): порог 80 % + перенос
+        # недобора в следующую карту, как в петле. Но ниже ПОЛА (40 %)
+        # карта закрыта: слова явно не учили.
+        return not gate.get("blocked_by_words")
     def is_location_completed(self, location_id: str,
                                profile: Optional[Dict[str, Any]]) -> bool:
         """Все уроки локации пройдены (и уроки вообще есть).
