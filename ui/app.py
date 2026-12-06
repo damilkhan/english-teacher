@@ -4453,9 +4453,17 @@ class EnglishTeacherApp:
         missing = loop_tasks.missing(rules, level=level)
         if missing:
             print("🔁 Петля: нет материала по правилам %s" % ", ".join(missing))
+        if not rules:
+            # 🔴 06.12.2026 (решение ученика): «если ученик усвоил — идём
+            # изучать новое». Пробелов нет — петлю НЕ ведём и модель не
+            # зовём: урок засчитывается, и путь открыт дальше. Раньше здесь
+            # начинался разговор модели «про ошибки», которых нет.
+            return self._close_loop_without_gaps(
+                session, "все пробелы закрыты")
         if not items:
-            print("🔁 Петля: отрабатывать нечего — урок поведёт модель")
-            return False
+            # Пробелы есть, а фраз под них нет — не запираем и не выдумываем.
+            return self._close_loop_without_gaps(
+                session, "нет материала по правилам %s" % ", ".join(rules))
         if not session.start_loop(items):
             return False
         print("🔁 Петля: правила %s, пунктов %d"
@@ -4476,6 +4484,44 @@ class EnglishTeacherApp:
                                        for r in session.loop_rules),
                             len(items), edge))
         self._loop_ask(session)
+        return True
+
+    def _close_loop_without_gaps(self, session, reason=""):
+        """Петля не нужна: закрываем урок БЕЗ заданий и засчитываем.
+
+        Решение ученика 06.12.2026: «пробелы если исключены — двигаемся
+        дальше… усвоил — идём изучать новое». Петля — контрольная точка
+        блока, а не вечный повтор: если по правилам работы не осталось,
+        держать ученика в уроке нечем.
+        """
+        print("🔁 Петля: закрываю без заданий (%s)"
+              % (reason or "пробелов нет"))
+        try:
+            self.add_message(
+                self.teacher_name,
+                "🔁 Работу над ошибками проводить не с чего: %s. "
+                "Урок засчитываю — идём дальше." % (reason or "пробелов нет"))
+        except Exception:
+            pass
+        try:
+            session.finish()
+        except Exception as exc:
+            print("⚠️ Сессия петли не закрылась: %s" % exc)
+        try:
+            profile_store.record_lesson_completed(
+                session.lesson_id, (self.current_user or {}).get("id"))
+        except Exception as exc:
+            print("⚠️ Петля без заданий не засчиталась: %s" % exc)
+        self._end_lesson()
+        try:
+            self._refresh_side_views()
+        except Exception:
+            pass
+        self._lesson_state("happy")
+        self._schedule_nav_after_lesson(session, "", delay=0)
+        end_buttons = getattr(self, "_lesson_end_buttons", None)
+        if end_buttons is not None:
+            end_buttons(session, passed=True)
         return True
 
     def _loop_ask(self, session):

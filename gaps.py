@@ -283,6 +283,29 @@ def mastered_ids(user_id=None):
         return set()
 
 
+def mastered_stamps(user_id=None):
+    """{правило: когда отмечено «усвоено»} — §135.2 (06.12.2026).
+
+    Отметка живёт в drill_state (три верных подряд), но aggregate её НЕ
+    применял к правилам: проверял только пары библиотеки. Из-за этого
+    word_choice / verb_form / article, закрытые 03–05.12, снова попадали в
+    петлю каждого блока — ученик: «я их исправил, зачем опять?».
+
+    Ключи пар («pair|…», «a2.lay_lie») сюда не идут: у них своя отметка.
+    """
+    try:
+        state = stats_store.drill_state(user_id)
+    except Exception:
+        return {}
+    out = {}
+    for rule, item in (state or {}).items():
+        stamp = str((item or {}).get("mastered_at") or "").strip()
+        if not stamp or str(rule).startswith("pair|") or "." in str(rule):
+            continue
+        out[str(rule)] = stamp
+    return out
+
+
 def aggregate(rows=None, user_id=None):
     """Свести записи по правилам: [( правило, сколько, примеры, даты ), …].
 
@@ -294,6 +317,11 @@ def aggregate(rows=None, user_id=None):
     # Если записи передали СНАРУЖИ и ученик не назван — считаем как дали
     # (отчёты и тесты видят ровно то, что положили).
     done = mastered_ids(user_id) if (rows is None or user_id is not None) else set()
+    # §135.2: усвоенное правило пробелом НЕ считается — пока по нему нет
+    # СВЕЖИХ ошибок (позже отметки). Новая ошибка снимает отметку сама
+    # (stats_store.drill_fail), но правки из фото/урока отметку не трогают,
+    # поэтому решает ВРЕМЯ последней ошибки.
+    stamps = mastered_stamps(user_id) if (rows is None or user_id is not None) else {}
     pair_cache = {}          # (было, стало) → правило библиотеки (05.12.2026)
     buckets = {}
     for row in data:
@@ -340,8 +368,15 @@ def aggregate(rows=None, user_id=None):
     out.sort(key=lambda b: (b["rule"] == "other", -b["count"], b["rule"]))
     limit = gap_threshold()
     for bucket in out:
+        stamp = str(stamps.get(bucket["rule"]) or "")
+        # §135.2: «усвоено» = отметка есть, а ошибок ПОСЛЕ неё нет. Такие
+        # правила остаются в таблице (видно глазами), но пробелом не считаются
+        # и в петлю не идут: усвоил — двигаемся дальше (решение ученика).
+        bucket["mastered"] = bool(stamp) and bucket["last"] <= stamp
         # «без правила» пробелом не считается, даже если встречалось 10 раз
-        bucket["is_gap"] = bucket["count"] >= limit and bucket["rule"] != "other"
+        bucket["is_gap"] = (bucket["count"] >= limit
+                            and bucket["rule"] != "other"
+                            and not bucket["mastered"])
     return out
 
 

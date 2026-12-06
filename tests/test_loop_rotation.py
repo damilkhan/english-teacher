@@ -156,6 +156,112 @@ def main():
     finally:
         profile_store.progress_path = real_path
 
+    # --- 6b. усвоенное правило петлю не поднимает
+    print("\n[6b] Усвоил — в петлю не идёт")
+    import gaps
+    import stats_store
+    rows = [
+        {"rule": "article", "wrong": "this is book", "correct": "this is a book",
+         "date": "2026-11-18T22:00:00"},
+        {"rule": "article", "wrong": "this is apple", "correct": "this is an apple",
+         "date": "2026-11-18T22:10:00"},
+        {"rule": "verb_form", "wrong": "i have eat", "correct": "i have eaten",
+         "date": "2026-11-20T10:00:00"},
+        {"rule": "verb_form", "wrong": "she go", "correct": "she goes",
+         "date": "2026-12-05T10:00:00"},
+    ]
+    real_state = stats_store.drill_state
+    stats_store.drill_state = lambda user_id=None: {
+        "article": {"streak": 3, "mastered_at": "2026-12-01T00:00:00"},
+        "verb_form": {"streak": 3, "mastered_at": "2026-12-01T00:00:00"},
+    }
+    try:
+        table = {b["rule"]: b for b in gaps.aggregate(rows=rows, user_id=1)}
+        check("усвоенное правило в таблице есть", "article" in table, list(table))
+        check("ошибок после отметки нет → усвоено",
+              table["article"]["mastered"] is True, table["article"])
+        check("усвоенное правило — НЕ пробел",
+              table["article"]["is_gap"] is False, table["article"])
+        check("ошибка ПОСЛЕ отметки возвращает правило",
+              table["verb_form"]["mastered"] is False
+              and table["verb_form"]["is_gap"] is True, table["verb_form"])
+        rules_now = [b["rule"] for b in gaps.aggregate(rows=rows, user_id=1)
+                     if b.get("is_gap")]
+        check("в петлю усвоенное не попадает",
+              "article" not in rules_now and "verb_form" in rules_now, rules_now)
+    finally:
+        stats_store.drill_state = real_state
+
+    # правила берутся ТОЛЬКО из пробелов
+    check("session_rules пропускает усвоенное",
+          all(b.get("is_gap") for b in
+              __import__("loop_progress").session_rules()))
+
+    # --- 6c. пробелов нет — урок засчитан без заданий
+    print("\n[6c] Пробелов нет — урок засчитан, модель не зовётся")
+    import lesson as lesson_mod
+    from ui.app import EnglishTeacherApp as App
+
+    class Empty(object):
+        teacher_name = "Verbot"
+        current_user = {"id": 1}
+
+        def __init__(self, session):
+            self.session = session
+            self.messages = []
+            self.ended = 0
+            self.nav = []
+            self.buttons = []
+            self.states = []
+
+        def add_message(self, sender, text, **kw):
+            self.messages.append(str(text))
+
+        def _end_lesson(self):
+            self.ended += 1
+
+        def _refresh_side_views(self):
+            return None
+
+        def _lesson_state(self, name):
+            self.states.append(name)
+
+        def _schedule_nav_after_lesson(self, session, block_done="", delay=0, **kw):
+            self.nav.append(session.lesson_id)
+
+        def _lesson_end_buttons(self, session, passed=True):
+            self.buttons.append(bool(passed))
+
+    tmp2 = tempfile.mkdtemp(prefix="et_loop_empty_")
+    real_path2 = profile_store.progress_path
+    try:
+        profile_store.progress_path = lambda user_id=None: os.path.join(
+            tmp2, "user_1_progress.json")
+        with open(profile_store.progress_path(), "w", encoding="utf-8") as fh:
+            fh.write('{"completed_lessons": []}')
+        session = lesson_mod.LessonSession("2.8", lesson_type="loop",
+                                           title="Работа над ошибками", code="2.8")
+        session.start_loop()
+        app = Empty(session)
+        ok = App._close_loop_without_gaps(app, session, "все пробелы закрыты")
+        check("закрытие прошло", ok is True)
+        check("сессия закрыта", session.finished is True, session.finished)
+        check("урок засчитан в профиле",
+              "2.8" in (profile_store.load().get("completed_lessons") or []),
+              profile_store.load().get("completed_lessons"))
+        check("ученику сказали причину",
+              any("не с чего" in m for m in app.messages), app.messages)
+        check("урок свернулся, навигация и кнопки есть",
+              app.ended == 1 and app.nav == ["2.8"] and app.buttons == [True],
+              (app.ended, app.nav, app.buttons))
+    finally:
+        profile_store.progress_path = real_path2
+
+    # пустые правила: план не выдумывает задания
+    check("при пустых правилах петля закрывается",
+          "return self._close_loop_without_gaps(" in
+          open(os.path.join(ROOT, "ui", "app.py"), encoding="utf-8").read())
+
     # --- 7. сцепка в приложении
     print("\n[7] Сцепка в приложении")
     with open(os.path.join(ROOT, "ui", "app.py"), encoding="utf-8") as fh:
