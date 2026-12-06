@@ -200,6 +200,31 @@ def check_blocks():
 # =========================================================
 # 2. Материал урока (правила 1.1 - 1.3)
 # =========================================================
+# 🔴 §146.1 (06.12.2026, жалоба ученика): «ты опять создал диалог и вот эти
+# постоянно фразы says, says, says… уже заебало». Рассказ урока-РАССКАЗА
+# обязан быть ПОВЕСТВОВАНИЕМ. Диалог («Tom says: Hello!») — брак: это не
+# рассказ, а сцена в кавычках, и вопросов по нему не задать.
+DIALOG_MARKERS = (" says:", " asks:", " tells:", " answers:", " replied:")
+
+
+def story_problems(story):
+    """Замечания к рассказу: пусто — это рассказ, не диалог."""
+    out = []
+    for line in (story or ()):
+        text = str(line or "").strip()
+        low = " " + text.lower()
+        hit = [m.strip() for m in DIALOG_MARKERS if m in low]
+        if hit:
+            out.append("рассказ написан ДИАЛОГОМ (%s): %r - нужен рассказ от "
+                       "третьего лица" % (", ".join(hit), text[:60]))
+    says = sum(1 for line in (story or ())
+               if " says " in (" " + str(line or "").lower()))
+    if says > 2:
+        out.append("в рассказе %d раз повторяется «says» - переписать "
+                   "повествованием" % says)
+    return out
+
+
 def check_material():
     for loc_id, point, row in plan_rows():
         lid = str(row.get("id"))
@@ -217,6 +242,9 @@ def check_material():
             elif len(story) < 3:
                 problem(lid, "рассказ короче 3 строк - пересказывать нечего "
                              "(строк: %d)" % len(story))
+            if (mat.get("quiz")):
+                for one in story_problems(story):
+                    problem(lid, one)
             if not lesson_material.tasks_count(lid):
                 problem(lid, "в уроке НОЛЬ заданий - закрыть его нечем")
         if kind == "photo" and not mat:

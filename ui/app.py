@@ -2036,6 +2036,9 @@ class EnglishTeacherApp:
         # 🔴 §146 (06.12.2026): РАССКАЗ говорит ПРИЛОЖЕНИЕ — слово в слово из
         # файла. Модель рассказ НЕ сочиняет и НЕ пересказывает: на живой
         # истории 1.5 она ушла в допрос про завтрак и работу.
+        # 🔴 §146.1 (06.12.2026, жалоба ученика): «не надо озвучивать весь
+        # текст». Синтезатор читал рассказ целиком, ученик не дослушал и
+        # злился. Теперь рассказ — ТЕКСТ в чате, голоса нет.
         try:
             story_now = lesson_material.story_lines(data.get("id"))
         except Exception as exc:
@@ -2046,9 +2049,8 @@ class EnglishTeacherApp:
             self.add_message(self.teacher_name,
                              "\U0001F4D6 Рассказ урока:\n" + "\n".join(story_now))
             self.add_message(self.teacher_name,
-                             "\U0001F9E9 Слушай внимательно — потом я задам "
-                             "вопросы по рассказу. Отвечай по-английски.")
-            self._say_after_current(" ".join(story_now))
+                             "\U0001F9E9 Прочитай рассказ — потом я задам "
+                             "вопросы по нему. Отвечай по-английски.")
             print("\U0001F4D6 §146: рассказ из файла (%d строк), вопросов на "
                   "запуск: %d" % (len(story_now),
                                   len(lesson_material.ask(data.get("id")))))
@@ -5793,6 +5795,15 @@ class EnglishTeacherApp:
                 return self._credit_task(session, text, marked=False)
             if session.note_task_attempt() >= lesson_mod.MAX_TASK_ATTEMPTS:
                 return self._credit_task(session, text, marked=True)
+            return False
+        # 🔴 §146.1 (06.12.2026): урок-РАССКАЗ. Вопрос по тексту проверяет
+        # ПОНИМАНИЕ, а не форму. Живой прогон: Аналитик нашёл «ошибку» в верном
+        # ответе «Her name is Anna.» и задание ушло в «ждём повтор» — урок
+        # повторял один и тот же вопрос 57 ходов подряд. Зачёт сразу.
+        if (phase == lesson_mod.TASK_ASK
+                and (self._material_of(session.lesson_id) or {}).get("quiz")):
+            if lesson_mod.answer_or_confirmed(text, result.get("question_ok")):
+                return self._credit_task(session, text, marked=False)
             return False
         answered_q = str(getattr(self, "_question_being_answered", "") or "")
         if (phase == lesson_mod.TASK_ASK and answered_q
