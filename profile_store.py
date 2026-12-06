@@ -588,6 +588,39 @@ def update_vocabulary_card(word, en, success, user_id=None):
     return card
 
 
+def register_word_lesson_answer(word, en, success, user_id=None):
+    """Ответ УРОКА СЛОВ (страница «Слова») → в словарь повторов.
+
+    🔴 06.12.2026: до этой правки урок слов НЕ трогал словарь повторов, и
+    уровень слова рос только при переводе в чате. Из-за этого ворота карты
+    («усвоено 36 из 45») не могли открыться никогда: урок «помню» сдан, а
+    подтверждённых слов ноль. Теперь верный ответ урока поднимает уровень
+    карточки (0/1/3/7/21), промах — на завтра (как в повторении).
+
+    Карточки нет (слово урока ещё не переводили) — создаём её сразу с
+    уровнем 1/0, иначе подтверждать было бы нечего.
+    """
+    word = str(word or "").strip()
+    en = str(en or "").strip()
+    if not en:
+        return None
+    profile = load(user_id)
+    cards = profile.get("vocabulary")
+    if not isinstance(cards, list):
+        cards = []
+    card = vocabulary.find_card(cards, word or en, en)
+    if card is None:
+        card = vocabulary.new_card(word or en, en, "")
+        cards.append(card)
+    if success:
+        vocabulary.register_success(card)
+    else:
+        vocabulary.register_miss(card)
+    profile["vocabulary"] = cards
+    _write(profile, progress_path(user_id))
+    return card
+
+
 def vocab_last_session(user_id=None):
     """Когда последний раз был заход повторения слов («ГГГГ-ММ-ДД» или "")."""
     profile = load(user_id)

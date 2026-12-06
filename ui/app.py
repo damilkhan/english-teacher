@@ -1613,6 +1613,30 @@ class EnglishTeacherApp:
             if getattr(self, "vocab_panel", None) is None:
                 self._vocab_home_show()
 
+    def _start_blocked_note(self, lesson_id, point_id=""):
+        """Почему урок закрыт — ЧЕЛОВЕЧЕСКИМИ словами.
+
+        🔴 06.12.2026: раньше любая закрытость говорила «начни с открытого»,
+        и ученик не понимал, чего не хватает. Теперь, если мешают СЛОВА,
+        говорим прямо: «усвоено 27 из 45, нужно 36» и что делать.
+        """
+        try:
+            if not point_id:
+                point_id = self._point_of_lesson(lesson_id)
+            loc_id = self.progress_map.location_of(point_id)
+            level = str((self.progress_map.get_location(loc_id) or {})
+                        .get("level") or "")
+            import word_gate
+            report = word_gate.block_report(self._active_profile(), point_id,
+                                            level)
+        except Exception:                            # noqa: BLE001
+            return LESSON_LOCKED_NOTE
+        if report.get("has_words") and not report.get("passed"):
+            return ("🔒 Сначала слова этого блока: усвоено %d из %d, нужно %d "
+                    "(80 %%). Открой вкладку «Слова» и повтори — тогда урок "
+                    "и следующие откроются."
+                    % (report["confirmed"], report["total"], report["need"]))
+        return LESSON_LOCKED_NOTE
     def _block_is_locked(self, point_id, profile=None):
         """Блок закрыт? (красный жетон: предыдущий блок не пройден)"""
         profile = self._active_profile() if profile is None else profile
@@ -1710,7 +1734,8 @@ class EnglishTeacherApp:
         # закрытый урок (предыдущий не пройден) не начинаем — даже если
         # id пришёл не из окна блока (защита в глубине)
         if self._lesson_is_locked(data["id"]) and not self._test_tail_flag():
-            self.add_message(self.teacher_name, LESSON_LOCKED_NOTE)
+            self.add_message(self.teacher_name,
+                             self._start_blocked_note(data["id"], data.get("point_id")))
             return None
 
         # урок «голосом» невозможен без микрофона и без распознавания
@@ -4294,7 +4319,21 @@ class EnglishTeacherApp:
                     getattr(session, "word_correct", 0) or 0) + 1
             except Exception:
                 session.word_correct = 1
-        elif text and not getattr(session, "word_show", False):
+        # 🔴 06.12.2026: ответ урока слов идёт в СЛОВАРЬ ПОВТОРОВ — именно он
+        # копит «подтверждённые» слова для ворот карты (word_gate). Раньше
+        # урок слов словарь не трогал, и ворота не могли открыться никогда.
+        # item берём ДО credit_task: после зачёта указатель уже следующий.
+        card_now = dict(item) if isinstance(item, dict) else dict(
+            getattr(session, "word_current", lambda: None)() or {})
+        try:
+            en_word = str(card_now.get("en") or "").strip()
+            if en_word:
+                profile_store.register_word_lesson_answer(
+                    str(card_now.get("ru") or ""), en_word, bool(ok),
+                    (self.current_user or {}).get("id"))
+        except Exception as exc:                 # noqa: BLE001
+            print("⚠️ Ответ урока слов не записан в словарь: %s" % exc)
+        if not ok and text and not getattr(session, "word_show", False):
             try:
                 self._translate_record(session, text, dict(item or {}))
             except Exception as exc:                 # noqa: BLE001

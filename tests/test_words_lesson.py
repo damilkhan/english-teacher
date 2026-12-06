@@ -243,9 +243,13 @@ def test_no_words(root):
     # Поэтому _start_words_lesson для пустого блока просто отказывается
     # (False), а решение принимает start_lesson ДО создания сессии.
     app, root = build()
-    session = lesson_mod.LessonSession("desert/1.6", lesson_type=lesson_mod.WORDS,
+    # Блок берём ТОТ, У КОТОРОГО СЛОВАРЯ НЕТ. Раньше здесь стоял
+    # point_9 Пустыни — но 06.12.2026 словарь всей Пустыни написан, и урок
+    # законно начался (тест устарел, код прав). Сейчас без словаря —
+    # Речная долина (river).
+    session = lesson_mod.LessonSession("river/1.6", lesson_type=lesson_mod.WORDS,
                                        title="Words: Learn", code="1.6",
-                                       point_id="point_9")
+                                       point_id="river/point_1")
     app.lesson = FakeLesson(session)
     ok = app._start_words_lesson(session)
     check("урок НЕ пошёл в модель (вернул False)", ok is False, ok)

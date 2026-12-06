@@ -378,6 +378,26 @@ class ProgressMap:
         previous = order[idx - 1]
         return UNLOCKED if self.get_point_state(previous, profile) == COMPLETED else LOCKED
 
+    def location_words_passed(self, location_id: str,
+                              profile: Optional[Dict[str, Any]]) -> bool:
+        """Усвоены ли слова карты (ворота word_gate). True — можно дальше.
+
+        Профиль без ключа `vocabulary` ворот не касается: у старых и
+        тестовых профилей словаря нет, и запирать из-за этого нельзя.
+        Блок без своего словаря (материал ещё не написан) тоже не мешает.
+        """
+        if not isinstance(profile, dict) or "vocabulary" not in profile:
+            return True
+        try:
+            import word_gate
+            level = str((self._locations.get(str(location_id)) or {})
+                        .get("level") or "")
+            points = [p.get("id") for p in self.points_of(location_id)]
+            report = word_gate.location_report(profile, points, level)
+        except Exception as exc:                     # noqa: BLE001
+            print("⚠️ Ворота по словам не посчитались: %s" % exc)
+            return True                              # не запираем из-за сбоя
+        return bool(report.get("passed"))
     def is_location_completed(self, location_id: str,
                                profile: Optional[Dict[str, Any]]) -> bool:
         """Все уроки локации пройдены (и уроки вообще есть).
@@ -418,7 +438,14 @@ class ProgressMap:
             return UNLOCKED
         previous = order[idx - 1]
         if self.is_location_completed(previous, profile):
-            return UNLOCKED
+            # 🔴 06.12.2026 (решение ученика 05.12.2026): «не усвоил норму —
+            # на следующую карту не проходит». Ворота по словам считает
+            # word_gate: подтверждённых слов карты должно быть 80 %. Профиль
+            # без словаря (старые/тестовые) ворот не касается — иначе мы
+            # запирали бы ученика из-за отсутствия данных.
+            if self.location_words_passed(previous, profile):
+                return UNLOCKED
+            return LOCKED
         # §95 (25.11.2026): «следующая по очереди» — пульсирует, остальные
         # нижние миры просто ОТКРЫТЫ (но не пройдены): уровень локации не
         # выше уровня ученика или он там уже учился. Уроки НЕ засчитаны.
