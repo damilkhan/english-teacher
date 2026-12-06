@@ -164,15 +164,44 @@ def stage_one(point_id, level=None, rounds=0, size=STAGE_SIZE):
     return items
 
 
-def stage_two(point_id, level=None, rounds=0, size=STAGE_SIZE, review=10):
+def rotate(cards, size, rounds):
+    """Взять своё ОКНО из списка так, чтобы за несколько заходов пройти всё.
+
+    Почему не «первые size штук» (как было до 06.12.2026): при 45 карточках в
+    блоке слова 21-45 не спрашивались НИКОГДА, и выучены они или нет — никто
+    не знал. Окно сдвигается на size каждый заход, поэтому все слова блока
+    проходятся за ceil(N/size) заходов, и ни одно не выпадает навсегда.
+    """
+    items = list(cards or ())
+    if not items:
+        return []
+    size = max(1, int(size or 1))
+    if len(items) <= size:
+        return items
+    start = (int(rounds or 0) * size) % len(items)
+    return [items[(start + i) % len(items)] for i in range(size)]
+
+
+def stage_two(point_id, level=None, rounds=0, size=STAGE_SIZE, review=10,
+              weak=None):
     """Этап 2 «помню»: слово СКРЫТО. Свои слова + повтор прошлых блоков.
 
     Раньше (петля для грамматики) проверялось ТОЛЬКО своё. Здесь — своё
     плюс review слов из прошлых блоков этой же карты: иначе слова блока 1
     никто больше никогда не спросит, а цель уровня — держать запас.
     """
+    cards = block_words(point_id, level)
+    # 🔴 06.12.2026: слабые слова спрашиваем ПЕРВЫМИ, остальные — окном по
+    # кругам. weak — слова, в которых ученик ошибался или которые ещё ни разу
+    # не подтвердил (их даёт приложение из словаря повторов).
+    weak_set = {str(w).strip().lower() for w in (weak or ()) if str(w).strip()}
+    first, rest = [], []
+    for card in cards:
+        en = str(card.get("en") or "").strip().lower()
+        (first if en and en in weak_set else rest).append(card)
+    chosen = first + rotate(rest, size, rounds)
     own = []
-    for card in block_words(point_id, level):
+    for card in chosen[:size]:
         own.append({
             "ru": str(card.get("ru") or ""),
             "en": str(card.get("en") or ""),
@@ -181,8 +210,6 @@ def stage_two(point_id, level=None, rounds=0, size=STAGE_SIZE, review=10):
             "show": False,         # слова НЕТ — вспоминай сам
             "point": card.get("point"),
         })
-    if len(own) > size:
-        own = own[:size]
     have = {str(it.get("en") or "").lower() for it in own}
     added = 0
     for old_point in earlier_points(point_id, level):

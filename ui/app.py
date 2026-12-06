@@ -4005,10 +4005,31 @@ class EnglishTeacherApp:
                 (self.current_user or {}).get("id")) or 0)
         except Exception:
             rounds = 0
+        # 🔴 06.12.2026: словарь повторов знает, где ученик ошибался и что ещё
+        # не подтверждал. Урок «помню» спрашивает такие слова ПЕРВЫМИ, а
+        # остальные берёт окном по кругам (word_drill.rotate) — так за 2-3
+        # захода спрашиваются ВСЕ слова блока, а не первые 20.
+        weak = []
+        if not show:
+            try:
+                cards = profile_store.vocabulary_cards(
+                    (self.current_user or {}).get("id")) or []
+                for card in cards:
+                    if not isinstance(card, dict):
+                        continue
+                    en = str(card.get("en") or "").strip()
+                    if not en:
+                        continue
+                    if int(card.get("misses") or 0) > 0 or int(card.get("level") or 0) <= 0:
+                        weak.append(en)
+            except Exception as exc:                 # noqa: BLE001
+                print("⚠️ Слабые слова не прочитались: %s" % exc)
+                weak = []
         try:
             if show:
                 return list(word_drill.stage_one(point_id, level, rounds=rounds))
-            return list(word_drill.stage_two(point_id, level, rounds=rounds))
+            return list(word_drill.stage_two(point_id, level, rounds=rounds,
+                                             weak=weak))
         except Exception as exc:                     # noqa: BLE001
             print("🎯 Слова: материал не собрался (%s)" % exc)
             return []
