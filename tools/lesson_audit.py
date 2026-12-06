@@ -356,6 +356,26 @@ class FakeApp:
         self.records.append({"text": text, "want": (phrase or {}).get("en")})
         return True
 
+    # 🔴 06.12.2026: аудит падал на промахе перевода —
+    # AttributeError: FakeApp has no attribute _note_corrections. Проверено
+    # и на ЧИСТОМ дереве: поломка была не от новых данных. Каждый новый метод
+    # приложения, который зовётся на промахе, обязан получить заглушку здесь,
+    # иначе ГЛАВНЫЙ страж уроков не доходит до конца.
+    def _note_corrections(self, *a, **k):
+        return None
+
+    def _loop_form_miss(self, *a, **k):
+        return None
+
+    def _note_pain_point(self, *a, **k):
+        return None
+
+    def _loop_pain_win(self, *a, **k):
+        return None
+
+    def _translate_verdict(self, *a, **k):
+        return None
+
 
 # ---------- прогон ----------
 def _say(app, ctl, replies, text, send):

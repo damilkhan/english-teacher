@@ -1,671 +1,2531 @@
 {
-  "version": 1,
-  "level": "A0",
-  "english": "american",
-  "status": "пилот 25.11.2026 — блоки 1 и 2 «Saying Hi» + «The Alphabet & Spelling», тексты пишет ассистент, ученик утверждает",
-  "note": "Материал урока A0: мини-сцена (4-6 реплик), 2-3 вопроса ТОЛЬКО по сцене, фразы на перевод. Язык сцены — самый простой: to be, одно-два слова в ответе. id совпадает с knowledge_base/curriculum.json (у Пустыни простые id: 1.1, 1.2 …).",
-  "lessons": {
-    "1.1": {
-      "topic": "Saying Hi",
-      "title": "Hello / Hi",
-      "words": [
-        "hello",
-        "hi",
-        "I am",
-        "my name is"
-      ],
-      "phrases": [
-        {
-          "ru": "Привет!",
-          "en": "Hi!",
-          "rule": "word_choice",
-          "why": "Hi! — короткое приветствие другу."
-        },
-        {
-          "ru": "Здравствуйте!",
-          "en": "Hello!",
-          "rule": "word_choice",
-          "why": "Hello! — нейтральное приветствие, можно любому."
-        },
-        {
-          "ru": "Я студент.",
-          "en": "I am a student.",
-          "rule": "word_choice",
-          "why": "I am = я. Дальше занятие или роль: I am a student."
-        },
-        {
-          "ru": "Привет! Приятно познакомиться.",
-          "en": "Hi! Nice to meet you.",
-          "rule": "word_choice",
-          "why": "Короткое приветствие без имени — имя в начале знакомства не обязательно."
-        }
-      ],
-      "scene": [
-        {
-          "who": "Tom",
-          "en": "Hello!"
-        },
-        {
-          "who": "Anna",
-          "en": "Hi!"
-        },
-        {
-          "who": "Tom",
-          "en": "I am Tom. Hello!"
-        },
-        {
-          "who": "Anna",
-          "en": "I am Anna. Hi!"
-        },
-        {
-          "who": "Tom",
-          "en": "Hi!"
-        }
-      ],
-      "ask": [
-        "Who says hi first: Tom or Anna?",
-        "Does Anna say hello or goodbye?",
-        "What is the man's name?"
-      ]
+ "version": 1,
+ "level": "A0",
+ "english": "american",
+ "status": "пилот 25.11.2026 — блоки 1 и 2 «Saying Hi» + «The Alphabet & Spelling», тексты пишет ассистент, ученик утверждает",
+ "note": "Материал урока A0: мини-сцена (4-6 реплик), 2-3 вопроса ТОЛЬКО по сцене, фразы на перевод. Язык сцены — самый простой: to be, одно-два слова в ответе. id совпадает с knowledge_base/curriculum.json (у Пустыни простые id: 1.1, 1.2 …).",
+ "lessons": {
+  "1.1": {
+   "topic": "Saying Hi",
+   "title": "Hello / Hi",
+   "words": [
+    "hello",
+    "hi",
+    "I am",
+    "my name is",
+    "today",
+    "nice to meet you",
+    "thank you very much",
+    "night",
+    "again"
+   ],
+   "phrases": [
+    {
+     "ru": "Привет!",
+     "en": "Hi!",
+     "rule": "word_choice",
+     "why": "Hi! — короткое приветствие другу."
     },
-    "1.2": {
-      "topic": "Saying Hi",
-      "title": "Good morning / Good evening",
-      "words": [
-        "good morning",
-        "good evening",
-        "good night",
-        "early",
-        "late"
-      ],
-      "phrases": [
-        {
-          "ru": "Доброе утро!",
-          "en": "Good morning!",
-          "rule": "word_choice",
-          "why": "Good morning — до полудня."
-        },
-        {
-          "ru": "Добрый вечер!",
-          "en": "Good evening!",
-          "rule": "word_choice",
-          "why": "Good evening — после шести, при встрече."
-        },
-        {
-          "ru": "Доброй ночи!",
-          "en": "Good night!",
-          "rule": "word_choice",
-          "why": "Good night — когда уходишь спать, а не при встрече."
-        },
-        {
-          "ru": "Уже поздно.",
-          "en": "It is late.",
-          "rule": "word_choice",
-          "why": "It is late — «уже поздно»."
-        }
-      ],
-      "scene": [
-        {
-          "who": "Tom",
-          "en": "Good morning!"
-        },
-        {
-          "who": "Anna",
-          "en": "Good morning! It is nine o'clock."
-        },
-        {
-          "who": "Tom",
-          "en": "Good evening!"
-        },
-        {
-          "who": "Anna",
-          "en": "Good evening! It is eight o'clock. It is late."
-        },
-        {
-          "who": "Tom",
-          "en": "Good night!"
-        }
-      ],
-      "ask": [
-        "What does Tom say first?",
-        "What does Anna say in the evening?",
-        "Is it late?"
-      ]
+    {
+     "ru": "Здравствуйте!",
+     "en": "Hello!",
+     "rule": "word_choice",
+     "why": "Hello! — нейтральное приветствие, можно любому."
     },
-    "1.3": {
-      "topic": "Saying Hi",
-      "title": "How are you?",
-      "words": [
-        "how are you",
-        "fine",
-        "thanks",
-        "and you",
-        "OK"
-      ],
-      "phrases": [
-        {
-          "ru": "Как дела?",
-          "en": "How are you?",
-          "rule": "word_choice",
-          "why": "How are you? — вопрос про дела, не про здоровье."
-        },
-        {
-          "ru": "Я в порядке, спасибо.",
-          "en": "I am fine, thanks.",
-          "rule": "word_choice",
-          "why": "I am fine, thanks — обычный ответ."
-        },
-        {
-          "ru": "А ты?",
-          "en": "And you?",
-          "rule": "word_choice",
-          "why": "And you? — вернуть вопрос."
-        },
-        {
-          "ru": "Нормально, спасибо.",
-          "en": "I am OK, thanks.",
-          "rule": "word_choice",
-          "why": "I am OK — тоже нормальный ответ."
-        }
-      ],
-      "scene": [
-        {
-          "who": "Tom",
-          "en": "Hello! How are you?"
-        },
-        {
-          "who": "Anna",
-          "en": "I am fine, thanks. And you?"
-        },
-        {
-          "who": "Tom",
-          "en": "I am OK, thanks."
-        },
-        {
-          "who": "Anna",
-          "en": "Good! See you!"
-        },
-        {
-          "who": "Tom",
-          "en": "See you!"
-        }
-      ],
-      "ask": [
-        "How is Anna today?",
-        "Is Tom fine or OK?",
-        "Does Anna ask Tom about his day?"
-      ]
+    {
+     "ru": "Я студент.",
+     "en": "I am a student.",
+     "rule": "word_choice",
+     "why": "I am = я. Дальше занятие или роль: I am a student."
     },
-    "1.4": {
-      "topic": "Saying Hi",
-      "title": "Goodbye",
-      "words": [
-        "goodbye",
-        "bye",
-        "see you",
-        "tomorrow",
-        "good night"
-      ],
-      "phrases": [
-        {
-          "ru": "До свидания!",
-          "en": "Goodbye!",
-          "rule": "word_choice",
-          "why": "Goodbye — нейтральное прощание."
-        },
-        {
-          "ru": "Пока!",
-          "en": "Bye!",
-          "rule": "word_choice",
-          "why": "Bye! — короткое прощание другу."
-        },
-        {
-          "ru": "Увидимся завтра!",
-          "en": "See you tomorrow!",
-          "rule": "word_choice",
-          "why": "See you + когда: tomorrow."
-        },
-        {
-          "ru": "Спокойной ночи!",
-          "en": "Good night!",
-          "rule": "word_choice",
-          "why": "Good night — только когда идёшь спать."
-        }
-      ],
-      "scene": [
-        {
-          "who": "Tom",
-          "en": "Goodbye!"
-        },
-        {
-          "who": "Anna",
-          "en": "Bye! See you tomorrow!"
-        },
-        {
-          "who": "Tom",
-          "en": "Yes, see you tomorrow."
-        },
-        {
-          "who": "Anna",
-          "en": "Good night!"
-        },
-        {
-          "who": "Tom",
-          "en": "Good night!"
-        }
-      ],
-      "ask": [
-        "What does Tom say first?",
-        "When does Anna see Tom again?",
-        "Is it morning or evening?"
-      ]
-    },
-    "1.5": {
-      "topic": "Saying Hi",
-      "title": "Listening: At the door",
-      "words": [
-        "door",
-        "hello",
-        "how are you",
-        "fine",
-        "thanks",
-        "come in"
-      ],
-      "story": [
-        "It is morning. Anna is at home.",
-        "The door opens. Tom is at the door.",
-        "Tom says: Hello, Anna! How are you?",
-        "Anna says: I am fine, thanks. And you?",
-        "Tom says: I am OK, thanks.",
-        "Anna says: Come in, please!",
-        "Tom says: Thank you!"
-      ],
-      "ask": [],
-      "phrases": []
-    },
-    "2.1": {
-      "topic": "The Alphabet & Spelling",
-      "title": "A, B, C…",
-      "words": [
-        "letter",
-        "name",
-        "first letter",
-        "alphabet"
-      ],
-      "phrases": [
-        {
-          "ru": "Это буква A.",
-          "en": "This is the letter A.",
-          "rule": "word_choice",
-          "why": "letter — буква."
-        },
-        {
-          "ru": "Моё имя — Том.",
-          "en": "My name is Tom.",
-          "rule": "word_choice",
-          "why": "Имя ставим в конце."
-        },
-        {
-          "ru": "Т, О, М.",
-          "en": "T, O, M.",
-          "rule": "spelling",
-          "why": "Имя по буквам, между буквами запятая."
-        },
-        {
-          "ru": "Эй, би, си.",
-          "en": "A, B, C.",
-          "rule": "word_choice",
-          "why": "Первые три буквы алфавита."
-        }
-      ],
-      "scene": [
-        {
-          "who": "Tom",
-          "en": "My name is Tom. T, O, M."
-        },
-        {
-          "who": "Anna",
-          "en": "My name is Anna. A, N, N, A."
-        },
-        {
-          "who": "Tom",
-          "en": "A, N, N, A. Anna!"
-        },
-        {
-          "who": "Anna",
-          "en": "Yes. T, O, M is Tom."
-        },
-        {
-          "who": "Tom",
-          "en": "Good! A, B, C..."
-        }
-      ],
-      "ask": [
-        "How many letters are in Tom's name?",
-        "Whose name has four letters?",
-        "Does Anna spell Tom's name?"
-      ]
-    },
-    "2.2": {
-      "topic": "The Alphabet & Spelling",
-      "title": "How do you spell it?",
-      "words": [
-        "spell",
-        "again",
-        "please",
-        "letter",
-        "name"
-      ],
-      "phrases": [
-        {
-          "ru": "Как это пишется по буквам?",
-          "en": "How do you spell it?",
-          "rule": "word_choice",
-          "why": "spell — говорить по буквам."
-        },
-        {
-          "ru": "Как пишется твоё имя?",
-          "en": "How do you spell your name?",
-          "rule": "word_choice",
-          "why": "your — твоё."
-        },
-        {
-          "ru": "Повтори, пожалуйста.",
-          "en": "Again, please.",
-          "rule": "word_choice",
-          "why": "again — ещё раз."
-        },
-        {
-          "ru": "Пишется A, N, N, A.",
-          "en": "It is A, N, N, A.",
-          "rule": "spelling",
-          "why": "Буквы называем по одной."
-        }
-      ],
-      "scene": [
-        {
-          "who": "Tom",
-          "en": "How do you spell your name?"
-        },
-        {
-          "who": "Anna",
-          "en": "A, N, N, A."
-        },
-        {
-          "who": "Tom",
-          "en": "Again, please."
-        },
-        {
-          "who": "Anna",
-          "en": "A, N, N, A. Anna."
-        },
-        {
-          "who": "Tom",
-          "en": "Thank you!"
-        }
-      ],
-      "ask": [
-        "Who asks Anna to spell her name?",
-        "How many times does Anna spell her name?",
-        "What is the last letter of Anna's name?"
-      ]
-    },
-    "2.3": {
-      "topic": "The Alphabet & Spelling",
-      "title": "My name in English",
-      "words": [
-        "first name",
-        "last name",
-        "spell",
-        "name",
-        "letter"
-      ],
-      "phrases": [
-        {
-          "ru": "Моё имя — Том.",
-          "en": "My first name is Tom.",
-          "rule": "word_choice",
-          "why": "first name — имя, не фамилия."
-        },
-        {
-          "ru": "Моя фамилия — Смит.",
-          "en": "My last name is Smith.",
-          "rule": "word_choice",
-          "why": "last name — фамилия."
-        },
-        {
-          "ru": "Как пишется твоя фамилия?",
-          "en": "How do you spell your last name?",
-          "rule": "word_choice",
-          "why": "Тот же вопрос, только про фамилию."
-        },
-        {
-          "ru": "Моя фамилия по буквам: S, M, I, T, H.",
-          "en": "S, M, I, T, H.",
-          "rule": "spelling",
-          "why": "Латиницей, буквы по одной."
-        }
-      ],
-      "scene": [
-        {
-          "who": "Anna",
-          "en": "What is your last name?"
-        },
-        {
-          "who": "Tom",
-          "en": "Smith. S, M, I, T, H."
-        },
-        {
-          "who": "Anna",
-          "en": "How do you spell your first name?"
-        },
-        {
-          "who": "Tom",
-          "en": "T, O, M."
-        },
-        {
-          "who": "Anna",
-          "en": "Thank you!"
-        }
-      ],
-      "ask": [
-        "What is Tom's last name?",
-        "How many letters are in the last name?",
-        "Does Anna spell her name?"
-      ]
-    },
-    "2.4": {
-      "topic": "The Alphabet & Spelling",
-      "title": "Email and address",
-      "words": [
-        "email",
-        "address",
-        "spell",
-        "at",
-        "dot",
-        "letter",
-        "number"
-      ],
-      "story": [
-        "Anna is at home. Her phone rings.",
-        "Tom asks: Can you give me your email address?",
-        "Anna says: Yes. It is anna at mail dot com.",
-        "Tom says: Let me write it. A, N, N, A at mail dot com.",
-        "Anna says: Yes, that is right.",
-        "Tom says: Thank you! See you on Monday."
-      ],
-      "ask": [],
-      "phrases": []
-    },
-    "3.5": {
-      "topic": "Introducing Yourself",
-      "title": "Listening: Two new friends",
-      "words": [
-        "name",
-        "from",
-        "new",
-        "friend",
-        "meet",
-        "nice",
-        "live"
-      ],
-      "story": [
-        "It is the first day at a new school.",
-        "A girl says: Hello! My name is Anna.",
-        "A boy says: Hi, Anna. I am Tom. Nice to meet you.",
-        "Anna asks: Where are you from?",
-        "Tom says: I am from a small town near the sea.",
-        "Anna says: I am from this city. I live near the school.",
-        "Tom says: Great! We are friends now."
-      ],
-      "ask": [],
-      "phrases": []
-    },
-    "4.4": {
-      "topic": "Numbers, Age & Phone",
-      "title": "Phone numbers",
-      "words": [
-        "phone",
-        "number",
-        "call",
-        "again",
-        "please",
-        "five",
-        "name"
-      ],
-      "story": [
-        "Tom wants to call Anna.",
-        "He asks: What is your phone number?",
-        "Anna says: It is five, five, two, one, oh, nine.",
-        "Tom says: Wait. Five, five, two, one, oh, nine?",
-        "Anna says: Yes, that is right.",
-        "Tom says: Thank you! I will call you at seven.",
-        "Anna says: Good. See you!"
-      ],
-      "ask": [],
-      "phrases": []
-    },
-    "5.5": {
-      "topic": "Colors & Objects",
-      "title": "Listening: In my bag",
-      "words": [
-        "bag",
-        "book",
-        "pen",
-        "red",
-        "green",
-        "blue",
-        "phone",
-        "keys"
-      ],
-      "story": [
-        "Anna opens her bag.",
-        "Inside there is a red book and a blue pen.",
-        "Tom asks: Is there a phone in your bag?",
-        "Anna says: Yes, my phone is here. It is green.",
-        "Tom asks: And what is that?",
-        "Anna says: Those are my keys.",
-        "Tom says: Your bag is full of things!"
-      ],
-      "ask": [],
-      "phrases": []
-    },
-    "6.4": {
-      "topic": "Where Is It?",
-      "title": "Listening: Where is my phone?",
-      "words": [
-        "where",
-        "phone",
-        "table",
-        "bag",
-        "under",
-        "on",
-        "look"
-      ],
-      "story": [
-        "Tom cannot find his phone.",
-        "He asks: Where is my phone?",
-        "Anna says: Look on the table.",
-        "Tom says: No, it is not on the table.",
-        "Anna says: Is it in your bag?",
-        "Tom says: Yes! It is in my bag, under the book.",
-        "Anna says: Good. Now call your mother."
-      ],
-      "ask": [],
-      "phrases": []
-    },
-    "7.5": {
-      "topic": "Family & People",
-      "title": "Listening: My family photo",
-      "words": [
-        "family",
-        "photo",
-        "mother",
-        "father",
-        "sister",
-        "brother",
-        "old"
-      ],
-      "story": [
-        "Anna shows Tom a photo of her family.",
-        "She says: This is my mother. She is a teacher.",
-        "Tom asks: Who is this man?",
-        "Anna says: That is my father. He works in a shop.",
-        "Tom asks: And is this your sister?",
-        "Anna says: Yes, her name is Kate. She is ten.",
-        "Tom says: What a nice family!"
-      ],
-      "ask": [],
-      "phrases": []
-    },
-    "8.4": {
-      "topic": "Days & Time",
-      "title": "Listening: My week",
-      "words": [
-        "Monday",
-        "Tuesday",
-        "Friday",
-        "Saturday",
-        "work",
-        "evening",
-        "week"
-      ],
-      "story": [
-        "Tom tells Anna about his week.",
-        "He says: On Monday and Tuesday I work late.",
-        "Anna asks: And on Friday?",
-        "Tom says: On Friday I go to the cinema with my brother.",
-        "Anna asks: What do you do on Saturday?",
-        "Tom says: On Saturday I stay at home. I read and I sleep.",
-        "Anna says: That is a good week!"
-      ],
-      "ask": [],
-      "phrases": []
-    },
-    "9.5": {
-      "topic": "Likes & My Day",
-      "title": "My day",
-      "words": [
-        "get up",
-        "morning",
-        "coffee",
-        "work",
-        "home",
-        "like",
-        "tea",
-        "sleep"
-      ],
-      "story": [
-        "Anna tells Tom about her day.",
-        "She says: I get up at seven in the morning.",
-        "Tom asks: Do you have coffee in the morning?",
-        "Anna says: No, I don't like coffee. I drink tea.",
-        "She says: Then I go to work at nine.",
-        "Tom asks: And in the evening?",
-        "Anna says: In the evening I go home, I eat and I sleep."
-      ],
-      "ask": [],
-      "phrases": []
+    {
+     "ru": "Привет! Приятно познакомиться.",
+     "en": "Hi! Nice to meet you.",
+     "rule": "word_choice",
+     "why": "Короткое приветствие без имени — имя в начале знакомства не обязательно."
     }
+   ],
+   "scene": [
+    {
+     "who": "Tom",
+     "en": "Hello!"
+    },
+    {
+     "who": "Anna",
+     "en": "Hi!"
+    },
+    {
+     "who": "Tom",
+     "en": "I am Tom. Hello!"
+    },
+    {
+     "who": "Anna",
+     "en": "I am Anna. Hi!"
+    },
+    {
+     "who": "Tom",
+     "en": "Hi!"
+    }
+   ],
+   "ask": [
+    "Does Tom say hello or hi?",
+    "Does Anna say hello or goodbye?",
+    "What is the man's name?"
+   ]
+  },
+  "1.2": {
+   "topic": "Saying Hi",
+   "title": "Good morning / Good evening",
+   "words": [
+    "good morning",
+    "good evening",
+    "good night",
+    "early",
+    "late",
+    "good afternoon",
+    "this is",
+    "you are welcome",
+    "time",
+    "repeat"
+   ],
+   "phrases": [
+    {
+     "ru": "Доброе утро!",
+     "en": "Good morning!",
+     "rule": "word_choice",
+     "why": "Good morning — до полудня."
+    },
+    {
+     "ru": "Добрый вечер!",
+     "en": "Good evening!",
+     "rule": "word_choice",
+     "why": "Good evening — после шести, при встрече."
+    },
+    {
+     "ru": "Доброй ночи!",
+     "en": "Good night!",
+     "rule": "word_choice",
+     "why": "Good night — когда уходишь спать, а не при встрече."
+    },
+    {
+     "ru": "Уже поздно.",
+     "en": "It is late.",
+     "rule": "word_choice",
+     "why": "It is late — «уже поздно»."
+    }
+   ],
+   "scene": [
+    {
+     "who": "Tom",
+     "en": "Good morning!"
+    },
+    {
+     "who": "Anna",
+     "en": "Good morning! It is nine o'clock."
+    },
+    {
+     "who": "Tom",
+     "en": "Good evening!"
+    },
+    {
+     "who": "Anna",
+     "en": "Good evening! It is eight o'clock. It is late."
+    },
+    {
+     "who": "Tom",
+     "en": "Good night!"
+    }
+   ],
+   "ask": [
+    "What does Tom say first?",
+    "What does Anna say in the evening?",
+    "Is it late?"
+   ]
+  },
+  "1.3": {
+   "topic": "Saying Hi",
+   "title": "How are you?",
+   "words": [
+    "how are you",
+    "fine",
+    "thanks",
+    "and you",
+    "OK",
+    "please",
+    "meet",
+    "have a good day",
+    "now",
+    "name"
+   ],
+   "phrases": [
+    {
+     "ru": "Как дела?",
+     "en": "How are you?",
+     "rule": "word_choice",
+     "why": "How are you? — вопрос про дела, не про здоровье."
+    },
+    {
+     "ru": "Я в порядке, спасибо.",
+     "en": "I am fine, thanks.",
+     "rule": "word_choice",
+     "why": "I am fine, thanks — обычный ответ."
+    },
+    {
+     "ru": "А ты?",
+     "en": "And you?",
+     "rule": "word_choice",
+     "why": "And you? — вернуть вопрос."
+    },
+    {
+     "ru": "Нормально, спасибо.",
+     "en": "I am OK, thanks.",
+     "rule": "word_choice",
+     "why": "I am OK — тоже нормальный ответ."
+    }
+   ],
+   "scene": [
+    {
+     "who": "Tom",
+     "en": "Hello! How are you?"
+    },
+    {
+     "who": "Anna",
+     "en": "I am fine, thanks. And you?"
+    },
+    {
+     "who": "Tom",
+     "en": "I am OK, thanks."
+    },
+    {
+     "who": "Anna",
+     "en": "Good! See you!"
+    },
+    {
+     "who": "Tom",
+     "en": "See you!"
+    }
+   ],
+   "ask": [
+    "How is Anna today?",
+    "Is Tom fine or OK?",
+    "Does Anna ask Tom about his day?"
+   ]
+  },
+  "1.4": {
+   "topic": "Saying Hi",
+   "title": "Goodbye",
+   "words": [
+    "goodbye",
+    "bye",
+    "see you",
+    "tomorrow",
+    "good night",
+    "sorry",
+    "friend",
+    "morning",
+    "later",
+    "who"
+   ],
+   "phrases": [
+    {
+     "ru": "До свидания!",
+     "en": "Goodbye!",
+     "rule": "word_choice",
+     "why": "Goodbye — нейтральное прощание."
+    },
+    {
+     "ru": "Пока!",
+     "en": "Bye!",
+     "rule": "word_choice",
+     "why": "Bye! — короткое прощание другу."
+    },
+    {
+     "ru": "Увидимся завтра!",
+     "en": "See you tomorrow!",
+     "rule": "word_choice",
+     "why": "See you + когда: tomorrow."
+    },
+    {
+     "ru": "Спокойной ночи!",
+     "en": "Good night!",
+     "rule": "word_choice",
+     "why": "Good night — только когда идёшь спать."
+    }
+   ],
+   "scene": [
+    {
+     "who": "Tom",
+     "en": "Goodbye!"
+    },
+    {
+     "who": "Anna",
+     "en": "Bye! See you tomorrow!"
+    },
+    {
+     "who": "Tom",
+     "en": "Yes, see you tomorrow."
+    },
+    {
+     "who": "Anna",
+     "en": "Good night!"
+    },
+    {
+     "who": "Tom",
+     "en": "Good night!"
+    }
+   ],
+   "ask": [
+    "What does Tom say first?",
+    "When does Anna see Tom again?",
+    "Is it morning or evening?"
+   ]
+  },
+  "1.5": {
+   "topic": "Saying Hi",
+   "title": "Listening: At the door",
+   "words": [
+    "door",
+    "hello",
+    "how are you",
+    "fine",
+    "thanks",
+    "come in",
+    "excuse me",
+    "welcome",
+    "evening",
+    "soon",
+    "how"
+   ],
+   "story": [
+    "It is morning. Anna is at home.",
+    "The door opens. Tom is at the door.",
+    "Tom says: Hello, Anna! How are you?",
+    "Anna says: I am fine, thanks. And you?",
+    "Tom says: I am OK, thanks.",
+    "Anna says: Come in, please!",
+    "Tom says: Thank you!"
+   ],
+   "ask": [],
+   "phrases": []
+  },
+  "2.1": {
+   "topic": "The Alphabet & Spelling",
+   "title": "A, B, C…",
+   "words": [
+    "letter",
+    "name",
+    "first letter",
+    "alphabet",
+    "how do you spell",
+    "double",
+    "write",
+    "fast",
+    "surname",
+    "what does it mean",
+    "easy",
+    "yes"
+   ],
+   "phrases": [
+    {
+     "ru": "Это буква A.",
+     "en": "This is the letter A.",
+     "rule": "word_choice",
+     "why": "letter — буква."
+    },
+    {
+     "ru": "Моё имя — Том.",
+     "en": "My name is Tom.",
+     "rule": "word_choice",
+     "why": "Имя ставим в конце."
+    },
+    {
+     "ru": "Т, О, М.",
+     "en": "T, O, M.",
+     "rule": "spelling",
+     "why": "Имя по буквам, между буквами запятая."
+    },
+    {
+     "ru": "Эй, би, си.",
+     "en": "A, B, C.",
+     "rule": "word_choice",
+     "why": "Первые три буквы алфавита."
+    }
+   ],
+   "scene": [
+    {
+     "who": "Tom",
+     "en": "My name is Tom. T, O, M."
+    },
+    {
+     "who": "Anna",
+     "en": "My name is Anna. A, N, N, A."
+    },
+    {
+     "who": "Tom",
+     "en": "A, N, N, A. Anna!"
+    },
+    {
+     "who": "Anna",
+     "en": "Yes. T, O, M is Tom."
+    },
+    {
+     "who": "Tom",
+     "en": "Good! A, B, C..."
+    }
+   ],
+   "ask": [
+    "How many letters are in Tom's name?",
+    "Whose name has four letters?",
+    "Does Anna spell Tom's name?"
+   ]
+  },
+  "2.2": {
+   "topic": "The Alphabet & Spelling",
+   "title": "How do you spell it?",
+   "words": [
+    "spell",
+    "again",
+    "please",
+    "letter",
+    "name",
+    "capital letter",
+    "at sign",
+    "read",
+    "right",
+    "understand",
+    "letter by letter",
+    "difficult",
+    "no"
+   ],
+   "phrases": [
+    {
+     "ru": "Как это пишется по буквам?",
+     "en": "How do you spell it?",
+     "rule": "word_choice",
+     "why": "spell — говорить по буквам."
+    },
+    {
+     "ru": "Как пишется твоё имя?",
+     "en": "How do you spell your name?",
+     "rule": "word_choice",
+     "why": "your — твоё."
+    },
+    {
+     "ru": "Повтори, пожалуйста.",
+     "en": "Again, please.",
+     "rule": "word_choice",
+     "why": "again — ещё раз."
+    },
+    {
+     "ru": "Пишется A, N, N, A.",
+     "en": "It is A, N, N, A.",
+     "rule": "spelling",
+     "why": "Буквы называем по одной."
+    }
+   ],
+   "scene": [
+    {
+     "who": "Tom",
+     "en": "How do you spell your name?"
+    },
+    {
+     "who": "Anna",
+     "en": "A, N, N, A."
+    },
+    {
+     "who": "Tom",
+     "en": "Again, please."
+    },
+    {
+     "who": "Anna",
+     "en": "A, N, N, A. Anna."
+    },
+    {
+     "who": "Tom",
+     "en": "Thank you!"
+    }
+   ],
+   "ask": [
+    "Does Tom spell the name?",
+    "How many times does Anna spell her name?",
+    "What is the last letter of Anna's name?"
+   ]
+  },
+  "2.3": {
+   "topic": "The Alphabet & Spelling",
+   "title": "My name in English",
+   "words": [
+    "first name",
+    "last name",
+    "spell",
+    "name",
+    "letter",
+    "small letter",
+    "dash",
+    "say",
+    "wrong",
+    "I do not understand",
+    "short",
+    "one more time",
+    "the letter a"
+   ],
+   "phrases": [
+    {
+     "ru": "Моё имя — Том.",
+     "en": "My first name is Tom.",
+     "rule": "word_choice",
+     "why": "first name — имя, не фамилия."
+    },
+    {
+     "ru": "Моя фамилия — Смит.",
+     "en": "My last name is Smith.",
+     "rule": "word_choice",
+     "why": "last name — фамилия."
+    },
+    {
+     "ru": "Как пишется твоя фамилия?",
+     "en": "How do you spell your last name?",
+     "rule": "word_choice",
+     "why": "Тот же вопрос, только про фамилию."
+    },
+    {
+     "ru": "Моя фамилия по буквам: S, M, I, T, H.",
+     "en": "S, M, I, T, H.",
+     "rule": "spelling",
+     "why": "Латиницей, буквы по одной."
+    }
+   ],
+   "scene": [
+    {
+     "who": "Anna",
+     "en": "What is your last name?"
+    },
+    {
+     "who": "Tom",
+     "en": "Smith. S, M, I, T, H."
+    },
+    {
+     "who": "Anna",
+     "en": "How do you spell your first name?"
+    },
+    {
+     "who": "Tom",
+     "en": "T, O, M."
+    },
+    {
+     "who": "Anna",
+     "en": "Thank you!"
+    }
+   ],
+   "ask": [
+    "What is Tom's last name?",
+    "How many letters are in the last name?",
+    "Does Anna spell her name?"
+   ]
+  },
+  "2.4": {
+   "topic": "The Alphabet & Spelling",
+   "title": "Email and address",
+   "words": [
+    "email",
+    "address",
+    "spell",
+    "at",
+    "dot",
+    "letter",
+    "number",
+    "last letter",
+    "email address",
+    "slowly",
+    "word",
+    "okay",
+    "long",
+    "ready"
+   ],
+   "story": [
+    "Anna is at home. Her phone rings.",
+    "Tom asks: Can you give me your email address?",
+    "Anna says: Yes. It is anna at mail dot com.",
+    "Tom says: Let me write it. A, N, N, A at mail dot com.",
+    "Anna says: Yes, that is right.",
+    "Tom says: Thank you! See you on Monday."
+   ],
+   "ask": [],
+   "phrases": []
+  },
+  "3.5": {
+   "topic": "Introducing Yourself",
+   "title": "Listening: Two new friends",
+   "words": [
+    "name",
+    "from",
+    "new",
+    "friend",
+    "meet",
+    "nice",
+    "live"
+   ],
+   "story": [
+    "It is the first day at a new school.",
+    "A girl says: Hello! My name is Anna.",
+    "A boy says: Hi, Anna. I am Tom. Nice to meet you.",
+    "Anna asks: Where are you from?",
+    "Tom says: I am from a small town near the sea.",
+    "Anna says: I am from this city. I live near the school.",
+    "Tom says: Great! We are friends now."
+   ],
+   "ask": [],
+   "phrases": []
+  },
+  "4.4": {
+   "topic": "Numbers, Age & Phone",
+   "title": "Phone numbers",
+   "words": [
+    "phone",
+    "number",
+    "call",
+    "again",
+    "please",
+    "five",
+    "name"
+   ],
+   "story": [
+    "Tom wants to call Anna.",
+    "He asks: What is your phone number?",
+    "Anna says: It is five, five, two, one, oh, nine.",
+    "Tom says: Wait. Five, five, two, one, oh, nine?",
+    "Anna says: Yes, that is right.",
+    "Tom says: Thank you! I will call you at seven.",
+    "Anna says: Good. See you!"
+   ],
+   "ask": [],
+   "phrases": []
+  },
+  "5.5": {
+   "topic": "Colors & Objects",
+   "title": "Listening: In my bag",
+   "words": [
+    "bag",
+    "book",
+    "pen",
+    "red",
+    "green",
+    "blue",
+    "phone",
+    "keys"
+   ],
+   "story": [
+    "Anna opens her bag.",
+    "Inside there is a red book and a blue pen.",
+    "Tom asks: Is there a phone in your bag?",
+    "Anna says: Yes, my phone is here. It is green.",
+    "Tom asks: And what is that?",
+    "Anna says: Those are my keys.",
+    "Tom says: Your bag is full of things!"
+   ],
+   "ask": [],
+   "phrases": []
+  },
+  "6.4": {
+   "topic": "Where Is It?",
+   "title": "Listening: Where is my phone?",
+   "words": [
+    "where",
+    "phone",
+    "table",
+    "bag",
+    "under",
+    "on",
+    "look"
+   ],
+   "story": [
+    "Tom cannot find his phone.",
+    "He asks: Where is my phone?",
+    "Anna says: Look on the table.",
+    "Tom says: No, it is not on the table.",
+    "Anna says: Is it in your bag?",
+    "Tom says: Yes! It is in my bag, under the book.",
+    "Anna says: Good. Now call your mother."
+   ],
+   "ask": [],
+   "phrases": []
+  },
+  "7.5": {
+   "topic": "Family & People",
+   "title": "Listening: My family photo",
+   "words": [
+    "family",
+    "photo",
+    "mother",
+    "father",
+    "sister",
+    "brother",
+    "old"
+   ],
+   "story": [
+    "Anna shows Tom a photo of her family.",
+    "She says: This is my mother. She is a teacher.",
+    "Tom asks: Who is this man?",
+    "Anna says: That is my father. He works in a shop.",
+    "Tom asks: And is this your sister?",
+    "Anna says: Yes, her name is Kate. She is ten.",
+    "Tom says: What a nice family!"
+   ],
+   "ask": [],
+   "phrases": []
+  },
+  "8.4": {
+   "topic": "Days & Time",
+   "title": "Listening: My week",
+   "words": [
+    "Monday",
+    "Tuesday",
+    "Friday",
+    "Saturday",
+    "work",
+    "evening",
+    "week",
+    "lunch"
+   ],
+   "story": [
+    "Tom tells Anna about his week.",
+    "He says: On Monday and Tuesday I work late.",
+    "Anna asks: And on Friday?",
+    "Tom says: On Friday I go to the cinema with my brother.",
+    "Anna asks: What do you do on Saturday?",
+    "Tom says: On Saturday I stay at home. I read and I sleep.",
+    "Anna says: That is a good week!"
+   ],
+   "ask": [],
+   "phrases": []
+  },
+  "9.5": {
+   "topic": "Likes & My Day",
+   "title": "My day",
+   "words": [
+    "get up",
+    "morning",
+    "coffee",
+    "work",
+    "home",
+    "like",
+    "tea",
+    "sleep"
+   ],
+   "story": [
+    "Anna tells Tom about her day.",
+    "She says: I get up at seven in the morning.",
+    "Tom asks: Do you have coffee in the morning?",
+    "Anna says: No, I don't like coffee. I drink tea.",
+    "She says: Then I go to work at nine.",
+    "Tom asks: And in the evening?",
+    "Anna says: In the evening I go home, I eat and I sleep."
+   ],
+   "ask": [],
+   "phrases": []
+  },
+  "3.1": {
+   "topic": "Introducing Yourself",
+   "title": "My name is…",
+   "words": [
+    "my name is",
+    "full name",
+    "first name",
+    "what is your name",
+    "my",
+    "your",
+    "name",
+    "nice",
+    "glad",
+    "student",
+    "teacher",
+    "meet",
+    "and you"
+   ],
+   "phrases": [
+    {
+     "ru": "Меня зовут Том.",
+     "en": "My name is Tom.",
+     "rule": "word_order",
+     "why": "Имя ставим после name is, а не перед."
+    },
+    {
+     "ru": "Как тебя зовут?",
+     "en": "What is your name?",
+     "rule": "word_order",
+     "why": "Вопрос: What is + your name."
+    },
+    {
+     "ru": "Приятно познакомиться.",
+     "en": "Nice to meet you.",
+     "rule": "word_choice",
+     "why": "Nice to meet you — при первом знакомстве."
+    },
+    {
+     "ru": "Я студент, а ты?",
+     "en": "I am a student. And you?",
+     "rule": "word_choice",
+     "why": "And you? — вернуть вопрос собеседнику."
+    }
+   ],
+   "scene": [
+    {
+     "who": "Tom",
+     "en": "My name is Tom."
+    },
+    {
+     "who": "Anna",
+     "en": "My name is Anna. Nice to meet you."
+    },
+    {
+     "who": "Tom",
+     "en": "Nice to meet you too."
+    },
+    {
+     "who": "Anna",
+     "en": "What is your full name?"
+    },
+    {
+     "who": "Tom",
+     "en": "My full name is Tom Smith."
+    }
+   ],
+   "ask": [
+    "What is Anna's name?",
+    "What does Anna say first?",
+    "Is Tom a student?"
+   ]
+  },
+  "3.2": {
+   "topic": "I'm from",
+   "title": "I'm from…",
+   "words": [
+    "where are you from",
+    "I am from",
+    "country",
+    "city",
+    "Russia",
+    "live",
+    "I live in",
+    "here",
+    "there",
+    "big",
+    "small",
+    "home",
+    "old"
+   ],
+   "phrases": [
+    {
+     "ru": "Откуда ты?",
+     "en": "Where are you from?",
+     "rule": "word_order",
+     "why": "Where are you from — порядок слов вопроса."
+    },
+    {
+     "ru": "Я из России.",
+     "en": "I am from Russia.",
+     "rule": "preposition",
+     "why": "from — «из», страна без артикля."
+    },
+    {
+     "ru": "Я живу в большом городе.",
+     "en": "I live in a big city.",
+     "rule": "article",
+     "why": "city исчисляемое: a big city."
+    },
+    {
+     "ru": "Мой город маленький и старый.",
+     "en": "My city is small and old.",
+     "rule": "word_choice",
+     "why": "Прилагательные после is: is small and old."
+    }
+   ],
+   "scene": [
+    {
+     "who": "Tom",
+     "en": "Where are you from?"
+    },
+    {
+     "who": "Anna",
+     "en": "I am from Russia. And you?"
+    },
+    {
+     "who": "Tom",
+     "en": "I am from Russia too. I live in a big city."
+    },
+    {
+     "who": "Anna",
+     "en": "My city is small. My home is old."
+    },
+    {
+     "who": "Tom",
+     "en": "My country is big and beautiful."
+    }
+   ],
+   "ask": [
+    "Where is Anna from?",
+    "Is her city big?",
+    "Does Tom live in a city?"
+   ]
+  },
+  "3.3": {
+   "topic": "Nice to meet you",
+   "title": "Nice to meet you",
+   "words": [
+    "nice to meet you",
+    "meet",
+    "friend",
+    "greeting",
+    "too",
+    "very",
+    "interesting",
+    "funny",
+    "beautiful",
+    "welcome",
+    "glad",
+    "photo",
+    "language"
+   ],
+   "phrases": [
+    {
+     "ru": "Это мой друг.",
+     "en": "This is my friend.",
+     "rule": "article",
+     "why": "This is + один человек: a friend."
+    },
+    {
+     "ru": "Очень приятно.",
+     "en": "Very nice to meet you.",
+     "rule": "word_choice",
+     "why": "Very усиливает nice."
+    },
+    {
+     "ru": "Я тоже рад.",
+     "en": "I am glad too.",
+     "rule": "word_order",
+     "why": "too стоит в конце предложения."
+    },
+    {
+     "ru": "Английский язык очень интересный.",
+     "en": "The English language is very interesting.",
+     "rule": "article",
+     "why": "Перед language нужен the."
+    }
+   ],
+   "scene": [
+    {
+     "who": "Tom",
+     "en": "Hi! This is my friend Anna."
+    },
+    {
+     "who": "Anna",
+     "en": "Hello! Nice to meet you."
+    },
+    {
+     "who": "Tom",
+     "en": "Nice to meet you too. Anna is a student."
+    },
+    {
+     "who": "Anna",
+     "en": "I learn the English language. It is very interesting."
+    },
+    {
+     "who": "Tom",
+     "en": "Welcome! Here is my photo."
+    }
+   ],
+   "ask": [
+    "Is Anna a friend?",
+    "What does Anna learn?",
+    "Is English interesting for Anna?"
+   ]
+  },
+  "3.4": {
+   "topic": "I'm not / Are you…?",
+   "title": "I'm not… / Are you…?",
+   "words": [
+    "I am not",
+    "are you",
+    "yes",
+    "no",
+    "work",
+    "I work",
+    "learn",
+    "English",
+    "Russian",
+    "speak",
+    "a little",
+    "well",
+    "school"
+   ],
+   "phrases": [
+    {
+     "ru": "Я не студент.",
+     "en": "I am not a student.",
+     "rule": "word_order",
+     "why": "Отрицание: am + not (а не do not)."
+    },
+    {
+     "ru": "Ты студент?",
+     "en": "Are you a student?",
+     "rule": "word_order",
+     "why": "Вопрос с am/is/are — на первом месте глагол."
+    },
+    {
+     "ru": "Я работаю в школе.",
+     "en": "I work in a school.",
+     "rule": "article",
+     "why": "work в школе — in a school."
+    },
+    {
+     "ru": "Я говорю по-английски немного.",
+     "en": "I speak English a little.",
+     "rule": "word_choice",
+     "why": "a little — «немного», стоит после English."
+    }
+   ],
+   "scene": [
+    {
+     "who": "Tom",
+     "en": "Are you a student?"
+    },
+    {
+     "who": "Anna",
+     "en": "Yes, I am a student. Are you a student too?"
+    },
+    {
+     "who": "Tom",
+     "en": "No, I am not a student. I work in a school."
+    },
+    {
+     "who": "Anna",
+     "en": "Do you speak English?"
+    },
+    {
+     "who": "Tom",
+     "en": "Yes. I speak English a little. I learn every day."
+    }
+   ],
+   "ask": [
+    "Is Anna a student?",
+    "Does Tom work in a school?",
+    "Does Tom speak English well?"
+   ]
+  },
+  "4.1": {
+   "topic": "0–10",
+   "title": "0–10",
+   "words": [
+    "zero",
+    "one",
+    "two",
+    "three",
+    "four",
+    "five",
+    "six",
+    "seven",
+    "eight",
+    "nine",
+    "ten",
+    "number",
+    "count",
+    "first",
+    "phone number"
+   ],
+   "phrases": [
+    {
+     "ru": "Считай от одного до десяти.",
+     "en": "Count from one to ten.",
+     "rule": "word_choice",
+     "why": "Count from … to … — «считай от … до …»."
+    },
+    {
+     "ru": "У меня пять книг.",
+     "en": "I have five books.",
+     "rule": "plural",
+     "why": "После five — множественное число: books."
+    },
+    {
+     "ru": "Это первое число.",
+     "en": "This is the first number.",
+     "rule": "article",
+     "why": "Порядковое число требует the."
+    },
+    {
+     "ru": "Ноль — это тоже число.",
+     "en": "Zero is a number too.",
+     "rule": "article",
+     "why": "a number — одно из чисел."
+    }
+   ],
+   "scene": [
+    {
+     "who": "Tom",
+     "en": "Count from one to ten, please."
+    },
+    {
+     "who": "Anna",
+     "en": "One, two, three, four, five."
+    },
+    {
+     "who": "Tom",
+     "en": "Good! Now six, seven, eight, nine, ten."
+    },
+    {
+     "who": "Anna",
+     "en": "I have five books and six pens."
+    },
+    {
+     "who": "Tom",
+     "en": "Zero is a number too."
+    }
+   ],
+   "ask": [
+    "What does Anna count first?",
+    "How many books does Anna have?",
+    "Is zero a number?"
+   ]
+  },
+  "4.2": {
+   "topic": "11–100",
+   "title": "11–100",
+   "words": [
+    "eleven",
+    "twelve",
+    "thirteen",
+    "twenty",
+    "thirty",
+    "forty",
+    "fifty",
+    "hundred",
+    "many",
+    "few",
+    "more",
+    "less",
+    "how many"
+   ],
+   "phrases": [
+    {
+     "ru": "Одиннадцать, двенадцать, тринадцать.",
+     "en": "Eleven, twelve, thirteen.",
+     "rule": "spelling",
+     "why": "13 — thirteen, не «threeteen»."
+    },
+    {
+     "ru": "У меня двадцать пять слов.",
+     "en": "I have twenty-five words.",
+     "rule": "spelling",
+     "why": "Десятки и единицы — через дефис: twenty-five."
+    },
+    {
+     "ru": "Сколько у тебя книг?",
+     "en": "How many books do you have?",
+     "rule": "word_order",
+     "why": "How many + множественное число."
+    },
+    {
+     "ru": "Мне нужно больше времени.",
+     "en": "I need more time.",
+     "rule": "word_choice",
+     "why": "more — «больше», time неисчисляемое."
+    }
+   ],
+   "scene": [
+    {
+     "who": "Tom",
+     "en": "How many words do you know?"
+    },
+    {
+     "who": "Anna",
+     "en": "I know twenty words. Eleven and twelve are new."
+    },
+    {
+     "who": "Tom",
+     "en": "I know fifty words. Thirty are easy."
+    },
+    {
+     "who": "Anna",
+     "en": "One hundred is a big number."
+    },
+    {
+     "who": "Tom",
+     "en": "Yes. I need more time and more words."
+    }
+   ],
+   "ask": [
+    "How many words does Anna know?",
+    "Is one hundred a small number?",
+    "What does Tom need?"
+   ]
+  },
+  "4.3": {
+   "topic": "How old are you?",
+   "title": "How old are you?",
+   "words": [
+    "how old are you",
+    "years old",
+    "year",
+    "age",
+    "young",
+    "older",
+    "younger",
+    "birthday",
+    "month",
+    "wait",
+    "minute",
+    "hour"
+   ],
+   "phrases": [
+    {
+     "ru": "Сколько тебе лет?",
+     "en": "How old are you?",
+     "rule": "word_order",
+     "why": "How old are you — готовый вопрос, не переводим слова по одному."
+    },
+    {
+     "ru": "Мне двадцать лет.",
+     "en": "I am twenty years old.",
+     "rule": "plural",
+     "why": "После числа — years: twenty years old."
+    },
+    {
+     "ru": "Он старше меня.",
+     "en": "He is older than me.",
+     "rule": "comparison",
+     "why": "older — сравнительная степень, дальше than."
+    },
+    {
+     "ru": "Подожди минуту.",
+     "en": "Wait a minute, please.",
+     "rule": "article",
+     "why": "a minute — одна минута."
+    }
+   ],
+   "scene": [
+    {
+     "who": "Tom",
+     "en": "How old are you?"
+    },
+    {
+     "who": "Anna",
+     "en": "I am twenty years old. And you?"
+    },
+    {
+     "who": "Tom",
+     "en": "I am thirty. My brother is younger than me."
+    },
+    {
+     "who": "Anna",
+     "en": "My sister is older. She is forty."
+    },
+    {
+     "who": "Tom",
+     "en": "Wait a minute. Is she your sister?"
+    }
+   ],
+   "ask": [
+    "How old is Anna?",
+    "Is Tom's brother older than Tom?",
+    "How old is Anna's sister?"
+   ]
+  },
+  "5.1": {
+   "topic": "Basic colors",
+   "title": "Basic colors",
+   "words": [
+    "color",
+    "red",
+    "blue",
+    "green",
+    "yellow",
+    "black",
+    "white",
+    "grey",
+    "brown",
+    "dark",
+    "light",
+    "favorite"
+   ],
+   "phrases": [
+    {
+     "ru": "Какой твой любимый цвет?",
+     "en": "What is your favorite color?",
+     "rule": "word_order",
+     "why": "What is + your favorite color."
+    },
+    {
+     "ru": "Мой любимый цвет — синий.",
+     "en": "My favorite color is blue.",
+     "rule": "article",
+     "why": "Названия цветов без артикля."
+    },
+    {
+     "ru": "Небо синее.",
+     "en": "The sky is blue.",
+     "rule": "article",
+     "why": "Небо одно: the sky."
+    },
+    {
+     "ru": "Это тёмно-зелёный.",
+     "en": "It is dark green.",
+     "rule": "word_choice",
+     "why": "dark + цвет: тёмный оттенок."
+    }
+   ],
+   "scene": [
+    {
+     "who": "Tom",
+     "en": "What is your favorite color?"
+    },
+    {
+     "who": "Anna",
+     "en": "My favorite color is blue. The sky is blue."
+    },
+    {
+     "who": "Tom",
+     "en": "I like green and yellow."
+    },
+    {
+     "who": "Anna",
+     "en": "My bag is dark brown."
+    },
+    {
+     "who": "Tom",
+     "en": "My phone is black and white."
+    }
+   ],
+   "ask": [
+    "What is Anna's favorite color?",
+    "Is Anna's bag light brown?",
+    "What colors does Tom like?"
+   ]
+  },
+  "5.2": {
+   "topic": "What color is it?",
+   "title": "What color is it?",
+   "words": [
+    "what color is it",
+    "what is this",
+    "these",
+    "thing",
+    "pink",
+    "orange",
+    "purple",
+    "pen",
+    "pencil",
+    "notebook",
+    "paper",
+    "box"
+   ],
+   "phrases": [
+    {
+     "ru": "Какого это цвета?",
+     "en": "What color is it?",
+     "rule": "word_order",
+     "why": "What color is it — готовый вопрос."
+    },
+    {
+     "ru": "Что это?",
+     "en": "What is this?",
+     "rule": "word_order",
+     "why": "this — «это» про одну вещь рядом."
+    },
+    {
+     "ru": "Это розовая ручка.",
+     "en": "This is a pink pen.",
+     "rule": "article",
+     "why": "Прилагательное перед существительным: a pink pen."
+    },
+    {
+     "ru": "Эти вещи белые.",
+     "en": "These things are white.",
+     "rule": "plural",
+     "why": "These + множественное число, дальше are."
+    }
+   ],
+   "scene": [
+    {
+     "who": "Tom",
+     "en": "What is this?"
+    },
+    {
+     "who": "Anna",
+     "en": "This is a pen. It is pink."
+    },
+    {
+     "who": "Tom",
+     "en": "What color is it?"
+    },
+    {
+     "who": "Anna",
+     "en": "It is pink. These things are white."
+    },
+    {
+     "who": "Tom",
+     "en": "This is a purple notebook."
+    }
+   ],
+   "ask": [
+    "What color is the pen?",
+    "Are the things white?",
+    "What is purple?"
+   ]
+  },
+  "5.3": {
+   "topic": "This is a pen",
+   "title": "This is a pen",
+   "words": [
+    "this is",
+    "cup",
+    "table",
+    "chair",
+    "bottle",
+    "water",
+    "tea",
+    "coffee",
+    "window",
+    "clock",
+    "lamp",
+    "wall"
+   ],
+   "phrases": [
+    {
+     "ru": "Это чашка.",
+     "en": "This is a cup.",
+     "rule": "article",
+     "why": "Один предмет: a cup."
+    },
+    {
+     "ru": "Чашка на столе.",
+     "en": "The cup is on the table.",
+     "rule": "preposition",
+     "why": "on — «на» поверхности."
+    },
+    {
+     "ru": "Это не чай, это вода.",
+     "en": "This is not tea. This is water.",
+     "rule": "word_order",
+     "why": "Отрицание: is not."
+    },
+    {
+     "ru": "Часы на стене.",
+     "en": "The clock is on the wall.",
+     "rule": "preposition",
+     "why": "На стене — on the wall."
+    }
+   ],
+   "scene": [
+    {
+     "who": "Tom",
+     "en": "This is a cup. The cup is on the table."
+    },
+    {
+     "who": "Anna",
+     "en": "This is a bottle. Water is in the bottle."
+    },
+    {
+     "who": "Tom",
+     "en": "Is this tea?"
+    },
+    {
+     "who": "Anna",
+     "en": "No, this is not tea. This is coffee."
+    },
+    {
+     "who": "Tom",
+     "en": "The clock is on the wall, and the lamp is on the table."
+    }
+   ],
+   "ask": [
+    "Is the cup on the table?",
+    "Is the bottle full of tea?",
+    "Where is the clock?"
+   ]
+  },
+  "5.4": {
+   "topic": "My things",
+   "title": "My things",
+   "words": [
+    "book",
+    "bag",
+    "key",
+    "computer",
+    "glasses",
+    "carry",
+    "open",
+    "close",
+    "take",
+    "give",
+    "pocket",
+    "favorite",
+    "picture"
+   ],
+   "phrases": [
+    {
+     "ru": "В моей сумке книга и ключ.",
+     "en": "My bag has a book and a key.",
+     "rule": "word_order",
+     "why": "has — «имеет» для he/she/it."
+    },
+    {
+     "ru": "Дай мне ручку, пожалуйста.",
+     "en": "Give me the pen, please.",
+     "rule": "article",
+     "why": "Конкретная ручка: the pen."
+    },
+    {
+     "ru": "Ключ в кармане.",
+     "en": "The key is in my pocket.",
+     "rule": "preposition",
+     "why": "В кармане — in my pocket."
+    },
+    {
+     "ru": "Открой сумку, пожалуйста.",
+     "en": "Open your bag, please.",
+     "rule": "word_order",
+     "why": "Open без to: глагол-команда."
+    }
+   ],
+   "scene": [
+    {
+     "who": "Tom",
+     "en": "My bag has a book, a key and my glasses."
+    },
+    {
+     "who": "Anna",
+     "en": "Is your computer in the bag too?"
+    },
+    {
+     "who": "Tom",
+     "en": "Yes. I carry my computer every day."
+    },
+    {
+     "who": "Anna",
+     "en": "Give me the book, please."
+    },
+    {
+     "who": "Tom",
+     "en": "Here it is. The key is in my pocket."
+    }
+   ],
+   "ask": [
+    "What is in Tom's bag?",
+    "Does Tom carry his computer?",
+    "Where is the key?"
+   ]
+  },
+  "6.1": {
+   "topic": "in / on / under",
+   "title": "in / on / under",
+   "words": [
+    "in",
+    "on",
+    "under",
+    "next to",
+    "between",
+    "behind",
+    "in front of",
+    "near",
+    "inside",
+    "outside",
+    "above",
+    "below",
+    "wall"
+   ],
+   "phrases": [
+    {
+     "ru": "Ручка в сумке.",
+     "en": "The pen is in the bag.",
+     "rule": "preposition",
+     "why": "Внутри — in."
+    },
+    {
+     "ru": "Книга на столе.",
+     "en": "The book is on the table.",
+     "rule": "preposition",
+     "why": "На поверхности — on."
+    },
+    {
+     "ru": "Сумка под столом.",
+     "en": "The bag is under the table.",
+     "rule": "preposition",
+     "why": "Под — under."
+    },
+    {
+     "ru": "Стул рядом со столом.",
+     "en": "The chair is next to the table.",
+     "rule": "preposition",
+     "why": "next to — «рядом с», два слова."
+    }
+   ],
+   "scene": [
+    {
+     "who": "Tom",
+     "en": "Where is the pen?"
+    },
+    {
+     "who": "Anna",
+     "en": "The pen is in the bag."
+    },
+    {
+     "who": "Tom",
+     "en": "And the book? Is it on the table?"
+    },
+    {
+     "who": "Anna",
+     "en": "No, the book is under the table."
+    },
+    {
+     "who": "Tom",
+     "en": "The chair is next to the table, and the box is behind it."
+    }
+   ],
+   "ask": [
+    "Where is the pen?",
+    "Is the book on the table?",
+    "Where is the box?"
+   ]
+  },
+  "6.2": {
+   "topic": "Where is…?",
+   "title": "Where is…?",
+   "words": [
+    "where is",
+    "where are",
+    "room",
+    "kitchen",
+    "bedroom",
+    "bathroom",
+    "flat",
+    "find",
+    "look for",
+    "I lost",
+    "I can not see",
+    "somewhere",
+    "everywhere",
+    "ceiling"
+   ],
+   "phrases": [
+    {
+     "ru": "Где моя сумка?",
+     "en": "Where is my bag?",
+     "rule": "word_order",
+     "why": "Where is + кто/что (один предмет)."
+    },
+    {
+     "ru": "Где мои ключи?",
+     "en": "Where are my keys?",
+     "rule": "plural",
+     "why": "Ключи — множественное число: are не is."
+    },
+    {
+     "ru": "Я не вижу телефон.",
+     "en": "I can not see my phone.",
+     "rule": "word_order",
+     "why": "can not + глагол без to."
+    },
+    {
+     "ru": "Я потерял ключ.",
+     "en": "I lost my key.",
+     "rule": "past_simple",
+     "why": "lost — прошедшее время от lose."
+    }
+   ],
+   "scene": [
+    {
+     "who": "Tom",
+     "en": "Where is my phone?"
+    },
+    {
+     "who": "Anna",
+     "en": "I do not know. Look in the kitchen."
+    },
+    {
+     "who": "Tom",
+     "en": "I can not see it. I lost my phone."
+    },
+    {
+     "who": "Anna",
+     "en": "Where are your keys?"
+    },
+    {
+     "who": "Tom",
+     "en": "My keys are in the bedroom. My phone is somewhere here."
+    }
+   ],
+   "ask": [
+    "What is Tom looking for?",
+    "Does Anna see the phone?",
+    "Where are Tom's keys?"
+   ]
+  },
+  "6.3": {
+   "topic": "Here / there",
+   "title": "Here / there",
+   "words": [
+    "here",
+    "there",
+    "over there",
+    "nearby",
+    "far",
+    "place",
+    "look",
+    "see",
+    "put",
+    "floor",
+    "corner",
+    "shelf",
+    "drawer",
+    "fridge"
+   ],
+   "phrases": [
+    {
+     "ru": "Положи это здесь.",
+     "en": "Put it here, please.",
+     "rule": "word_order",
+     "why": "it — «это», перед here."
+    },
+    {
+     "ru": "Мой дом недалеко.",
+     "en": "My home is nearby.",
+     "rule": "word_choice",
+     "why": "nearby — «рядом», одно слово, в конце."
+    },
+    {
+     "ru": "Магазин далеко.",
+     "en": "The shop is far.",
+     "rule": "article",
+     "why": "Магазин конкретный: the shop."
+    },
+    {
+     "ru": "Посмотри туда.",
+     "en": "Look over there, please.",
+     "rule": "word_choice",
+     "why": "over there — «вон там», дальше, чем there."
+    }
+   ],
+   "scene": [
+    {
+     "who": "Tom",
+     "en": "Put the book here, please."
+    },
+    {
+     "who": "Anna",
+     "en": "Here? On the floor?"
+    },
+    {
+     "who": "Tom",
+     "en": "No, on the shelf. Look over there."
+    },
+    {
+     "who": "Anna",
+     "en": "I see it. The shelf is in the corner."
+    },
+    {
+     "who": "Tom",
+     "en": "The shop is far, but my home is nearby."
+    }
+   ],
+   "ask": [
+    "Where does Tom put the book?",
+    "Is the shelf in the corner?",
+    "Is the shop near Tom's home?"
+   ]
+  },
+  "7.1": {
+   "topic": "Family & People",
+   "title": "This is my mother",
+   "words": [
+    "family",
+    "mother",
+    "father",
+    "parents",
+    "brother",
+    "sister",
+    "grandmother",
+    "grandfather",
+    "husband",
+    "wife",
+    "photo",
+    "family photo",
+    "together"
+   ],
+   "phrases": [
+    {
+     "ru": "Это моя мама.",
+     "en": "This is my mother.",
+     "rule": "word_choice",
+     "why": "Мама по-английски mother, не «mama» в нейтральной речи."
+    },
+    {
+     "ru": "Это мои родители.",
+     "en": "These are my parents.",
+     "rule": "plural",
+     "why": "Родители — двое: These are."
+    },
+    {
+     "ru": "Мы живём вместе.",
+     "en": "We live together.",
+     "rule": "word_order",
+     "why": "together стоит в конце."
+    },
+    {
+     "ru": "У меня большая семья.",
+     "en": "I have a big family.",
+     "rule": "article",
+     "why": "a big family — одна из семей."
+    }
+   ],
+   "scene": [
+    {
+     "who": "Tom",
+     "en": "This is my family photo."
+    },
+    {
+     "who": "Anna",
+     "en": "Is this your mother?"
+    },
+    {
+     "who": "Tom",
+     "en": "Yes, this is my mother and this is my father."
+    },
+    {
+     "who": "Anna",
+     "en": "These are your parents. And who is this?"
+    },
+    {
+     "who": "Tom",
+     "en": "My sister. We live together."
+    }
+   ],
+   "ask": [
+    "What does Tom have in the photo?",
+    "Are these Tom's parents?",
+    "Does Tom live with his sister?"
+   ]
+  },
+  "7.2": {
+   "topic": "He / She is",
+   "title": "He / She is…",
+   "words": [
+    "he",
+    "she",
+    "they",
+    "his",
+    "her",
+    "their",
+    "our",
+    "tall",
+    "not tall",
+    "person",
+    "man",
+    "woman",
+    "boy",
+    "girl"
+   ],
+   "phrases": [
+    {
+     "ru": "Он мой брат.",
+     "en": "He is my brother.",
+     "rule": "word_order",
+     "why": "he — «он», перед is."
+    },
+    {
+     "ru": "Она высокая.",
+     "en": "She is tall.",
+     "rule": "word_choice",
+     "why": "tall про людей и деревья, а не «high»."
+    },
+    {
+     "ru": "Его имя короткое.",
+     "en": "His name is short.",
+     "rule": "word_choice",
+     "why": "his — «его» (чей)."
+    },
+    {
+     "ru": "Они мои друзья.",
+     "en": "They are my friends.",
+     "rule": "plural",
+     "why": "Они — множественное: they are."
+    }
+   ],
+   "scene": [
+    {
+     "who": "Tom",
+     "en": "This is my brother. He is tall."
+    },
+    {
+     "who": "Anna",
+     "en": "And this woman? Is she your sister?"
+    },
+    {
+     "who": "Tom",
+     "en": "No, she is my mother. Her name is Anna."
+    },
+    {
+     "who": "Anna",
+     "en": "Who are these people?"
+    },
+    {
+     "who": "Tom",
+     "en": "They are my friends. Their names are Tom and Anna."
+    }
+   ],
+   "ask": [
+    "Is Tom's brother tall?",
+    "Whose name is Anna?",
+    "Are the people Tom's friends?"
+   ]
+  },
+  "7.3": {
+   "topic": "Who is this?",
+   "title": "Who is this?",
+   "words": [
+    "who is this",
+    "child",
+    "children",
+    "adult",
+    "looks like",
+    "relative",
+    "aunt",
+    "uncle",
+    "cousin",
+    "friends",
+    "people",
+    "person"
+   ],
+   "phrases": [
+    {
+     "ru": "Кто это?",
+     "en": "Who is this?",
+     "rule": "word_order",
+     "why": "Who is this — про человека рядом."
+    },
+    {
+     "ru": "Он похож на отца.",
+     "en": "He looks like his father.",
+     "rule": "word_choice",
+     "why": "looks like — «похож на», без as."
+    },
+    {
+     "ru": "Это моя тётя.",
+     "en": "This is my aunt.",
+     "rule": "article",
+     "why": "aunt — тётя, с a."
+    },
+    {
+     "ru": "Это дети.",
+     "en": "These are children.",
+     "rule": "plural",
+     "why": "child → children, не childs."
+    }
+   ],
+   "scene": [
+    {
+     "who": "Tom",
+     "en": "Who is this?"
+    },
+    {
+     "who": "Anna",
+     "en": "This is my aunt. She is my mother's sister."
+    },
+    {
+     "who": "Tom",
+     "en": "And this boy? He looks like you."
+    },
+    {
+     "who": "Anna",
+     "en": "He is my cousin. These are children from my family."
+    },
+    {
+     "who": "Tom",
+     "en": "Your family is big. My relatives live far."
+    }
+   ],
+   "ask": [
+    "Is the woman in the photo Anna's aunt?",
+    "Does the boy look like Anna?",
+    "Are Anna's relatives near?"
+   ]
+  },
+  "7.4": {
+   "topic": "I have a brother",
+   "title": "I have a brother",
+   "words": [
+    "I have",
+    "son",
+    "daughter",
+    "lives",
+    "works",
+    "studies",
+    "helps",
+    "take care of",
+    "love",
+    "old",
+    "young",
+    "friend"
+   ],
+   "phrases": [
+    {
+     "ru": "У меня есть брат.",
+     "en": "I have a brother.",
+     "rule": "word_choice",
+     "why": "Возраст и родство — через have: I have a brother."
+    },
+    {
+     "ru": "У неё есть сын.",
+     "en": "She has a son.",
+     "rule": "verb_form",
+     "why": "she has, не «she have»."
+    },
+    {
+     "ru": "Моя сестра учится.",
+     "en": "My sister studies.",
+     "rule": "verb_form",
+     "why": "he/she/it → studies (окончание -s)."
+    },
+    {
+     "ru": "Я забочусь о семье.",
+     "en": "I take care of my family.",
+     "rule": "preposition",
+     "why": "take care OF, не «about»."
+    }
+   ],
+   "scene": [
+    {
+     "who": "Tom",
+     "en": "I have a brother and a sister."
+    },
+    {
+     "who": "Anna",
+     "en": "Does your brother work?"
+    },
+    {
+     "who": "Tom",
+     "en": "Yes, he works in a school. My sister studies."
+    },
+    {
+     "who": "Anna",
+     "en": "My daughter is young. I take care of her."
+    },
+    {
+     "who": "Tom",
+     "en": "My family helps me every day."
+    }
+   ],
+   "ask": [
+    "Does Tom have a brother?",
+    "Where does Tom's brother work?",
+    "Does Anna take care of her daughter?"
+   ]
+  },
+  "8.1": {
+   "topic": "Days & Time",
+   "title": "Days of the week",
+   "words": [
+    "day",
+    "week",
+    "month",
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday",
+    "Sunday",
+    "working day",
+    "day off",
+    "do"
+   ],
+   "phrases": [
+    {
+     "ru": "Сегодня понедельник.",
+     "en": "Today is Monday.",
+     "rule": "word_choice",
+     "why": "Дни недели всегда с большой буквы."
+    },
+    {
+     "ru": "В субботу я отдыхаю.",
+     "en": "On Saturday I rest.",
+     "rule": "preposition",
+     "why": "С днём недели — on, не in."
+    },
+    {
+     "ru": "Воскресенье — мой выходной.",
+     "en": "Sunday is my day off.",
+     "rule": "word_choice",
+     "why": "day off — «выходной»."
+    },
+    {
+     "ru": "Неделя длинная.",
+     "en": "The week is long.",
+     "rule": "article",
+     "why": "Конкретная неделя: the week."
+    }
+   ],
+   "scene": [
+    {
+     "who": "Tom",
+     "en": "What day is it today?"
+    },
+    {
+     "who": "Anna",
+     "en": "Today is Monday. It is a working day."
+    },
+    {
+     "who": "Tom",
+     "en": "On Saturday I rest. Saturday is my day off."
+    },
+    {
+     "who": "Anna",
+     "en": "My week is long: Monday, Tuesday, Wednesday, Thursday, Friday."
+    },
+    {
+     "who": "Tom",
+     "en": "Sunday is a good day. I am free."
+    }
+   ],
+   "ask": [
+    "What day is it today?",
+    "Is Saturday a working day for Tom?",
+    "Is Tom free on Sunday?"
+   ]
+  },
+  "8.2": {
+   "topic": "What's the time?",
+   "title": "What's the time?",
+   "words": [
+    "what time is it",
+    "o'clock",
+    "half past",
+    "quarter past",
+    "in the morning",
+    "in the afternoon",
+    "in the evening",
+    "at night",
+    "on time",
+    "I am late",
+    "early",
+    "late",
+    "phone call"
+   ],
+   "phrases": [
+    {
+     "ru": "Который час?",
+     "en": "What time is it?",
+     "rule": "word_order",
+     "why": "What time is it — готовый вопрос."
+    },
+    {
+     "ru": "Сейчас семь часов.",
+     "en": "It is seven o'clock.",
+     "rule": "word_choice",
+     "why": "It is + время: без «now» в начале."
+    },
+    {
+     "ru": "Утром я пью кофе.",
+     "en": "In the morning I drink coffee.",
+     "rule": "preposition",
+     "why": "Часть дня — in the morning."
+    },
+    {
+     "ru": "Я опоздал.",
+     "en": "I am late.",
+     "rule": "word_choice",
+     "why": "Опоздал — I am late, не «I late»."
+    }
+   ],
+   "scene": [
+    {
+     "who": "Tom",
+     "en": "What time is it?"
+    },
+    {
+     "who": "Anna",
+     "en": "It is seven o'clock. It is early."
+    },
+    {
+     "who": "Tom",
+     "en": "In the morning I drink coffee. At night I sleep."
+    },
+    {
+     "who": "Anna",
+     "en": "It is half past eight. I am late!"
+    },
+    {
+     "who": "Tom",
+     "en": "Come on time tomorrow, please."
+    }
+   ],
+   "ask": [
+    "What time is it first?",
+    "Is it early or late?",
+    "What does Tom drink in the morning?"
+   ]
+  },
+  "8.3": {
+   "topic": "On Monday, at 7",
+   "title": "On Monday, at 7",
+   "words": [
+    "timetable",
+    "lesson",
+    "break",
+    "start",
+    "end",
+    "before",
+    "after",
+    "then",
+    "at first",
+    "usually",
+    "every day",
+    "busy",
+    "free",
+    "plan",
+    "meeting",
+    "breakfast"
+   ],
+   "phrases": [
+    {
+     "ru": "Урок начинается в семь.",
+     "en": "The lesson starts at seven.",
+     "rule": "verb_form",
+     "why": "starts — окончание -s для he/she/it."
+    },
+    {
+     "ru": "После урока я иду домой.",
+     "en": "After the lesson I go home.",
+     "rule": "preposition",
+     "why": "After + существительное без of."
+    },
+    {
+     "ru": "Обычно я занят.",
+     "en": "I am usually busy.",
+     "rule": "word_order",
+     "why": "usually стоит после am."
+    },
+    {
+     "ru": "Каждый день я читаю.",
+     "en": "I read every day.",
+     "rule": "word_choice",
+     "why": "every day — «каждый день», два слова."
+    }
+   ],
+   "scene": [
+    {
+     "who": "Tom",
+     "en": "My lesson starts at seven. I am usually on time."
+    },
+    {
+     "who": "Anna",
+     "en": "What do you do after the lesson?"
+    },
+    {
+     "who": "Tom",
+     "en": "After the lesson I have a break, then I go home."
+    },
+    {
+     "who": "Anna",
+     "en": "Are you busy on Monday?"
+    },
+    {
+     "who": "Tom",
+     "en": "Yes. Every day I have a plan and a meeting."
+    }
+   ],
+   "ask": [
+    "What time does Tom's lesson start?",
+    "What does Tom do after the lesson?",
+    "Is Tom busy every day?"
+   ]
+  },
+  "9.1": {
+   "topic": "Likes & My Day",
+   "title": "I like tea",
+   "words": [
+    "like",
+    "want",
+    "eat",
+    "drink",
+    "tea",
+    "coffee",
+    "bread",
+    "milk",
+    "apple",
+    "meat",
+    "fish",
+    "tasty",
+    "delicious"
+   ],
+   "phrases": [
+    {
+     "ru": "Я люблю чай.",
+     "en": "I like tea.",
+     "rule": "article",
+     "why": "like + слово без артикля: tea вообще."
+    },
+    {
+     "ru": "Я хочу воды.",
+     "en": "I want water.",
+     "rule": "word_choice",
+     "why": "want + существительное без to."
+    },
+    {
+     "ru": "Это очень вкусно.",
+     "en": "It is delicious.",
+     "rule": "word_choice",
+     "why": "delicious — «очень вкусно», без very."
+    },
+    {
+     "ru": "Я ем яблоко.",
+     "en": "I eat an apple.",
+     "rule": "article",
+     "why": "apple начинается с гласной: an apple."
+    }
+   ],
+   "scene": [
+    {
+     "who": "Tom",
+     "en": "I like tea. I drink tea in the morning."
+    },
+    {
+     "who": "Anna",
+     "en": "I like coffee and milk."
+    },
+    {
+     "who": "Tom",
+     "en": "Do you like fish?"
+    },
+    {
+     "who": "Anna",
+     "en": "Yes, fish is delicious. I eat fish on Friday."
+    },
+    {
+     "who": "Tom",
+     "en": "I want bread and an apple."
+    }
+   ],
+   "ask": [
+    "What does Tom drink in the morning?",
+    "Does Anna like fish?",
+    "What does Tom want?"
+   ]
+  },
+  "9.2": {
+   "topic": "I don't like",
+   "title": "I don't like…",
+   "words": [
+    "do not like",
+    "do not eat",
+    "do not drink",
+    "never",
+    "hungry",
+    "tired",
+    "happy",
+    "fun",
+    "shop",
+    "park",
+    "buy",
+    "walk"
+   ],
+   "phrases": [
+    {
+     "ru": "Я не люблю кофе.",
+     "en": "I do not like coffee.",
+     "rule": "aux_verb",
+     "why": "Отрицание с like: do not + like."
+    },
+    {
+     "ru": "Я никогда не пью кофе.",
+     "en": "I never drink coffee.",
+     "rule": "word_order",
+     "why": "never перед глаголом, без do not."
+    },
+    {
+     "ru": "Я устал, но счастлив.",
+     "en": "I am tired but happy.",
+     "rule": "word_choice",
+     "why": "but — «но», между двумя прилагательными."
+    },
+    {
+     "ru": "Я не хочу есть.",
+     "en": "I am not hungry.",
+     "rule": "word_choice",
+     "why": "«Не хочу есть» = I am not hungry."
+    }
+   ],
+   "scene": [
+    {
+     "who": "Tom",
+     "en": "I do not like coffee. I never drink it."
+    },
+    {
+     "who": "Anna",
+     "en": "I do not like meat. I eat fish."
+    },
+    {
+     "who": "Tom",
+     "en": "Are you hungry?"
+    },
+    {
+     "who": "Anna",
+     "en": "No, I am not hungry. I am tired but happy."
+    },
+    {
+     "who": "Tom",
+     "en": "Let us walk in the park. It is fun."
+    }
+   ],
+   "ask": [
+    "Does Tom drink coffee?",
+    "What does Anna not like?",
+    "Is Anna hungry?"
+   ]
+  },
+  "9.3": {
+   "topic": "Do you like…?",
+   "title": "Do you like…?",
+   "words": [
+    "do you like",
+    "does he like",
+    "yes I do",
+    "no I do not",
+    "music",
+    "film",
+    "sport",
+    "football",
+    "sing",
+    "dance",
+    "play",
+    "listen",
+    "cook"
+   ],
+   "phrases": [
+    {
+     "ru": "Тебе нравится музыка?",
+     "en": "Do you like music?",
+     "rule": "aux_verb",
+     "why": "Вопрос с like: Do you + like."
+    },
+    {
+     "ru": "Ему нравится футбол?",
+     "en": "Does he like football?",
+     "rule": "aux_verb",
+     "why": "he/she/it → Does, а like без -s."
+    },
+    {
+     "ru": "Да, нравится.",
+     "en": "Yes, I do.",
+     "rule": "aux_verb",
+     "why": "Короткий ответ повторяет do, а не like."
+    },
+    {
+     "ru": "Я слушаю музыку вечером.",
+     "en": "I listen to music in the evening.",
+     "rule": "preposition",
+     "why": "listen TO music — с предлогом to."
+    }
+   ],
+   "scene": [
+    {
+     "who": "Tom",
+     "en": "Do you like music?"
+    },
+    {
+     "who": "Anna",
+     "en": "Yes, I do. I listen to music in the evening."
+    },
+    {
+     "who": "Tom",
+     "en": "Does your brother like football?"
+    },
+    {
+     "who": "Anna",
+     "en": "No, he does not. He likes films."
+    },
+    {
+     "who": "Tom",
+     "en": "I like sport. I play football and I dance."
+    }
+   ],
+   "ask": [
+    "Does Anna like music?",
+    "Does Anna's brother like football?",
+    "What does Tom play?"
+   ]
+  },
+  "9.4": {
+   "topic": "My day",
+   "title": "My day: I get up at 7",
+   "words": [
+    "get up",
+    "take a shower",
+    "brush my teeth",
+    "have breakfast",
+    "have lunch",
+    "have dinner",
+    "go to bed",
+    "wake up",
+    "rest",
+    "watch TV",
+    "read a book",
+    "always",
+    "sometimes",
+    "often",
+    "usually"
+   ],
+   "phrases": [
+    {
+     "ru": "Я встаю в семь.",
+     "en": "I get up at seven.",
+     "rule": "preposition",
+     "why": "Со временем — at: at seven."
+    },
+    {
+     "ru": "Я всегда завтракаю дома.",
+     "en": "I always have breakfast at home.",
+     "rule": "word_order",
+     "why": "always стоит перед глаголом."
+    },
+    {
+     "ru": "Иногда я смотрю телевизор.",
+     "en": "Sometimes I watch TV.",
+     "rule": "word_order",
+     "why": "sometimes может стоять в начале."
+    },
+    {
+     "ru": "Я ложусь спать в одиннадцать.",
+     "en": "I go to bed at eleven.",
+     "rule": "preposition",
+     "why": "go to bed — без артикля."
+    }
+   ],
+   "scene": [
+    {
+     "who": "Tom",
+     "en": "I get up at seven. I take a shower and brush my teeth."
+    },
+    {
+     "who": "Anna",
+     "en": "I always have breakfast at home."
+    },
+    {
+     "who": "Tom",
+     "en": "I have lunch at work. Sometimes I watch TV after dinner."
+    },
+    {
+     "who": "Anna",
+     "en": "I read a book in the evening. I go to bed at eleven."
+    },
+    {
+     "who": "Tom",
+     "en": "My day is long. I rest on Sunday."
+    }
+   ],
+   "ask": [
+    "Does Tom get up at seven?",
+    "Where does Anna have breakfast?",
+    "What does Anna do in the evening?"
+   ]
   }
+ }
 }
