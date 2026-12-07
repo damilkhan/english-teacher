@@ -194,6 +194,12 @@ class ChatView(ctk.CTkFrame):
         self._card_binds = []     # привязки «клик где угодно закрывает»
         self._gloss_said = None   # какое слово уже произносили
         self._gloss_slow = False  # текущий темп для этого слова
+        # 🔴 §146.2 (07.12.2026): в уроке-РАССКАЗЕ подсказки-переводы
+        # отключены. Ученик видел английский текст рассказа и тут же
+        # перевод по наведению мыши — читать рассказ становилось
+        # бессмысленно. set_gloss(False) гасит подсказки, нажатие на
+        # слово по-прежнему озвучивает его.
+        self.gloss_enabled = True
 
         self._messages = {}           # mark → _Message
         self._order = []              # метки в порядке появления
@@ -424,7 +430,7 @@ class ChatView(ctk.CTkFrame):
         msg.body.bind("<Configure>",
                       lambda _e, b=msg.body: self._fit_body_height(b), add="+")
         # подсказки-переводы — во ВСЕХ облачках, у ученика тоже
-        if self.on_hover_word is not None:
+        if self.on_hover_word is not None and self.gloss_enabled:
             self._bind_hover(msg.body)
         self._fill_body(msg)
         if msg.picture:
@@ -731,12 +737,32 @@ class ChatView(ctk.CTkFrame):
         body.bind("<Leave>", lambda _e: self._gloss_hide(), add="+")
         body.bind("<ButtonPress>", lambda e, b=body: self._gloss_click(b, e), add="+")
 
+    def set_gloss(self, enabled):
+        """Включить/выключить подсказки-переводы по наведению (§146.2).
+
+        Выключено — подсказка сразу прячется, а нажатие на слово
+        по-прежнему озвучивает его (это не перевод).
+        """
+        enabled = bool(enabled)
+        if getattr(self, "gloss_enabled", True) == enabled:
+            return
+        self.gloss_enabled = enabled
+        if not enabled:
+            try:
+                self._gloss_hide()
+            except Exception:
+                pass
+        print("\U0001F4D6 Перевод по наведению: %s"
+              % ("включён" if enabled else "ВЫКЛЮЧЕН"))
+
     def _gloss_motion(self, body, event):
         """Показать перевод слова под курсором. Модель здесь НЕ вызывается:
 
         всё уже лежит в словаре-кэше (см. glossary.py), поэтому ответ
         мгновенный.
         """
+        if not self.gloss_enabled:
+            return
         hit = self._gloss_hit_at(body, event)
         if not hit:
             self._gloss_hide()
@@ -777,10 +803,11 @@ class ChatView(ctk.CTkFrame):
         if not hit or self.on_speak_word is None:
             self._gloss_hide()
             return
-        key = self._gloss_key_of(hit)
-        if key != self._gloss_key or self._gloss_tip is None:
-            self._gloss_key = key          # курсор не на подсвеченном слове
-            self._gloss_show(hit, event.x_root, event.y_root, body=body)
+        if self.gloss_enabled:
+            key = self._gloss_key_of(hit)
+            if key != self._gloss_key or self._gloss_tip is None:
+                self._gloss_key = key      # курсор не на подсвеченном слове
+                self._gloss_show(hit, event.x_root, event.y_root, body=body)
         # Произносим СЛОВО под курсором, а не весь кусок: подсветка и
         # перевод — куском по смыслу («by the window»), а озвучка — слово
         # (решение ученика 03.11.2026).

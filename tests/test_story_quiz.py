@@ -169,6 +169,35 @@ def main():
     check("у 1.1 прежний блок со СЦЕНОЙ", "SITUATION" in block)
     check("у 1.1 нет блока рассказа", "ALREADY TOLD" not in block)
 
+    print("\n[8] Ловушки живого урока 3.1 (07.12.2026)")
+    from ui.app import EnglishTeacherApp
+    class GlossView:
+        gloss_enabled = True
+        def set_gloss(self, on):
+            self.gloss_enabled = bool(on)
+    app2 = types.SimpleNamespace(chat_view=GlossView())
+    app2._material_of = lambda lid: lesson_material.get(lid)
+    EnglishTeacherApp._apply_gloss_state(app2, None)
+    check("вне урока подсказки-переводы включены",
+          app2.chat_view.gloss_enabled)
+    lesson_material.new_run(STORY_LESSON)
+    EnglishTeacherApp._apply_gloss_state(
+        app2, types.SimpleNamespace(lesson_id=STORY_LESSON))
+    check("в уроке-рассказе подсказки ВЫКЛЮЧЕНЫ",
+          not app2.chat_view.gloss_enabled)
+    EnglishTeacherApp._apply_gloss_state(
+        app2, types.SimpleNamespace(lesson_id=PLAIN_LESSON))
+    check("в обычном уроке подсказки включены",
+          app2.chat_view.gloss_enabled)
+    app3 = types.SimpleNamespace(
+        _material_of=lambda lid: lesson_material.get(lid),
+        lesson=types.SimpleNamespace(
+            current=lambda: types.SimpleNamespace(lesson_id=STORY_LESSON)),
+        _story_lines=lambda: ["It is Monday morning."])
+    check("в уроке-рассказе нет задания «перескажи»",
+          EnglishTeacherApp._story_narration(app3, "Who sits next to Tom?")
+          == "")
+
     print("\n" + "=" * 62)
     if FAILED:
         print("ПРОВАЛЕНО:", len(FAILED))

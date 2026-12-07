@@ -2225,7 +2225,9 @@ class EnglishTeacherApp:
         if session is None or not session.is_active:
             self.input_bar.set_locked(False)
             self.control_bar.set_record_enabled(True)
+            self._apply_gloss_state(None)
             return
+        self._apply_gloss_state(session)
         # §106: переводчик включается/выключается вместе с уроком
         self._apply_translate_state(session)
         if session.allows_text():
@@ -2237,6 +2239,30 @@ class EnglishTeacherApp:
                 True, lesson_mod.locked_hint(session.lesson_type),
                 allow_dictionary=session.allows_dictionary())
         self.control_bar.set_record_enabled(session.allows_voice())
+
+    def _apply_gloss_state(self, session):
+        """Подсказки-переводы по наведению: в уроке-рассказе ВЫКЛЮЧЕНЫ.
+
+        🔴 §146.2 (07.12.2026, живой урок 3.1). Ученик: «бот просит
+        пересказать содержимое, но какой смысл, если я вижу текст на
+        английском и там же есть перевод по наведению мыши». Пока идёт
+        опрос по содержанию, подсказки мешают читать рассказ самому.
+        """
+        view = getattr(self, "chat_view", None)
+        setter = getattr(view, "set_gloss", None)
+        if setter is None:
+            return
+        on = True
+        try:
+            if session is not None:
+                on = not (self._material_of(
+                    getattr(session, "lesson_id", "")) or {}).get("quiz")
+        except Exception:
+            on = True
+        try:
+            setter(on)
+        except Exception as exc:
+            print("\u26a0\ufe0f Подсказки-переводы не переключились: %s" % exc)
 
     def _apply_translate_state(self, session=None):
         """Сказать полю ввода, есть ли сейчас ПОДСКАЗКА-ПЕРЕВОД (§106).
@@ -3136,6 +3162,7 @@ class EnglishTeacherApp:
         # после урока любая реплика (в т.ч. в петле и в обычном чате) уходила
         # в проверку описания фото вместо своего места.
         self._clear_picture_task()
+        self._apply_gloss_state(None)  # §146.2: после урока подсказки снова включены
         self._scene_drill = None       # дрилл перед сценой закрыт вместе с уроком
         self._scene_asked_again = {}   # §81: счёт уточнений на новый урок
         self._scene_chips_off()         # конструктор прячется вместе с уроком
@@ -7436,6 +7463,15 @@ class EnglishTeacherApp:
         пересказ. Пустая строка — рассказ уже прозвучал (модель успела)
         или его нет вовсе.
         """
+        # 🔴 §146.2 (07.12.2026, живой урок 3.1): в уроке-РАССКАЗЕ задания
+        # «перескажи» НЕТ — идёт опрос по содержанию. А приложение
+        # добавляло к реплике модели «🎧 Слушай рассказ — потом расскажи
+        # его сам». Ученик: «не надо такое задание в этом уроке».
+        session_now = self.lesson.current()
+        if session_now is not None and (
+                self._material_of(getattr(session_now, "lesson_id", ""))
+                or {}).get("quiz"):
+            return ""
         lines = self._story_lines()
         if not lines or getattr(self, "_story_narrated", False):
             return ""
