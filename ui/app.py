@@ -1861,6 +1861,9 @@ class EnglishTeacherApp:
         # прошлого урока снимается, флаг «урок закрывается» тоже — иначе
         # реплики в новом уроке тихо пропускались бы (см. _handle_reply).
         self._clear_picture_task()
+        # 🔴 §147 (07.12.2026): страница «Слова» от прошлого захода не
+        # должна висеть над уроком — она забирает голос ученика.
+        self._drop_words_page_for_lesson(force=True)
         self._lesson_closing = False
         # Правило 04.12: «урок не засчитан» — про ПРОШЛЫЙ урок, сбрасываем.
         self._lesson_failed = False
@@ -6664,6 +6667,41 @@ class EnglishTeacherApp:
         self._vocab_home_show()      # вкладка не остаётся пустой
         return True
 
+    def _lesson_is_running(self):
+        """Идёт ли сейчас урок (для страховок §147)."""
+        try:
+            session = self.lesson.current()
+        except Exception:
+            return False
+        return bool(session is not None and getattr(session, "is_active", False))
+
+    def _drop_words_page_for_lesson(self, force=False):
+        """Убрать страницу «Слова», если она открыта НЕ уроком слов (§147).
+
+        🔴 07.12.2026: ученик сказал «нет голосового ввода, я говорю, а
+        слова не пишутся». Микрофон был цел — распознанный текст забирала
+        открытая страница «Слова» (`panel.is_open`), и в лог шло
+        «🤐 Повторение: услышал … — не слово карточки».
+        """
+        if not force and not self._lesson_is_running():
+            return False        # урока нет — страницу не трогаем
+        panel = getattr(self, "vocab_panel", None)
+        if panel is None or not getattr(panel, "is_open", False):
+            return False
+        if getattr(self, "words_page_ctrl", None) is not None:
+            return False        # это урок слов — его страница нужна
+        print("🚪 §147: закрываю страницу «Слова» перед уроком")
+        try:
+            self._destroy_vocab_panel()
+        except Exception as exc:
+            print("⚠️ Страница «Слова» не закрылась: %s" % exc)
+            return False
+        try:
+            self.tabs.set("Чат")
+        except Exception:
+            pass
+        return True
+
     def _vocab_record_start(self):
         """«Запись» в окне повторения: тот же push-to-talk, что и в чате."""
         self._start_recording()
@@ -7892,10 +7930,21 @@ class EnglishTeacherApp:
         self.current_lang = lang
         self.chat.set_language(lang)
         # открыто окно повторения — сказанное идёт В НЕГО, а не в чат
+        # 🔴 §147 (07.12.2026, жалоба ученика: «нет голосового ввода, я
+        # говорю, а слова не пишутся»). Микрофон работал: в логе видно
+        # «Запись начата → Распознано», а дальше «🤐 Повторение: услышал
+        # … не слово карточки» — голос забирала ОТКРЫТАЯ страница «Слова»,
+        # оставшаяся от прошлого захода. В уроке она перехватывать не
+        # должна: закрываем её и пускаем реплику в урок.
         panel = self.vocab_panel
         if panel is not None and panel.is_open:
-            panel.accept_text(text)
-            return
+            if (getattr(self, "words_page_ctrl", None) is None
+                    and self._lesson_is_running()):
+                print("🚪 §147: страница «Слова» мешала уроку — закрываю")
+                self._destroy_vocab_panel()
+            else:
+                panel.accept_text(text)
+                return
         # 🔴 05.12.2026: голосом — тоже сначала ДИСПЕТЧЕР (как текстом).
         if self._open_words_on_request(text):
             return
