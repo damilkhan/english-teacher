@@ -14,7 +14,8 @@ class SettingsPanel(ctk.CTkFrame):
     def __init__(self, parent, palette, mode="lesson", theme_name="dark",
                  on_save=None, on_close=None, models=None, model=None,
                  voices=None, voice=None, cloud=None, cloud_status="",
-                 on_cloud_check=None, sfx_on=True):
+                 on_cloud_check=None, sfx_on=True,
+                 on_model_change=None, on_voice_change=None):
         super().__init__(parent, fg_color=palette["surface"],
                          corner_radius=theme.R["card"],
                          border_width=1, border_color=palette["border"])
@@ -57,8 +58,17 @@ class SettingsPanel(ctk.CTkFrame):
         current = next((lb for lb, mid in self._model_labels.items() if mid == model),
                        values[0])
         self.model_var = ctk.StringVar(value=current)
+        # 🔴 §151 (07.12.2026, жалоба ученика: «выбор не сохраняется, при
+        # новом запуске настройки сбрасываются»). Выбранное в списке
+        # значение раньше уходило в приложение ТОЛЬКО по кнопке
+        # «Сохранить»: выбрал модель и закрыл панель — выбор пропал.
+        # Теперь выбор применяется СРАЗУ при выборе в списке.
+        self.on_model_change = on_model_change
+        self.on_voice_change = on_voice_change
         self.model_menu = ctk.CTkOptionMenu(
             self.model_frame, values=values, variable=self.model_var,
+            command=(lambda _v: on_model_change(self.get_model()))
+            if on_model_change else None,
             font=theme.FONT_UI, height=36, corner_radius=theme.R["button"],
             fg_color=palette["btn"], button_color=palette["accent"],
             button_hover_color=palette["accent_hover"], text_color=palette["text"],
@@ -76,6 +86,8 @@ class SettingsPanel(ctk.CTkFrame):
         self.voice_var = ctk.StringVar(value=v_current)
         self.voice_menu = ctk.CTkOptionMenu(
             self.voice_frame, values=v_values, variable=self.voice_var,
+            command=(lambda _v: on_voice_change(self.get_voice()))
+            if on_voice_change else None,
             font=theme.FONT_UI, height=36, corner_radius=theme.R["button"],
             fg_color=palette["btn"], button_color=palette["accent"],
             button_hover_color=palette["accent_hover"], text_color=palette["text"],

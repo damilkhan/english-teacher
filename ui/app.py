@@ -1140,7 +1140,9 @@ class EnglishTeacherApp:
                                          cloud=cloud_chat.settings(),
                                          cloud_status=cloud_chat.status_line(),
                                          on_cloud_check=self._check_cloud,
-                                         sfx_on=settings_store.get_sfx())
+                                         sfx_on=settings_store.get_sfx(),
+                                         on_model_change=self._model_picked,
+                                         on_voice_change=self._voice_picked)
 
         # ---------- правая панель «пользователи» ----------
         self.users_panel = UsersPanel(self.base, p,
@@ -9053,6 +9055,34 @@ class EnglishTeacherApp:
                     pass
             self._dispatch(show)
         threading.Thread(target=work, daemon=True).start()
+        return True
+
+    def _model_picked(self, model_id):
+        """Ученик выбрал модель в списке — сохранить и применить СРАЗУ.
+
+        🔴 §151 (07.12.2026). Жалоба: «выбор не сохраняется, при новом
+        запуске настройки сбрасываются». Выбор модели жил только в
+        окне: он уходил в приложение по кнопке «Сохранить», а выбрал и
+        закрыл панель — выбор пропадал вместе с окном.
+        """
+        if not model_id:
+            return False
+        if model_id == getattr(self, "current_model_id", ""):
+            settings_store.set_selected_model(model_id)
+            return True          # уже эта модель — только запомнить
+        if self._lesson_running():
+            settings_store.set_selected_model(model_id)
+            self._model_pending = model_id
+            print("🔄 Модель %s применится после урока" % model_id)
+            return True
+        self._apply_model(model_id)
+        return True
+
+    def _voice_picked(self, voice_id):
+        """Ученик выбрал голос — применить и сохранить сразу (§151)."""
+        if not voice_id:
+            return False
+        self._apply_voice(voice_id, sample=not self._lesson_running())
         return True
 
     def _apply_voice(self, voice_id, sample=True):
