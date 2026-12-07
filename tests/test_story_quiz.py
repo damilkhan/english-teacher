@@ -198,6 +198,27 @@ def main():
           EnglishTeacherApp._story_narration(app3, "Who sits next to Tom?")
           == "")
 
+    print("\n[9] Вопросы — только по содержанию рассказа (07.12.2026)")
+    sys.path.insert(0, os.path.join(ROOT, "tools"))
+    import grabli
+    story = lesson_material.story_lines(STORY_LESSON)
+    check("банк не расходится с рассказом",
+          grabli.quiz_problems(mat.get("quiz"), mat.get("answers"), story,
+                               "A0") == [],
+          grabli.quiz_problems(mat.get("quiz"), mat.get("answers"), story,
+                               "A0")[:2])
+    check("вопросов про жизнь ученика в банке нет",
+          not any((" you " in (" " + q.lower() + " "))
+                  or (" your " in (" " + q.lower() + " "))
+                  for q in bank),
+          [q for q in bank if "your" in q.lower() or " you " in q.lower()])
+    bad_bank = {"Is your school big or small?": "My school is big."}
+    check("школа вместо класса ловится стражем",
+          bool(grabli.quiz_problems(list(bad_bank), bad_bank, story, "A0")))
+    no_answer = {"Where is Tom from?": ""}
+    check("вопрос без готового ответа ловится стражем",
+          bool(grabli.quiz_problems(list(no_answer), no_answer, story, "A0")))
+
     print("\n" + "=" * 62)
     if FAILED:
         print("ПРОВАЛЕНО:", len(FAILED))

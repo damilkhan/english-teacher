@@ -49,6 +49,11 @@ QUESTION_WORDS = frozenset(
     "who what where when why how which whose english russian".split())
 
 # Слова вопроса, которые не ищем в материале: служебные и «вопросные».
+# §146.3: служебные слова, которые в рассказе искать бессмысленно
+# («What is the classroom LIKE?» — «like» есть в вопросе, но его нет в тексте).
+FUNCTION_WORDS = frozenset(("like from with about into over than then very "
+                            "much many also only just").split())
+
 STOP = frozenset("""a an the is am are was were be and or but not no yes do does
 did i you he she it we they me him her us them my your his its our their this
 that these those there here what who where when why how which whose say says
@@ -65,6 +70,83 @@ TASK_VERBS = frozenset("say tell ask put count spell open give show listen "
                        "read repeat".split())
 THIRD_PERSON = frozenset("he she his her they them their".split())
 HERE_NOW = frozenset("you your now today here".split())
+
+
+def quiz_problems(quiz, answers, story, level="A0"):
+    """Замечания к БАНКУ вопросов урока-рассказа (§146.3). Пусто — годный.
+
+    🔴 07.12.2026, живой урок 3.1: бот спросил «Is your school big or small?»,
+    а в рассказе сказано «The classroom is big and light» — про размер школы
+    в тексте нет ни слова. Ученик: «перепроверь банк вопросов, исправь
+    нестыковки».
+
+    Робот смысл не судит, но формальные нестыковки ловит честно:
+      1) в вопросе нет «?» — приложение его не узнает;
+      2) вопрос про жизнь УЧЕНИКА (you/your) — это не вопрос по содержанию;
+      3) имя из вопроса не встречается в рассказе (придуманный герой);
+      4) СЛОВО вопроса или АВТОРА ОТВЕТА не встречается в рассказе —
+         это и есть «школа вместо класса»: слово «школа» в рассказе есть,
+         а «big школа» — нет; полный ответ такую нестыковку показывает.
+      5) нет готового ответа на вопрос — аудит уроков не сможет его сыграть.
+    """
+    import level_spec
+    story_text = " ".join(str(x or "") for x in (story or ()))
+    low = story_text.lower()
+    tokens = set(re.findall(r"[a-z]+", low))
+    names = set(w.lower() for w in re.findall(r"\b[A-Z][a-z]{2,}\b",
+                                              story_text))
+    cap = int(level_spec.of(level).get("max_phrase") or 6) + 2
+    out = []
+    pairs = dict(answers or {})
+    for question in (quiz or ()):
+        q = str(question or "").strip()
+        if not q:
+            continue
+        if not q.endswith("?"):
+            out.append("вопрос банка без «?»: %r" % q)
+        words = [w.lower() for w in re.findall(r"[A-Za-z']+", q)]
+        if any(w in ("you", "your", "yours") for w in words):
+            out.append("вопрос банка про жизнь УЧЕНИКА (you/your) — урок "
+                       "проверяет понимание рассказа: %r" % q)
+        if len(q.split()) > cap:
+            out.append("вопрос банка длиннее уровня %s: %d слов (потолок %d): "
+                       "%r" % (level, len(q.split()), cap, q))
+        for name in re.findall(r"\b[A-Z][a-z]{2,}\b", " ".join(q.split()[1:])):
+            if name.lower() in QUESTION_WORDS or name.lower() in STOP:
+                continue
+            if name.lower() not in low:
+                out.append("имени %r нет в рассказе: %r" % (name, q))
+        for word in [w for w in words if len(w) >= 4 and w not in STOP
+                     and w not in FUNCTION_WORDS]:
+            if not _word_in(word, tokens):
+                out.append("слова %r нет в рассказе: %r" % (word, q))
+        if answers is None:
+            continue        # поле answers не задано — сверять нечего
+        answer = ""
+        for key, value in pairs.items():
+            if key.strip().lower() == q.lower():
+                answer = str(value or "")
+                break
+        if not answer:
+            out.append("нет готового ответа на вопрос %r" % q)
+            continue
+        for word in [w.lower() for w in re.findall(r"[A-Za-z']+", answer)]:
+            if len(word) < 4 or word in STOP:
+                continue
+            if word in ("yes", "its", "like", "from", "with"):
+                continue
+            if not _word_in(word, tokens):
+                out.append("в ОТВЕТЕ есть слово %r, которого нет в рассказе "
+                           "(нестыковка): %r -> %r" % (word, q, answer))
+    return out
+
+
+def _word_in(word, tokens):
+    """Слово есть в рассказе (по началу: letters / letter, smiles / smile)."""
+    if word in tokens:
+        return True
+    stem = word[:max(3, len(word) - 2)]
+    return any(tok.startswith(stem) for tok in tokens)
 
 
 def ask_problems(question, speakers, level="A0"):
@@ -385,6 +467,16 @@ def check_questions():
             who = str(line.get("who") or "").strip()
             if who and who not in speakers:
                 speakers.append(who)
+        # 🔴 §146.3 (07.12.2026): урок-РАССКАЗ. Вопросы у него — по
+        # СОДЕРЖАНИЮ рассказа, и правило 1.10 («спрашивай ученика»)
+        # к ним не подходит: там герои и третье лицо — так и надо.
+        # Вместо него свой страж: вопрос и ответ только из текста.
+        if mat.get("quiz"):
+            for why in quiz_problems(mat.get("quiz"),
+                                     mat.get("answers"),
+                                     mat.get("story"), level):
+                problem(lid, why)
+            continue
         for question in mat.get("ask") or ():
             q = str(question or "").strip()
             if not q:

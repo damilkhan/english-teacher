@@ -941,6 +941,18 @@ class ChatController:
             return reply          # ждём исправление/повтор — там свои правила
         question = self._question_of(reply)
         if not question:
+            # 🔴 §146.3 (07.12.2026): урок-РАССКАЗ. Модель иногда просто
+            # хвалит («That is correct.») и НЕ задаёт следующий вопрос —
+            # в живом прогоне робота урок вставал на ходе без вопроса.
+            # Спрашиваем сами: вопрос из выбранных на этот запуск.
+            if lesson.get("quiz") and not lesson.get("scene_answer_in"):
+                own = scene_material.pick_unasked(
+                    lesson, getattr(self, "_scene_asked", []),
+                    getattr(self, "_last_question", ""))
+                if own:
+                    print("🛡️ Модель не спросила — беру вопрос урока: %s" % own)
+                    return ((reply + " " + own).strip() if reply.strip()
+                            else own)
             return reply
         if lesson.get("quiz"):
             # 🔴 §146 (06.12.2026): урок-РАССКАЗ. Вопросов ровно столько,
