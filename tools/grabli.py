@@ -72,6 +72,37 @@ THIRD_PERSON = frozenset("he she his her they them their".split())
 HERE_NOW = frozenset("you your now today here".split())
 
 
+# 🔴 §149 (07.12.2026). ЖАЛОБА УЧЕНИКА: «на такие вопросы, которые задаёт
+# бот, часто приходится отвечать только yes. Можно переделать вопросы так,
+# чтобы ученик не отвечал односложно да или нет, а это подвигало его на чуть
+# более развёрнутый ответ».
+#
+# Вопрос, который начинается со служебного глагола (Is/Are/Do/Does/Did/Can…),
+# закрывается одним словом. Такой вопрос НЕ заставляет говорить. Нужен
+# открытый вопрос: What / Where / When / Who / Why / How / Which.
+YN_START = ("is", "are", "was", "were", "am", "do", "does", "did", "can",
+            "could", "have", "has", "had", "will", "would", "shall", "should",
+            "may", "might", "must")
+
+
+def is_yes_no(question):
+    """Вопрос закрывается словом «да»/«нет»? (первое слово — служебный глагол)"""
+    words = re.findall(r"[A-Za-z']+", str(question or "").strip())
+    return bool(words) and words[0].lower() in YN_START
+
+
+def yes_no_problems(questions, where="урок"):
+    """Замечания по закрытым вопросам: один вопрос = одна строка."""
+    out = []
+    for question in (questions or ()):
+        q = str(question or "").strip()
+        if q and is_yes_no(q):
+            out.append("%s: вопрос закрывается словом «да»/«нет» (§149): %r "
+                       "- нужен открытый (What/Where/When/Who/Why/How/Which)"
+                       % (where, q))
+    return out
+
+
 def quiz_problems(quiz, answers, story, level="A0"):
     """Замечания к БАНКУ вопросов урока-рассказа (§146.3). Пусто — годный.
 
@@ -105,6 +136,9 @@ def quiz_problems(quiz, answers, story, level="A0"):
         if not q.endswith("?"):
             out.append("вопрос банка без «?»: %r" % q)
         words = [w.lower() for w in re.findall(r"[A-Za-z']+", q)]
+        if is_yes_no(q):
+            out.append("вопрос банка закрывается словом «да»/«нет» "
+                       "(§149) — нужен открытый: %r" % q)
         if any(w in ("you", "your", "yours") for w in words):
             out.append("вопрос банка про жизнь УЧЕНИКА (you/your) — урок "
                        "проверяет понимание рассказа: %r" % q)
@@ -444,6 +478,9 @@ def check_words():
 # =========================================================
 # 3. Вопросы по сцене (правила 1.3, 1.4)
 # =========================================================
+# §149: какие уроки ещё держат закрытые вопросы («Is your city big?»)
+CLOSED_QUESTIONS = []
+
 def check_questions():
     seen_questions = {}
     for loc_id, point, row in plan_rows():
@@ -477,6 +514,14 @@ def check_questions():
                                      mat.get("story"), level):
                 problem(lid, why)
             continue
+        # 🔴 §149 (07.12.2026): закрытые вопросы («Is your city big?»)
+        # закрываются словом «да». Старые уроки пока ПРЕДУПРЕЖДЕНИЕ:
+        # переписать 73 вопроса сразу — отдельная работа, но видеть их
+        # надо. Новый материал пишем только открытыми.
+        closed = [str(q) for q in (mat.get("ask") or ())
+                  if str(q).strip() and is_yes_no(q)]
+        if closed:
+            CLOSED_QUESTIONS.append((lid, closed))
         for question in mat.get("ask") or ():
             q = str(question or "").strip()
             if not q:
@@ -519,6 +564,24 @@ def check_questions():
                 warning(lid, "«Who ...?» при двух говорящих (%s) - проверь, "
                              "один ли верный ответ (Б1-40): %r"
                         % (", ".join(speakers), q))
+
+
+def report_closed_questions():
+    """Одно предупреждение на весь проект: где ещё закрытые вопросы (§149).
+
+    Раньше писали предупреждение на КАЖДЫЙ урок — их 32, и сводка тонула.
+    """
+    if not CLOSED_QUESTIONS:
+        return
+    total = sum(len(items) for _, items in CLOSED_QUESTIONS)
+    where = ", ".join("%s (%d)" % (lid, len(items))
+                      for lid, items in CLOSED_QUESTIONS[:4])
+    if len(CLOSED_QUESTIONS) > 4:
+        where += " и ещё %d уроков" % (len(CLOSED_QUESTIONS) - 4)
+    warning("вопросы", "%d вопрос(ов) в %d уроках закрываются словом "
+                       "«да»/«нет» (§149) - нужен открытый вопрос: %s"
+            % (total, len(CLOSED_QUESTIONS), where))
+
 
 
 # =========================================================
@@ -720,6 +783,7 @@ def main(argv):
     check_words()
     check_loop_level()
     check_questions()
+    report_closed_questions()
     check_phrases()
     check_stt_names()
     check_code_guards()

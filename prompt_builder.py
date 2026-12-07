@@ -352,6 +352,9 @@ Do not invent other questions and do not add new topics. Do not ask about the
 student's family, job, food or morning unless such a question is in the list.
 After his answer react in ONE short line (praise, or correct one thing) and go
 on with the next question from the list.
+🔴 The student must speak in PHRASES, not in one word: if he answers only
+"yes", "no" or one word, ask ONE short follow-up ("Why?", "Tell me more.")
+and wait for a full sentence — then go on with the next question.
 """
 
 

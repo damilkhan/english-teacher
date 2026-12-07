@@ -207,6 +207,12 @@ def main():
                                "A0") == [],
           grabli.quiz_problems(mat.get("quiz"), mat.get("answers"), story,
                                "A0")[:2])
+    closed = [q for q in bank if grabli.is_yes_no(q)]
+    check("в банке нет вопросов «да/нет» (§149)", not closed, closed)
+    check("вопросы требуют фразы, а не одного слова",
+          all(not grabli.is_yes_no(q) for q in bank),
+          closed[:1])
+
     check("вопросов про жизнь ученика в банке нет",
           not any((" you " in (" " + q.lower() + " "))
                   or (" your " in (" " + q.lower() + " "))
