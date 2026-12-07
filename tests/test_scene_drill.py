@@ -99,6 +99,9 @@ class FakeApp:
     # §65: проверку смысла развели на ветки — берём НАСТОЯЩИЕ методы,
     # заглушка отвечает только за чат и речь
     _scene_drill_pass = app_mod.EnglishTeacherApp._scene_drill_pass
+    # §150 (07.12.2026): разминка идёт через _drill_top_pair (фильтр по
+    # миру ученика). У заглушки мира нет — метод берём настоящий.
+    _drill_top_pair = app_mod.EnglishTeacherApp._drill_top_pair
     _scene_drill_fail = app_mod.EnglishTeacherApp._scene_drill_fail
     _offer_alts = app_mod.EnglishTeacherApp._offer_alts
 

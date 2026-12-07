@@ -143,7 +143,12 @@ class VocabularyController:
         """Текущая тема: первый несданный блок карты уровня ученика."""
         try:
             profile = self._profile()
-            level = word_bank.student_level(profile)
+            # 🔴 §150 (07.12.2026): уровень берём у МИРА, который ученик
+            # проходит сейчас, а не у давнего теста: тест дал A2, ученик
+            # идёт по A0 — и «Слова» подсовывали отмены/переносы из
+            # старого материала города.
+            level = (word_bank.study_level(profile, _word_map())
+                     or word_bank.student_level(profile))
             return word_bank.current_theme(profile, _word_map(), level)
         except Exception as exc:
             print("⚠️ Тема не определена: %s" % exc)
@@ -155,7 +160,8 @@ class VocabularyController:
             return []
         try:
             profile = self._profile()
-            level = word_bank.student_level(profile)
+            level = (word_bank.study_level(profile, _word_map())
+                     or word_bank.student_level(profile))
             words = word_bank.words_for_new(profile, _word_map(), level)
         except Exception as exc:
             print("⚠️ Банк слов не прочитан: %s" % exc)

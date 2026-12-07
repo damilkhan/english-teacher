@@ -380,7 +380,8 @@ def aggregate(rows=None, user_id=None):
     return out
 
 
-def top_pair(user_id=None, rows=None, min_words=2, max_words=8):
+def top_pair(user_id=None, rows=None, min_words=2, max_words=8,
+             lessons=None):
     """Самая частая ПОДТВЕРЖДЁННАЯ пара «было -> стало» для дрилла (§55).
 
     Возвращает {"rule", "label", "wrong", "correct", "count"} или None.
@@ -393,6 +394,17 @@ def top_pair(user_id=None, rows=None, min_words=2, max_words=8):
         ученик сможет, но это дрилл на одно слово, а не на речь.
     """
     data = stats_store.rows(user_id) if rows is None else (rows or [])
+    # 🔴 §150 (07.12.2026). Ученик: «в упражнении «слова» слова и фразы
+    # со старых дриллов, уровень выше, чем я прохожу сейчас». Разминка
+    # брала ЛЮБУЮ старую ошибку, в том числе из материала города (A2).
+    # Теперь передаём уроки ТЕКУЩЕГО мира: чужие в разминку не идут.
+    # Записи без урока (свободный разговор) — тоже: их уровень не проверить,
+    # а материал там бывал выше A0.
+    if lessons is not None:
+        allowed = set(str(x) for x in lessons)
+        data = [row for row in data
+                if str((row or {}).get("lesson") or "").strip() in allowed]
+
     counts = {}                  # правило -> сколько раз встретилось
     pairs = {}                   # правило -> [(слов, дата, было, стало)]
     for row in data:

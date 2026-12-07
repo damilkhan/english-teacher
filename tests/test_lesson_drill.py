@@ -186,6 +186,10 @@ def test_flag_and_picker():
     # §110: слив правок в итог зовётся и из дрилла — заглушке он не
     # нужен, но метод обязан существовать.
     FakeApp._note_corrections = lambda self, *a, **k: 0
+    # 🔴 §141/§150 (07.12.2026): _credit_task зовёт _note_ask_answered, а
+    # разминка идёт через _drill_top_pair (фильтр по миру ученика).
+    FakeApp._note_ask_answered = lambda self, session: None
+    FakeApp._drill_top_pair = EnglishTeacherApp._drill_top_pair
 
     real_top = gaps.top_pair
     keep_flag = getattr(config, "LESSON_MISTAKE_DRILL", True)
@@ -259,6 +263,9 @@ def test_no_errors_credits():
     from ui.app import EnglishTeacherApp
     # Подделка окна не наследует методы класса — привязываем руками (грабля §53)
     _FakeApp._credit_task = EnglishTeacherApp._credit_task
+    # 🔴 §141 (06.12.2026): _credit_task зовёт _note_ask_answered (снимок
+    # вопроса, на который отвечал ученик). Заглушке нужен этот метод.
+    _FakeApp._note_ask_answered = lambda self, session: None
     _FakeApp._sync_lesson_prompt = EnglishTeacherApp._sync_lesson_prompt
     _FakeApp._close_lesson_after_credit = EnglishTeacherApp._close_lesson_after_credit
 

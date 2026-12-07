@@ -141,6 +141,94 @@ def student_level(profile) -> str:
     return DEFAULT_LEVEL
 
 
+def lesson_location(wordmap, lesson_id) -> str:
+    """К какой локации относится урок («3.1» -> desert, «city/4.2» -> city).
+
+    🔴 §150 (07.12.2026). Ученик: «в упражнении «слова» слова и фразы со
+    старых дриллов, уровень выше, чем я прохожу сейчас — я прохожу как
+    ученик A0». Уроки города (A2) он проходил раньше, и их слова остались.
+    """
+    if wordmap is None:
+        return ""
+    lid = str(lesson_id or "").strip()
+    if not lid:
+        return ""
+    try:
+        for loc_id in wordmap.location_ids():
+            for point in wordmap.points_of(loc_id):
+                for row in wordmap.lessons_of((point or {}).get("id")):
+                    if str((row or {}).get("id") or "").strip() == lid:
+                        return str(loc_id)
+    except Exception:
+        return ""
+    return ""
+
+
+def current_location(profile, wordmap) -> str:
+    """Мир, который ученик проходит СЕЙЧАС.
+
+    Берём ПЕРВУЮ локацию по порядку курса, где есть хотя бы один пройденный
+    урок и не пройдены все. Так «где я сейчас» видно по факту занятий, а не
+    по тесту уровня: тест мог быть давно, а материал ученик проходит другой.
+    """
+    if wordmap is None:
+        return ""
+    done = set(str(x) for x in ((profile or {}).get("completed_lessons") or ()))
+    if not done:
+        return ""
+    try:
+        locations = list(wordmap.location_ids())
+    except Exception:
+        return ""
+    for loc_id in locations:
+        try:
+            lessons = [str((row or {}).get("id") or "").strip()
+                       for point in wordmap.points_of(loc_id)
+                       for row in wordmap.lessons_of((point or {}).get("id"))]
+        except Exception:
+            continue
+        lessons = [x for x in lessons if x]
+        if not lessons:
+            continue
+        passed = [x for x in lessons if x in done]
+        if passed and len(passed) < len(lessons):
+            return str(loc_id)
+    return ""
+
+
+def world_lessons(wordmap, loc_id) -> list:
+    """Все id уроков одного мира (для фильтра дриллов §150)."""
+    if wordmap is None or not loc_id:
+        return []
+    out = []
+    try:
+        for point in wordmap.points_of(loc_id):
+            for row in wordmap.lessons_of((point or {}).get("id")):
+                lid = str((row or {}).get("id") or "").strip()
+                if lid:
+                    out.append(lid)
+    except Exception:
+        return []
+    return out
+
+
+def study_level(profile, wordmap) -> str:
+    """Уровень мира, который ученик проходит СЕЙЧАС (§150).
+
+    Пусто — мира нет (ничего не пройдено), тогда работает student_level
+    (уровень из теста). Правило 05.12.2026 «уровень берём из профиля»
+    не нарушено: уровень всё равно не в коде, а выводится из прогресса
+    ЭТОГО ученика.
+    """
+    loc_id = current_location(profile, wordmap)
+    if not loc_id:
+        return ""
+    try:
+        return str((wordmap.get_location(loc_id) or {}).get("level") or "")
+    except Exception:
+        return ""
+
+
 def check_lesson_id(wordmap, point_id) -> str:
     """id урока-проверки блока («city/1.4») или пусто, если её нет."""
     if wordmap is None:
@@ -167,6 +255,20 @@ def theme_passed(profile, wordmap, point_id) -> bool:
     return bool(isinstance(entry, dict) and entry.get("passed"))
 
 
+def point_lessons_done(profile, wordmap, point_id) -> bool:
+    """Все уроки блока пройдены? (§150: у Пустыни нет экзаменов-проверок)"""
+    if wordmap is None:
+        return False
+    done = set(str(x) for x in ((profile or {}).get("completed_lessons") or ()))
+    try:
+        lessons = [str((row or {}).get("id") or "").strip()
+                   for row in wordmap.lessons_of(point_id)]
+    except Exception:
+        return False
+    lessons = [x for x in lessons if x]
+    return bool(lessons) and all(x in done for x in lessons)
+
+
 def current_theme(profile, wordmap, level=None, path=None) -> str:
     """Текущая тема ученика: первый НЕсданный блок его уровня.
 
@@ -176,7 +278,7 @@ def current_theme(profile, wordmap, level=None, path=None) -> str:
     """
     if wordmap is None:
         return ""
-    level = level or student_level(profile)
+    level = level or study_level(profile, wordmap) or student_level(profile)
     rank = wordmap.level_rank(level)
     if rank < 0:
         rank = 0
@@ -199,7 +301,12 @@ def current_theme(profile, wordmap, level=None, path=None) -> str:
             point_id = str((point or {}).get("id") or "").strip()
             if not point_id:
                 continue
-            if not theme_passed(profile, wordmap, point_id):
+            # 🔴 §150 (07.12.2026): блок считаем пройденным и по УРОКАМ, а не
+            # только по экзамену «Проверка»: у Пустыни (A0) проверок нет
+            # вовсе, и тема навсегда оставалась «point_1» — ученик получал
+            # слова первого блока, пройдя три.
+            if not (theme_passed(profile, wordmap, point_id)
+                    or point_lessons_done(profile, wordmap, point_id)):
                 return point_id
     return ""
 
@@ -235,7 +342,9 @@ def words_for_new(profile, wordmap, level=None, path=None, limit=3) -> List[dict
     """Слова для новых карточек: текущая тема, затем следующие (добор)."""
     out: List[dict] = []
     for theme in theme_queue(profile, wordmap, level, limit):
-        for item in words_of_theme(level or student_level(profile), theme, path):
+        for item in words_of_theme(
+            level or study_level(profile, wordmap) or student_level(profile),
+            theme, path):
             out.append(item)
     return out
 

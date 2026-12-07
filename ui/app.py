@@ -3307,6 +3307,43 @@ class EnglishTeacherApp:
         self._sync_lesson_prompt(closing=True)
         return True
 
+    def _world_lessons(self):
+        """Уроки МИРА, который ученик проходит сейчас (§150).
+
+        🔴 07.12.2026: «в упражнении «слова» слова и фразы со старых
+        дриллов, уровень выше, чем я прохожу сейчас». Разминка по прошлой
+        ошибке брала ЛЮБУЮ старую ошибку — в том числе из материала
+        города (A2), который ученик проходил раньше.
+        Пустой список — фильтра нет (поведение как раньше).
+        """
+        try:
+            import progress_map
+            import word_bank
+            wordmap = progress_map.ProgressMap()
+            profile = self._profile() if hasattr(self, "_profile") else {}
+            loc_id = word_bank.current_location(profile, wordmap)
+            return word_bank.world_lessons(wordmap, loc_id)
+        except Exception as exc:
+            print("⚠️ Мир ученика не определился: %s" % exc)
+            return []
+
+    def _drill_top_pair(self):
+        """Пара «было -> стало» для разминки из ТЕКУЩЕГО мира (§150).
+
+        Мир не определился или заглушка без метода — фильтра нет:
+        разминка работает как раньше (None вместо пустого списка).
+        """
+        world = getattr(self, "_world_lessons", None)
+        lessons = []
+        try:
+            if callable(world):
+                lessons = world() or []
+        except Exception as exc:
+            print("⚠️ Мир для разминки не определился: %s" % exc)
+            lessons = []
+        return gaps.top_pair((getattr(self, "current_user", None) or {}).get("id"),
+                             lessons=lessons or None)
+
     def _start_mistake_drill(self, session):
         """§55: первое задание урока — дрилл по ПРОШЛОЙ ошибке ученика.
 
@@ -3327,7 +3364,7 @@ class EnglishTeacherApp:
         except Exception:
             return False
         try:
-            pair = gaps.top_pair((self.current_user or {}).get("id"))
+            pair = self._drill_top_pair()
         except Exception as exc:
             print("⚠️ Дрилл по ошибке не собран: %s" % exc)
             return False
@@ -5024,7 +5061,7 @@ class EnglishTeacherApp:
         if session is None or not getattr(session, "is_scene", False):
             return False
         try:
-            pair = gaps.top_pair((self.current_user or {}).get("id"))
+            pair = self._drill_top_pair()
         except Exception as exc:
             print("⚠️ Дрилл перед сценой не собран: %s" % exc)
             return False
