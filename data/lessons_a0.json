@@ -68,9 +68,9 @@
     }
    ],
    "ask": [
-    "Do you say hi or hello?",
-    "Can you say hello to me?",
-    "Do you say hello every day?"
+    "What do you say to a friend?",
+    "How do you say hello to your teacher?",
+    "Which people do you greet in the morning?"
    ]
   },
   "1.2": {
@@ -139,7 +139,7 @@
    "ask": [
     "What do you say in the morning?",
     "What do you say in the evening?",
-    "Is it late now?"
+    "When do you say good morning?"
    ]
   },
   "1.3": {
@@ -207,8 +207,8 @@
    ],
    "ask": [
     "How are you?",
-    "Are you OK?",
-    "Can you ask me how I am?"
+    "How do you feel today?",
+    "What do you ask your friend?"
    ]
   },
   "1.4": {
@@ -277,7 +277,7 @@
    "ask": [
     "What do you say when you leave?",
     "What do you say at night?",
-    "Can you say goodbye to me?"
+    "How do you say goodbye to your friend?"
    ]
   },
   "1.5": {
@@ -374,7 +374,7 @@
     }
    ],
    "ask": [
-    "Can you say A, B, C?",
+    "What letters do you know?",
     "What is the first letter of your name?",
     "How many letters are in your name?"
    ]
@@ -447,8 +447,8 @@
    ],
    "ask": [
     "How do you spell your name?",
-    "Can you spell your last name?",
-    "Can you say it again?"
+    "Which letter starts your last name?",
+    "What do you say to repeat a word?"
    ]
   },
   "2.3": {
@@ -883,8 +883,8 @@
    ],
    "ask": [
     "Where are you from?",
-    "Do you live in a big city?",
-    "Is your city big or small?"
+    "Where do you live?",
+    "What is your city like?"
    ]
   },
   "3.3": {
@@ -954,8 +954,8 @@
     }
    ],
    "ask": [
-    "Is English interesting for you?",
-    "Can you tell me about your friend?",
+    "Why do you learn English?",
+    "What is your friend like?",
     "What do you say to a new friend?"
    ]
   },
@@ -1026,9 +1026,9 @@
     }
    ],
    "ask": [
-    "Do you work in a school?",
-    "Do you speak English well?",
-    "Are you a student or a teacher?"
+    "Where do you work?",
+    "How well do you speak English?",
+    "What is your job?"
    ]
   },
   "4.1": {
@@ -1100,9 +1100,9 @@
     }
    ],
    "ask": [
-    "Can you count from one to ten?",
+    "How many numbers do you know?",
     "How many books do you have?",
-    "Can you say zero, please?"
+    "What number do you say before one?"
    ]
   },
   "4.2": {
@@ -1172,9 +1172,9 @@
     }
    ],
    "ask": [
-    "Can you say eleven, twelve, thirteen?",
+    "What number do you say after nineteen?",
     "How many words do you know?",
-    "Do you need more time?"
+    "How much time do you need?"
    ]
   },
   "4.3": {
@@ -1244,8 +1244,8 @@
    ],
    "ask": [
     "How old are you?",
-    "Are you older than your brother?",
-    "Can you wait a minute, please?"
+    "Which is older, you or your brother?",
+    "How old is your friend?"
    ]
   },
   "5.1": {
@@ -1315,7 +1315,7 @@
    ],
    "ask": [
     "What is your favorite color?",
-    "Is the sky blue today?",
+    "What color is the sky today?",
     "What color is your bag?"
    ]
   },
@@ -1386,7 +1386,7 @@
    ],
    "ask": [
     "What color is your pen?",
-    "Do you have a pink pen?",
+    "What color is your phone?",
     "What color are your things?"
    ]
   },
@@ -1456,9 +1456,9 @@
     }
    ],
    "ask": [
-    "Is your cup on the table?",
-    "Do you drink tea or water?",
-    "Is there a clock on your wall?"
+    "Where is your cup now?",
+    "What is in your cup now?",
+    "What is on your wall?"
    ]
   },
   "5.4": {
@@ -1529,8 +1529,8 @@
    ],
    "ask": [
     "What is in your bag?",
-    "Is the key in your pocket?",
-    "Can you open your bag, please?"
+    "Where do you keep your keys?",
+    "What do you keep in your bag?"
    ]
   },
   "6.1": {
@@ -1602,7 +1602,7 @@
    "ask": [
     "Where is your pen?",
     "Where is your book?",
-    "Is your chair next to the table?"
+    "Where is your chair?"
    ]
   },
   "6.2": {
@@ -1674,8 +1674,8 @@
    ],
    "ask": [
     "Where are your keys?",
-    "Can you see your phone?",
-    "Did you lose your key?"
+    "Where is your phone now?",
+    "Where do you put your keys?"
    ]
   },
   "6.3": {
@@ -1746,9 +1746,9 @@
     }
    ],
    "ask": [
-    "Is your home nearby?",
-    "Is your shop far or near?",
-    "Can you put your book here?"
+    "How far is your home from here?",
+    "Where is the shop near your home?",
+    "What is on your table now?"
    ]
   },
   "7.1": {
@@ -1818,9 +1818,9 @@
     }
    ],
    "ask": [
-    "Do you have a big family?",
-    "Do you live with your parents?",
-    "Can you tell me about your family?"
+    "How many people are in your family?",
+    "Which people do you live with?",
+    "What is your family like?"
    ]
   },
   "7.2": {
@@ -1891,9 +1891,9 @@
     }
    ],
    "ask": [
-    "Do you have a brother?",
-    "Is your brother tall?",
-    "Do you have many friends?"
+    "Which person is the oldest in your family?",
+    "What is your brother like?",
+    "How many friends do you have?"
    ]
   },
   "7.3": {
@@ -1962,9 +1962,9 @@
     }
    ],
    "ask": [
-    "Do you look like your father?",
-    "Do you have an aunt?",
-    "Are there children in your family?"
+    "Which parent do you look like?",
+    "What is your aunt's name?",
+    "How many children are in your family?"
    ]
   },
   "7.4": {
@@ -2033,9 +2033,9 @@
     }
    ],
    "ask": [
-    "Do you have a sister?",
-    "Does your sister study?",
-    "Do you take care of your family?"
+    "What is your sister's name?",
+    "What does your sister do?",
+    "How do you help your family?"
    ]
   },
   "8.1": {
@@ -2106,8 +2106,8 @@
    ],
    "ask": [
     "What day is it today?",
-    "Do you rest on Saturday?",
-    "Is Sunday your day off?"
+    "What do you do on Saturday?",
+    "Which day is your day off?"
    ]
   },
   "8.2": {
@@ -2179,7 +2179,7 @@
    "ask": [
     "What time is it now?",
     "What do you drink in the morning?",
-    "Are you late today?"
+    "What time do you have breakfast?"
    ]
   },
   "8.3": {
@@ -2253,8 +2253,8 @@
    ],
    "ask": [
     "When does your lesson start?",
-    "Do you go home after the lesson?",
-    "Do you read every day?"
+    "Where do you go after the lesson?",
+    "When do you read books?"
    ]
   },
   "9.1": {
@@ -2324,9 +2324,9 @@
     }
    ],
    "ask": [
-    "Do you like tea?",
+    "What do you eat for breakfast?",
     "What do you want now?",
-    "Do you eat apples?"
+    "What fruit do you like?"
    ]
   },
   "9.2": {
@@ -2395,9 +2395,9 @@
     }
    ],
    "ask": [
-    "Do you like coffee?",
-    "Are you hungry now?",
-    "Are you tired today?"
+    "What do you drink in the evening?",
+    "What do you want to eat now?",
+    "When are you tired?"
    ]
   },
   "9.3": {
@@ -2467,9 +2467,9 @@
     }
    ],
    "ask": [
-    "Do you like music?",
+    "What music do you listen to?",
     "When do you listen to music?",
-    "Does your friend like football?"
+    "What sport does your friend like?"
    ]
   },
   "9.4": {
