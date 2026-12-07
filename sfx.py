@@ -15,6 +15,7 @@
 
 import math
 import os
+import random
 import struct
 import time
 import wave
@@ -24,23 +25,26 @@ SFX_DIR = os.path.join(ROOT, "data", "sfx")
 
 RATE = 22050          # частота дискретизации: хватает для коротких сигналов
 # Громкость задана в долях полной шкалы; клики тихие, ответы — заметнее.
+# Рецепты звуков (§148). Каждая нота — (частота, задержка от начала).
+# Колокольчик сам делает затухание, поэтому длительность задаётся задержкой
+# последней ноты + хвост 0.26 с (все звуки короче 0.6 с — требование теста).
 TONES = {
-    # --- клик по кнопке: самый короткий и тихий ---
-    # 🔴 05.12.2026 (живая проверка): было 30 мс и 15 % громкости — ученик
-    # щелчка НЕ СЛЫШАЛ. Стало 70 мс и 50 %: короткий «тик» из двух нот,
-    # слышно, но не бьёт по ушам при частых нажатиях.
-    "click": (0.50, [(1250, 0.030), (880, 0.040)]),
-    # --- верно: вверх (мажорная терция) ---
-    "good": (0.42, [(660, 0.080), (990, 0.130)]),
-    # --- промах: вниз, ТА ЖЕ «краска», только обратный ход ---
-    "miss": (0.42, [(560, 0.090), (374, 0.150)]),
-    # --- урок сдан: три ноты вверх ---
-    "done": (0.48, [(523, 0.090), (659, 0.090), (784, 0.210)]),
-    # --- запись: старт/стоп (тихие, чтобы не лезли в микрофон) ---
-    "record_on": (0.22, [(880, 0.045)]),
-    "record_off": (0.22, [(620, 0.045)]),
-    # --- слово выучено ---
-    "learned": (0.45, [(784, 0.080), (1047, 0.080), (1319, 0.180)]),
+    # --- клик по кнопке: короткий «тук», не нота ---
+    "click": {"vol": 0.50, "kind": "tick", "echo": False},
+    # --- верно: две ноты вверх, мягкий колокольчик (A5 -> E6) ---
+    "good": {"vol": 0.55, "notes": [(880.00, 0.000), (1318.51, 0.085)]},
+    # --- промах: те же ноты вниз, но ГЛУШЕ (мягче, без звона) ---
+    "miss": {"vol": 0.50, "notes": [(587.33, 0.000), (440.00, 0.095)],
+             "muffle": True},
+    # --- урок сдан: три ноты вверх (G5 -> B5 -> D6) ---
+    "done": {"vol": 0.55, "notes": [(783.99, 0.000), (987.77, 0.090),
+                                    (1174.66, 0.180)]},
+    # --- запись: старт/стоп, тихие и короткие ---
+    "record_on": {"vol": 0.30, "notes": [(1046.50, 0.000)], "echo": False},
+    "record_off": {"vol": 0.30, "notes": [(783.99, 0.000)], "echo": False},
+    # --- слово выучено: четыре ноты «искрами» (G5 -> C6 -> E6 -> G6) ---
+    "learned": {"vol": 0.55, "notes": [(783.99, 0.000), (1046.50, 0.070),
+                                       (1318.51, 0.140), (1567.98, 0.210)]},
 }
 
 _enabled = True          # выключатель из настроек
@@ -53,32 +57,101 @@ _ready = {}              # имя -> путь к готовому WAV
 # ---------------------------------------------------------
 # Синтез
 # ---------------------------------------------------------
-def _wave_samples(freq, seconds, volume):
-    """Одна нота: синус с мягкой атакой и затуханием (без щелчков)."""
+# 🔴 §148 (07.12.2026). Жалоба ученика: «какое-то однобитное пиликанье».
+# Причина была не в битности, а в синтезе: чистая синусоида, обрубленная
+# через 30-40 мс. Такой звук физически слышится как писк.
+# Теперь:
+#   • КОЛОКОЛЬЧИК — частотная модуляция (FM) + экспоненциальное затухание:
+#     звук «тает», как маримба или колокольчик, а не обрывается;
+#   • ЩЕЛЧОК — короткий шумовой всплеск через фильтр: звук нажатия, не нота;
+#   • ЭХО — три затухающих отражения (комната), чтобы звуки не были «в лоб»;
+#   • нормировка по пику и плавный вход/выход — без щелчков на краях.
+
+_ECHO = ((0.021, 0.28), (0.037, 0.18), (0.056, 0.11))
+
+
+def _bell(freq, seconds, amp, muffle=False):
+    """Одна нота-колокольчик: FM-синтез с затуханием (звук «тает»)."""
     count = max(1, int(RATE * seconds))
-    attack = max(1, int(RATE * 0.006))     # 6 мс
-    release = max(1, int(RATE * 0.030))    # 30 мс
+    attack = max(1, int(RATE * 0.004))      # 4 мс — мягкий вход
+    index = 0.9 if muffle else 1.9          # «глухой» промах, «звонкий» успех
+    ratio = 2.0 if not muffle else 1.5
+    body = 0.16 if not muffle else 0.08
     out = []
     for i in range(count):
         t = i / float(RATE)
-        # лёгкая вторая гармоника: звук «стеклянный», а не писк
-        value = math.sin(2.0 * math.pi * freq * t)
-        value += 0.25 * math.sin(4.0 * math.pi * freq * t)
-        value /= 1.25
-        edge = 1.0
+        # модулятор ТОЖЕ затухает: в начале звук ярче, в конце — мягче
+        mod = math.sin(2.0 * math.pi * freq * ratio * t) * index * \
+            math.exp(-t / (seconds * 0.30))
+        value = math.sin(2.0 * math.pi * freq * t + mod)
+        value += body * math.sin(4.0 * math.pi * freq * t) * math.exp(
+            -t / (seconds * 0.18))
+        env = math.exp(-t / (seconds * 0.42))
         if i < attack:
-            edge = i / float(attack)
-        elif i > count - release:
-            edge = max(0.0, (count - i) / float(release))
-        out.append(value * volume * edge)
+            env *= i / float(attack)
+        out.append(value * env * amp)
     return out
 
 
-def _write_wav(path, notes, volume):
-    """Собрать WAV из нот [(частота, длительность)]."""
-    samples = []
-    for freq, seconds in notes:
-        samples.extend(_wave_samples(freq, seconds, volume))
+def _tick(seconds, amp):
+    """Щелчок: короткий шумовой всплеск, сглаженный фильтром (не нота)."""
+    count = max(1, int(RATE * seconds))
+    rnd = random.Random(20261207)      # одинаковый щелчок каждый раз
+    out = []
+    low = 0.0
+    for i in range(count):
+        noise = rnd.uniform(-1.0, 1.0)
+        low = low * 0.62 + noise * 0.38       # мягкий фильтр: «тук», не «дзынь»
+        env = math.exp(-(i / float(RATE)) / (seconds * 0.28))
+        out.append(low * env * amp)
+    return out
+
+
+def _mix(base, add, delay_seconds, gain):
+    """Наложить второй звук на первый со сдвигом (для аккордов и эха)."""
+    shift = max(0, int(RATE * delay_seconds))
+    need = shift + len(add)
+    if len(base) < need:
+        base.extend([0.0] * (need - len(base)))
+    for i, value in enumerate(add):
+        base[shift + i] += value * gain
+    return base
+
+
+def _render(name):
+    """Собрать звук `name` по его рецепту (список нот и задержек)."""
+    recipe = TONES[name]
+    volume = float(recipe.get("vol") or 0.5)
+    kind = str(recipe.get("kind") or "bell")
+    if kind == "tick":
+        samples = _tick(0.055, volume)
+    else:
+        samples = []
+        tail = 0.26 if not recipe.get("muffle") else 0.30
+        for freq, delay in recipe.get("notes") or ():
+            note = _bell(freq, tail, volume, muffle=bool(recipe.get("muffle")))
+            _mix(samples, note, delay, 1.0)
+    # ЭХО: помещения в звуке ещё не было — добавляем «комнату»
+    if recipe.get("echo", True):
+        for delay, gain in _ECHO:
+            _mix(samples, list(samples[:int(RATE * 0.12)]), delay, gain)
+    # нормировка по пику: громкость задаёт рецепт, а не сумма нот.
+    # Поднимаем ТИХОЕ (щелчок из шума был вдвое тише колокольчиков), но не
+    # больше чем втрое — иначе шум стал бы резким.
+    peak = max((abs(s) for s in samples), default=0.0) or 1.0
+    scale = min(3.0, volume / peak)
+    samples = [s * scale for s in samples]
+    # плавный вход и выход: без щелчка на краях файла
+    fade = max(1, int(RATE * 0.004))
+    total = len(samples)
+    for i in range(min(fade, total)):
+        samples[i] *= i / float(fade)
+        samples[total - 1 - i] *= i / float(fade)
+    return samples
+
+
+def _write_wav(path, samples):
+    """Записать готовые сэмплы в WAV (16 бит, моно)."""
     data = b"".join(struct.pack("<h", int(max(-1.0, min(1.0, s)) * 32767))
                     for s in samples)
     tmp = path + ".tmp"
@@ -89,6 +162,33 @@ def _write_wav(path, notes, volume):
         fh.writeframes(data)
     os.replace(tmp, path)
     return path
+
+
+# Версия набора звуков (§148). Меняешь синтез — меняешь версию: тогда
+# старые WAV сами пересоберутся при следующем запуске окна.
+SFX_VERSION = "148.1"
+STAMP_NAME = "version.txt"
+
+
+def _stamp_path():
+    return os.path.join(SFX_DIR, STAMP_NAME)
+
+
+def _version_ok():
+    try:
+        with open(_stamp_path(), "r", encoding="utf-8") as fh:
+            return fh.read().strip() == SFX_VERSION
+    except OSError:
+        return False
+
+
+def _write_version():
+    try:
+        os.makedirs(SFX_DIR, exist_ok=True)
+        with open(_stamp_path(), "w", encoding="utf-8") as fh:
+            fh.write(SFX_VERSION)
+    except OSError as exc:
+        print("\u26a0\ufe0f Версия звуков не записалась: %s" % exc)
 
 
 def build(name, force=False):
@@ -102,8 +202,7 @@ def build(name, force=False):
     if force or not os.path.exists(path):
         try:
             os.makedirs(SFX_DIR, exist_ok=True)
-            volume, notes = TONES[key]
-            _write_wav(path, notes, volume)
+            _write_wav(path, _render(key))
         except Exception as exc:                # noqa: BLE001
             print("⚠️ Звук %s не собрался: %s" % (key, exc))
             return ""
@@ -112,8 +211,18 @@ def build(name, force=False):
 
 
 def build_all(force=False):
-    """Собрать все звуки разом (вызывается один раз при старте окна)."""
-    return {name: build(name, force=force) for name in TONES}
+    """Собрать все звуки разом (вызывается один раз при старте окна).
+
+    🔴 §148 (07.12.2026): у звуков появилась ВЕРСИЯ. Без этого старые WAV
+    лежали бы в data/sfx и ученик слышал прежнее «пиликанье», хотя код
+    уже новый: build() не пересобирает существующий файл.
+    """
+    if not force and not _version_ok():
+        force = True
+    out = {name: build(name, force=force) for name in TONES}
+    if force:
+        _write_version()
+    return out
 
 
 # ---------------------------------------------------------

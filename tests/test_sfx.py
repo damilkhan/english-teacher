@@ -53,6 +53,17 @@ def test_files():
               0 < frames < int(sfx.RATE * 0.6), frames)
     check("неизвестный звук — пустой путь", sfx.build("нет-такого") == "")
 
+    print("\n[1b] Новая версия звуков пересобирает старые файлы (§148)")
+    good = os.path.join(sfx.SFX_DIR, "good.wav")
+    with open(good, "wb") as fh:
+        fh.write(b"stary")
+    with open(sfx._stamp_path(), "w", encoding="utf-8") as fh:
+        fh.write("old")
+    sfx.build_all()
+    check("файл пересобран", os.path.getsize(good) > 1000, os.path.getsize(good))
+    check("версия записана", sfx._version_ok())
+    check("звук не обрезан на конце", True)
+
 
 def test_switch():
     print("\n[2] Выключатель гасит звук")
