@@ -47,23 +47,23 @@
    ],
    "scene": [
     {
-     "who": "Tom",
+     "who": "Ben",
      "en": "Hello!"
     },
     {
-     "who": "Anna",
+     "who": "Lily",
      "en": "Hi!"
     },
     {
-     "who": "Tom",
-     "en": "I am Tom. Hello!"
+     "who": "Ben",
+     "en": "I am Ben. Hello!"
     },
     {
-     "who": "Anna",
-     "en": "I am Anna. Hi!"
+     "who": "Lily",
+     "en": "I am Lily. Hi!"
     },
     {
-     "who": "Tom",
+     "who": "Ben",
      "en": "Hi!"
     }
    ],
@@ -116,23 +116,23 @@
    ],
    "scene": [
     {
-     "who": "Tom",
+     "who": "Ben",
      "en": "Good morning!"
     },
     {
-     "who": "Anna",
+     "who": "Lily",
      "en": "Good morning! It is nine o'clock."
     },
     {
-     "who": "Tom",
+     "who": "Ben",
      "en": "Good evening!"
     },
     {
-     "who": "Anna",
+     "who": "Lily",
      "en": "Good evening! It is eight o'clock. It is late."
     },
     {
-     "who": "Tom",
+     "who": "Ben",
      "en": "Good night!"
     }
    ],
@@ -185,23 +185,23 @@
    ],
    "scene": [
     {
-     "who": "Tom",
+     "who": "Ben",
      "en": "Hello! How are you?"
     },
     {
-     "who": "Anna",
+     "who": "Lily",
      "en": "I am fine, thanks. And you?"
     },
     {
-     "who": "Tom",
+     "who": "Ben",
      "en": "I am OK, thanks."
     },
     {
-     "who": "Anna",
+     "who": "Lily",
      "en": "Good! See you!"
     },
     {
-     "who": "Tom",
+     "who": "Ben",
      "en": "See you!"
     }
    ],
@@ -254,23 +254,23 @@
    ],
    "scene": [
     {
-     "who": "Tom",
+     "who": "Ben",
      "en": "Goodbye!"
     },
     {
-     "who": "Anna",
+     "who": "Lily",
      "en": "Bye! See you tomorrow!"
     },
     {
-     "who": "Tom",
+     "who": "Ben",
      "en": "Yes, see you tomorrow."
     },
     {
-     "who": "Anna",
+     "who": "Lily",
      "en": "Good night!"
     },
     {
-     "who": "Tom",
+     "who": "Ben",
      "en": "Good night!"
     }
    ],
@@ -333,8 +333,8 @@
      "why": "letter — буква."
     },
     {
-     "ru": "Моё имя — Том Смит.",
-     "en": "My name is Tom Smith.",
+     "ru": "Моё имя — Марк Смит.",
+     "en": "My name is Mark Smith.",
      "rule": "word_choice",
      "why": "Имя ставим в конце."
     },
@@ -353,23 +353,23 @@
    ],
    "scene": [
     {
-     "who": "Tom",
-     "en": "My name is Tom. T, O, M."
+     "who": "Mark",
+     "en": "My name is Mark. T, O, M."
     },
     {
-     "who": "Anna",
-     "en": "My name is Anna. A, N, N, A."
+     "who": "Nina",
+     "en": "My name is Nina. A, N, N, A."
     },
     {
-     "who": "Tom",
-     "en": "A, N, N, A. Anna!"
+     "who": "Mark",
+     "en": "A, N, N, A. Nina!"
     },
     {
-     "who": "Anna",
-     "en": "Yes. T, O, M is Tom."
+     "who": "Nina",
+     "en": "Yes. T, O, M is Mark."
     },
     {
-     "who": "Tom",
+     "who": "Mark",
      "en": "Good! A, B, C..."
     }
    ],
@@ -425,23 +425,23 @@
    ],
    "scene": [
     {
-     "who": "Tom",
+     "who": "Mark",
      "en": "How do you spell your name?"
     },
     {
-     "who": "Anna",
+     "who": "Nina",
      "en": "A, N, N, A."
     },
     {
-     "who": "Tom",
+     "who": "Mark",
      "en": "Again, please."
     },
     {
-     "who": "Anna",
-     "en": "A, N, N, A. Anna."
+     "who": "Nina",
+     "en": "A, N, N, A. Nina."
     },
     {
-     "who": "Tom",
+     "who": "Mark",
      "en": "Thank you!"
     }
    ],
@@ -471,8 +471,8 @@
    ],
    "phrases": [
     {
-     "ru": "Моё имя — Том.",
-     "en": "My first name is Tom.",
+     "ru": "Моё имя — Марк.",
+     "en": "My first name is Mark.",
      "rule": "word_choice",
      "why": "first name — имя, не фамилия."
     },
@@ -497,23 +497,23 @@
    ],
    "scene": [
     {
-     "who": "Anna",
+     "who": "Nina",
      "en": "What is your last name?"
     },
     {
-     "who": "Tom",
+     "who": "Mark",
      "en": "Smith. S, M, I, T, H."
     },
     {
-     "who": "Anna",
+     "who": "Nina",
      "en": "How do you spell your first name?"
     },
     {
-     "who": "Tom",
+     "who": "Mark",
      "en": "T, O, M."
     },
     {
-     "who": "Anna",
+     "who": "Nina",
      "en": "Thank you!"
     }
    ],
@@ -543,12 +543,12 @@
     "ready"
    ],
    "story": [
-    "Anna is at home. Her phone rings.",
-    "Tom asks: Can you give me your email address?",
-    "Anna says: Yes. It is anna at mail dot com.",
-    "Tom says: Let me write it. A, N, N, A at mail dot com.",
-    "Anna says: Yes, that is right.",
-    "Tom says: Thank you! See you on Monday."
+    "Nina is at home. Her phone rings.",
+    "Mark asks: Can you give me your email address?",
+    "Nina says: Yes. It is anna at mail dot com.",
+    "Mark says: Let me write it. A, N, N, A at mail dot com.",
+    "Nina says: Yes, that is right.",
+    "Mark says: Thank you! See you on Monday."
    ],
    "ask": [],
    "phrases": []
@@ -567,12 +567,12 @@
    ],
    "story": [
     "It is the first day at a new school.",
-    "A girl says: Hello! My name is Anna.",
-    "A boy says: Hi, Anna. I am Tom. Nice to meet you.",
-    "Anna asks: Where are you from?",
-    "Tom says: I am from a small town near the sea.",
-    "Anna says: I am from this city. I live near the school.",
-    "Tom says: Great! We are friends now."
+    "A girl says: Hello! My name is Emma.",
+    "A boy says: Hi, Emma. I am John. Nice to meet you.",
+    "Emma asks: Where are you from?",
+    "John says: I am from a small town near the sea.",
+    "Emma says: I am from this city. I live near the school.",
+    "John says: Great! We are friends now."
    ],
    "ask": [],
    "phrases": []
@@ -590,13 +590,13 @@
     "name"
    ],
    "story": [
-    "Tom wants to call Anna.",
+    "Sam wants to call Sara.",
     "He asks: What is your phone number?",
-    "Anna says: It is five, five, two, one, oh, nine.",
-    "Tom says: Wait. Five, five, two, one, oh, nine?",
-    "Anna says: Yes, that is right.",
-    "Tom says: Thank you! I will call you at seven.",
-    "Anna says: Good. See you!"
+    "Sara says: It is five, five, two, one, oh, nine.",
+    "Sam says: Wait. Five, five, two, one, oh, nine?",
+    "Sara says: Yes, that is right.",
+    "Sam says: Thank you! I will call you at seven.",
+    "Sara says: Good. See you!"
    ],
    "ask": [],
    "phrases": []
@@ -615,13 +615,13 @@
     "keys"
    ],
    "story": [
-    "Anna opens her bag.",
+    "Kate opens her bag.",
     "Inside there is a red book and a blue pen.",
-    "Tom asks: Is there a phone in your bag?",
-    "Anna says: Yes, my phone is here. It is green.",
-    "Tom asks: And what is that?",
-    "Anna says: Those are my keys.",
-    "Tom says: Your bag is full of things!"
+    "Peter asks: Is there a phone in your bag?",
+    "Kate says: Yes, my phone is here. It is green.",
+    "Peter asks: And what is that?",
+    "Kate says: Those are my keys.",
+    "Peter says: Your bag is full of things!"
    ],
    "ask": [],
    "phrases": []
@@ -639,13 +639,13 @@
     "look"
    ],
    "story": [
-    "Tom cannot find his phone.",
+    "Nick cannot find his phone.",
     "He asks: Where is my phone?",
-    "Anna says: Look on the table.",
-    "Tom says: No, it is not on the table.",
-    "Anna says: Is it in your bag?",
-    "Tom says: Yes! It is in my bag, under the book.",
-    "Anna says: Good. Now call your mother."
+    "Mary says: Look on the table.",
+    "Nick says: No, it is not on the table.",
+    "Mary says: Is it in your bag?",
+    "Nick says: Yes! It is in my bag, under the book.",
+    "Mary says: Good. Now call your mother."
    ],
    "ask": [],
    "phrases": []
@@ -663,13 +663,13 @@
     "old"
    ],
    "story": [
-    "Anna shows Tom a photo of her family.",
+    "Julia shows David a photo of her family.",
     "She says: This is my mother. She is a teacher.",
-    "Tom asks: Who is this man?",
-    "Anna says: That is my father. He works in a shop.",
-    "Tom asks: And is this your sister?",
-    "Anna says: Yes, her name is Kate. She is ten.",
-    "Tom says: What a nice family!"
+    "David asks: Who is this man?",
+    "Julia says: That is my father. He works in a shop.",
+    "David asks: And is this your sister?",
+    "Julia says: Yes, her name is Julia. She is ten.",
+    "David says: What a nice family!"
    ],
    "ask": [],
    "phrases": []
@@ -688,13 +688,13 @@
     "lunch"
    ],
    "story": [
-    "Tom tells Anna about his week.",
+    "Max tells Lisa about his week.",
     "He says: On Monday and Tuesday I work late.",
-    "Anna asks: And on Friday?",
-    "Tom says: On Friday I go to the cinema with my brother.",
-    "Anna asks: What do you do on Saturday?",
-    "Tom says: On Saturday I stay at home. I read and I sleep.",
-    "Anna says: That is a good week!"
+    "Lisa asks: And on Friday?",
+    "Max says: On Friday I go to the cinema with my brother.",
+    "Lisa asks: What do you do on Saturday?",
+    "Max says: On Saturday I stay at home. I read and I sleep.",
+    "Lisa says: That is a good week!"
    ],
    "ask": [],
    "phrases": []
@@ -713,13 +713,13 @@
     "sleep"
    ],
    "story": [
-    "Anna tells Tom about her day.",
+    "Olga tells Alex about her day.",
     "She says: I get up at seven in the morning.",
-    "Tom asks: Do you have coffee in the morning?",
-    "Anna says: No, I don't like coffee. I drink tea.",
+    "Alex asks: Do you have coffee in the morning?",
+    "Olga says: No, I don't like coffee. I drink tea.",
     "She says: Then I go to work at nine.",
-    "Tom asks: And in the evening?",
-    "Anna says: In the evening I go home, I eat and I sleep."
+    "Alex asks: And in the evening?",
+    "Olga says: In the evening I go home, I eat and I sleep."
    ],
    "ask": [],
    "phrases": []
@@ -744,8 +744,8 @@
    ],
    "phrases": [
     {
-     "ru": "Меня зовут Том.",
-     "en": "My name is Tom.",
+     "ru": "Меня зовут Джон.",
+     "en": "My name is John.",
      "rule": "word_order",
      "why": "Имя ставим после name is, а не перед."
     },
@@ -770,49 +770,49 @@
    ],
    "ask": [],
    "story": [
-    "It is Monday morning. Tom comes to a new school near the sea.",
+    "It is Monday morning. John comes to a new school near the sea.",
     "The classroom is big and light. A girl sits next to him.",
-    "Her name is Anna. She smiles at Tom and asks his name.",
-    "Tom tells her his full name. He is Tom Smith.",
-    "Anna lives in this city with her family.",
-    "Tom is from a small town near the sea.",
+    "Her name is Emma. She smiles at John and asks his name.",
+    "John tells her his full name. He is John Smith.",
+    "Emma lives in this city with her family.",
+    "John is from a small town near the sea.",
     "After the lesson they walk home together.",
-    "Now Tom and Anna are good friends."
+    "Now John and Emma are good friends."
    ],
    "quiz": [
-    "When does Tom come to the new school?",
+    "When does John come to the new school?",
     "Where is the new school?",
     "What is the classroom like?",
-    "Who sits next to Tom?",
+    "Who sits next to John?",
     "What is the girl's name?",
-    "What does Anna ask Tom?",
-    "What does Tom tell Anna?",
-    "What is Tom's full name?",
-    "Where does Anna live?",
-    "Who does Anna live with?",
-    "Where is Tom from?",
-    "What is Tom's town like?",
-    "What do Tom and Anna do after class?",
-    "When do Tom and Anna walk home?",
-    "Who is Tom's new friend?"
+    "What does Emma ask John?",
+    "What does John tell Emma?",
+    "What is John's full name?",
+    "Where does Emma live?",
+    "Who does Emma live with?",
+    "Where is John from?",
+    "What is John's town like?",
+    "What do John and Emma do after class?",
+    "When do John and Emma walk home?",
+    "Who is John's new friend?"
    ],
    "note": "§146 (06.12.2026): урок-РАССКАЗ. Текст — повествование (НЕ диалог), читает ученик сам, голосом НЕ озвучиваем. Вопросы — из банка, 5 случайных за запуск.",
    "answers": {
-    "When does Tom come to the new school?": "On Monday morning.",
+    "When does John come to the new school?": "On Monday morning.",
     "Where is the new school?": "It is near the sea.",
     "What is the classroom like?": "It is big and light.",
-    "Who sits next to Tom?": "A girl sits next to him.",
-    "What is the girl's name?": "Her name is Anna.",
-    "What does Anna ask Tom?": "She asks his name.",
-    "What does Tom tell Anna?": "He tells her his name.",
-    "What is Tom's full name?": "His full name is Tom Smith.",
-    "Where does Anna live?": "She lives in this city.",
-    "Who does Anna live with?": "She lives with her family.",
-    "Where is Tom from?": "He is from a small town near the sea.",
-    "What is Tom's town like?": "It is small and near the sea.",
-    "When do Tom and Anna walk home?": "After the lesson.",
-    "Who is Tom's new friend?": "Anna is his new friend.",
-    "What do Tom and Anna do after class?": "They walk home together."
+    "Who sits next to John?": "A girl sits next to him.",
+    "What is the girl's name?": "Her name is Emma.",
+    "What does Emma ask John?": "She asks his name.",
+    "What does John tell Emma?": "He tells her his name.",
+    "What is John's full name?": "His full name is John Smith.",
+    "Where does Emma live?": "She lives in this city.",
+    "Who does Emma live with?": "She lives with her family.",
+    "Where is John from?": "He is from a small town near the sea.",
+    "What is John's town like?": "It is small and near the sea.",
+    "When do John and Emma walk home?": "After the lesson.",
+    "Who is John's new friend?": "Emma is his new friend.",
+    "What do John and Emma do after class?": "They walk home together."
    }
   },
   "3.2": {
@@ -861,23 +861,23 @@
    ],
    "scene": [
     {
-     "who": "Tom",
+     "who": "John",
      "en": "Where are you from?"
     },
     {
-     "who": "Anna",
+     "who": "Emma",
      "en": "I am from Russia. And you?"
     },
     {
-     "who": "Tom",
+     "who": "John",
      "en": "I am from Russia too. I live in a big city."
     },
     {
-     "who": "Anna",
+     "who": "Emma",
      "en": "My city is small. My home is old."
     },
     {
-     "who": "Tom",
+     "who": "John",
      "en": "My country is big and beautiful."
     }
    ],
@@ -933,23 +933,23 @@
    ],
    "scene": [
     {
-     "who": "Tom",
-     "en": "Hi! This is my friend Anna."
+     "who": "John",
+     "en": "Hi! This is my friend Emma."
     },
     {
-     "who": "Anna",
+     "who": "Emma",
      "en": "Hello! Nice to meet you."
     },
     {
-     "who": "Tom",
-     "en": "Nice to meet you too. Anna is a student."
+     "who": "John",
+     "en": "Nice to meet you too. Emma is a student."
     },
     {
-     "who": "Anna",
+     "who": "Emma",
      "en": "I learn the English language. It is very interesting."
     },
     {
-     "who": "Tom",
+     "who": "John",
      "en": "Welcome! Here is my photo."
     }
    ],
@@ -1005,23 +1005,23 @@
    ],
    "scene": [
     {
-     "who": "Tom",
+     "who": "John",
      "en": "Are you a student?"
     },
     {
-     "who": "Anna",
+     "who": "Emma",
      "en": "Yes, I am a student. Are you a student too?"
     },
     {
-     "who": "Tom",
+     "who": "John",
      "en": "No, I am not a student. I work in a school."
     },
     {
-     "who": "Anna",
+     "who": "Emma",
      "en": "Do you speak English?"
     },
     {
-     "who": "Tom",
+     "who": "John",
      "en": "Yes. I speak English a little. I learn every day."
     }
    ],
@@ -1079,23 +1079,23 @@
    ],
    "scene": [
     {
-     "who": "Tom",
+     "who": "Sam",
      "en": "Count from one to ten, please."
     },
     {
-     "who": "Anna",
+     "who": "Sara",
      "en": "One, two, three, four, five."
     },
     {
-     "who": "Tom",
+     "who": "Sam",
      "en": "Good! Now six, seven, eight, nine, ten."
     },
     {
-     "who": "Anna",
+     "who": "Sara",
      "en": "I have five books and six pens."
     },
     {
-     "who": "Tom",
+     "who": "Sam",
      "en": "Zero is a number too."
     }
    ],
@@ -1151,23 +1151,23 @@
    ],
    "scene": [
     {
-     "who": "Tom",
+     "who": "Sam",
      "en": "How many words do you know?"
     },
     {
-     "who": "Anna",
+     "who": "Sara",
      "en": "I know twenty words. Eleven and twelve are new."
     },
     {
-     "who": "Tom",
+     "who": "Sam",
      "en": "I know fifty words. Thirty are easy."
     },
     {
-     "who": "Anna",
+     "who": "Sara",
      "en": "One hundred is a big number."
     },
     {
-     "who": "Tom",
+     "who": "Sam",
      "en": "Yes. I need more time and more words."
     }
    ],
@@ -1222,23 +1222,23 @@
    ],
    "scene": [
     {
-     "who": "Tom",
+     "who": "Sam",
      "en": "How old are you?"
     },
     {
-     "who": "Anna",
+     "who": "Sara",
      "en": "I am twenty years old. And you?"
     },
     {
-     "who": "Tom",
+     "who": "Sam",
      "en": "I am thirty. My brother is younger than me."
     },
     {
-     "who": "Anna",
+     "who": "Sara",
      "en": "My sister is older. She is forty."
     },
     {
-     "who": "Tom",
+     "who": "Sam",
      "en": "Wait a minute. Is she your sister?"
     }
    ],
@@ -1293,23 +1293,23 @@
    ],
    "scene": [
     {
-     "who": "Tom",
+     "who": "Peter",
      "en": "What is your favorite color?"
     },
     {
-     "who": "Anna",
+     "who": "Kate",
      "en": "My favorite color is blue. The sky is blue."
     },
     {
-     "who": "Tom",
+     "who": "Peter",
      "en": "I like green and yellow."
     },
     {
-     "who": "Anna",
+     "who": "Kate",
      "en": "My bag is dark brown."
     },
     {
-     "who": "Tom",
+     "who": "Peter",
      "en": "My phone is black and white."
     }
    ],
@@ -1364,23 +1364,23 @@
    ],
    "scene": [
     {
-     "who": "Tom",
+     "who": "Peter",
      "en": "What is this?"
     },
     {
-     "who": "Anna",
+     "who": "Kate",
      "en": "This is a pen. It is pink."
     },
     {
-     "who": "Tom",
+     "who": "Peter",
      "en": "What color is it?"
     },
     {
-     "who": "Anna",
+     "who": "Kate",
      "en": "It is pink. These things are white."
     },
     {
-     "who": "Tom",
+     "who": "Peter",
      "en": "This is a purple notebook."
     }
    ],
@@ -1435,23 +1435,23 @@
    ],
    "scene": [
     {
-     "who": "Tom",
+     "who": "Peter",
      "en": "This is a cup. The cup is on the table."
     },
     {
-     "who": "Anna",
+     "who": "Kate",
      "en": "This is a bottle. Water is in the bottle."
     },
     {
-     "who": "Tom",
+     "who": "Peter",
      "en": "Is this tea?"
     },
     {
-     "who": "Anna",
+     "who": "Kate",
      "en": "No, this is not tea. This is coffee."
     },
     {
-     "who": "Tom",
+     "who": "Peter",
      "en": "The clock is on the wall, and the lamp is on the table."
     }
    ],
@@ -1507,23 +1507,23 @@
    ],
    "scene": [
     {
-     "who": "Tom",
+     "who": "Peter",
      "en": "My bag has a book, a key and my glasses."
     },
     {
-     "who": "Anna",
+     "who": "Kate",
      "en": "Is your computer in the bag too?"
     },
     {
-     "who": "Tom",
+     "who": "Peter",
      "en": "Yes. I carry my computer every day."
     },
     {
-     "who": "Anna",
+     "who": "Kate",
      "en": "Give me the book, please."
     },
     {
-     "who": "Tom",
+     "who": "Peter",
      "en": "Here it is. The key is in my pocket."
     }
    ],
@@ -1579,23 +1579,23 @@
    ],
    "scene": [
     {
-     "who": "Tom",
+     "who": "Nick",
      "en": "Where is the pen?"
     },
     {
-     "who": "Anna",
+     "who": "Mary",
      "en": "The pen is in the bag."
     },
     {
-     "who": "Tom",
+     "who": "Nick",
      "en": "And the book? Is it on the table?"
     },
     {
-     "who": "Anna",
+     "who": "Mary",
      "en": "No, the book is under the table."
     },
     {
-     "who": "Tom",
+     "who": "Nick",
      "en": "The chair is next to the table, and the box is behind it."
     }
    ],
@@ -1652,23 +1652,23 @@
    ],
    "scene": [
     {
-     "who": "Tom",
+     "who": "Nick",
      "en": "Where is my phone?"
     },
     {
-     "who": "Anna",
+     "who": "Mary",
      "en": "I do not know. Look in the kitchen."
     },
     {
-     "who": "Tom",
+     "who": "Nick",
      "en": "I can not see it. I lost my phone."
     },
     {
-     "who": "Anna",
+     "who": "Mary",
      "en": "Where are your keys?"
     },
     {
-     "who": "Tom",
+     "who": "Nick",
      "en": "My keys are in the bedroom. My phone is somewhere here."
     }
    ],
@@ -1725,23 +1725,23 @@
    ],
    "scene": [
     {
-     "who": "Tom",
+     "who": "Nick",
      "en": "Put the book here, please."
     },
     {
-     "who": "Anna",
+     "who": "Mary",
      "en": "Here? On the floor?"
     },
     {
-     "who": "Tom",
+     "who": "Nick",
      "en": "No, on the shelf. Look over there."
     },
     {
-     "who": "Anna",
+     "who": "Mary",
      "en": "I see it. The shelf is in the corner."
     },
     {
-     "who": "Tom",
+     "who": "Nick",
      "en": "The shop is far, but my home is nearby."
     }
    ],
@@ -1797,23 +1797,23 @@
    ],
    "scene": [
     {
-     "who": "Tom",
+     "who": "David",
      "en": "This is my family photo."
     },
     {
-     "who": "Anna",
+     "who": "Julia",
      "en": "Is this your mother?"
     },
     {
-     "who": "Tom",
+     "who": "David",
      "en": "Yes, this is my mother and this is my father."
     },
     {
-     "who": "Anna",
+     "who": "Julia",
      "en": "These are your parents. And who is this?"
     },
     {
-     "who": "Tom",
+     "who": "David",
      "en": "My sister. We live together."
     }
    ],
@@ -1870,24 +1870,24 @@
    ],
    "scene": [
     {
-     "who": "Tom",
+     "who": "David",
      "en": "This is my brother. He is tall."
     },
     {
-     "who": "Anna",
+     "who": "Julia",
      "en": "And this woman? Is she your sister?"
     },
     {
-     "who": "Tom",
-     "en": "No, she is my mother. Her name is Anna."
+     "who": "David",
+     "en": "No, she is my mother. Her name is Julia."
     },
     {
-     "who": "Anna",
+     "who": "Julia",
      "en": "Who are these people?"
     },
     {
-     "who": "Tom",
-     "en": "They are my friends. Their names are Tom and Anna."
+     "who": "David",
+     "en": "They are my friends. Their names are David and Julia."
     }
    ],
    "ask": [
@@ -1941,23 +1941,23 @@
    ],
    "scene": [
     {
-     "who": "Tom",
+     "who": "David",
      "en": "Who is this?"
     },
     {
-     "who": "Anna",
+     "who": "Julia",
      "en": "This is my aunt. She is my mother's sister."
     },
     {
-     "who": "Tom",
+     "who": "David",
      "en": "And this boy? He looks like you."
     },
     {
-     "who": "Anna",
+     "who": "Julia",
      "en": "He is my cousin. These are children from my family."
     },
     {
-     "who": "Tom",
+     "who": "David",
      "en": "Your family is big. My relatives live far."
     }
    ],
@@ -2012,23 +2012,23 @@
    ],
    "scene": [
     {
-     "who": "Tom",
+     "who": "David",
      "en": "I have a brother and a sister."
     },
     {
-     "who": "Anna",
+     "who": "Julia",
      "en": "Does your brother work?"
     },
     {
-     "who": "Tom",
+     "who": "David",
      "en": "Yes, he works in a school. My sister studies."
     },
     {
-     "who": "Anna",
+     "who": "Julia",
      "en": "My daughter is young. I take care of her."
     },
     {
-     "who": "Tom",
+     "who": "David",
      "en": "My family helps me every day."
     }
    ],
@@ -2084,23 +2084,23 @@
    ],
    "scene": [
     {
-     "who": "Tom",
+     "who": "Max",
      "en": "What day is it today?"
     },
     {
-     "who": "Anna",
+     "who": "Lisa",
      "en": "Today is Monday. It is a working day."
     },
     {
-     "who": "Tom",
+     "who": "Max",
      "en": "On Saturday I rest. Saturday is my day off."
     },
     {
-     "who": "Anna",
+     "who": "Lisa",
      "en": "My week is long: Monday, Tuesday, Wednesday, Thursday, Friday."
     },
     {
-     "who": "Tom",
+     "who": "Max",
      "en": "Sunday is a good day. I am free."
     }
    ],
@@ -2156,23 +2156,23 @@
    ],
    "scene": [
     {
-     "who": "Tom",
+     "who": "Max",
      "en": "What time is it?"
     },
     {
-     "who": "Anna",
+     "who": "Lisa",
      "en": "It is seven o'clock. It is early."
     },
     {
-     "who": "Tom",
+     "who": "Max",
      "en": "In the morning I drink coffee. At night I sleep."
     },
     {
-     "who": "Anna",
+     "who": "Lisa",
      "en": "It is half past eight. I am late!"
     },
     {
-     "who": "Tom",
+     "who": "Max",
      "en": "Come on time tomorrow, please."
     }
    ],
@@ -2231,23 +2231,23 @@
    ],
    "scene": [
     {
-     "who": "Tom",
+     "who": "Max",
      "en": "My lesson starts at seven. I am usually on time."
     },
     {
-     "who": "Anna",
+     "who": "Lisa",
      "en": "What do you do after the lesson?"
     },
     {
-     "who": "Tom",
+     "who": "Max",
      "en": "After the lesson I have a break, then I go home."
     },
     {
-     "who": "Anna",
+     "who": "Lisa",
      "en": "Are you busy on Monday?"
     },
     {
-     "who": "Tom",
+     "who": "Max",
      "en": "Yes. Every day I have a plan and a meeting."
     }
    ],
@@ -2303,23 +2303,23 @@
    ],
    "scene": [
     {
-     "who": "Tom",
+     "who": "Alex",
      "en": "I like tea. I drink tea in the morning."
     },
     {
-     "who": "Anna",
+     "who": "Olga",
      "en": "I like coffee and milk."
     },
     {
-     "who": "Tom",
+     "who": "Alex",
      "en": "Do you like fish?"
     },
     {
-     "who": "Anna",
+     "who": "Olga",
      "en": "Yes, fish is delicious. I eat fish on Friday."
     },
     {
-     "who": "Tom",
+     "who": "Alex",
      "en": "I want bread and an apple."
     }
    ],
@@ -2374,23 +2374,23 @@
    ],
    "scene": [
     {
-     "who": "Tom",
+     "who": "Alex",
      "en": "I do not like coffee. I never drink it."
     },
     {
-     "who": "Anna",
+     "who": "Olga",
      "en": "I do not like meat. I eat fish."
     },
     {
-     "who": "Tom",
+     "who": "Alex",
      "en": "Are you hungry?"
     },
     {
-     "who": "Anna",
+     "who": "Olga",
      "en": "No, I am not hungry. I am tired but happy."
     },
     {
-     "who": "Tom",
+     "who": "Alex",
      "en": "Let us walk in the park. It is fun."
     }
    ],
@@ -2446,23 +2446,23 @@
    ],
    "scene": [
     {
-     "who": "Tom",
+     "who": "Alex",
      "en": "Do you like music?"
     },
     {
-     "who": "Anna",
+     "who": "Olga",
      "en": "Yes, I do. I listen to music in the evening."
     },
     {
-     "who": "Tom",
+     "who": "Alex",
      "en": "Does your brother like football?"
     },
     {
-     "who": "Anna",
+     "who": "Olga",
      "en": "No, he does not. He likes films."
     },
     {
-     "who": "Tom",
+     "who": "Alex",
      "en": "I like sport. I play football and I dance."
     }
    ],
@@ -2520,23 +2520,23 @@
    ],
    "scene": [
     {
-     "who": "Tom",
+     "who": "Alex",
      "en": "I get up at seven. I take a shower and brush my teeth."
     },
     {
-     "who": "Anna",
+     "who": "Olga",
      "en": "I always have breakfast at home."
     },
     {
-     "who": "Tom",
+     "who": "Alex",
      "en": "I have lunch at work. Sometimes I watch TV after dinner."
     },
     {
-     "who": "Anna",
+     "who": "Olga",
      "en": "I read a book in the evening. I go to bed at eleven."
     },
     {
-     "who": "Tom",
+     "who": "Alex",
      "en": "My day is long. I rest on Sunday."
     }
    ],

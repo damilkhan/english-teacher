@@ -348,6 +348,50 @@ def story_problems(story):
     return out
 
 
+# 🔴 §154 (08.12.2026, жалоба ученика): «Почему везде только Том и Анна?
+# Почему бы для разнообразия не использовать другие имена?» Оказалось: 46
+# уроков из 49 — про Тома и Анну. Ученик прав: одно и то же имя в каждом
+# уроке примелькается за неделю.
+NAME_LIMIT = 0.5          # доля уроков, где имя ещё допустимо
+
+
+def lesson_names(text):
+    """Имена из текста урока (с заглавной буквы, не служебные слова)."""
+    out = set()
+    for word in re.findall(r"\b[A-Z][a-z]{2,}\b", str(text or "")):
+        if word.lower() in STOP or word.lower() in QUESTION_WORDS:
+            continue
+        out.add(word)
+    return out
+
+
+def name_variety():
+    """Проверить, что имена в материале РАЗНЫЕ: одно имя — не везде."""
+    usage = {}
+    lessons = 0
+    for lid, mat in lesson_material.load().items():
+        parts = [str(x.get("en") or "") for x in (mat.get("scene") or ())]
+        parts += [str(x.get("who") or "") for x in (mat.get("scene") or ())]
+        parts += [str(x) for x in (mat.get("story") or ())]
+        parts += [str(x) for x in (mat.get("quiz") or ())]
+        parts += [str(v) for v in (mat.get("answers") or {}).values()]
+        names = lesson_names(" ".join(parts))
+        if not names:
+            continue
+        lessons += 1
+        for name in names:
+            usage[name] = usage.get(name, 0) + 1
+    if not lessons:
+        return []
+    limit = max(3, int(lessons * NAME_LIMIT))
+    hot = [(name, count) for name, count in usage.items() if count > limit]
+    out = []
+    for name, count in sorted(hot, key=lambda kv: -kv[1]):
+        out.append("имя %r в %d уроках из %d (потолок %d) - нужны другие имена "
+                   "(§154)" % (name, count, lessons, limit))
+    return out
+
+
 def check_material():
     for loc_id, point, row in plan_rows():
         lid = str(row.get("id"))
@@ -796,6 +840,8 @@ def main(argv):
 
     check_blocks()
     check_material()
+    for why in name_variety():
+        warning("имена", why)
     check_words()
     check_loop_level()
     check_questions()
