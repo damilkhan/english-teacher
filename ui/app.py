@@ -5625,6 +5625,12 @@ class EnglishTeacherApp:
         if getattr(session, "tasks_done", 0) > 0:
             return False                    # задание уже сдано
         payload = getattr(self, "_lesson_payload", None) or {}
+        # 🔴 §153 (08.12.2026, живой урок basics/1). У урока-РАССКАЗА в
+        # payload тоже есть story, и приложение начинало считать ПЕРЕСКАЗ:
+        # «🎧 Пересказ: слов рассказа 1 из 14 (нужно 4)». Ученик отвечал
+        # на вопрос, а его ответ судили как пересказ.
+        if payload.get("quiz"):
+            return False        # урок-рассказ: задание — ВОПРОСЫ
         lines = [str(item) for item in (payload.get("story") or ())
                  if str(item).strip()]
         if not lines:
@@ -5869,8 +5875,12 @@ class EnglishTeacherApp:
         # ПОНИМАНИЕ, а не форму. Живой прогон: Аналитик нашёл «ошибку» в верном
         # ответе «Her name is Anna.» и задание ушло в «ждём повтор» — урок
         # повторял один и тот же вопрос 57 ходов подряд. Зачёт сразу.
-        if (phase == lesson_mod.TASK_ASK
-                and (self._material_of(session.lesson_id) or {}).get("quiz")):
+        mat_now = {}
+        try:
+            mat_now = self._material_of(session.lesson_id) or {}
+        except Exception:
+            mat_now = {}          # §153: заглушки в тестах метода не имеют
+        if phase == lesson_mod.TASK_ASK and mat_now.get("quiz"):
             if lesson_mod.answer_or_confirmed(text, result.get("question_ok")):
                 return self._credit_task(session, text, marked=False)
             return False

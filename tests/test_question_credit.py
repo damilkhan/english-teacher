@@ -224,6 +224,10 @@ def make_app(lesson_type="chat"):
                  "_close_lesson_after_credit", "_task_from_analysis",
                  "_off_topic_miss"):
         setattr(app, name, types.MethodType(getattr(App, name), app))
+    # §153: урок-рассказ проверяется по материалу; у заглушки материала нет
+    app._note_ask_answered = lambda session: None
+    app._material_of = lambda lesson_id: {}
+    app._waiting_phrases = lambda: []
     return app
 
 
@@ -306,6 +310,7 @@ def make_stt_app(material, scene_lesson=False):
     app._material_of = lambda lesson_id: material
     app._vocab_stt_card = lambda: None
     app._scene_stt_words = lambda: []
+    app._waiting_phrases = lambda: []
     app._picture = None
     for name in ("_lesson_stt_words", "_material_stt_names",
                  "_my_stt_words", "_picture_stt_words"):

@@ -5,7 +5,7 @@
  "status": "§152 (07.12.2026): уроки-ОСНОВЫ — am/is/are, a/an, it/this, the, have, do/are",
  "note": "Тот же формат, что урок-рассказ (§146): рассказ повествованием + банк вопросов. kind=basics: вопросы разрешают you/your — урок отрабатывает КОНСТРУКЦИЮ, а не понимание текста.",
  "lessons": {
-  "basics/1": {
+  "basics/0.1": {
    "kind": "basics",
    "topic": "Basics: am / is / are",
    "title": "I am, he is, they are",
@@ -84,7 +84,7 @@
    },
    "ask": []
   },
-  "basics/2": {
+  "basics/0.2": {
    "kind": "basics",
    "topic": "Basics: a / an",
    "title": "This is a book. This is an apple.",
@@ -164,7 +164,7 @@
    },
    "ask": []
   },
-  "basics/3": {
+  "basics/0.3": {
    "kind": "basics",
    "topic": "Basics: this / it",
    "title": "This is a table. It is big.",
@@ -244,7 +244,7 @@
    },
    "ask": []
   },
-  "basics/4": {
+  "basics/0.4": {
    "kind": "basics",
    "topic": "Basics: the",
    "title": "The key is in his pocket",
@@ -322,7 +322,7 @@
    },
    "ask": []
   },
-  "basics/5": {
+  "basics/0.5": {
    "kind": "basics",
    "topic": "Basics: I have",
    "title": "I have a cat. I have no dog.",
@@ -400,7 +400,7 @@
    },
    "ask": []
   },
-  "basics/6": {
+  "basics/0.6": {
    "kind": "basics",
    "topic": "Basics: do / are in questions",
    "title": "Are you a student? Do you have a brother?",

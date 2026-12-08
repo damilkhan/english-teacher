@@ -820,8 +820,12 @@ class ChatController:
         их нет, приложение переходит на фразы (§91.9).
         """
         lesson = self._lesson if isinstance(self._lesson, dict) else {}
-        if not lesson.get("scene") or not lesson.get("ask"):
-            return reply          # не урок с вопросами по сцене
+        # 🔴 §153 (08.12.2026): у урока-РАССКАЗА сцены нет, но вопросы есть.
+        # Раньше здесь стояла проверка на scene — и для урока-рассказа страж
+        # повтора НЕ РАБОТАЛ: «Who is a girl?» звучал дважды.
+        if not lesson.get("ask") or not (lesson.get("scene")
+                                        or lesson.get("quiz")):
+            return reply          # не урок с вопросами
         # Только фаза «вопросы по сцене». В fix/drill учитель по делу просит
         # повторить — там повтор вопроса сторожить нечем (и не нужно).
         phase = str(lesson.get("task_phase") or "").strip().lower()
@@ -960,9 +964,16 @@ class ChatController:
             # «What is your full name?» (реплику из сцены) — приложение такой
             # вопрос не засчитывало, ход и зачёт ученика ПРОПАДАЛИ. Теперь
             # любой вопрос не из списка заменяем вопросом из файла.
-            bad = not any(scene_material.norm_question(q)
-                          == scene_material.norm_question(question)
+            norm = scene_material.norm_question(question)
+            bad = not any(scene_material.norm_question(q) == norm
                           for q in (lesson.get("ask") or ()))
+            # 🔴 §153 (08.12.2026, живой урок basics/1): «Who is a girl?»
+            # прозвучал ДВА раза подряд. Вопрос из файла, но уже задан —
+            # это тоже повтор, меняем на следующий незаданный.
+            if not bad:
+                asked = [scene_material.norm_question(x)
+                         for x in (getattr(self, "_scene_asked", []) or ())]
+                bad = norm in asked      # повтор всегда переделываем
             culprit = question if bad else ""
         else:
             bad, culprit = scene_material.outside_material(question, lesson)

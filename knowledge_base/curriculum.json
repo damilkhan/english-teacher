@@ -22,42 +22,42 @@
      "kind": "basics",
      "lessons": [
       {
-       "id": "basics/1",
+       "id": "basics/0.1",
        "code": "0.1",
        "title": "I am, he is, they are",
        "type": "speaking",
        "topic": "Basics: am / is / are"
       },
       {
-       "id": "basics/2",
+       "id": "basics/0.2",
        "code": "0.2",
        "title": "This is a book",
        "type": "speaking",
        "topic": "Basics: a / an"
       },
       {
-       "id": "basics/3",
+       "id": "basics/0.3",
        "code": "0.3",
        "title": "It is big",
        "type": "speaking",
        "topic": "Basics: this / it"
       },
       {
-       "id": "basics/4",
+       "id": "basics/0.4",
        "code": "0.4",
        "title": "The key is in his pocket",
        "type": "speaking",
        "topic": "Basics: the"
       },
       {
-       "id": "basics/5",
+       "id": "basics/0.5",
        "code": "0.5",
        "title": "I have a cat",
        "type": "speaking",
        "topic": "Basics: I have"
       },
       {
-       "id": "basics/6",
+       "id": "basics/0.6",
        "code": "0.6",
        "title": "Are you a student?",
        "type": "speaking",

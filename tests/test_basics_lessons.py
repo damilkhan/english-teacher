@@ -40,7 +40,7 @@ import word_bank                                               # noqa: E402
 
 FAILED = []
 BLOCK = "point_0"
-LESSONS = ["basics/%d" % n for n in range(1, 7)]
+LESSONS = ["basics/0.%d" % n for n in range(1, 7)]
 
 
 def check(name, ok, detail=""):

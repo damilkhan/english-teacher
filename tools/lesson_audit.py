@@ -474,6 +474,7 @@ def _driver(app, ctl, session, lesson_id, char, ask, replies, payload, send=None
         "problems": [], "invented_list": [],
     }
     seen = []
+    credited_keys = set()
     turns = 0
     student_text = "Hello!"
 
@@ -517,7 +518,11 @@ def _driver(app, ctl, session, lesson_id, char, ask, replies, payload, send=None
             out["problems"].append(
                 "ход БЕЗ вопроса, а вопросов ещё %d (ход %d)" % (left, turns))
 
-        if left == 0:
+        # 🔴 §153 (08.12.2026): вопрос только что ПРОЗВУЧАЛ — на него надо
+        # ответить, даже если это был последний. Иначе робот закрывал прогон
+        # на «4/5» и честно ругался «урок НЕ закрылся» (живой прогон основ).
+        pending = bool(key) and key not in credited_keys
+        if left == 0 and not pending:
             # 🔴 §146 (06.12.2026): у урока-РАССКАЗА после вопросов ничего нет —
             # урок закрывается сам (разговора в нём не бывает). Перехода не ждём.
             if (lesson_material.get(lesson_id) or {}).get("quiz"):
@@ -549,6 +554,8 @@ def _driver(app, ctl, session, lesson_id, char, ask, replies, payload, send=None
             app._task_from_analysis(
                 analyst_for(char, student_text, question, answer["clarify"]))
             credited = int(session.tasks_done or 0) > before_done
+            if credited and key:
+                credited_keys.add(key)      # §153: на этот вопрос ответили
             on_topic = (bool(key) and not answer["clarify"]
                         and char in ("excellent", "average", "provoker"))
             if credited and not on_topic:
@@ -559,6 +566,8 @@ def _driver(app, ctl, session, lesson_id, char, ask, replies, payload, send=None
         else:
             if analyses is not None:
                 wait_analysis(analyses, turns)
+                if key:
+                    credited_keys.add(key)
 
     # ---- часть 2: ЖИВОЙ РАЗГОВОР (§144) ----
     # Ответы робота в разговоре — обычные фразы ученика A0 (а не «I would
