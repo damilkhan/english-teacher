@@ -102,6 +102,12 @@ def main():
                                         story, "A0", basics=True)
         check("%s: банк не расходится с рассказом" % lid, not problems,
               problems[:2])
+        # 🔴 §155: вопросы — про ПЕРСОНАЖЕЙ, не про ученика
+        about_me = [q for q in (mat.get("quiz") or ())
+                    if " you" in (" " + q.lower() + " ")
+                    or " your" in (" " + q.lower() + " ")]
+        check("%s: нет вопросов про ученика (§155)" % lid, not about_me,
+              about_me[:2])
         closed = [q for q in (mat.get("quiz") or ()) if grabli.is_yes_no(q)]
         check("%s: нет вопросов «да/нет»" % lid, not closed, closed[:2])
         bad = grabli.story_problems(story)

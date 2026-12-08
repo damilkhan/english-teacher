@@ -63,10 +63,10 @@
     "How old is Ben?",
     "Who are good friends?",
     "Who is a girl?",
-    "How old are you?",
-    "Where are you from?",
-    "What is your name?",
-    "Who is your friend?"
+    "How old is Lily?",
+    "Where is Ben's friend from?",
+    "What is the girl's name?",
+    "Who is Ben's friend?"
    ],
    "answers": {
     "Who is ten years old?": "Ben is ten years old.",
@@ -77,10 +77,10 @@
     "How old is Ben?": "He is ten years old.",
     "Who are good friends?": "Ben and Lily are friends.",
     "Who is a girl?": "Lily is a girl.",
-    "How old are you?": "I am ten years old.",
-    "Where are you from?": "I am from Russia.",
-    "What is your name?": "My name is Ben.",
-    "Who is your friend?": "Lily is my friend."
+    "How old is Lily?": "She is ten years old.",
+    "Where is Ben's friend from?": "She is from Russia too.",
+    "What is the girl's name?": "Her name is Lily.",
+    "Who is Ben's friend?": "Lily is his friend."
    },
    "ask": []
   },
@@ -144,8 +144,8 @@
     "What does Nina have?",
     "How big is the bag?",
     "What do Mark and Nina like?",
-    "What fruit do you like?",
-    "What do you have in your bag?",
+    "What fruit does Mark have?",
+    "What does Mark have in the bag?",
     "Who has a big bag?"
    ],
    "answers": {
@@ -158,9 +158,9 @@
     "What does Nina have?": "She has a pen and an orange.",
     "How big is the bag?": "The bag is big.",
     "What do Mark and Nina like?": "They like fruit.",
-    "What fruit do you like?": "I like an apple.",
-    "What do you have in your bag?": "I have a book.",
-    "Who has a big bag?": "Mark has a big bag."
+    "Who has a big bag?": "Mark has a big bag.",
+    "What fruit does Mark have?": "He has an apple.",
+    "What does Mark have in the bag?": "A book."
    },
    "ask": []
   },
@@ -303,8 +303,8 @@
     "Who gives the key to Sara?",
     "What is on the table?",
     "Who gives the key?",
-    "What do you have in your pocket?",
-    "Where is your phone now?"
+    "What is in Sam's pocket?",
+    "Where is Sam's phone?"
    ],
    "answers": {
     "What does Sam have?": "He has a key and a phone.",
@@ -317,8 +317,8 @@
     "What is on the table?": "The phone is on the table.",
     "Who gives the key?": "Sam gives the key.",
     "Who gives the key to Sara?": "Sam gives the key to Sara.",
-    "What do you have in your pocket?": "I have the key in my pocket.",
-    "Where is your phone now?": "My phone is on the table."
+    "What is in Sam's pocket?": "The key is in his pocket.",
+    "Where is Sam's phone?": "It is on the table."
    },
    "ask": []
   },
@@ -381,8 +381,8 @@
     "How big is the dog?",
     "Who loves pets?",
     "What do Peter and Kate love?",
-    "What pet do you have?",
-    "What pet do you want?"
+    "How many pets does Peter have?",
+    "How many pets does Kate have?"
    ],
    "answers": {
     "What does Peter have?": "Peter has a cat.",
@@ -393,10 +393,10 @@
     "How big is the dog?": "The dog is big.",
     "Who loves pets?": "Peter and Kate love pets.",
     "What do Peter and Kate love?": "They love their pets.",
-    "What pet do you have?": "I have a cat.",
     "What is white?": "The cat is white.",
     "What is black?": "The dog is black.",
-    "What pet do you want?": "I want a dog."
+    "How many pets does Peter have?": "He has a cat.",
+    "How many pets does Kate have?": "She has three pets."
    },
    "ask": []
   },
@@ -459,8 +459,8 @@
     "What does Mary want?",
     "Who has a brother?",
     "Where is Nick now?",
-    "What are you?",
-    "What do you have?"
+    "What is Nick?",
+    "Who works in a shop?"
    ],
    "answers": {
     "Who is a student?": "Nick is a student.",
@@ -473,8 +473,8 @@
     "What does Mary want?": "She wants a phone.",
     "Who has a brother?": "Nick has a brother.",
     "Where is Nick now?": "He is at school.",
-    "What are you?": "I am a student.",
-    "What do you have?": "I have a brother."
+    "What is Nick?": "He is a student.",
+    "Who works in a shop?": "Mary works in a shop."
    },
    "ask": []
   }
