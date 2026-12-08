@@ -130,6 +130,9 @@ def _parse_file(path):
         if not scene and not ask and not story and not quiz:
             continue        # ни сцены, ни вопросов, ни рассказа — как раньше
         out[str(lesson_id)] = {
+            # §152 (07.12.2026): вид урока. "basics" — урок-ОСНОВА: вопросы
+            # разрешают you/your, потому что отрабатывается конструкция.
+            "kind": str(item.get("kind") or "").strip().lower(),
             "topic": str(item.get("topic") or "").strip(),
             "title": str(item.get("title") or "").strip(),
             "words": [str(w).strip() for w in (item.get("words") or ())

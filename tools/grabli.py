@@ -103,7 +103,7 @@ def yes_no_problems(questions, where="урок"):
     return out
 
 
-def quiz_problems(quiz, answers, story, level="A0"):
+def quiz_problems(quiz, answers, story, level="A0", basics=False):
     """Замечания к БАНКУ вопросов урока-рассказа (§146.3). Пусто — годный.
 
     🔴 07.12.2026, живой урок 3.1: бот спросил «Is your school big or small?»,
@@ -139,7 +139,10 @@ def quiz_problems(quiz, answers, story, level="A0"):
         if is_yes_no(q):
             out.append("вопрос банка закрывается словом «да»/«нет» "
                        "(§149) — нужен открытый: %r" % q)
-        if any(w in ("you", "your", "yours") for w in words):
+        # 🔴 §152 (07.12.2026): урок-ОСНОВА отрабатывает КОНСТРУКЦИЮ, а не
+        # понимание текста: «Where are you from?» тут нужен нарочно.
+        if not basics and any(w in ("you", "your", "yours")
+                              for w in words):
             out.append("вопрос банка про жизнь УЧЕНИКА (you/your) — урок "
                        "проверяет понимание рассказа: %r" % q)
         if len(q.split()) > cap:
@@ -276,6 +279,10 @@ def check_blocks():
             pid = str(point.get("id"))
             rows = MAP.lessons_of(pid)
             types = [str((r or {}).get("type")) for r in rows]
+            # 🔴 §152 (07.12.2026): блок «Основы» — тренировочный. В нём
+            # только уроки-основы: без слов, фото и петли НАРОЧНО.
+            if str(point.get("kind") or "") == "basics":
+                continue
             if "check" in types:
                 problem(pid, "в блоке остался ЭКЗАМЕН (check) - §111: его "
                              "место заняла петля")
@@ -366,6 +373,9 @@ def check_material():
         if kind == "photo" and not mat:
             continue
         if kind in ("speaking", "chat") and mat:
+            # §152: у урока-основы вместо сцены РАССКАЗ и банк вопросов.
+            if mat.get("quiz") and mat.get("story"):
+                continue
             if not (mat.get("scene") or mat.get("phrases")):
                 problem(lid, "материал есть, но в нём ни сцены, ни фраз - "
                              "урок поведёт модель")
@@ -511,7 +521,8 @@ def check_questions():
         if mat.get("quiz"):
             for why in quiz_problems(mat.get("quiz"),
                                      mat.get("answers"),
-                                     mat.get("story"), level):
+                                     mat.get("story"), level,
+                                     basics=bool(mat.get("kind") == "basics")):
                 problem(lid, why)
             continue
         # 🔴 §149 (07.12.2026): закрытые вопросы («Is your city big?»)
@@ -618,11 +629,14 @@ def check_phrases():
             seen[key] = True
             # 06.12.2026: одна и та же английская фраза в ДВУХ уроках —
             # ученик учит одно и то же дважды («My name is Tom.» в 2.1 и 3.1).
-            first = GLOBAL_PHRASES.get(key)
+            # §152: в уроке-основе фраза НАРОЧНО повторяет фразу обычного
+            # урока (это та же конструкция) — предупреждение не нужно.
+            first = None if mat.get("kind") == "basics" else GLOBAL_PHRASES.get(key)
             if first and first != lid:
                 warning(lid, "фраза уже есть в уроке %s (один смысл - один "
                              "урок): %r" % (first, en))
-            GLOBAL_PHRASES.setdefault(key, lid)
+            if mat.get("kind") != "basics":
+                GLOBAL_PHRASES.setdefault(key, lid)
             if en.lower() == ru.lower():
                 warning(lid, "фраза-эталон = русский текст: %r" % en)
             if not str(phrase.get("rule") or "").strip():

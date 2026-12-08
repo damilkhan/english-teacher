@@ -65,8 +65,13 @@ def test_plan():
     check("уровни идут A0 → C1 без пропусков",
           levels == ["A0", "A1", "A1", "A2", "A2", "B1", "B1", "B1",
                      "B2", "B2", "B2", "C1", "C1"], levels)
-    check("у каждой локации 9 блоков",
-          all(len(PM.points_of(i)) == 9 for i in ids),
+    # 🔴 §152 (07.12.2026): у Пустыни 10-й блок — «Основы» (6 уроков-
+    # основ). Он ТРЕНИРОВОЧНЫЙ: без слов, фото и петли нарочно.
+    def _normal_points(loc_id):
+        return [p for p in PM.points_of(loc_id)
+                if str(p.get("kind") or "") != "basics"]
+    check("у каждой локации 9 блоков (+ блок «Основы»)",
+          all(len(_normal_points(i)) == 9 for i in ids),
           [(i, len(PM.points_of(i))) for i in ids])
 
     print("\n[2] В каждом блоке уроки + ФОТО + ПЕТЛЯ последней")
@@ -77,7 +82,7 @@ def test_plan():
     # и она ПОСЛЕДНИЙ урок (ворота на следующий блок); фото — перед ней.
     CONTROL = ("loop",)
     for loc_id in ids:
-        for point in PM.points_of(loc_id):
+        for point in _normal_points(loc_id):
             lessons = PM.lessons_of(point["id"])
             types = [l.get("type") for l in lessons]
             last = str((lessons[-1] or {}).get("type") or "") if lessons else ""
@@ -111,7 +116,7 @@ def test_plan():
         return tuple(l.get("type") for l in ls[-4:]) if len(ls) >= 4 else ()
 
     bad_tail = [(p["id"], tail_types(p["id"])) for loc_id in ids
-                for p in PM.points_of(loc_id)
+                for p in _normal_points(loc_id)
                 if tail_types(p["id"]) != ("words", "photo", "words_check", "loop")]
     check("хвост блока: слова → фото → Words: Recall → петля",
           not bad_tail, bad_tail[:3])
@@ -120,9 +125,11 @@ def test_plan():
     point_ids = [p["id"] for loc_id in ids for p in PM.points_of(loc_id)]
     lesson_ids = [l["id"] for loc_id in ids for p in PM.points_of(loc_id)
                   for l in PM.lessons_of(p["id"])]
-    check("117 разных блоков", len(set(point_ids)) == 117, len(set(point_ids)))
-    check("833 разных урока", len(set(lesson_ids)) == 833, len(set(lesson_ids)))
-    check("карта видит ВСЕ уроки плана", len(PM._lesson_order) == 833,
+    check("118 блоков (117 + «Основы»)", len(set(point_ids)) == 118,
+          len(set(point_ids)))
+    check("839 уроков (833 + 6 основ)", len(set(lesson_ids)) == 839,
+          len(set(lesson_ids)))
+    check("карта видит ВСЕ уроки плана", len(PM._lesson_order) == 839,
           len(PM._lesson_order))
 
     print("\n[4] «Пустыня» сохранила старые id (прогресс не потерян)")

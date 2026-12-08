@@ -1,0 +1,482 @@
+{
+ "version": 1,
+ "level": "A0",
+ "english": "american",
+ "status": "§152 (07.12.2026): уроки-ОСНОВЫ — am/is/are, a/an, it/this, the, have, do/are",
+ "note": "Тот же формат, что урок-рассказ (§146): рассказ повествованием + банк вопросов. kind=basics: вопросы разрешают you/your — урок отрабатывает КОНСТРУКЦИЮ, а не понимание текста.",
+ "lessons": {
+  "basics/1": {
+   "kind": "basics",
+   "topic": "Basics: am / is / are",
+   "title": "I am, he is, they are",
+   "words": [
+    "am",
+    "is",
+    "are",
+    "boy",
+    "girl",
+    "years",
+    "school",
+    "happy",
+    "friends"
+   ],
+   "phrases": [
+    {
+     "ru": "Я Том.",
+     "en": "I am Tom.",
+     "rule": "verb_form",
+     "why": "«Я» по-английски I am: am обязателен."
+    },
+    {
+     "ru": "Я из России.",
+     "en": "I am from Russia.",
+     "rule": "verb_form",
+     "why": "I am from — «я из». Без am фраза не стоит."
+    },
+    {
+     "ru": "Он мальчик.",
+     "en": "He is a boy.",
+     "rule": "article",
+     "why": "Один мальчик, говорим впервые — a."
+    },
+    {
+     "ru": "Они друзья.",
+     "en": "They are good friends.",
+     "rule": "plural",
+     "why": "Их двое — are; друзей много — friends."
+    }
+   ],
+   "story": [
+    "Tom is a boy. Tom is ten years old.",
+    "Tom is from Russia. He is not from America.",
+    "Anna is a girl. She is from Russia too.",
+    "Tom and Anna are at school now.",
+    "Tom is happy. Anna is happy too.",
+    "They are good friends."
+   ],
+   "quiz": [
+    "Who is ten years old?",
+    "Where is Tom from?",
+    "Where is Anna from?",
+    "Who is happy?",
+    "Where are Tom and Anna now?",
+    "How old is Tom?",
+    "Who are good friends?",
+    "Who is a girl?",
+    "How old are you?",
+    "Where are you from?",
+    "What is your name?",
+    "Who is your friend?"
+   ],
+   "answers": {
+    "Who is ten years old?": "Tom is ten years old.",
+    "Where is Tom from?": "He is from Russia.",
+    "Where is Anna from?": "She is from Russia too.",
+    "Who is happy?": "Tom and Anna are happy.",
+    "Where are Tom and Anna now?": "They are at school now.",
+    "How old is Tom?": "He is ten years old.",
+    "Who are good friends?": "Tom and Anna are friends.",
+    "Who is a girl?": "Anna is a girl.",
+    "How old are you?": "I am ten years old.",
+    "Where are you from?": "I am from Russia.",
+    "What is your name?": "My name is Tom.",
+    "Who is your friend?": "Anna is my friend."
+   },
+   "ask": []
+  },
+  "basics/2": {
+   "kind": "basics",
+   "topic": "Basics: a / an",
+   "title": "This is a book. This is an apple.",
+   "words": [
+    "a",
+    "an",
+    "bag",
+    "book",
+    "apple",
+    "pen",
+    "orange",
+    "fruit",
+    "red",
+    "blue"
+   ],
+   "phrases": [
+    {
+     "ru": "Это книга.",
+     "en": "This is a book.",
+     "rule": "article",
+     "why": "Один предмет, о котором говорим впервые — a."
+    },
+    {
+     "ru": "Это яблоко.",
+     "en": "This is an apple.",
+     "rule": "article",
+     "why": "Перед гласным звуком — an, не a."
+    },
+    {
+     "ru": "Сумка большая.",
+     "en": "The bag is big.",
+     "rule": "article",
+     "why": "Про ту самую сумку — the."
+    },
+    {
+     "ru": "У меня есть ручка.",
+     "en": "I have a pen.",
+     "rule": "verb_form",
+     "why": "«У меня есть» = I have. Слово «есть» отдельно не переводим."
+    }
+   ],
+   "story": [
+    "Tom has a bag. The bag is big.",
+    "There is a book in the bag. The book is red.",
+    "Tom has an apple. An apple is a fruit.",
+    "Anna has a pen. The pen is blue.",
+    "Anna has an orange too.",
+    "Tom and Anna like fruit."
+   ],
+   "quiz": [
+    "What is in the bag?",
+    "What is red?",
+    "What is a fruit?",
+    "What does Tom have?",
+    "What is blue?",
+    "Who has an orange?",
+    "What does Anna have?",
+    "How big is the bag?",
+    "What do Tom and Anna like?",
+    "What fruit do you like?",
+    "What do you have in your bag?",
+    "Who has a big bag?"
+   ],
+   "answers": {
+    "What is in the bag?": "A book is in the bag.",
+    "What is red?": "The book is red.",
+    "What is a fruit?": "An apple is a fruit.",
+    "What does Tom have?": "He has an apple.",
+    "What is blue?": "The pen is blue.",
+    "Who has an orange?": "Anna has an orange.",
+    "What does Anna have?": "She has a pen and an orange.",
+    "How big is the bag?": "The bag is big.",
+    "What do Tom and Anna like?": "They like fruit.",
+    "What fruit do you like?": "I like an apple.",
+    "What do you have in your bag?": "I have a book.",
+    "Who has a big bag?": "Tom has a big bag."
+   },
+   "ask": []
+  },
+  "basics/3": {
+   "kind": "basics",
+   "topic": "Basics: this / it",
+   "title": "This is a table. It is big.",
+   "words": [
+    "this",
+    "it",
+    "table",
+    "cup",
+    "window",
+    "small",
+    "open",
+    "cold",
+    "warm",
+    "room"
+   ],
+   "phrases": [
+    {
+     "ru": "Это стол.",
+     "en": "This is a table.",
+     "rule": "word_order",
+     "why": "This is — «это». Порядок: this → is → предмет."
+    },
+    {
+     "ru": "Он большой.",
+     "en": "It is big.",
+     "rule": "word_order",
+     "why": "Предмет — it. It is big, а не «he is big»."
+    },
+    {
+     "ru": "Чашка на столе.",
+     "en": "The cup is on the table.",
+     "rule": "preposition",
+     "why": "На поверхности — on. Про ту самую чашку — the."
+    },
+    {
+     "ru": "Это окно.",
+     "en": "This is a window.",
+     "rule": "article",
+     "why": "Одно окно, говорим впервые — a."
+    }
+   ],
+   "story": [
+    "This is a table. The table is big.",
+    "This is a cup. The cup is small.",
+    "The cup is on the table.",
+    "This is a window. The window is open.",
+    "Tom is near the window. He is cold.",
+    "He closes the window. Now the room is warm."
+   ],
+   "quiz": [
+    "What is big?",
+    "What is small?",
+    "Where is the cup?",
+    "What is open?",
+    "Who is cold?",
+    "What does Tom do?",
+    "How is the room now?",
+    "Where is Tom?",
+    "What is on the table?",
+    "How big is the table?",
+    "What is this?",
+    "Where is the window?"
+   ],
+   "answers": {
+    "What is big?": "The table is big.",
+    "What is small?": "The cup is small.",
+    "Where is the cup?": "The cup is on the table.",
+    "What is open?": "The window is open.",
+    "Who is cold?": "Tom is cold.",
+    "What does Tom do?": "He closes the window.",
+    "How is the room now?": "The room is warm now.",
+    "Where is Tom?": "Tom is near the window.",
+    "What is on the table?": "The cup is on the table.",
+    "How big is the table?": "The table is big.",
+    "What is this?": "This is a cup.",
+    "Where is the window?": "The window is in the room."
+   },
+   "ask": []
+  },
+  "basics/4": {
+   "kind": "basics",
+   "topic": "Basics: the",
+   "title": "The key is in his pocket",
+   "words": [
+    "key",
+    "pocket",
+    "phone",
+    "table",
+    "gives",
+    "wants",
+    "home",
+    "has"
+   ],
+   "phrases": [
+    {
+     "ru": "Ключ в кармане.",
+     "en": "The key is in his pocket.",
+     "rule": "article",
+     "why": "Про тот самый ключ — the."
+    },
+    {
+     "ru": "Телефон на столе.",
+     "en": "The phone is on the table.",
+     "rule": "article",
+     "why": "Про тот самый телефон — the."
+    },
+    {
+     "ru": "Это мой телефон.",
+     "en": "This is my phone.",
+     "rule": "word_choice",
+     "why": "my — «мой». Своё — my, не the."
+    },
+    {
+     "ru": "Дай мне ключ.",
+     "en": "Give me the key.",
+     "rule": "word_order",
+     "why": "Give me — сначала действие, потом кому."
+    }
+   ],
+   "story": [
+    "Tom has a key and a phone.",
+    "The key is in his pocket.",
+    "The phone is on the table.",
+    "Anna wants the key.",
+    "Tom gives her the key. The key is in his pocket.",
+    "Now Anna has the key. Tom has the phone."
+   ],
+   "quiz": [
+    "What does Tom have?",
+    "Where is the key?",
+    "Where is the phone?",
+    "Who wants the key?",
+    "What does Tom give Anna?",
+    "Who has the key now?",
+    "Who has the phone?",
+    "Who gives the key to Anna?",
+    "What is on the table?",
+    "Who gives the key?",
+    "What do you have in your pocket?",
+    "Where is your phone now?"
+   ],
+   "answers": {
+    "What does Tom have?": "He has a key and a phone.",
+    "Where is the key?": "The key is in his pocket.",
+    "Where is the phone?": "The phone is on the table.",
+    "Who wants the key?": "Anna wants the key.",
+    "What does Tom give Anna?": "He gives her the key.",
+    "Who has the key now?": "Anna has the key now.",
+    "Who has the phone?": "Tom has the phone.",
+    "What is on the table?": "The phone is on the table.",
+    "Who gives the key?": "Tom gives the key.",
+    "Who gives the key to Anna?": "Tom gives the key to Anna.",
+    "What do you have in your pocket?": "I have the key in my pocket.",
+    "Where is your phone now?": "My phone is on the table."
+   },
+   "ask": []
+  },
+  "basics/5": {
+   "kind": "basics",
+   "topic": "Basics: I have",
+   "title": "I have a cat. I have no dog.",
+   "words": [
+    "cat",
+    "dog",
+    "white",
+    "black",
+    "pets",
+    "love",
+    "two",
+    "wants"
+   ],
+   "phrases": [
+    {
+     "ru": "У меня есть кот.",
+     "en": "I have a cat.",
+     "rule": "verb_form",
+     "why": "«У меня есть» = I have, без «есть»."
+    },
+    {
+     "ru": "У меня нет собаки.",
+     "en": "I have no dog.",
+     "rule": "verb_form",
+     "why": "«Нет» = no перед предметом: no dog."
+    },
+    {
+     "ru": "У меня два кота.",
+     "en": "I have two cats.",
+     "rule": "plural",
+     "why": "Их два — cats, с -s."
+    },
+    {
+     "ru": "У тебя есть кот?",
+     "en": "Do you have a cat?",
+     "rule": "aux_verb",
+     "why": "Вопрос про «есть»: Do → you → have."
+    }
+   ],
+   "story": [
+    "Tom has a cat. The cat is white.",
+    "Anna has a dog. The dog is black.",
+    "Tom has no dog. He wants a dog.",
+    "Anna has two cats and one dog.",
+    "The cats are small. The dog is big.",
+    "Tom and Anna love their pets."
+   ],
+   "quiz": [
+    "What does Tom have?",
+    "What is white?",
+    "Who has a dog?",
+    "What is black?",
+    "What does Tom want?",
+    "How many cats has Anna?",
+    "How many pets has Anna?",
+    "How big is the dog?",
+    "Who loves pets?",
+    "What do Tom and Anna love?",
+    "What pet do you have?",
+    "What pet do you want?"
+   ],
+   "answers": {
+    "What does Tom have?": "Tom has a cat.",
+    "Who has a dog?": "Anna has a dog.",
+    "What does Tom want?": "He wants a dog.",
+    "How many cats has Anna?": "Anna has two cats.",
+    "How many pets has Anna?": "She has two cats and one dog.",
+    "How big is the dog?": "The dog is big.",
+    "Who loves pets?": "Tom and Anna love pets.",
+    "What do Tom and Anna love?": "They love their pets.",
+    "What pet do you have?": "I have a cat.",
+    "What is white?": "The cat is white.",
+    "What is black?": "The dog is black.",
+    "What pet do you want?": "I want a dog."
+   },
+   "ask": []
+  },
+  "basics/6": {
+   "kind": "basics",
+   "topic": "Basics: do / are in questions",
+   "title": "Are you a student? Do you have a brother?",
+   "words": [
+    "student",
+    "brother",
+    "driver",
+    "job",
+    "shop",
+    "bike",
+    "works",
+    "wants"
+   ],
+   "phrases": [
+    {
+     "ru": "Ты студент?",
+     "en": "Are you a student?",
+     "rule": "aux_verb",
+     "why": "С are помощник do НЕ нужен: Are you…?"
+    },
+    {
+     "ru": "У тебя есть брат?",
+     "en": "Do you have a brother?",
+     "rule": "aux_verb",
+     "why": "Вопрос с have: Do → you → have."
+    },
+    {
+     "ru": "Я не студент.",
+     "en": "I am not a student.",
+     "rule": "word_order",
+     "why": "Отрицание: not идёт после am."
+    },
+    {
+     "ru": "Он водитель.",
+     "en": "He is a driver.",
+     "rule": "article",
+     "why": "Одна профессия — a driver."
+    }
+   ],
+   "story": [
+    "Tom is a student. He is at school.",
+    "Tom has a brother. The brother is a driver.",
+    "Anna is not a student. She has a job.",
+    "Anna works in a shop. The shop is near her home.",
+    "Tom wants a bike. He has no bike.",
+    "Anna wants a phone. She has a phone at home."
+   ],
+   "quiz": [
+    "Who is a student?",
+    "What is Tom's brother?",
+    "Who is not a student?",
+    "What does Anna have?",
+    "Where does Anna work?",
+    "Where is the shop?",
+    "What does Tom want?",
+    "What does Anna want?",
+    "Who has a brother?",
+    "Where is Tom now?",
+    "What are you?",
+    "What do you have?"
+   ],
+   "answers": {
+    "Who is a student?": "Tom is a student.",
+    "What is Tom's brother?": "He is a driver.",
+    "Who is not a student?": "Anna is not a student.",
+    "What does Anna have?": "She has a job.",
+    "Where does Anna work?": "She works in a shop.",
+    "Where is the shop?": "The shop is near her home.",
+    "What does Tom want?": "He wants a bike.",
+    "What does Anna want?": "She wants a phone.",
+    "Who has a brother?": "Tom has a brother.",
+    "Where is Tom now?": "He is at school.",
+    "What are you?": "I am a student.",
+    "What do you have?": "I have a brother."
+   },
+   "ask": []
+  }
+ }
+}

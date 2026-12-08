@@ -55,9 +55,10 @@ def main():
     print("=" * 62)
 
     pm = progress_map.ProgressMap(os.path.join(ROOT, "knowledge_base"))
-    with open(os.path.join(ROOT, "data", LEVEL_FILE), encoding="utf-8") as fh:
-        data = json.load(fh)
-    items = data.get("lessons") or data
+    # 🔴 §152: материал читаем из ВСЕХ data/lessons_*.json (уроки-основы
+    # лежат в своём файле), а не только из a0.
+    import lesson_material
+    items = lesson_material.load(force=True)
 
     need = []
     for point in pm.points_of(LOCATION):
@@ -137,6 +138,9 @@ def main():
 
     print("\n[-] Слова в блоках (правило 1.8)")
     for point in pm.points_of(LOCATION):
+        # §152: блок «Основы» словаря не даёт — это тренировочные уроки.
+        if str(point.get("kind") or "") == "basics":
+            continue
         need_n = int((pm.get_location(LOCATION) or {}).get("per_block") or 0)
         words = set()
         for row in pm.lessons_of(point["id"]):

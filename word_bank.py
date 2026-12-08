@@ -305,6 +305,11 @@ def current_theme(profile, wordmap, level=None, path=None) -> str:
             # только по экзамену «Проверка»: у Пустыни (A0) проверок нет
             # вовсе, и тема навсегда оставалась «point_1» — ученик получал
             # слова первого блока, пройдя три.
+            # 🔴 §152 (07.12.2026): блок без словаря («Основы») не может
+            # быть темой «Слов»: слов для него в банке нет, и заход стал
+            # бы пустым. Такой блок пропускаем.
+            if not words_of_theme(level, point_id, path):
+                continue
             if not (theme_passed(profile, wordmap, point_id)
                     or point_lessons_done(profile, wordmap, point_id)):
                 return point_id

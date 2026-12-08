@@ -102,6 +102,11 @@ class ProgressMap:
         self._lesson_point: Dict[str, str] = {}
         self._lesson_order: List[str] = []
         self._point_numbers: Dict[str, int] = {}
+        # 🔴 §152 (07.12.2026): уроки-ОСНОВЫ (блок kind=basics). В плане
+        # они есть (ученик может их пройти), но автопереход «следующий
+        # урок» их НЕ берёт: иначе основы перехватывали бы обычный ход
+        # занятий (планировщик вёл бы в блок 0 вместо 3.2).
+        self._basics_lessons: set = set()
 
         self._load()
 
@@ -181,6 +186,8 @@ class ProgressMap:
                           for lesson in self._iter_lessons(point)]
             lesson_ids = [lid for lid in lesson_ids if lid]
             self._point_lessons[point_id] = lesson_ids
+            if str(point.get("kind") or "") == "basics":
+                self._basics_lessons.update(lesson_ids)
             self._lesson_order.extend(lesson_ids)
             ids.append(point_id)
 
@@ -526,6 +533,8 @@ class ProgressMap:
         """
         done = self.done_lessons(profile)
         for lesson_id in self._lesson_order:
+            if lesson_id in self._basics_lessons:
+                continue        # §152: основы — по желанию, не по плану
             if lesson_id not in done:
                 return lesson_id
         return None
