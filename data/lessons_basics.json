@@ -450,7 +450,7 @@
    ],
    "quiz": [
     "Who is a student?",
-    "What is Nick's brother?",
+    "What does Nick's brother do?",
     "Who is not a student?",
     "What does Mary have?",
     "Where does Mary work?",
@@ -464,7 +464,6 @@
    ],
    "answers": {
     "Who is a student?": "Nick is a student.",
-    "What is Nick's brother?": "He is a driver.",
     "Who is not a student?": "Mary is not a student.",
     "What does Mary have?": "She has a job.",
     "Where does Mary work?": "She works in a shop.",
@@ -474,7 +473,8 @@
     "Who has a brother?": "Nick has a brother.",
     "Where is Nick now?": "He is at school.",
     "What is Nick?": "He is a student.",
-    "Who works in a shop?": "Mary works in a shop."
+    "Who works in a shop?": "Mary works in a shop.",
+    "What does Nick's brother do?": "He is a driver."
    },
    "ask": []
   }

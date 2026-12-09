@@ -352,6 +352,10 @@ Do not invent other questions and do not add new topics. Do not ask about the
 student's family, job, food or morning unless such a question is in the list.
 After his answer react in ONE short line (praise, or correct one thing) and go
 on with the next question from the list.
+If his answer is CORRECT IN MEANING, praise it and DO NOT correct it.
+He may use other words than the story: "She has three pets" and "two cats
+and one dog" are the SAME fact. Never write "You said X, but the story
+says Y" - that is a nitpick, not a correction.
 🔴 The student must speak in PHRASES, not in one word: if he answers only
 "yes", "no" or one word, ask ONE short follow-up ("Why?", "Tell me more.")
 and wait for a full sentence — then go on with the next question.
@@ -1468,6 +1472,35 @@ def strip_placeholders(text):
     parts = re.split(r"(?<=[.!?])\s+", value)
     kept = [p for p in parts if not _PLACEHOLDER_RE.search(p)]
     return re.sub(r"\s{2,}", " ", " ".join(kept)).strip()
+
+
+# 🔥 §157 (09.12.2026, мой прогон уроков-основ текстом).
+# В basics/0.5 ученик верно ответил «She has three pets.»
+# (это и есть два кота и собака), а бот сказал:
+# «You said "three pets," but the story says Kate has two cats and one dog.»
+# Это придирка к формулировке, а не ошибка.
+# Правило в промпте — первый замок, это второй.
+_NITPICK_RE = re.compile(
+    r"\b(but|however)\b[,]?\s+(in\s+)?the\s+(story|text|situation)\b",
+    re.IGNORECASE)
+
+
+def strip_story_nitpick(text):
+    """Убрать из ответа придирку «but the story says …» (§157).
+
+    Выкидываем ТОЛЬКО само предложение-придирку: похвала и вопрос в
+    других предложениях остаются, реплика не пустеет.
+    """
+    value = str(text or "")
+    if not value or not _NITPICK_RE.search(value):
+        return value
+    parts = re.split(r"(?<=[.!?])\s+", value)
+    kept = [p for p in parts if not _NITPICK_RE.search(p)]
+    if not kept:
+        return value
+    out = re.sub(r"\s{2,}", " ", " ".join(kept)).strip()
+    print("🧹 §157: убрал придирку к формулировке")
+    return out
 
 
 def fallback_response(lang):

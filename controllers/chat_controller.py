@@ -395,6 +395,9 @@ class ChatController:
         cleaned = prompt_builder.strip_ai_confession(cleaned)
         # …и заглушки «[your name]»: бот писал «Say, Hi, my name is [your name].»
         cleaned = prompt_builder.strip_placeholders(cleaned)
+        # §157: «You said "three pets," but the story says …» — придирка
+        # к формулировке на верном ответе (мой прогон basics/0.5).
+        cleaned = prompt_builder.strip_story_nitpick(cleaned)
         if not str(cleaned or "").strip():
             cleaned = prompt_builder.fallback_response(lang)
         # §39: на последнем задании (или при закрытии урока) модель любит
