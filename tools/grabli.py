@@ -393,6 +393,40 @@ def name_variety():
     return out
 
 
+# 🔴 §156 (09.12.2026, живой лог basics/0.1): вопрос «How old is Lily?»
+# отвечен «She is ten years old», а в рассказе возраст назван ТОЛЬКО у Бена.
+# Сверка слов такое не ловит: все слова в тексте есть, а ФАКТА нет.
+AGE_Q = re.compile(r"\bhow old is\b", re.I)
+
+
+def fact_problems(quiz, answers, story):
+    """Вопросы, на которые в рассказе НЕТ ответа (возраст и подобное)."""
+    text = " ".join(str(x or "") for x in (story or ()))
+    low = text.lower()
+    out = []
+    for question in (quiz or ()):
+        q = str(question or "").strip()
+        if not q:
+            continue
+        if AGE_Q.search(q):
+            # «How old is <Имя>?» — в рассказе должно быть «<Имя> ... years old»
+            name = ""
+            words = re.findall(r"[A-Za-z']+", q)
+            for word in words[3:]:
+                if word[:1].isupper():
+                    name = word
+                    break
+            if not name:
+                continue
+            for sentence in re.split(r"(?<=[.!?])\s+", text):
+                if name.lower() in sentence.lower() and "years old" in sentence.lower():
+                    break
+            else:
+                out.append("вопрос про возраст %r, а в рассказе его нет: %r "
+                           "(§156)" % (name, q))
+    return out
+
+
 def check_material():
     for loc_id, point, row in plan_rows():
         lid = str(row.get("id"))

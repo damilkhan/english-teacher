@@ -5881,8 +5881,19 @@ class EnglishTeacherApp:
         except Exception:
             mat_now = {}          # §153: заглушки в тестах метода не имеют
         if phase == lesson_mod.TASK_ASK and mat_now.get("quiz"):
-            if lesson_mod.answer_or_confirmed(text, result.get("question_ok")):
+            # 🔴 §156 (09.12.2026, живой лог basics/0.1): ученик ответил
+            # «Ben is from Russia too» на вопрос «Where is Ben's friend from?»
+            # — и задание засчиталось, хотя Аналитик прямо сказал «НЕТ».
+            # Форму в уроке-рассказе по-прежнему не судим (понимание важнее),
+            # но ответ НЕ НА ВОПРОС зачёта не даёт. От застревания спасают
+            # MAX_TASK_ATTEMPTS и §153 (повтор вопроса не выпускается).
+            qok = result.get("question_ok")
+            if qok is not False and lesson_mod.answer_or_confirmed(text, qok):
                 return self._credit_task(session, text, marked=False)
+            if session.note_task_attempt() >= lesson_mod.MAX_TASK_ATTEMPTS:
+                print("👉 Ответ не на вопрос, попытки кончились — засчитываю "
+                      "с пометкой")
+                return self._credit_task(session, text, marked=True)
             return False
         answered_q = str(getattr(self, "_question_being_answered", "") or "")
         if (phase == lesson_mod.TASK_ASK and answered_q

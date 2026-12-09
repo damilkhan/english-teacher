@@ -63,8 +63,8 @@
     "How old is Ben?",
     "Who are good friends?",
     "Who is a girl?",
-    "How old is Lily?",
-    "Where is Ben's friend from?",
+    "Who is a boy?",
+    "Who is not from America?",
     "What is the girl's name?",
     "Who is Ben's friend?"
    ],
@@ -77,10 +77,10 @@
     "How old is Ben?": "He is ten years old.",
     "Who are good friends?": "Ben and Lily are friends.",
     "Who is a girl?": "Lily is a girl.",
-    "How old is Lily?": "She is ten years old.",
-    "Where is Ben's friend from?": "She is from Russia too.",
     "What is the girl's name?": "Her name is Lily.",
-    "Who is Ben's friend?": "Lily is his friend."
+    "Who is Ben's friend?": "Lily is his friend.",
+    "Who is a boy?": "Ben is a boy.",
+    "Who is not from America?": "Ben is not from America."
    },
    "ask": []
   },

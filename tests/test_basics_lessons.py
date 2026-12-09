@@ -102,6 +102,10 @@ def main():
                                         story, "A0", basics=True)
         check("%s: банк не расходится с рассказом" % lid, not problems,
               problems[:2])
+        facts = grabli.fact_problems(mat.get("quiz"), mat.get("answers"),
+                                     story)
+        check("%s: нет вопросов без ответа в тексте (§156)" % lid,
+              not facts, facts[:2])
         # 🔴 §155: вопросы — про ПЕРСОНАЖЕЙ, не про ученика
         about_me = [q for q in (mat.get("quiz") or ())
                     if " you" in (" " + q.lower() + " ")
