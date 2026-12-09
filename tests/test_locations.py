@@ -65,13 +65,10 @@ def test_plan():
     check("уровни идут A0 → C1 без пропусков",
           levels == ["A0", "A1", "A1", "A2", "A2", "B1", "B1", "B1",
                      "B2", "B2", "B2", "C1", "C1"], levels)
-    # 🔴 §152 (07.12.2026): у Пустыни 10-й блок — «Основы» (6 уроков-
-    # основ). Он ТРЕНИРОВОЧНЫЙ: без слов, фото и петли нарочно.
-    def _normal_points(loc_id):
-        return [p for p in PM.points_of(loc_id)
-                if str(p.get("kind") or "") != "basics"]
-    check("у каждой локации 9 блоков (+ блок «Основы»)",
-          all(len(_normal_points(i)) == 9 for i in ids),
+    # 🔴 §158 (09.12.2026): отдельного блока «Основы» больше нет — его
+    # 6 уроков влиты в блок 1 (он стал вводным, 15 уроков).
+    check("у каждой локации 9 блоков",
+          all(len(PM.points_of(i)) == 9 for i in ids),
           [(i, len(PM.points_of(i))) for i in ids])
 
     print("\n[2] В каждом блоке уроки + ФОТО + ПЕТЛЯ последней")
@@ -82,20 +79,22 @@ def test_plan():
     # и она ПОСЛЕДНИЙ урок (ворота на следующий блок); фото — перед ней.
     CONTROL = ("loop",)
     for loc_id in ids:
-        for point in _normal_points(loc_id):
+        for point in PM.points_of(loc_id):
             lessons = PM.lessons_of(point["id"])
             types = [l.get("type") for l in lessons]
             last = str((lessons[-1] or {}).get("type") or "") if lessons else ""
             total += len(lessons)
-            # 04.12.2026: в блоке стало ДВА урока слов (Words: Learn и
-            # Words: Recall) — уроков в блоке теперь 7–9, а не 5–7.
-            if len(lessons) not in (7, 8, 9):
+            # 04.12.2026: в блоке ДВА урока слов — 7–9 уроков.
+            # §158: вводный блок 1 — 15 уроков (6 основ + обычные).
+            allowed = (7, 8, 9, 15) if point["id"] == "point_1" else (7, 8, 9)
+            if len(lessons) not in allowed:
                 problems.append((point["id"], types))
             loops += 1 if last in CONTROL else 0
     # 833 = 108 блоков × 7 + 4 блока × 8 + 5 блоков × 9 (уроки слов добавил
     # f3e67cb 04.12.2026). Число взято ЗАМЕРОМ плана (logs/_probe_plan_counts.py)
     # и ставится по факту кода, а не план подгоняется под тест.
-    check("всего 833 урока в плане", total == 833, total)
+    check("всего 839 уроков в плане (833 + 6 основ)", total == 833 + 6,
+          total)
     check("117 петель — по одной в КАЖДОМ блоке", loops == 117, loops)
     check("нет уроков типа «check» (экзамены убраны)",
           not [p["id"] for loc_id in ids for p in PM.points_of(loc_id)
@@ -116,7 +115,7 @@ def test_plan():
         return tuple(l.get("type") for l in ls[-4:]) if len(ls) >= 4 else ()
 
     bad_tail = [(p["id"], tail_types(p["id"])) for loc_id in ids
-                for p in _normal_points(loc_id)
+                for p in PM.points_of(loc_id)
                 if tail_types(p["id"]) != ("words", "photo", "words_check", "loop")]
     check("хвост блока: слова → фото → Words: Recall → петля",
           not bad_tail, bad_tail[:3])
@@ -125,8 +124,7 @@ def test_plan():
     point_ids = [p["id"] for loc_id in ids for p in PM.points_of(loc_id)]
     lesson_ids = [l["id"] for loc_id in ids for p in PM.points_of(loc_id)
                   for l in PM.lessons_of(p["id"])]
-    check("118 блоков (117 + «Основы»)", len(set(point_ids)) == 118,
-          len(set(point_ids)))
+    check("117 блоков", len(set(point_ids)) == 117, len(set(point_ids)))
     check("839 уроков (833 + 6 основ)", len(set(lesson_ids)) == 839,
           len(set(lesson_ids)))
     check("карта видит ВСЕ уроки плана", len(PM._lesson_order) == 839,
@@ -216,20 +214,27 @@ def test_next_lesson():
     check("после Words: Recall — петля (1.8 → 1.9)",
           PM.next_lesson({"completed_lessons": ["1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8"]}) == "1.9",
           PM.next_lesson({"completed_lessons": ["1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8"]}))
-    check("петля закрыла блок — следующий блок (1.9 → 2.1)",
-          PM.next_lesson({"completed_lessons": ["1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8", "1.9"]}) == "2.1",
-          PM.next_lesson({"completed_lessons": ["1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8", "1.9"]}))
-    # Блок 2 идёт ПОСЛЕ блока 1: next_lesson последователен, поэтому в
-    # профиле должен быть весь блок 1 целиком.
-    before_b2 = ["1.1", "1.2", "1.3", "1.4", "1.5",
-                 "1.6", "1.7", "1.8", "1.9",
-                 "2.1", "2.2", "2.3", "2.4"]
-    check("в блоке 2 после аудирования — слова (2.4 → 2.5)",
-          PM.next_lesson({"completed_lessons": before_b2}) == "2.5",
+    # 🔴 §158 (09.12.2026): в блоке 1 теперь 15 уроков (6 основ + обычные),
+    # а уроки слов/фото/петля бывают без материала. Поэтому шаги «что дальше»
+    # проверяем по ФАКТИЧЕСКОМУ плану блока, а не по жёстким номерам.
+    block1 = [l["id"] for l in PM.lessons_of("point_1")]
+    steps_ok = True
+    for cut in range(len(block1)):
+        expect = block1[cut]
+        got = PM.next_lesson({"completed_lessons": block1[:cut]})
+        if got != expect:
+            steps_ok = False
+            print("      шаг %d: ждали %s, получили %s" % (cut, expect, got))
+            break
+    check("урок за уроком по всему блоку 1 (%d уроков)" % len(block1), steps_ok)
+    check("после блока 1 идёт блок 2",
+          PM.next_lesson({"completed_lessons": block1}) == "2.1",
+          PM.next_lesson({"completed_lessons": block1}))
+    block2 = [l["id"] for l in PM.lessons_of("point_2")]
+    before_b2 = block1 + block2[:3]
+    check("в блоке 2 после трёх уроков — четвёртый",
+          PM.next_lesson({"completed_lessons": before_b2}) == block2[3],
           PM.next_lesson({"completed_lessons": before_b2}))
-    check("в блоке 2 после слов — фото (2.5 → 2.6)",
-          PM.next_lesson({"completed_lessons": before_b2 + ["2.5"]}) == "2.6",
-          PM.next_lesson({"completed_lessons": before_b2 + ["2.5"]}))
     ids = PM.location_ids()
     first_done = {"completed_lessons": all_lessons(ids[0])}
     check("конец локации → первая проверка новой локации",

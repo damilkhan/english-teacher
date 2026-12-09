@@ -44,7 +44,8 @@ from controllers.chat_controller import ChatController         # noqa: E402
 
 FAILED = []
 STORY_LESSON = "3.1"
-PLAIN_LESSON = "1.1"
+# §158: 1.1 стал уроком-основой; обычный урок блока 1 — 1.7
+PLAIN_LESSON = "1.7"
 
 
 def check(name, ok, detail=""):

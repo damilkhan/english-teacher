@@ -941,8 +941,11 @@ class ChatController:
         if not getattr(config, "LESSON_ASK_MATERIAL_ONLY", True):
             return reply
         lesson = self._lesson if isinstance(self._lesson, dict) else {}
-        if not lesson.get("ask"):
-            return reply          # нет материала — трогать нечего (чат)
+        # §158: без материала (нет ни сцены, ни банка) — не трогаем,
+        # как и было: иначе чат-урок и фазы без вопросов правились.
+        if not lesson.get("ask") or not (lesson.get("scene")
+                                        or lesson.get("quiz")):
+            return reply
         phase = str(lesson.get("task_phase") or "").strip().lower()
         if phase != lesson_mod.TASK_ASK:
             return reply          # ждём исправление/повтор — там свои правила

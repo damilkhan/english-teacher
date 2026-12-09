@@ -412,7 +412,7 @@ print("20) §97.2: урок-аудирование идёт по ГОТОВОМ�
 import lesson_material
 import prompt_builder
 lesson_material.load(force=True)
-story_mat = lesson_material.get("1.5") or {}
+story_mat = lesson_material.get("1.11") or {}
 check("у 1.5 есть рассказ", bool(story_mat.get("story")),
       len(story_mat.get("story") or []))
 check("рассказ из 5-7 фраз", 5 <= len(story_mat.get("story") or []) <= 7,
@@ -422,19 +422,22 @@ check("сцены у 1.5 нет (иначе станет обычным урок
 # §102 (01.12.2026, решение ученика «Б»): задание у 1.5 — ПЕРЕСКАЗ.
 # С нулём заданий урок не мог закончиться никогда (Б1-20).
 check("у 1.5 ровно одно задание — пересказ",
-      lesson_material.tasks_count("1.5") == 1,
-      lesson_material.tasks_count("1.5"))
-check("у урока со сценой и фразами счёт прежний (1.1 = 7)",
-      lesson_material.tasks_count("1.1") == 7,
-      lesson_material.tasks_count("1.1"))
+      lesson_material.tasks_count("1.11") == 1,
+      lesson_material.tasks_count("1.11"))
+# 🔴 §144 (06.12.2026): фразы на перевод выключены — заданий столько же,
+# сколько вопросов, плюс реплики разговора (ожидание было из старой схемы).
+count_17 = len(lesson_material.ask("1.7")) + int(getattr(config, "LESSON_TALK_TURNS", 0) or 0)
+check("у урока со сценой счёт по вопросам + разговор (%d)" % count_17,
+      lesson_material.tasks_count("1.7") == count_17,
+      lesson_material.tasks_count("1.7"))
 block = prompt_builder._story_block(story_mat)
 check("блок рассказа попал в промпт", bool(block) and "Anna is at home" in block)
 check("в блоке запрет допрашивать ученика",
       "do not ask" in block.lower(), block.lower()[-200:])
 check("у урока без рассказа блока нет (промпт байт-в-байт)",
-      prompt_builder._story_block(lesson_material.get("1.1")) == "")
-check("урок 1.1 не сломан: сцена на месте",
-      len((lesson_material.get("1.1") or {}).get("scene") or []) == 5)
+      prompt_builder._story_block(lesson_material.get("1.7")) == "")
+check("урок 1.7 не сломан: сцена на месте",
+      len((lesson_material.get("1.7") or {}).get("scene") or []) == 5)
 
 print("")
 if FAILS:

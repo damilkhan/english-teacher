@@ -12,60 +12,6 @@
    ],
    "points": [
     {
-     "id": "point_0",
-     "number": 0,
-     "point": [
-      120,
-      745
-     ],
-     "block_title": "Основы: am / is / are, a / an, it, the",
-     "kind": "basics",
-     "lessons": [
-      {
-       "id": "basics/0.1",
-       "code": "0.1",
-       "title": "I am, he is, they are",
-       "type": "speaking",
-       "topic": "Basics: am / is / are"
-      },
-      {
-       "id": "basics/0.2",
-       "code": "0.2",
-       "title": "This is a book",
-       "type": "speaking",
-       "topic": "Basics: a / an"
-      },
-      {
-       "id": "basics/0.3",
-       "code": "0.3",
-       "title": "It is big",
-       "type": "speaking",
-       "topic": "Basics: this / it"
-      },
-      {
-       "id": "basics/0.4",
-       "code": "0.4",
-       "title": "The key is in his pocket",
-       "type": "speaking",
-       "topic": "Basics: the"
-      },
-      {
-       "id": "basics/0.5",
-       "code": "0.5",
-       "title": "I have a cat",
-       "type": "speaking",
-       "topic": "Basics: I have"
-      },
-      {
-       "id": "basics/0.6",
-       "code": "0.6",
-       "title": "Are you a student?",
-       "type": "speaking",
-       "topic": "Basics: do / are"
-      }
-     ]
-    },
-    {
      "id": "point_1",
      "number": 1,
      "point": [
@@ -77,55 +23,97 @@
       {
        "id": "1.1",
        "code": "1.1",
-       "title": "Hello / Hi",
-       "type": "speaking"
+       "title": "I am, he is, they are",
+       "type": "speaking",
+       "topic": "Basics: am / is / are"
       },
       {
        "id": "1.2",
        "code": "1.2",
-       "title": "Good morning / Good evening",
-       "type": "speaking"
+       "title": "This is a book",
+       "type": "speaking",
+       "topic": "Basics: a / an"
       },
       {
        "id": "1.3",
        "code": "1.3",
-       "title": "How are you?",
-       "type": "speaking"
+       "title": "It is big",
+       "type": "speaking",
+       "topic": "Basics: this / it"
       },
       {
        "id": "1.4",
        "code": "1.4",
-       "title": "Goodbye",
-       "type": "speaking"
+       "title": "The key is in his pocket",
+       "type": "speaking",
+       "topic": "Basics: the"
       },
       {
        "id": "1.5",
        "code": "1.5",
-       "title": "Listening: At the door",
-       "type": "listening"
+       "title": "I have a cat",
+       "type": "speaking",
+       "topic": "Basics: I have"
       },
       {
        "id": "1.6",
        "code": "1.6",
-       "title": "Words: Learn",
-       "type": "words"
+       "title": "Are you a student?",
+       "type": "speaking",
+       "topic": "Basics: do / are"
       },
       {
        "id": "1.7",
        "code": "1.7",
+       "title": "Hello / Hi",
+       "type": "speaking"
+      },
+      {
+       "id": "1.8",
+       "code": "1.8",
+       "title": "Good morning / Good evening",
+       "type": "speaking"
+      },
+      {
+       "id": "1.9",
+       "code": "1.9",
+       "title": "How are you?",
+       "type": "speaking"
+      },
+      {
+       "id": "1.10",
+       "code": "1.10",
+       "title": "Goodbye",
+       "type": "speaking"
+      },
+      {
+       "id": "1.11",
+       "code": "1.11",
+       "title": "Listening: At the door",
+       "type": "listening"
+      },
+      {
+       "id": "1.12",
+       "code": "1.12",
+       "title": "Words: Learn",
+       "type": "words"
+      },
+      {
+       "id": "1.13",
+       "code": "1.13",
        "title": "Photo: Saying Hi",
        "type": "photo",
        "picture": "a0/people-greeting"
       },
       {
-       "id": "1.8",
-       "code": "1.8",
+       "id": "1.14",
+       "code": "1.14",
        "title": "Words: Recall",
        "type": "words_check"
       },
       {
-       "id": "1.9",
-       "code": "1.9",
+       "id": "1.15",
+       "code": "1.15",
        "title": "Работа над ошибками",
        "type": "loop"
       }

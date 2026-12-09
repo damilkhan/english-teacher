@@ -76,9 +76,8 @@ def main():
           level == "A0", (level, word_bank.student_level(profile)))
     check("уроки мира перечислены (не пусто)",
           len(word_bank.world_lessons(wm, loc)) > 10)
-    # §152: «basics/1» — свои уроки-основы Пустыни, а не чужой мир.
-    foreign = [x for x in word_bank.world_lessons(wm, loc)
-               if "/" in x and not x.startswith("basics/")]
+    # §158: уроки-основы перенумерованы в 1.x — чужого мира в них нет.
+    foreign = [x for x in word_bank.world_lessons(wm, loc) if "/" in x]
     check("в уроках мира нет чужих локаций", not foreign, foreign[:3])
 
     print("\n[2] Тема слов — блок ТЕКУЩЕГО мира")

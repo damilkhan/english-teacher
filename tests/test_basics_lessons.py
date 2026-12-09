@@ -39,8 +39,10 @@ import progress_map                                            # noqa: E402
 import word_bank                                               # noqa: E402
 
 FAILED = []
-BLOCK = "point_0"
-LESSONS = ["basics/0.%d" % n for n in range(1, 7)]
+# 🔴 §158 (09.12.2026): отдельного блока «Основы» больше нет — его уроки
+# влиты в блок 1 и получили номера 1.1…1.6 (вводный блок, 15 уроков).
+BLOCK = "point_1"
+LESSONS = ["1.%d" % n for n in range(1, 7)]
 
 
 def check(name, ok, detail=""):
@@ -67,13 +69,14 @@ def main():
     wm = progress_map.ProgressMap(os.path.join(ROOT, "knowledge_base"))
     profile = load_profile()
 
-    print("\n[1] Блок «Основы» в карте")
-    points = [p for p in wm.points_of("desert")
-              if str(p.get("kind") or "") == "basics"]
-    check("блок найден", len(points) == 1, len(points))
-    point = points[0] if points else {}
-    check("шесть уроков в блоке", len(wm.lessons_of(BLOCK)) == 6,
-          len(wm.lessons_of(BLOCK)))
+    print("\n[1] Основы — первые уроки блока 1")
+    first = [l["id"] for l in wm.lessons_of(BLOCK)][:6]
+    check("первые шесть уроков блока — основы", first == LESSONS, first)
+    check("отдельного блока «Основы» на карте нет",
+          not [p for p in wm.points_of("desert")
+               if str(p.get("kind") or "") == "basics"])
+    check("вводный блок 1 стал больше (15 уроков)",
+          len(wm.lessons_of(BLOCK)) == 15, len(wm.lessons_of(BLOCK)))
     check("блок открыт ученику",
           wm.get_point_state(BLOCK, profile) == progress_map.UNLOCKED,
           wm.get_point_state(BLOCK, profile))
@@ -123,8 +126,9 @@ def main():
           not str(nxt or "").startswith("basics/"), nxt)
     level = word_bank.study_level(profile, wm)
     theme = word_bank.current_theme(profile, wm, level)
-    check("тема слов — обычный блок, не Основы", bool(theme) and theme != BLOCK,
-          theme)
+    # §158: основы теперь внутри блока 1, поэтому тема слов — обычный блок
+    # (может быть и point_1: словарь там свой, у основ его нет).
+    check("тема слов найдена и не пустая", bool(theme), theme)
 
     print("\n" + "=" * 62)
     if FAILED:

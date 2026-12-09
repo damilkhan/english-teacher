@@ -32,6 +32,7 @@ for _stream in (sys.stdout, sys.stderr):
     except Exception:
         pass
 
+import config
 import lesson_material                                   # noqa: E402
 from ui.app import EnglishTeacherApp as App              # noqa: E402
 
@@ -47,7 +48,7 @@ def check(name, ok, detail=""):
 
 
 lesson_material.load(force=True)
-STORY = list((lesson_material.get("1.5") or {}).get("story") or [])
+STORY = list((lesson_material.get("1.11") or {}).get("story") or [])
 
 
 class Session(object):
@@ -83,11 +84,14 @@ def make_app(story=STORY, session=None):
 
 def test_count():
     print("\n[1] Задание у 1.5 — пересказ")
-    check("1.5: одно задание", lesson_material.tasks_count("1.5") == 1,
-          lesson_material.tasks_count("1.5"))
-    check("1.1: счёт прежний (3 вопроса + 4 фразы)",
-          lesson_material.tasks_count("1.1") == 7,
-          lesson_material.tasks_count("1.1"))
+    check("1.11: одно задание", lesson_material.tasks_count("1.11") == 1,
+          lesson_material.tasks_count("1.11"))
+    # §144: фразы на перевод выключены — заданий = вопросы + реплики разговора.
+    count_17 = (len(lesson_material.ask("1.7"))
+                + int(getattr(config, "LESSON_TALK_TURNS", 0) or 0))
+    check("1.7: счёт по вопросам + разговор (%d)" % count_17,
+          lesson_material.tasks_count("1.7") == count_17,
+          lesson_material.tasks_count("1.7"))
     check("рассказ у 1.5 на месте", len(STORY) >= 5, len(STORY))
 
 
