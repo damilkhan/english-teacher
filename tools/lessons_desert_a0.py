@@ -280,7 +280,7 @@ LESSONS["5.3"] = {
     "phrases": [
         ("Это чашка.", "This is a cup.", "article",
          "Один предмет: a cup."),
-        ("Чашка на столе.", "The cup is on the table.", "preposition",
+        ("Бутылка на столе.", "The bottle is on the table.", "preposition",
          "on — «на» поверхности."),
         ("Это вода, а не чай.", "This is water, not tea.",
          "word_order", "Отрицание: is not."),

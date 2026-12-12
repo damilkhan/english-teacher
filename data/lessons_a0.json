@@ -1415,8 +1415,8 @@
      "why": "Один предмет: a cup."
     },
     {
-     "ru": "Чашка на столе.",
-     "en": "The cup is on the table.",
+     "ru": "Бутылка на столе.",
+     "en": "The bottle is on the table.",
      "rule": "preposition",
      "why": "on — «на» поверхности."
     },
@@ -2547,6 +2547,7 @@
    ]
   },
   "1.1": {
+   "kind": "basics",
    "topic": "Basics: am / is / are",
    "title": "I am, he is, they are",
    "words": [
@@ -2568,10 +2569,10 @@
      "why": "«Я» по-английски I am: am обязателен."
     },
     {
-     "ru": "Я из России.",
-     "en": "I am from Russia.",
+     "ru": "Я счастлив.",
+     "en": "I am happy.",
      "rule": "verb_form",
-     "why": "I am from — «я из». Без am фраза не стоит."
+     "why": "I am + прилагательное: am обязателен."
     },
     {
      "ru": "Он мальчик.",
@@ -2625,6 +2626,7 @@
    "ask": []
   },
   "1.2": {
+   "kind": "basics",
    "topic": "Basics: a / an",
    "title": "This is a book. This is an apple.",
    "words": [
@@ -2704,6 +2706,7 @@
    "ask": []
   },
   "1.3": {
+   "kind": "basics",
    "topic": "Basics: this / it",
    "title": "This is a table. It is big.",
    "words": [
@@ -2783,6 +2786,7 @@
    "ask": []
   },
   "1.4": {
+   "kind": "basics",
    "topic": "Basics: the",
    "title": "The key is in his pocket",
    "words": [
@@ -2860,6 +2864,7 @@
    "ask": []
   },
   "1.5": {
+   "kind": "basics",
    "topic": "Basics: I have",
    "title": "I have a cat. I have no dog.",
    "words": [
@@ -2937,6 +2942,7 @@
    "ask": []
   },
   "1.6": {
+   "kind": "basics",
    "topic": "Basics: do / are in questions",
    "title": "Are you a student? Do you have a brother?",
    "words": [
