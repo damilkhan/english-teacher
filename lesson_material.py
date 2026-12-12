@@ -293,3 +293,81 @@ def tasks_count(lesson_id):
 def covered_lessons():
     """Для каких уроков материал уже написан (проверка полноты)."""
     return sorted(load().keys())
+
+# =========================================================
+# §160 (12.12.2026): ГОТОВЫЙ ОТВЕТ ИЗ ФАЙЛА — второй взгляд на ответ ученика
+# =========================================================
+# Живой урок 1.2: на вопрос «What is in the bag?» ученик сказал «the book is
+# in a bag» — по смыслу ВЕРНО (в рассказе «There is a book in the bag»), а
+# модель-судья §89 ответила «нет». Задание не засчиталось, и урок встал на
+# 4/5. Словами ответ с вопросом не сверить, но у нас ЕСТЬ готовый ответ —
+# его написал человек в поле answers. Если ответ ученика называет те же
+# предметы, что и готовый ответ, считаем, что он ответил по существу.
+_STOP = frozenset("""
+    a an the is am are was were be been at in on of to for with from by
+    and or but not no yes do does did so if then than too very as about
+    i you he she it we they me him her us them my your his its our their
+    this that these those there here what who where when why how which
+    can could will would shall should may might must have has had
+""".split())
+
+
+def _norm_question(text):
+    """Ключ вопроса: без знаков, регистра и лишних пробелов."""
+    import re
+    value = re.sub(r"[^a-z0-9 ]+", " ", str(text or "").lower())
+    return " ".join(value.split())
+
+
+def prepared_answer(lesson_id, question):
+    """Готовый ответ из файла урока на ЭТОТ вопрос. Пусто — вопроса нет."""
+    mat = get(lesson_id) or {}
+    answers = mat.get("answers") or {}
+    key = _norm_question(question)
+    if not key:
+        return ""
+    for text, value in answers.items():
+        if _norm_question(text) == key:
+            return str(value or "").strip()
+    return ""
+
+
+def content_words(text):
+    """Значимые слова: длина 3+, не служебные, без повторов."""
+    import re
+    out = []
+    for word in re.findall(r"[a-z']+", str(text or "").lower()):
+        word = word.strip("'")
+        if len(word) < 3 or word in _STOP or word in out:
+            continue
+        out.append(word)
+    return out
+
+
+def answer_matches(lesson_id, question, said, need=0.6):
+    """Ответ ученика называет то же, что и ГОТОВЫЙ ответ из файла?
+
+    Сравниваем только значимые слова и по началу слова (book / books,
+    orange / oranges) — как страж grabli. Порог: 60 % слов готового ответа
+    (минимум одно). Готового ответа нет — молчим: пусть решает модель.
+    """
+    prepared = prepared_answer(lesson_id, question)
+    if not prepared:
+        return False
+    want = content_words(prepared)
+    if not want:
+        return False
+    heard = [w.strip("'") for w in str(said or "").lower().split()]
+    heard_words = []
+    import re
+    for word in re.findall(r"[a-z']+", str(said or "").lower()):
+        heard_words.append(word.strip("'"))
+    have = 0
+    for word in want:
+        stem = word[:4]
+        if any(item.startswith(stem) for item in heard_words if item):
+            have += 1
+    if have == 0:
+        return False
+    need_count = 1 if len(want) == 1 else max(1, int(round(len(want) * need)))
+    return have >= need_count

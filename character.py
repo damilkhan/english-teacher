@@ -43,6 +43,11 @@ DEFAULT_IMAGE = os.path.join(CHARACTER_DIR, "face_empty.png")
 FALLBACK_IMAGE = os.path.join(CHARACTER_DIR, "robot_base.png")
 
 IDLE_STATE = "idle"
+
+# §161 (12.12.2026): полоса НАД роботом под облачко «думаю». Она есть
+# всегда (пустая), иначе окно дёргалось бы каждый раз, когда бот думает.
+BUBBLE_ROOM = 34                 # высота полосы, px
+BUBBLE_TEXT = "Wait, I'm thinking..."
 KNOWN_STATES = ("idle", "listening", "thinking", "speaking", "happy", "smile",
                 "sad", "surprised", "scorn", "angry", "speak_happy",
                 "speak_sad", "speak_surprised", "speak_thinking", "speak_story",
@@ -83,6 +88,10 @@ class Character:
         self._thread = None
         self._stop = threading.Event()
         self._lock = threading.Lock()
+
+        # --- облачко «думаю» (§161) ---
+        self._bubble_on = False
+        self._bubble_text = BUBBLE_TEXT
 
         self._level = 0.0          # громкость 0..100 (для рта)
         self._speaking = None      # говорить ли сейчас (None — не важно)
@@ -194,7 +203,10 @@ class Character:
             bg = self._parent_bg()
         # запас на «дыхание» и кивок, чтобы рисунок не обрезался краем Canvas
         cw = int(math.ceil(self.width * 1.02))
+        # §161: сверху полоса под облачко — робот остаётся внизу.
         ch = int(math.ceil(self.height * 1.02))
+        self._bubble_room = BUBBLE_ROOM if int(BUBBLE_ROOM) > 0 else 0
+        ch += self._bubble_room
         self._canvas_size = (cw, ch)
         try:
             self.canvas = tk.Canvas(self.parent, width=cw, height=ch,
@@ -312,12 +324,95 @@ class Character:
         if speaking is not None:
             self._speaking = bool(speaking)
 
+    # -----------------------------------------------------
+    # Облачко «думаю» (§161)
+    # -----------------------------------------------------
+    def show_bubble(self, text=None):
+        """Показать облачко над роботом. True — нарисовано."""
+        if self.canvas is None:
+            return False
+        self._bubble_text = str(text or BUBBLE_TEXT).strip() or BUBBLE_TEXT
+        self._bubble_on = True
+        try:
+            self._draw_bubble()
+        except Exception as exc:                     # noqa: BLE001
+            print("⚠️ Робот: облачко не нарисовалось (%s)" % exc)
+            return False
+        return True
+
+    def hide_bubble(self):
+        """Убрать облачко (бот больше не думает)."""
+        self._bubble_on = False
+        if self.canvas is None:
+            return False
+        try:
+            self.canvas.delete("bubble")
+        except Exception:                            # noqa: BLE001
+            return False
+        return True
+
+    @property
+    def bubble_visible(self):
+        return bool(self._bubble_on)
+
+    def _bubble_colors(self):
+        """Цвета облачка: светлый фон → светлая тема, тёмный → тёмная."""
+        dark = "#1A1E2A"
+        try:
+            import theme
+            bg = str(self.canvas.cget("bg") or "")
+            palette = theme.DARK
+            if (len(bg) == 7 and bg.startswith("#")):
+                rgb = (int(bg[1:3], 16), int(bg[3:5], 16), int(bg[5:7], 16))
+                if sum(rgb) / 3.0 > 128:
+                    palette = theme.LIGHT
+            return (palette.get("accent_soft") or "#241E3F",
+                    palette.get("accent") or "#7C5CFF",
+                    palette.get("text") or "#E7E9F0")
+        except Exception:                            # noqa: BLE001
+            return ("#241E3F", "#7C5CFF", "#E7E9F0")
+
+    def _draw_bubble(self):
+        """Нарисовать облачко: скруглённый контур, точки-хвостик, текст."""
+        canvas = self.canvas
+        if canvas is None:
+            return
+        canvas.delete("bubble")
+        cw = float(self._canvas_size[0])
+        room = float(getattr(self, "_bubble_room", BUBBLE_ROOM) or BUBBLE_ROOM)
+        if room <= 0:
+            return
+        fill, outline, ink = self._bubble_colors()
+        x0, x1 = 3.0, max(24.0, cw - 3.0)
+        y0, y1 = 2.0, room - 12.0          # тело облачка
+        r = max(4.0, min((y1 - y0) / 2.0, (x1 - x0) / 2.0))
+        points = [x0 + r, y0, x1 - r, y0, x1, y0 + r, x1, y1 - r,
+                  x1 - r, y1, x0 + r, y1, x0, y1 - r, x0, y0 + r]
+        canvas.create_polygon(points, smooth=True, fill=fill,
+                              outline=outline, width=1, tags="bubble")
+        # хвостик к голове: две точки одна под другой, по центру
+        cx = (x0 + x1) / 2.0 + (x1 - x0) * 0.10
+        canvas.create_oval(cx - 3.5, y1 + 1.0, cx + 3.5, y1 + 8.0,
+                           fill=fill, outline=outline, width=1,
+                           tags="bubble")
+        canvas.create_oval(cx - 1.8, y1 + 9.0, cx + 1.8, y1 + 12.6,
+                           fill=fill, outline=outline, width=1,
+                           tags="bubble")
+        canvas.create_text((x0 + x1) / 2.0, (y0 + y1) / 2.0,
+                           text=self._bubble_text, fill=ink,
+                           font=("Segoe UI", 9), tags="bubble")
+
     def apply_theme(self, bg):
         if self.canvas is not None:
             try:
                 self.canvas.configure(bg=bg)
             except Exception:                        # noqa: BLE001
                 pass
+            if getattr(self, "_bubble_on", False):
+                try:
+                    self._draw_bubble()      # цвета темы могли смениться
+                except Exception:                # noqa: BLE001
+                    pass
 
     def destroy(self):
         self.stop_idle()
@@ -374,9 +469,11 @@ class Character:
                 self._photo_cache[key] = photo
             self._photo = photo
             if self._item is None:
+                # §161: anchor="s" и упор в НИЗ — над головой остаётся
+                # полоса под облачко, и робот не съезжает, когда оно есть.
                 cx = self._canvas_size[0] / 2.0
-                cy = self._canvas_size[1] / 2.0
-                self._item = self.canvas.create_image(cx, cy, anchor="center",
+                cy = self._canvas_size[1]
+                self._item = self.canvas.create_image(cx, cy, anchor="s",
                                                       image=self._photo)
             else:
                 self.canvas.itemconfigure(self._item, image=self._photo)

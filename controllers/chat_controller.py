@@ -32,6 +32,7 @@ import llm_client
 import profile_store
 import exam as exam_mod
 import lesson as lesson_mod
+import praise
 import prompt_builder
 import reply_checks
 import scene_material
@@ -290,6 +291,27 @@ class ChatController:
                 names.append(value)
         return tuple(names)
 
+    def _vary_praise(self, text):
+        """§160 (12.12.2026): одна и та же похвала не звучит дважды подряд.
+
+        Ученик: «бот повторяется, типа That is correct — разнообразь».
+        В живом уроке 1.2 четыре реплики подряд начинались с «That is
+        correct.». Меняем ТОЛЬКО короткую похвалу в начале реплики:
+        смысл и остальной текст не трогаем.
+        """
+        try:
+            pr = getattr(self, "_praiser", None)
+            if pr is None:
+                # Ленивое создание: тесты делают контроллер через
+                # __new__ и __init__ не зовут — метод обязан работать.
+                import praise as praise_mod
+                pr = praise_mod.Praiser()
+                self._praiser = pr
+            return pr.vary(text)
+        except Exception as exc:                   # noqa: BLE001
+            _log.debug("похвала не разнообразилась: %s", exc)
+            return text
+
     def _request(self, user_text, check=None):
         """Сборка промпта → запрос к модели → чистка ответа."""
         # Язык ответа выбирает САМА модель (мягкая политика в промпте). Здесь
@@ -398,6 +420,11 @@ class ChatController:
         # §157: «You said "three pets," but the story says …» — придирка
         # к формулировке на верном ответе (мой прогон basics/0.5).
         cleaned = prompt_builder.strip_story_nitpick(cleaned)
+        # 🔴 §160 (12.12.2026): похвала без повторов. Ученик: «бот
+        # повторяется, типа That is correct — разнообразь». Модель
+        # маленькая и правило соблюдает через раз, поэтому меняем
+        # ОДНУ короткую похвалу в начале реплики кодом.
+        cleaned = self._vary_praise(cleaned)
         if not str(cleaned or "").strip():
             cleaned = prompt_builder.fallback_response(lang)
         # §39: на последнем задании (или при закрытии урока) модель любит

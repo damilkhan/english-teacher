@@ -57,6 +57,9 @@ def make_app(story=STORY):
     app.add_message = lambda who, text: app.messages.append(text)
     app._lesson_payload = {"story": list(story)} if story is not None else {}
     app._story_narrated = False
+    # §160: код с 07.12 спрашивает «это урок-рассказ?» через self.lesson
+    # (в уроке-рассказе пересказа нет). Заглушка — урока нет вовсе.
+    app.lesson = types.SimpleNamespace(current=lambda: None)
     app._story_lines = types.MethodType(App._story_lines, app)   # §103
     app._story_narration = types.MethodType(App._story_narration, app)
     return app
@@ -119,6 +122,8 @@ class Stub(object):
         self.lesson = types.SimpleNamespace(
             current=lambda: types.SimpleNamespace(is_active=False))
         self._exam_session = lambda: None
+        # §160: материал урока (в уроке-рассказе пересказа нет)
+        self._material_of = lambda lid: None
         self._mood_plan = None
         self._jane_mark = None
         self._story_context = bool(story)

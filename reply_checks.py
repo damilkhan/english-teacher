@@ -89,7 +89,7 @@ def question_of(text):
             continue
         # вопрос — ПОСЛЕДНЕЕ предложение перед «?»: отрезаем похвалу
         tail = piece
-        for mark in (".", ";", ":"):
+        for mark in (".", "!", ";", ":"):        # §160: «Nice! What …»
             if mark in tail:
                 tail = tail.rsplit(mark, 1)[-1]
         tail = tail.strip().strip('"').strip("'").strip()

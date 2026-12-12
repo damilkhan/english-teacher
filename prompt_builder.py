@@ -1245,7 +1245,12 @@ BRIEF_BLOCK = (
     "\n- simple words and short explanations, no long ones;"
     "\n- do not echo the student's answer back; react to it in your own"
     " words (quoting the word you CORRECT is fine and needed);"
-    "\n- one idea per reply: no lists, no two corrections at once."
+    "\n- one idea per reply: no lists, no two corrections at once;"
+    # §160 (12.12.2026): жалоба ученика — «бот повторяется: That is
+    # correct, That is correct…». Код это тоже гарантирует
+    # (chat_controller._vary_praise), здесь — просьба модели.
+    "\n- never praise with the same words twice in a row: change your"
+    " short praise (Nice! Right! Exactly! Good job! Well done!)."
     "\n")
 
 

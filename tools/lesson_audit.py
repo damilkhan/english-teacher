@@ -343,6 +343,15 @@ class FakeLesson:
     def credit_finished(self):
         return True
 
+    def finish(self):
+        """§160: закрыть занятие (в аудите речь не ждём)."""
+        try:
+            if getattr(self.session, "is_active", False):
+                self.session.finished = True
+        except Exception:
+            pass
+        return True
+
 
 class FakeApp:
     """Только то, что нужно уроку. Логика — НАСТОЯЩАЯ (методы из ui/app.py)."""
@@ -364,6 +373,13 @@ class FakeApp:
     # §141: учёт «какой ВОПРОС ИЗ ФАЙЛА зачтён» (06.12.2026)
     _note_ask_answered = app_mod.EnglishTeacherApp._note_ask_answered
     _question_is_material = app_mod.EnglishTeacherApp._question_is_material
+    # §160 (12.12.2026): зачёт по готовому ответу файла и повтор
+    # открытого вопроса, когда банк кончился.
+    _answer_fits_material = app_mod.EnglishTeacherApp._answer_fits_material
+    _quiz_reask_state = app_mod.EnglishTeacherApp._quiz_reask_state
+    _quiz_open_questions = app_mod.EnglishTeacherApp._quiz_open_questions
+    _quiz_close_if_exhausted = app_mod.EnglishTeacherApp._quiz_close_if_exhausted
+    _credit_rest_tasks = app_mod.EnglishTeacherApp._credit_rest_tasks
 
     teacher_name = "Verbot"
 
@@ -551,8 +567,13 @@ def _driver(app, ctl, session, lesson_id, char, ask, replies, payload, send=None
                 app._question_being_answered = question
             before_done = int(session.tasks_done or 0)
             tries_before = int(session.task_attempts or 0)
+            app._reask_done_this_turn = False
             app._task_from_analysis(
                 analyst_for(char, student_text, question, answer["clarify"]))
+            # §160: как в живом окне (_on_analysis) — если вопросы банка
+            # кончились, а урок открыт, спрашиваем ещё раз или закрываем.
+            if not getattr(app, "_reask_done_this_turn", False):
+                app._quiz_close_if_exhausted()
             credited = int(session.tasks_done or 0) > before_done
             if credited and key:
                 credited_keys.add(key)      # §153: на этот вопрос ответили
@@ -609,7 +630,9 @@ def _driver(app, ctl, session, lesson_id, char, ask, replies, payload, send=None
                                              session.tasks_total))
 
     out["done"] = int(getattr(session, "tasks_done", 0) or 0)
-    out["asked"] = len(set(seen))
+    # §160: повтор вопроса — не НОВЫЙ вопрос: считаем только те, что из
+    # списка урока (раньше повтор раздувал счёт: «ask 7/5»).
+    out["asked"] = len(set(key for key in seen if key in ask_keys))
     if out["asked"] < len(ask):
         out["problems"].append("прозвучало вопросов %d из %d"
                                % (out["asked"], len(ask)))
@@ -627,8 +650,10 @@ def wait_analysis(analyses, turns):
 
 
 def run_fast(lesson_id, char):
-    ask = [str(x) for x in (lesson_material.ask(lesson_id) or [])]
+    # §160: сначала ЗАПУСК (выборка вопросов из банка), потом список
+    # вопросов — иначе аудит сверяет ответы со старым набором.
     session = make_session(lesson_id)
+    ask = [str(x) for x in (lesson_material.ask(lesson_id) or [])]
     ctl = cc.ChatController(ScriptLLM(ask), dispatch=lambda fn: fn(),
                             mode="lesson", lang="en", user_id=None)
     payload = make_payload(lesson_id)
@@ -642,8 +667,10 @@ def run_fast(lesson_id, char):
 
 
 def run_live(lesson_id, char):
-    ask = [str(x) for x in (lesson_material.ask(lesson_id) or [])]
+    # §160: сначала ЗАПУСК (выборка вопросов из банка), потом список
+    # вопросов — иначе аудит сверяет ответы со старым набором.
     session = make_session(lesson_id)
+    ask = [str(x) for x in (lesson_material.ask(lesson_id) or [])]
     llm = llm_client.LLMClient()
     analyst = Analyst(llm) if getattr(config, "ANALYST_ENABLED", True) else None
     ctl = cc.ChatController(llm, dispatch=lambda fn: fn(),

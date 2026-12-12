@@ -5728,7 +5728,144 @@ class EnglishTeacherApp:
             pass
         if session.all_tasks_done:
             self._close_lesson_after_credit()
+        # §161 (12.12.2026): «когда я правильно отвечаю, пусть робот
+        # улыбается иногда». Улыбку показываем ПОСЛЕ похвалы (в
+        # _finish_speech), иначе её сразу сменит «говорящее» лицо.
+        try:
+            chance = float(getattr(config, "PRAISE_SMILE_CHANCE", 0.5))
+        except (TypeError, ValueError):
+            chance = 0.5
+        draw = getattr(self, "_rand", None)
+        if chance > 0 and draw is not None and draw() < chance:
+            self._smile_after_speech = True
         return True
+
+    def _answer_fits_material(self, session, question, text):
+        """§160: ответ называет то же, что и ГОТОВЫЙ ответ урока.
+
+        Нужен там, где модель-судья ошибается на верном ответе
+        («the book is in a bag» на «What is in the bag?»).
+        Сравнение — в lesson_material.answer_matches (чистая функция).
+        """
+        try:
+            lid = str(getattr(session, "lesson_id", "") or "")
+            if not lid or not str(question or "").strip():
+                return False
+            return bool(lesson_material.answer_matches(
+                lid, question, text))
+        except Exception as exc:                   # noqa: BLE001
+            print("⚠️ Сверка с файлом не сработала: %s" % exc)
+            return False
+
+    def _quiz_reask_state(self, session, question):
+        """§160: новых вопросов нет — что делать с ОТКРЫТЫМ вопросом.
+
+        "new"   — задать его ещё раз (первый повтор);
+        "asked" — уже повторяли: урок надо закрывать, а не ждать;
+        "na"    — не урок-рассказ или есть ещё НЕзаданные вопросы.
+        """
+        question = str(question or "").strip()
+        if not question:
+            return "na"
+        # §160: в вопросе может сидеть похвала («That's right! What fruit
+        # does Mark have?») — на повтор ученик должен услышать ВОПРОС.
+        try:
+            import praise as praise_mod
+            _head, _tail = praise_mod.split_leading(question)
+            if _head and _tail.strip():
+                question = _tail.strip()
+        except Exception:
+            pass
+        try:
+            mat = self._material_of(getattr(session, "lesson_id", "")) or {}
+        except Exception:
+            return "na"
+        if not mat.get("quiz"):
+            return "na"                        # обычный урок — не наш случай
+        total = len([q for q in (mat.get("ask") or ()) if str(q).strip()])
+        if total and self._scene_asked_count(session) < total:
+            return "na"                        # есть НЕзаданные — их даст модель
+        # Список повторов — свой на КАЖДЫЙ урок: иначе вопрос из прошлого
+        # занятия закрыл бы задание в новом.
+        lid = str(getattr(session, "lesson_id", "") or "")
+        if getattr(self, "_quiz_reasked_lid", "") != lid:
+            self._quiz_reasked = set()
+            self._quiz_reasked_lid = lid
+        done = self._quiz_reasked
+        key = question.lower().strip()
+        if key in done:
+            return "asked"
+        done.add(key)
+        print("🔁 §160: банк кончился, вопрос открыт — спрашиваю снова: %r"
+              % question)
+        line = '🔁 One more try, please: "%s"' % question
+        mark = self.add_message(self.teacher_name, line)
+        self._say_after_current(question, mark=mark)
+        return "new"
+
+
+
+    def _quiz_open_questions(self, session):
+        """§160: вопросы урока, за которые ещё НЕ было зачёта."""
+        try:
+            mat = self._material_of(getattr(session, "lesson_id", "")) or {}
+        except Exception:
+            return []
+        ask = [str(q) for q in (mat.get("ask") or ()) if str(q).strip()]
+        if not ask:
+            return []
+        credited = set(getattr(self, "_ask_credited", None) or ())
+        out = []
+        for item in ask:
+            try:
+                import scene_material
+                norm = scene_material.norm_question(item)
+            except Exception:
+                norm = item.lower().strip()
+            if norm not in credited:
+                out.append(item)
+        return out
+
+    def _quiz_close_if_exhausted(self):
+        """§160: спросить больше нечего — урок ЗАКРЫВАЕМ, а не ждём.
+
+        Возвращает True, если что-то сделали (вопрос задан повторно или
+        урок закрыт).
+        """
+        session = self.lesson.current()
+        if session is None or not getattr(session, "is_active", False):
+            return False
+        if not getattr(session, "has_tasks", False):
+            return False
+        if getattr(session, "all_tasks_done", False):
+            return False
+        try:
+            mat = self._material_of(getattr(session, "lesson_id", "")) or {}
+        except Exception:
+            return False
+        if not mat.get("quiz"):
+            return False                   # обычный урок — не наш случай
+        total = len([q for q in (mat.get("ask") or ()) if str(q).strip()])
+        if not total or self._scene_asked_count(session) < total:
+            return False                   # вопросы ещё есть — рано
+        open_questions = self._quiz_open_questions(session)
+        if not open_questions:
+            return False                   # всё зачтено — закроет зачёт
+        question = open_questions[0]
+        if self._quiz_reask_state(session, question) == "new":
+            return True                    # задали ещё раз, ждём ответ
+        # Вопрос уже повторяли (или повторять нечего) — закрываем честно:
+        # остаток заданий идёт в итог С ПОМЕТКОЙ, как при пределе попыток.
+        print("🏁 §160: вопросы банка кончились — добираю остаток "
+              "и закрываю урок")
+        self._reply_in_flight = True
+        self._credit_rest_tasks(session)
+        if session.is_active:
+            self.lesson.finish()
+        else:
+            self.lesson.credit_finished()
+        return True
+
 
     def _close_lesson_after_credit(self):
         """Урок закрылся зачётом задания: итог — ПОСЛЕ речи учителя (§32)."""
@@ -5888,8 +6025,36 @@ class EnglishTeacherApp:
             # но ответ НЕ НА ВОПРОС зачёта не даёт. От застревания спасают
             # MAX_TASK_ATTEMPTS и §153 (повтор вопроса не выпускается).
             qok = result.get("question_ok")
+            # 🔴 §160 (12.12.2026, живой урок 1.2): «the book is in a bag»
+            # на вопрос «What is in the bag?» — ВЕРНО по смыслу, но
+            # модель-судья сказала «нет». Готовый ответ есть в файле,
+            # поэтому смотрим второй раз по нему: слово в слово не
+            # требуем, но предметы должны сойтись.
+            if qok is False:
+                asked_now = str(getattr(self, "_question_being_answered", "")
+                                or result.get("question") or "")
+                if self._answer_fits_material(session, asked_now, text):
+                    print("\U0001F527 §160: модель сказала «не на вопрос», а"
+                          " с файлом ответ сходится — зачитываю")
+                    qok = True
             if qok is not False and lesson_mod.answer_or_confirmed(text, qok):
                 return self._credit_task(session, text, marked=False)
+            # §160: банк вопросов кончился, а задание открыто — урок встал
+            # бы навсегда (спрашивать нечего). Даём ОДНУ повторную попытку
+            # на этот же вопрос, а если и она мимо — закрываем честно.
+            open_q = str(getattr(self, "_question_being_answered", "")
+                         or result.get("question") or "")
+            reask = self._quiz_reask_state(session, open_q)
+            if reask == "new":
+                self._reask_done_this_turn = True
+                return False
+            if reask == "asked":
+                # Вопрос уже повторяли, ответ снова мимо: держать урок
+                # открытым нельзя — закрываем с пометкой (как при
+                # пределе попыток), иначе ученику нечего отвечать.
+                print("👉 §160: вопрос повторяли, ответ мимо — "
+                      "засчитываю с пометкой")
+                return self._credit_task(session, text, marked=True)
             if session.note_task_attempt() >= lesson_mod.MAX_TASK_ATTEMPTS:
                 print("👉 Ответ не на вопрос, попытки кончились — засчитываю "
                       "с пометкой")
@@ -6341,6 +6506,13 @@ class EnglishTeacherApp:
         self._status_text, self._status_color = text, color_key
         self._update_hero()
 
+    @staticmethod
+    def _rand():
+        """Случайное число 0..1 (§161). Отдельным методом — тесты
+        подменяют его, чтобы улыбка была предсказуемой."""
+        import random
+        return random.random()
+
     def _set_busy(self, busy):
         self.busy = busy
         self.input_bar.set_busy(busy)
@@ -6348,6 +6520,20 @@ class EnglishTeacherApp:
             self._character_state("thinking")      # «думает»: прищур и форма рта
         elif self._character_state() == "thinking":
             self._character_state("idle")
+        # §161 (12.12.2026): пока модель думает — облачко над роботом
+        # («Wait, I'm thinking...»). Просьба ученика.
+        self._thinking_bubble(bool(busy))
+
+    def _thinking_bubble(self, on):
+        """Облачко «думаю» над роботом. Нет робота — тихо ничего."""
+        char = getattr(self, "character", None)
+        if char is None or not getattr(char, "available", False):
+            return False
+        try:
+            return bool(char.show_bubble() if on else char.hide_bubble())
+        except Exception as exc:                     # noqa: BLE001
+            print("⚠️ Облачко робота не сработало: %s" % exc)
+            return False
 
     # -----------------------------------------------------
     # Подсказка перевода (RU → EN)
@@ -7659,6 +7845,12 @@ class EnglishTeacherApp:
             if plan is not None and any(s.mood != "neutral" for s in plan.segments):
                 self._mood_plan = None
                 self._character_state("idle")
+            # §161: похвала прозвучала — иногда тёплая улыбка. Состояние
+            # smile само гаснет через 1,2 с и возвращается в покой.
+            if getattr(self, "_smile_after_speech", False):
+                self._smile_after_speech = False
+                if self._character_state("smile"):
+                    print("😊 Робот улыбнулся на верный ответ")
             return
         # досказала историю — закрывает глаза на пару секунд (STORY_END).
         # Защита от повтора: колбэк окончания речи может прийти дважды
@@ -7722,7 +7914,12 @@ class EnglishTeacherApp:
         # §77: подсветить ошибки в самой реплике ученика (красным).
         self._highlight_mistakes(result)
         # §36: разбор решает, сдано ли ТЕКУЩЕЕ задание урока (вариант Б)
+        self._reask_done_this_turn = False
         self._task_from_analysis(result)
+        # §160: вопросы банка кончились, а урок открыт — закрываем, а не
+        # ждём ответа на вопрос, которого никто не задал.
+        if not getattr(self, "_reask_done_this_turn", False):
+            self._quiz_close_if_exhausted()
         # §36b: если задание ждёт ПОВТОРА — попросить его самим (модель молчит)
         # §87: в части «вопросы по сцене» повтор просит УЧИТЕЛЬ — разбор идёт
         # ДО его ответа, и второй пузырь «Say it once more» был бы ровно тем

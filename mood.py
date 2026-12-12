@@ -56,6 +56,12 @@ THINK_EMOJI = set("🤔💭🧐")
 HAPPY_WORDS = (
     "great", "excellent", "wonderful", "awesome", "perfect", "well done",
     "nice work", "happy", "glad", "love", "fun", "enjoy", "congratulations",
+    # §160 (12.12.2026): короткая похвала — это РАДОСТЬ. Раньше «Nice!»
+    # и «Right!» не попадали ни в один список, лицо оставалось
+    # нейтральным, и улыбки на верный ответ ученик не видел.
+    "that is correct", "thats correct", "that is right", "thats right",
+    "you are right", "youre right", "good job", "exactly", "correct",
+    "right", "nice",
     "отлично", "прекрасно", "здорово", "молодец", "радост", "класс", "супер",
     "весело", "нравится", "люблю", "поздравляю", "ура",
 )
@@ -150,7 +156,19 @@ def score_sentence(text: str) -> Dict[str, float]:
     text = str(text or "")
     low = text.lower()
 
-    happy = 2.0 * _has_any_emoji(text, HAPPY_EMOJI) + _word_hits(low, HAPPY_WORDS)
+    # §160 (12.12.2026): «Nice!», «Right!», «That's right.» — это
+    # радость, даже если слов похвалы нет в списке ниже. Модуль
+    # praise знает короткие похвалы точно, поэтому спрашиваем его.
+    happy_praise = 0.0
+    try:
+        import praise as praise_mod
+        if praise_mod.is_praise(text):
+            happy_praise = 2.5
+    except Exception:
+        happy_praise = 0.0
+
+    happy = (2.0 * _has_any_emoji(text, HAPPY_EMOJI) + _word_hits(low, HAPPY_WORDS)
+             + happy_praise)
     sad = 2.0 * _has_any_emoji(text, SAD_EMOJI) + _word_hits(low, SAD_WORDS)
     surprise = 2.0 * _has_any_emoji(text, SURPRISE_EMOJI) + _word_hits(low, SURPRISE_WORDS)
     thinking = 2.0 * _has_any_emoji(text, THINK_EMOJI) + _word_hits(low, THINK_WORDS)
