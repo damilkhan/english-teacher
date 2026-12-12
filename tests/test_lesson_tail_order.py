@@ -122,6 +122,9 @@ def make_app(store=None):
     app.progress_map = types.SimpleNamespace(
         get_point_state=lambda *a, **k: (_ for _ in ()).throw(KeyError("нет точки")))
 
+    # §162: облачко «пишу итог» — в порядке итога не участвует.
+    app._summary_bubble = lambda: None
+    app._bubble_off = lambda only=None: None
     for name in ("_on_lesson_finished", "_run_deferred_finish",
                  "_say_after_current", "_wait_for_speech",
                  "_speech_wait_left", "_lesson_closed_now",

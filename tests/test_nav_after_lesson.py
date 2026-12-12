@@ -99,6 +99,22 @@ def install_panel():
     FakePanel.calls = []
 
 
+# 🔴 §158: в блоке 1 теперь 15 уроков (основы влиты), и петля — НЕ 1.9.
+# §162: берём номера из плана, чтобы тест не устаревал от перенумерации.
+def _plan_ids(point_id="point_1"):
+    from progress_map import ProgressMap
+    pm = ProgressMap()
+    return [(row.get("id"), str(row.get("type") or ""))
+            for row in pm.lessons_of(point_id)]
+
+
+PLAN = _plan_ids()
+LOOP_ID = [lid for lid, kind in PLAN if kind == "loop"][-1]
+WORDS_CHECK_ID = [lid for lid, kind in PLAN if kind == "words_check"][-1]
+PHOTO_ID = [lid for lid, kind in PLAN if kind == "photo"][-1]
+ALL_IDS = [lid for lid, _ in PLAN]
+
+
 def session(lesson_id, point_id="point_1"):
     return types.SimpleNamespace(lesson_id=lesson_id, point_id=point_id)
 
@@ -115,12 +131,12 @@ def nav(app, lesson_id, last_of_block=None, block_done=True, to_list=False):
 def test_last_of_block():
     print("\n[1] «Последний урок блока» по плану (§111: последний — петля)")
     app = make_app()
-    check("1.9 (петля) — последний",
-          app._is_last_lesson_of_block(session("1.9")) is True)
-    check("1.8 (слова: помню) — уже НЕ последний",
-          app._is_last_lesson_of_block(session("1.8")) is False)
-    check("1.7 (фото) — не последний",
-          app._is_last_lesson_of_block(session("1.7")) is False)
+    check("%s (петля) — последний" % LOOP_ID,
+          app._is_last_lesson_of_block(session(LOOP_ID)) is True)
+    check("%s (слова: помню) — уже НЕ последний" % WORDS_CHECK_ID,
+          app._is_last_lesson_of_block(session(WORDS_CHECK_ID)) is False)
+    check("%s (фото) — не последний" % PHOTO_ID,
+          app._is_last_lesson_of_block(session(PHOTO_ID)) is False)
     check("неизвестный блок -> None",
           app._is_last_lesson_of_block(session("9.9", "нет_такой")) is None)
 
@@ -144,7 +160,7 @@ def test_middle_lesson_starts_next():
     print("\n[3] Урок в середине блока -> СРАЗУ следующий урок")
     install_panel()
     # профиль: блок 1 будто пройден целиком — не должно влиять
-    profile = {"completed_lessons": ["1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8", "1.9"]}
+    profile = {"completed_lessons": list(ALL_IDS)}
     app = make_app(profile)
     nav(app, "1.1", last_of_block=False)
     check("карта НЕ открывалась", not app.opened["map"], app.opened["map"])
@@ -157,9 +173,9 @@ def test_middle_lesson_starts_next():
 def test_last_lesson_opens_map():
     print("\n[4] Последний урок блока (петля) -> КАРТА")
     install_panel()
-    profile = {"completed_lessons": ["1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8", "1.9"]}
+    profile = {"completed_lessons": list(ALL_IDS)}
     app = make_app(profile)
-    nav(app, "1.9", last_of_block=True)
+    nav(app, LOOP_ID, last_of_block=True)
     check("карта открылась", app.opened["map"] == ["point_1"],
           app.opened["map"])
     check("урок сам не начинался", not app.opened["started"],
@@ -183,9 +199,9 @@ def test_exit_opens_list():
 def test_unknown_plan_falls_back():
     print("\n[6] Признак не определился -> решает прогресс (как раньше)")
     install_panel()
-    profile = {"completed_lessons": ["1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8", "1.9"]}
+    profile = {"completed_lessons": list(ALL_IDS)}
     app = make_app(profile)
-    nav(app, "1.9", last_of_block=None)
+    nav(app, LOOP_ID, last_of_block=None)
     check("блок пройден по прогрессу -> карта",
           app.opened["map"] == ["point_1"], app.opened["map"])
     empty = make_app({})
@@ -203,8 +219,8 @@ def test_schedule_fills_flag():
     check("признак = False для 1.1",
           app._nav_pending.get("last_of_block") is False, app._nav_pending)
     app2 = make_app()
-    app2._schedule_nav_after_lesson(session("1.9"), "", delay=0)
-    check("признак = True для 1.9 (петля)",
+    app2._schedule_nav_after_lesson(session(LOOP_ID), "", delay=0)
+    check("признак = True для %s (петля)" % LOOP_ID,
           app2._nav_pending.get("last_of_block") is True, app2._nav_pending)
 
 

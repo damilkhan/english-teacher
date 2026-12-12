@@ -44,6 +44,46 @@ import intent_router
 from controllers.glossary_controller import GlossaryController
 import lesson as lesson_mod
 import lesson_summary
+
+# §162 (12.12.2026): облачко над роботом показывает, ЧТО идёт за процесс.
+# Ученик должен видеть, что программа не висит: «думаю», «пишу итог»,
+# «готовлю урок». Тексты короткие и английские — язык цели проекта.
+BUBBLE_THINKING = "Wait, I'm thinking..."
+BUBBLE_SUMMARY = "One moment, I'm writing your results..."
+BUBBLE_LESSON = "Wait, I'm getting the lesson ready..."
+BUBBLE_WAKE = "Wait, I'm waking up..."
+BUBBLE_EARS = "Wait, I'm getting ready to listen..."
+# Сколько секунд облачко живёт без подтверждения (страховка от зависания).
+BUBBLE_MAX_SECONDS = 40.0
+
+
+def _progress_show(app, text=BUBBLE_THINKING, seconds=BUBBLE_MAX_SECONDS):
+    """Показать облачко «чем занят робот» (§162).
+
+    Функция МОДУЛЯ, а не метод: заглушки в тестах собирают приложение как
+    SimpleNamespace и привязывают только нужные методы. Обращение через
+    self к новому методу роняло бы такие тесты (AttributeError).
+    """
+    fn = getattr(app, "_bubble", None)
+    if fn is None:
+        return False
+    try:
+        return bool(fn(text, seconds))
+    except Exception as exc:                       # noqa: BLE001
+        print("⚠️ Облачко не показалось: %s" % exc)
+        return False
+
+
+def _progress_hide(app, only=None):
+    """Убрать облачко (тоже без падений на заглушках) — §162."""
+    fn = getattr(app, "_bubble_off", None)
+    if fn is None:
+        return False
+    try:
+        return bool(fn(only))
+    except Exception as exc:                       # noqa: BLE001
+        print("⚠️ Облачко не убралось: %s" % exc)
+        return False
 import loop_form
 import loop_progress
 import loop_tasks
@@ -1866,6 +1906,7 @@ class EnglishTeacherApp:
         # 🔴 §147 (07.12.2026): страница «Слова» от прошлого захода не
         # должна висеть над уроком — она забирает голос ученика.
         self._drop_words_page_for_lesson(force=True)
+        _progress_hide(self, )   # §162: чужое облачко прошлого урока снять
         self._lesson_closing = False
         # Правило 04.12: «урок не засчитан» — про ПРОШЛЫЙ урок, сбрасываем.
         self._lesson_failed = False
@@ -2470,6 +2511,11 @@ class EnglishTeacherApp:
 
     def _on_lesson_finished(self, session):
         """Урок доигран до конца: засчитываем и обновляем карту."""
+        # 🔴 §162 (12.12.2026): ученик не должен решить, что программа
+        # повисла. Итог показывается не сразу: сначала надо дождаться
+        # конца озвучки последнего ответа (до 20 с) — на экране в это
+        # время ничего не меняется. Облачко говорит, ЧЕМ занят робот.
+        _progress_show(self, BUBBLE_SUMMARY)
         user_id = (self.current_user or {}).get("id")
         # Ответ учителя на последнюю реплику ещё В ПУТИ: не показываем итог
         # сейчас, иначе он встанет РАНЬШЕ реплики и оборвёт её озвучку
@@ -3162,6 +3208,8 @@ class EnglishTeacherApp:
 
     def _end_lesson(self):
         """Свернуть интерфейс занятия (полоса, блокировка, тема промпта)."""
+        # §162: урок закончен — облачко «пишу итог» больше не нужно.
+        _progress_hide(self, )
         self._asked_repeat = ""
         # 🔴 22.11.2026: фотозадание живёт ВНЕ урока — если его не снять здесь,
         # после урока любая реплика (в т.ч. в петле и в обычном чате) уходила
@@ -6520,17 +6568,71 @@ class EnglishTeacherApp:
             self._character_state("thinking")      # «думает»: прищур и форма рта
         elif self._character_state() == "thinking":
             self._character_state("idle")
-        # §161 (12.12.2026): пока модель думает — облачко над роботом
-        # («Wait, I'm thinking...»). Просьба ученика.
-        self._thinking_bubble(bool(busy))
+        # §162 (12.12.2026): пока модель думает — облачко над роботом
+        # («Wait, I'm thinking...»). Ответ пришёл — снимаем ТОЛЬКО его:
+        # если облачко уже показывает другую работу (например, итог
+        # урока), стирать его нельзя.
+        if busy:
+            _progress_show(self, BUBBLE_THINKING)
+        else:
+            _progress_hide(self, BUBBLE_THINKING)
 
-    def _thinking_bubble(self, on):
-        """Облачко «думаю» над роботом. Нет робота — тихо ничего."""
+    def _bubble(self, text=BUBBLE_THINKING, seconds=BUBBLE_MAX_SECONDS):
+        """Показать над роботом облачко с текстом процесса (§162).
+
+        seconds — через сколько убрать само (0 — не убирать). Страховка:
+        облачко не должно остаться на экране, если следующий шаг сорвётся.
+        """
+        token = int(getattr(self, "_bubble_token", 0)) + 1
+        self._bubble_token = token
+        self._bubble_text = str(text or BUBBLE_THINKING)
+        ok = self._thinking_bubble(True, self._bubble_text)
+        window = getattr(self, "window", None)
+        # Прошлый таймер снимаем: иначе за урок их копится столько же,
+        # сколько было запросов к модели, и все срабатывают вхолостую.
+        prev = getattr(self, "_bubble_job", None)
+        self._bubble_job = None
+        if prev is not None and window is not None:
+            try:
+                window.after_cancel(prev)
+            except Exception:                  # noqa: BLE001
+                pass
+        if window is not None and seconds and float(seconds) > 0:
+            try:
+                self._bubble_job = window.after(
+                    int(float(seconds) * 1000),
+                    lambda t=token: self._bubble_expire(t))
+            except Exception:                      # noqa: BLE001
+                self._bubble_job = None
+        return ok
+
+    def _bubble_expire(self, token):
+        """Время вышло: убрать облачко, если его не перебили новым."""
+        if int(getattr(self, "_bubble_token", 0)) != int(token):
+            return False
+        return self._bubble_off()
+
+    def _bubble_off(self, only=None):
+        """Убрать облачко. only — убрать только ЭТОТ текст (§162).
+
+        only нужен там, где облачко уже показывает другую работу: конец
+        ответа модели не должен стирать «пишу итог урока».
+        """
+        if only and str(getattr(self, "_bubble_text", "")) != str(only):
+            return False
+        self._bubble_token = int(getattr(self, "_bubble_token", 0)) + 1
+        self._bubble_text = ""
+        return self._thinking_bubble(False)
+
+    def _thinking_bubble(self, on, text=None):
+        """Показать/убрать облачко у робота. Нет робота — тихо ничего."""
         char = getattr(self, "character", None)
         if char is None or not getattr(char, "available", False):
             return False
         try:
-            return bool(char.show_bubble() if on else char.hide_bubble())
+            if on:
+                return bool(char.show_bubble(text or None))
+            return bool(char.hide_bubble())
         except Exception as exc:                     # noqa: BLE001
             print("⚠️ Облачко робота не сработало: %s" % exc)
             return False
@@ -8378,6 +8480,11 @@ class EnglishTeacherApp:
     def _on_server_state(self, state, message):
         self.server_state = state
         self.server_ready = (state == "ready")
+        # §162: модель грузится ~60 с — робот говорит, что не висит.
+        if state == "ready":
+            _progress_hide(self, BUBBLE_WAKE)
+        elif state in ("loading", "starting"):
+            _progress_show(self, BUBBLE_WAKE)
         self._refresh_status()
         self._refresh_input_state()
         if self.server_ready and not (self._auto_lesson_armed
@@ -8629,6 +8736,12 @@ class EnglishTeacherApp:
     def _apply_stt_state(self, state, message):
         self.stt_state = state
         self.stt_ready = (state == "ready")
+        # §162: микрофон не работает, пока грузится Whisper — говорим об этом
+        # облачком, а не только бейджем в шапке.
+        if state == "ready":
+            _progress_hide(self, BUBBLE_EARS)
+        elif state == "loading":
+            _progress_show(self, BUBBLE_EARS)
         self._refresh_status()
         # урок «говорение», который ждал готовности распознавания, можно начинать
         if self.stt_ready and self._pending_lesson:
@@ -8888,6 +9001,10 @@ class EnglishTeacherApp:
         # таймер — так похвала не рвётся на полуслове.
         self._reply_in_flight = False
 
+    def _summary_bubble(self):
+        """Облачко «пишу итог урока» (живёт до конца итога, §162)."""
+        return _progress_show(self, BUBBLE_SUMMARY)
+
     def _run_deferred_finish(self):
         """Показать отложенный итог урока (ответ учителя уже прозвучал).
 
@@ -8906,6 +9023,9 @@ class EnglishTeacherApp:
         # полуслове (tts.speak сначала делает tts.stop), а фото выгружается
         # посреди ответа. Живой баг 26.10.2026.
         if getattr(self, "_speech_busy", False) and self._speech_wait_left() > 0:
+            # §162: пока ждём конца речи, облачко напоминает, что робот
+            # занят итогом (ответ модели уже не «думается»).
+            _progress_show(self, BUBBLE_SUMMARY)
             try:
                 self.window.after(200, self._run_deferred_finish)
                 return
