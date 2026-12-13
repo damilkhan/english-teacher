@@ -1111,33 +1111,45 @@
      "why": "a number — одно из чисел."
     }
    ],
-   "scene": [
-    {
-     "who": "Sam",
-     "en": "Count from one to ten, please."
-    },
-    {
-     "who": "Sara",
-     "en": "One, two, three, four, five."
-    },
-    {
-     "who": "Sam",
-     "en": "Good! Now six, seven, eight, nine, ten."
-    },
-    {
-     "who": "Sara",
-     "en": "I have five books and six pens."
-    },
-    {
-     "who": "Sam",
-     "en": "Zero is a number too."
-    }
+   "ask": [],
+   "story": [
+    "It is Sam's first day at a new school.",
+    "The teacher asks Sam to count from one to ten.",
+    "Sam counts one, two, three, four, five, six, seven, eight, nine, ten.",
+    "Sara sits next to him, and she counts too.",
+    "Sara has five books and six pens in her bag.",
+    "Sam has two books and nine pens.",
+    "Zero is a number too, and Sam writes it on the board."
    ],
-   "ask": [
-    "How many numbers do you know?",
-    "How many books do you have?",
-    "What number do you say before one?"
-   ]
+   "quiz": [
+    "Whose first day is it?",
+    "What does the teacher ask Sam to do?",
+    "How many numbers does Sam say?",
+    "Who sits next to Sam?",
+    "Who counts with Sam?",
+    "How many books does Sara have?",
+    "How many pens does Sara have?",
+    "What is in Sara's bag?",
+    "How many books does Sam have?",
+    "How many pens does Sam have?",
+    "Where does Sam write zero?",
+    "What is zero?"
+   ],
+   "note": "§146 (06.12.2026): урок-РАССКАЗ. Текст — повествование (НЕ диалог), читает ученик сам, голосом НЕ озвучиваем. Вопросы — из банка, 5 случайных за запуск.",
+   "answers": {
+    "Whose first day is it?": "It is Sam's first day.",
+    "What does the teacher ask Sam to do?": "She asks Sam to count.",
+    "How many numbers does Sam say?": "He counts ten numbers.",
+    "Who sits next to Sam?": "Sara sits next to him.",
+    "Who counts with Sam?": "Sara counts too.",
+    "How many books does Sara have?": "She has five books.",
+    "How many pens does Sara have?": "She has six pens.",
+    "What is in Sara's bag?": "Five books and six pens are in her bag.",
+    "How many books does Sam have?": "He has two books.",
+    "How many pens does Sam have?": "He has nine pens.",
+    "Where does Sam write zero?": "He writes zero on the board.",
+    "What is zero?": "Zero is a number."
+   }
   },
   "4.2": {
    "topic": "11–100",
@@ -1183,33 +1195,45 @@
      "why": "more — «больше», time неисчисляемое."
     }
    ],
-   "scene": [
-    {
-     "who": "Sam",
-     "en": "How many words do you know?"
-    },
-    {
-     "who": "Sara",
-     "en": "I know twenty words. Eleven and twelve are new."
-    },
-    {
-     "who": "Sam",
-     "en": "I know fifty words. Thirty are easy."
-    },
-    {
-     "who": "Sara",
-     "en": "One hundred is a big number."
-    },
-    {
-     "who": "Sam",
-     "en": "Yes. I need more time and more words."
-    }
+   "ask": [],
+   "story": [
+    "Sam and Sara learn big numbers at school.",
+    "Sara knows eleven, twelve and thirteen.",
+    "Sam knows twenty, thirty, forty and fifty.",
+    "Sara has twenty words in her notebook.",
+    "Sam has fifty words, and thirty of them are easy.",
+    "One hundred is a big number for both of them.",
+    "Sam needs more time, and Sara needs a few more words."
    ],
-   "ask": [
-    "What number do you say after nineteen?",
-    "How many words do you know?",
-    "How much time do you need?"
-   ]
+   "quiz": [
+    "Where do Sam and Sara learn big numbers?",
+    "What numbers does Sara know?",
+    "What numbers does Sam know?",
+    "How many words does Sara have?",
+    "How many words does Sam have?",
+    "How many words are easy for Sam?",
+    "What is a big number for them?",
+    "What does Sam need?",
+    "What does Sara need?",
+    "Who knows the number twenty?",
+    "Who knows the number twelve?",
+    "What do Sam and Sara learn at school?"
+   ],
+   "note": "§146 (06.12.2026): урок-РАССКАЗ. Текст — повествование (НЕ диалог), читает ученик сам, голосом НЕ озвучиваем. Вопросы — из банка, 5 случайных за запуск.",
+   "answers": {
+    "Where do Sam and Sara learn big numbers?": "At school.",
+    "What numbers does Sara know?": "Eleven, twelve and thirteen.",
+    "What numbers does Sam know?": "Twenty, thirty, forty and fifty.",
+    "How many words does Sara have?": "She has twenty words.",
+    "How many words does Sam have?": "He has fifty words.",
+    "How many words are easy for Sam?": "Thirty words are easy.",
+    "What is a big number for them?": "One hundred is a big number.",
+    "What does Sam need?": "He needs more time.",
+    "What does Sara need?": "She needs a few more words.",
+    "Who knows the number twenty?": "Sam knows twenty.",
+    "Who knows the number twelve?": "Sara knows twelve.",
+    "What do Sam and Sara learn at school?": "They learn big numbers."
+   }
   },
   "4.3": {
    "topic": "How old are you?",
@@ -1254,33 +1278,45 @@
      "why": "a minute — одна минута."
     }
    ],
-   "scene": [
-    {
-     "who": "Sam",
-     "en": "How old are you?"
-    },
-    {
-     "who": "Sara",
-     "en": "I am twenty years old. And you?"
-    },
-    {
-     "who": "Sam",
-     "en": "I am thirty. My brother is younger than me."
-    },
-    {
-     "who": "Sara",
-     "en": "My sister is older. She is forty."
-    },
-    {
-     "who": "Sam",
-     "en": "Wait a minute. Is she your sister?"
-    }
+   "ask": [],
+   "story": [
+    "Sara is twenty years old.",
+    "Sam is thirty years old.",
+    "Sara's brother is forty, so he is older than Sam.",
+    "Sam's sister is young. She is thirteen.",
+    "Sara's birthday is in May.",
+    "Sam's birthday is in July.",
+    "Sam waits a minute, and Sara counts the hours."
    ],
-   "ask": [
-    "How old are you?",
-    "Which is older, you or your brother?",
-    "How old is your friend?"
-   ]
+   "quiz": [
+    "How old is Sara?",
+    "How old is Sam?",
+    "How old is Sara's brother?",
+    "Who is older than Sam?",
+    "How old is Sam's sister?",
+    "Who is young?",
+    "When is Sara's birthday?",
+    "When is Sam's birthday?",
+    "What does Sara count?",
+    "Who waits a minute?",
+    "Who is forty years old?",
+    "Who is thirteen years old?"
+   ],
+   "note": "§146 (06.12.2026): урок-РАССКАЗ. Текст — повествование (НЕ диалог), читает ученик сам, голосом НЕ озвучиваем. Вопросы — из банка, 5 случайных за запуск.",
+   "answers": {
+    "How old is Sara?": "She is twenty years old.",
+    "How old is Sam?": "He is thirty years old.",
+    "How old is Sara's brother?": "He is forty years old.",
+    "Who is older than Sam?": "Sara's brother is older.",
+    "How old is Sam's sister?": "She is thirteen years old.",
+    "Who is young?": "Sam's sister is young.",
+    "When is Sara's birthday?": "It is in May.",
+    "When is Sam's birthday?": "It is in July.",
+    "What does Sara count?": "She counts the hours.",
+    "Who waits a minute?": "Sam waits a minute.",
+    "Who is forty years old?": "Sara's brother is forty.",
+    "Who is thirteen years old?": "Sam's sister is thirteen."
+   }
   },
   "5.1": {
    "topic": "Basic colors",

@@ -114,7 +114,11 @@ def main():
             check("%s: связка говорит «про себя»" % lid,
                   "про себя" in bridge.lower(), bridge)
             bridged += 1
-    check("связка есть у всех уроков с вопросами: %d" % bridged, bridged >= 30,
+    # 🔴 §164-165 (13.12.2026): уроки 3.2-3.4 и 4.1-4.3 стали уроками-РАССКАЗАМИ
+    # (вопросы из банка quiz, поле ask пустое). Уроков со сценой стало меньше:
+    # было 30 / 90 вопросов, стало 28 / 84. Порог — это только страховка от
+    # МАССОВОЙ потери материала, а не норма; каждая связка проверена выше.
+    check("связка есть у всех уроков с вопросами: %d" % bridged, bridged >= 25,
           bridged)
 
     block = prompt_builder._scene_block({
@@ -127,7 +131,7 @@ def main():
           "Never ask about the student" not in block, "старый запрет на месте")
 
     print("\n[-] Итог")
-    check("вопросов проверено: %d" % total, total >= 90, total)
+    check("вопросов проверено: %d" % total, total >= 80, total)
     check("в старом материале не осталось вопросов про имя героя",
           not [q for q in seen if "anna" in q or "tom" in q], seen)
 
