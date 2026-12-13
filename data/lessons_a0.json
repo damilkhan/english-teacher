@@ -2035,33 +2035,45 @@
      "why": "a big family — одна из семей."
     }
    ],
-   "scene": [
-    {
-     "who": "David",
-     "en": "This is my family photo."
-    },
-    {
-     "who": "Julia",
-     "en": "Is this your mother?"
-    },
-    {
-     "who": "David",
-     "en": "Yes, this is my mother and this is my father."
-    },
-    {
-     "who": "Julia",
-     "en": "These are your parents. And who is this?"
-    },
-    {
-     "who": "David",
-     "en": "My sister. We live together."
-    }
+   "ask": [],
+   "story": [
+    "Julia shows David a big family photo.",
+    "Her mother and her father are in the photo.",
+    "Her parents live in a small town.",
+    "David has a brother and a sister, and they live together.",
+    "His grandmother and grandfather live in the same town.",
+    "Julia's brother has a wife, and her sister has a husband.",
+    "Every Sunday the family has dinner together."
    ],
-   "ask": [
-    "How many people are in your family?",
-    "Which people do you live with?",
-    "What is your family like?"
-   ]
+   "quiz": [
+    "What does Julia show David?",
+    "Who is in the photo?",
+    "Where do Julia's parents live?",
+    "Who lives in a small town?",
+    "Who does David live with?",
+    "How many brothers does David have?",
+    "Where do the grandmother and grandfather live?",
+    "What does Julia's brother have?",
+    "Who has a husband?",
+    "When does the family have dinner together?",
+    "What does the family do on Sunday?",
+    "Who shows the photo to David?"
+   ],
+   "note": "§146 (06.12.2026): урок-РАССКАЗ. Текст — повествование (НЕ диалог), читает ученик сам, голосом НЕ озвучиваем. Вопросы — из банка, 5 случайных за запуск.",
+   "answers": {
+    "What does Julia show David?": "A big family photo.",
+    "Who is in the photo?": "Julia's mother and father.",
+    "Where do Julia's parents live?": "In a small town.",
+    "Who lives in a small town?": "Julia's parents.",
+    "Who does David live with?": "With his brother and sister.",
+    "How many brothers does David have?": "He has one brother and one sister.",
+    "Where do the grandmother and grandfather live?": "In the same town.",
+    "What does Julia's brother have?": "A wife.",
+    "Who has a husband?": "Julia's sister.",
+    "When does the family have dinner together?": "Every Sunday.",
+    "What does the family do on Sunday?": "They have dinner together.",
+    "Who shows the photo to David?": "Julia shows the photo to David."
+   }
   },
   "7.2": {
    "topic": "He / She is",
@@ -2108,33 +2120,45 @@
      "why": "Они — множественное: they are."
     }
    ],
-   "scene": [
-    {
-     "who": "David",
-     "en": "This is my brother. He is tall."
-    },
-    {
-     "who": "Julia",
-     "en": "And this woman? Is she your sister?"
-    },
-    {
-     "who": "David",
-     "en": "No, she is my mother. Her name is Julia."
-    },
-    {
-     "who": "Julia",
-     "en": "Who are these people?"
-    },
-    {
-     "who": "David",
-     "en": "They are my friends. Their names are David and Julia."
-    }
+   "ask": [],
+   "story": [
+    "David shows Julia a photo of his family.",
+    "The tall man in the photo is his father.",
+    "The woman next to him is his mother, and she is tall too.",
+    "His young brother is the boy in the photo, and he is not tall.",
+    "These people are his relatives, and they live in one town.",
+    "They have a big family, and their house is near the park.",
+    "Julia looks at the photo and asks about the girl next to David."
    ],
-   "ask": [
-    "Which person is the oldest in your family?",
-    "What is your brother like?",
-    "How many friends do you have?"
-   ]
+   "quiz": [
+    "Whose family is in the photo?",
+    "Who is the tall man?",
+    "Who is the woman next to him?",
+    "What is David's mother like?",
+    "Who is the boy in the photo?",
+    "What is David's brother like?",
+    "Who are these people?",
+    "Where do David's relatives live?",
+    "Where is their house?",
+    "What does Julia ask?",
+    "Who is in the photo with David?",
+    "What is near the house?"
+   ],
+   "note": "§146 (06.12.2026): урок-РАССКАЗ. Текст — повествование (НЕ диалог), читает ученик сам, голосом НЕ озвучиваем. Вопросы — из банка, 5 случайных за запуск.",
+   "answers": {
+    "Whose family is in the photo?": "David's family is in the photo.",
+    "Who is the tall man?": "David's father.",
+    "Who is the woman next to him?": "David's mother.",
+    "What is David's mother like?": "She is tall too.",
+    "Who is the boy in the photo?": "David's young brother.",
+    "What is David's brother like?": "He is not tall.",
+    "Who are these people?": "They are David's relatives.",
+    "Where do David's relatives live?": "In one town.",
+    "Where is their house?": "Near the park.",
+    "What does Julia ask?": "She asks about the girl next to David.",
+    "Who is in the photo with David?": "His father, his mother, his brother and a girl.",
+    "What is near the house?": "The park is near the house."
+   }
   },
   "7.3": {
    "topic": "Who is this?",
@@ -2179,33 +2203,45 @@
      "why": "child → children, не childs."
     }
    ],
-   "scene": [
-    {
-     "who": "David",
-     "en": "Who is this?"
-    },
-    {
-     "who": "Julia",
-     "en": "This is my aunt. She is my mother's sister."
-    },
-    {
-     "who": "David",
-     "en": "And this boy? He looks like you."
-    },
-    {
-     "who": "Julia",
-     "en": "He is my cousin. These are children from my family."
-    },
-    {
-     "who": "David",
-     "en": "Your family is big. My relatives live far."
-    }
+   "ask": [],
+   "story": [
+    "Julia shows David an old photo of her big family.",
+    "The tall person on the left is her aunt, her mother's sister.",
+    "The man next to the aunt is her uncle.",
+    "A child stands in front of them, and this child looks like Julia.",
+    "The child is her cousin, and he is a small boy.",
+    "There are many people in the photo, children and adults.",
+    "David says his relatives live far, but his friends are near."
    ],
-   "ask": [
-    "Which parent do you look like?",
-    "What is your aunt's name?",
-    "How many children are in your family?"
-   ]
+   "quiz": [
+    "What does Julia show David?",
+    "Who is the tall person on the left?",
+    "Whose sister is the aunt?",
+    "Who is next to the aunt?",
+    "Who stands in front of them?",
+    "Who does the child look like?",
+    "Who is the child?",
+    "What is the cousin like?",
+    "Who are the people in the photo?",
+    "Where do David's relatives live?",
+    "Who are near David?",
+    "What does David say about his relatives?"
+   ],
+   "note": "§146 (06.12.2026): урок-РАССКАЗ. Текст — повествование (НЕ диалог), читает ученик сам, голосом НЕ озвучиваем. Вопросы — из банка, 5 случайных за запуск.",
+   "answers": {
+    "What does Julia show David?": "An old family photo.",
+    "Who is the tall person on the left?": "Julia's aunt.",
+    "Whose sister is the aunt?": "She is Julia's mother's sister.",
+    "Who is next to the aunt?": "Her uncle.",
+    "Who stands in front of them?": "A child.",
+    "Who does the child look like?": "The child looks like Julia.",
+    "Who is the child?": "He is Julia's cousin.",
+    "What is the cousin like?": "He is a small boy.",
+    "Who are the people in the photo?": "Her relatives, children and adults.",
+    "Where do David's relatives live?": "They live far.",
+    "Who are near David?": "His friends are near.",
+    "What does David say about his relatives?": "They live far."
+   }
   },
   "7.4": {
    "topic": "I have a brother",
@@ -2250,33 +2286,45 @@
      "why": "take care OF, не «about»."
     }
    ],
-   "scene": [
-    {
-     "who": "David",
-     "en": "I have a brother and a sister."
-    },
-    {
-     "who": "Julia",
-     "en": "Does your brother work?"
-    },
-    {
-     "who": "David",
-     "en": "Yes, he works in a school. My sister studies."
-    },
-    {
-     "who": "Julia",
-     "en": "My daughter is young. I take care of her."
-    },
-    {
-     "who": "David",
-     "en": "My family helps me every day."
-    }
+   "ask": [],
+   "story": [
+    "David has a brother and a sister.",
+    "His brother works in a school, and his sister studies.",
+    "Julia has a daughter, and her daughter is young.",
+    "Julia takes care of her daughter every day.",
+    "Her daughter loves her mother and helps her at home.",
+    "David's old friend has a son, and the son lives in another town.",
+    "David loves his family, and his family helps him every day."
    ],
-   "ask": [
-    "What is your sister's name?",
-    "What does your sister do?",
-    "How do you help your family?"
-   ]
+   "quiz": [
+    "Who does David have?",
+    "Where does David's brother work?",
+    "What does David's sister do?",
+    "Who has a daughter?",
+    "What is Julia's daughter like?",
+    "Who takes care of the daughter?",
+    "What does the daughter do for her mother?",
+    "Whose old friend lives in another town?",
+    "What does David's friend have?",
+    "Where does the son live?",
+    "Who helps David every day?",
+    "Why does David love his family?"
+   ],
+   "note": "§146 (06.12.2026): урок-РАССКАЗ. Текст — повествование (НЕ диалог), читает ученик сам, голосом НЕ озвучиваем. Вопросы — из банка, 5 случайных за запуск.",
+   "answers": {
+    "Who does David have?": "A brother and a sister.",
+    "Where does David's brother work?": "In a school.",
+    "What does David's sister do?": "She studies.",
+    "Who has a daughter?": "Julia.",
+    "What is Julia's daughter like?": "She is young.",
+    "Who takes care of the daughter?": "Julia takes care of her.",
+    "What does the daughter do for her mother?": "She loves her and helps her.",
+    "Whose old friend lives in another town?": "David's old friend.",
+    "What does David's friend have?": "A son.",
+    "Where does the son live?": "In another town.",
+    "Who helps David every day?": "His family helps him.",
+    "Why does David love his family?": "They help him every day."
+   }
   },
   "8.1": {
    "topic": "Days & Time",
