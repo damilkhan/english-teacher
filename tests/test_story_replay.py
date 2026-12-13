@@ -79,6 +79,8 @@ def make_app(story=STORY, narrated=True, retold=False, plays=0):
     app._story_heard = set()
     app.story_bar = FakeBar()
     app._said = []
+    app._story_phrase_ok = False
+    app._story_tries = 0
     app._dispatch = lambda fn: fn()
 
     def _say(text, on_done=None, **_kw):
@@ -87,9 +89,13 @@ def make_app(story=STORY, narrated=True, retold=False, plays=0):
             on_done()
 
     app._say = _say
+    # §167 (13.12.2026): пересказ судится ФРАЗОЙ — заглушке нужны новые
+    # методы, иначе AttributeError (грабля «SimpleNamespace»).
     for name in ("_story_lines", "_story_bar_sync", "_replay_story",
                  "_credit_story_retelling"):
         setattr(app, name, types.MethodType(getattr(App, name), app))
+    # §167: classmethod — уже привязан, MethodType сломал бы вызов
+    app._retold_in_phrase = App._retold_in_phrase
     return app
 
 

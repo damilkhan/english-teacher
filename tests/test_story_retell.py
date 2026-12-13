@@ -77,6 +77,10 @@ def make_app(story=STORY, session=None):
 
     app._credit_task = _credit
     app._story_words = App._story_words
+    # §167 (13.12.2026): пересказ судится ФРАЗОЙ, а не числом слов —
+    # заглушка обязана иметь новые методы (грабля «SimpleNamespace»).
+    app._retold_in_phrase = App._retold_in_phrase   # classmethod: уже привязан
+    app._story_retell_hint = lambda *a, **k: None
     app._credit_story_retelling = types.MethodType(
         App._credit_story_retelling, app)
     return app
@@ -126,12 +130,17 @@ def test_empty_words():
 
 
 def test_two_replies():
-    print("\n[5] Пересказ двумя короткими репликами — считается")
+    print("\n[5] Пересказ: ФРАЗА, а не список слов (§167)")
+    # 🔴 §167 (13.12.2026, просьба ученика): «может получится тренировка
+    # памяти, а не способность строить предложения». ОДНА фраза о рассказе
+    # уже закрывает задание; перечисление слов — нет.
     app = make_app()
-    first = app._credit_story_retelling("it is morning, anna is at home")
-    check("первая реплика ещё не зачёт", first is False, app.credited)
-    second = app._credit_story_retelling("the door opens, tom says hello")
-    check("вторая реплика добирает", second is True, app.credited)
+    check("список слов НЕ засчитан",
+          app._credit_story_retelling("anna, door, tom, morning") is False,
+          app.credited)
+    check("одна фраза — зачёт",
+          app._credit_story_retelling("anna is at home") is True,
+          app.credited)
     check("задание сдано один раз", app.session.tasks_done == 1,
           app.session.tasks_done)
 

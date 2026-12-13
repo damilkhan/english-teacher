@@ -193,6 +193,8 @@ def make_payload(lesson_id):
         "words": material.get("words"),
         # §146: урок-рассказ — модель НЕ пересказывает и НЕ сочиняет
         "quiz": bool(material.get("quiz")),
+        # §167: аудирование — пересказ первым, вопросы после
+        "retell": bool(material.get("retell")), "retold": False,
         "story": material.get("story"),
         "ask_done": 0, "task_phase": "ask",
     }
@@ -379,6 +381,14 @@ class FakeApp:
     _quiz_reask_state = app_mod.EnglishTeacherApp._quiz_reask_state
     _quiz_open_questions = app_mod.EnglishTeacherApp._quiz_open_questions
     _quiz_close_if_exhausted = app_mod.EnglishTeacherApp._quiz_close_if_exhausted
+    # §167 (13.12.2026): аудирование — пересказ первым. Заглушка обязана
+    # иметь этот метод, иначе `_quiz_*` падают с AttributeError
+    # (старая грабля: новый вызов в старом методе + SimpleNamespace).
+    _retell_pending = app_mod.EnglishTeacherApp._retell_pending
+    _credit_story_retelling = app_mod.EnglishTeacherApp._credit_story_retelling
+    _retold_in_phrase = app_mod.EnglishTeacherApp._retold_in_phrase
+    _story_words = app_mod.EnglishTeacherApp._story_words
+    _story_retell_hint = app_mod.EnglishTeacherApp._story_retell_hint
     _credit_rest_tasks = app_mod.EnglishTeacherApp._credit_rest_tasks
 
     teacher_name = "Verbot"
@@ -494,6 +504,29 @@ def _driver(app, ctl, session, lesson_id, char, ask, replies, payload, send=None
     turns = 0
     student_text = "Hello!"
 
+    # 🔴 §167 (13.12.2026): у урока-АУДИРОВАНИЯ первое задание — ПЕРЕСКАЗ,
+    # и только потом вопросы из банка. Робот-ученик пересказывает ОДНОЙ
+    # фразой из рассказа и проверяет, что зачёт пошёл (правило «фраза, а не
+    # список слов»). Без этого аудит сразу шёл вопросами и «терял» пересказ.
+    if lesson_material.retell_first(lesson_id):
+        lines = lesson_material.story_lines(lesson_id)
+        retell = lines[0] if lines else "The story is short."
+        app._last_student_text = retell
+        try:
+            got = app._credit_story_retelling(retell)
+        except Exception as exc:                        # noqa: BLE001
+            got = False
+            out["problems"].append("пересказ упал: %s" % exc)
+        if not got:
+            out["problems"].append(
+                "пересказ НЕ зачтён по фразе: %r" % retell[:60])
+        else:
+            out["retold"] = True
+        # промпт обязан узнать о пересказе до первого вопроса
+        app._sync_lesson_prompt(just_credited=True)
+        payload["retold"] = bool(getattr(app, "_story_retold", False))
+
+
     while turns < MAX_TURNS:
         turns += 1
         payload["ask_done"] = int(getattr(session, "tasks_done", 0) or 0)
@@ -512,6 +545,14 @@ def _driver(app, ctl, session, lesson_id, char, ask, replies, payload, send=None
         question = ctl._question_of(reply)
         key = sm.norm_question(question)
         left = app._material_ask_left(session)
+        # §167: у аудирования ПЕРВОЕ задание — пересказ, поэтому счётчик
+        # «осталось вопросов» отстаёт на ход: на последнем вопросе робот
+        # ругался «ход без вопроса», хотя все вопросы уже прозвучали.
+        # Считаем по факту: сколько вопросов банка ещё НЕ звучало.
+        if lesson_material.retell_first(lesson_id):
+            _asked = set(sm.norm_question(q) for q in seen)
+            left = len([q for q in ask
+                        if sm.norm_question(q) not in _asked])
 
         if key:
             if key in seen:

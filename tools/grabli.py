@@ -331,9 +331,18 @@ def check_blocks():
 DIALOG_MARKERS = (" says:", " asks:", " tells:", " answers:", " replied:")
 
 
-def story_problems(story):
-    """Замечания к рассказу: пусто — это рассказ, не диалог."""
+def story_problems(story, dialogue_ok=False):
+    """Замечания к рассказу: пусто — это рассказ, не диалог.
+
+    🔴 §167 (13.12.2026): у урока-АУДИРОВАНИЯ рассказ — это ДИАЛОГ, и так
+    и надо: ученик СЛУШАЕТ разговор, текста на экране нет. Раньше проверка
+    «рассказ написан диалогом» включалась у любого урока с банком вопросов,
+    и три аудирования нельзя было снабдить вопросами по деталям.
+    dialogue_ok=True — урок типа listening: диалог в рассказе разрешён.
+    """
     out = []
+    if dialogue_ok:
+        return out
     for line in (story or ()):
         text = str(line or "").strip()
         low = " " + text.lower()
@@ -445,7 +454,7 @@ def check_material():
                 problem(lid, "рассказ короче 3 строк - пересказывать нечего "
                              "(строк: %d)" % len(story))
             if (mat.get("quiz")):
-                for one in story_problems(story):
+                for one in story_problems(story, dialogue_ok=True):
                     problem(lid, one)
             if not lesson_material.tasks_count(lid):
                 problem(lid, "в уроке НОЛЬ заданий - закрыть его нечем")

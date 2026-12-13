@@ -2003,6 +2003,9 @@ class EnglishTeacherApp:
             lesson_payload["ask_done"] = 0
             if material.get("quiz"):
                 lesson_payload["quiz"] = True
+            # §167: аудирование — пересказ первым, вопросы после
+            if material.get("retell"):
+                lesson_payload["retell"] = True
             # §90.1: слова темы — фильтр «промах по слову или выдумка модели»
             lesson_payload["words"] = material.get("words")
         # §97.2 (30.11.2026): урок-аудирование идёт по ГОТОВОМУ рассказу из
@@ -2054,6 +2057,7 @@ class EnglishTeacherApp:
         # §142: связка «поговорили — теперь фразы» говорится ОДИН раз за урок
         self._phrase_part_announced = False
         self._story_heard = set()      # §102: слова пересказа за весь урок
+        self._story_phrase_ok = False  # §167: фраза о рассказе была?
         self._story_plays = 0          # §103: сколько раз рассказ повторяли
         self._story_retold = False     # §103: пересказ зачтён — кнопку прячем
         # ЭКЗАМЕН: своя сессия со баллом (10 вопросов, 0/1/2 за ответ).
@@ -3223,6 +3227,7 @@ class EnglishTeacherApp:
         self._story_context = False     # рассказ был частью урока
         self._story_narrated = False    # §101: рассказ снова не сказан
         self._story_heard = set()       # §102: пересказ начинается заново
+        self._story_phrase_ok = False   # §167: фраза о рассказе была?
         self._story_plays = 0           # §103: счёт повторов рассказа
         self._story_retold = False      # §103: зачёт пересказа снят
         self._story_tries = 0          # §105: попытки пересказа
@@ -3329,6 +3334,9 @@ class EnglishTeacherApp:
             if getattr(self, "_scene_answer_in", False):
                 merged["ask_done"] = len(merged.get("ask") or [])
                 merged["scene_answer_in"] = True
+        # §167: промпт должен знать, прозвучал ли пересказ (аудирование)
+        if merged.get("retell"):
+            merged["retold"] = bool(getattr(self, "_story_retold", False))
         if just_credited:
             merged["task_done_now"] = True
         if drill_done:
@@ -3825,6 +3833,11 @@ class EnglishTeacherApp:
         counter = getattr(self, "_scene_asked_count", None)
         said = counter(session) if counter is not None else 0
         behind = max(done, said)
+        # §167: у аудирования первое задание — ПЕРЕСКАЗ, а не вопрос.
+        # Без сдвига урок считал вопрос пройденным и уходил в разговор
+        # на один вопрос раньше: третий вопрос не звучал вовсе.
+        if material.get("retell"):
+            behind = max(0, behind - 1)
         return max(0, len(material.get("ask") or []) - behind)
 
     def _scene_answer_pending(self, session):
@@ -5642,6 +5655,43 @@ class EnglishTeacherApp:
         can could will would shall should may might must have has had
         """.split())
 
+    # Глаголы, которых хватает для «целой фразы» на A0 (§167). Нужны, чтобы
+    # отличить пересказ от перечисления слов: «Nina, phone, Mark, Monday» —
+    # это ещё не фраза, а «Nina has a phone» — уже она.
+    STORY_VERBS = frozenset("""
+        is are am was were be have has had do does did go goes want wants like
+        likes love loves live lives ask asks say says tell tells write writes
+        ring rings work works learn learns help helps speak speaks meet meets
+        sit sits smile smiles show shows count counts come comes see sees give
+        gives let lets thank thanks need needs wait waits talk talks play plays
+        eat eats drink drinks read reads open opens watch watches look looks
+        put puts take takes call calls get gets make makes know knows think
+        """.split())
+
+    @classmethod
+    def _retold_in_phrase(cls, said, story_words, ru_heard=()):
+        """§167: ученик сказал ФРАЗУ о рассказе, а не список слов.
+
+        Просьба ученика 13.12.2026: «может получится больше тренировка именно
+        памяти, а не способность формулировать и строить предложения». Смысл
+        робот не судит (решение 03.12) — проверяем ФОРМУ: минимум 4 слова и
+        глагол; хотя бы одно слово должно быть из рассказа. По-русски — от
+        3 слов (русские окончания считаются по story_ru).
+        """
+        text = str(said or "")
+        # 🔴 Кириллица считается ОТДЕЛЬНО: шаблон [A-Za-z] её не видит, и
+        # русский пересказ получал «фраза: нет» при живых словах рассказа.
+        cyr = re.findall(r"[а-яёА-ЯЁ]+", text)
+        tokens = re.findall(r"[a-zA-Z']+", text)
+        if ru_heard and len(cyr) + len(tokens) >= 3:
+            return True                     # русская фраза о рассказе
+        if len(tokens) < 4:
+            return False
+        low = [word.lower() for word in tokens]
+        if not any(word in cls.STORY_VERBS for word in low):
+            return False
+        return any(word in story_words for word in low)
+
     @classmethod
     def _story_words(cls, lines):
         """Слова рассказа, которые ученик должен назвать в пересказе."""
@@ -5677,8 +5727,11 @@ class EnglishTeacherApp:
         # payload тоже есть story, и приложение начинало считать ПЕРЕСКАЗ:
         # «🎧 Пересказ: слов рассказа 1 из 14 (нужно 4)». Ученик отвечал
         # на вопрос, а его ответ судили как пересказ.
-        if payload.get("quiz"):
+        if payload.get("quiz") and not payload.get("retell"):
             return False        # урок-рассказ: задание — ВОПРОСЫ
+        # §167: у АУДИРОВАНИЯ пересказ — ПЕРВОЕ задание, вопросов пока нет.
+        if getattr(self, "_story_retold", False):
+            return False                    # пересказ уже зачтён — второй раз нет
         lines = [str(item) for item in (payload.get("story") or ())
                  if str(item).strip()]
         if not lines:
@@ -5707,12 +5760,26 @@ class EnglishTeacherApp:
             heard |= ru_heard
             print("🔤 Пересказ по-русски: %s" % ", ".join(sorted(ru_heard)))
         self._story_heard = heard
-        need = max(3, min(len(words), (len(words) + 3) // 4))
-        print("🎧 Пересказ: слов рассказа %d из %d (нужно %d)"
-              % (len(heard), len(words), need))
-        if len(heard) < need:
-            # Не по теме / мало слов: зачёт НЕ ставим, но и не молчим
-            # вечно. Со второй попытки подсказываем, о чём говорить.
+        # 🔴 §167 (13.12.2026, просьба ученика): «может получится тренировка
+        # памяти, а не способность строить предложения». Раньше зачёт давало
+        # ЧИСЛО СЛОВ рассказа: «Нина, телефон, Марк, понедельник» — и всё.
+        # Теперь нужна ФРАЗА: минимум 4 слова и глагол. Слова копятся за
+        # урок (пересказ идёт 1-2 репликами), но фраза должна прозвучать.
+        phrase_ok = self._retold_in_phrase(said, words, ru_heard)
+        if phrase_ok:
+            self._story_phrase_ok = True
+        # 🔴 §167: порог по СЛОВАМ снижен нарочно. Раньше он был «четверть
+        # слов рассказа» (для 20 слов — 5), и честная фраза «Nina is at home.
+        # Her phone rings.» (4 слова рассказа) зачёта не получала: это была
+        # проверка ПАМЯТИ, а не умения сказать. Теперь память проверяют
+        # ВОПРОСЫ (3 штуки по деталям), а пересказ судит ФРАЗУ.
+        need = 3
+        print("🎧 Пересказ: слов рассказа %d из %d (нужно %d), фраза: %s"
+              % (len(heard), len(words), need,
+                 "да" if getattr(self, "_story_phrase_ok", False) else "нет"))
+        if len(heard) < need or not getattr(self, "_story_phrase_ok", False):
+            # Не по теме / одни слова без фразы: зачёт НЕ ставим, но и не
+            # молчим вечно. Со второй попытки подсказываем, о чём говорить.
             self._story_tries = getattr(self, "_story_tries", 0) + 1
             print("🎧 Пересказ не зачтён: попытка %d" % self._story_tries)
             if (self._story_tries >= 2
@@ -5720,15 +5787,20 @@ class EnglishTeacherApp:
                 self._story_hint_shown = True
                 self._story_retell_hint()
             return False
+        # §167: флаг ставим ДО зачёта — промпт должен уже знать, что
+        # пересказ позади, иначе следующие 3 задания пойдут по старому блоку
+        # «расскажи рассказ» и вопросы из банка не прозвучат.
+        self._story_retold = True
         ok = self._credit_task(session, said, marked=False)
         if ok:
             # §103: пересказ сдан — слушать рассказ больше незачем
-            self._story_retold = True
             # устойчиво к заглушкам в тестах (у них метода может не быть)
             _sync = getattr(self, "_story_bar_sync", None)
             if _sync is not None:
                 _sync()
-            print("\U0001F501 Пересказ зачтён — кнопку повтора рассказа убираю")
+            print("U0001F501 Пересказ зачтён — кнопку повтора рассказа убираю")
+        else:
+            self._story_retold = False
         return ok
 
     def _story_retell_hint(self):
@@ -5805,6 +5877,11 @@ class EnglishTeacherApp:
             print("⚠️ Сверка с файлом не сработала: %s" % exc)
             return False
 
+    def _retell_pending(self):
+        """§167: аудирование — пересказ ещё НЕ зачтён (вопросы рано)."""
+        payload = getattr(self, "_lesson_payload", None) or {}
+        return bool(payload.get("retell")) and not payload.get("retold")
+
     def _quiz_reask_state(self, session, question):
         """§160: новых вопросов нет — что делать с ОТКРЫТЫМ вопросом.
 
@@ -5830,6 +5907,8 @@ class EnglishTeacherApp:
             return "na"
         if not mat.get("quiz"):
             return "na"                        # обычный урок — не наш случай
+        if self._retell_pending():
+            return "na"                    # §167: сначала пересказ
         total = len([q for q in (mat.get("ask") or ()) if str(q).strip()])
         if total and self._scene_asked_count(session) < total:
             return "na"                        # есть НЕзаданные — их даст модель
@@ -5893,6 +5972,8 @@ class EnglishTeacherApp:
             return False
         if not mat.get("quiz"):
             return False                   # обычный урок — не наш случай
+        if self._retell_pending():
+            return False                   # §167: сначала пересказ
         total = len([q for q in (mat.get("ask") or ()) if str(q).strip()])
         if not total or self._scene_asked_count(session) < total:
             return False                   # вопросы ещё есть — рано
@@ -7854,9 +7935,11 @@ class EnglishTeacherApp:
         # добавляло к реплике модели «🎧 Слушай рассказ — потом расскажи
         # его сам». Ученик: «не надо такое задание в этом уроке».
         session_now = self.lesson.current()
-        if session_now is not None and (
-                self._material_of(getattr(session_now, "lesson_id", ""))
-                or {}).get("quiz"):
+        _mat_now = (self._material_of(getattr(session_now, "lesson_id", ""))
+                    if session_now is not None else None) or {}
+        # §167: у АУДИРОВАНИЯ рассказ есть, и пересказ — задание, поэтому
+        # блок «рассказ уже рассказан, спрашивай вопросы» здесь не работает.
+        if _mat_now.get("quiz") and not _mat_now.get("retell"):
             return ""
         lines = self._story_lines()
         if not lines or getattr(self, "_story_narrated", False):

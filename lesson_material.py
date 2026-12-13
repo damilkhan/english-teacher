@@ -145,6 +145,10 @@ def _parse_file(path):
                         for k, v in (item.get("answers") or {}).items()},
             "phrases": phrases,
             "story": story,
+            # §167 (13.12.2026): аудирование — пересказ ИДЁТ ПЕРВЫМ, вопросы
+            # после него. Без этого поля поля не хватало: материал проходил
+            # через разбор, а retell терялся, и урок вёл себя как рассказ.
+            "retell": bool(item.get("retell")),
             "picture": str(item.get("picture") or "").strip(),
         }
     return out
@@ -222,6 +226,16 @@ def has_quiz(lesson_id):
     return bool(((load().get(str(lesson_id or "")) or {}).get("quiz") or ()))
 
 
+def retell_first(lesson_id):
+    """§167: у урока-АУДИРОВАНИЯ пересказ идёт ПЕРВЫМ, вопросы — после.
+
+    Поле "retell": true в материале. Заданий тогда 1 (пересказ) + столько,
+    сколько вопросов выбрано из банка. Без этого поля урок с банком вопросов
+    считается уроком-рассказом: пересказа нет вовсе.
+    """
+    return bool((load().get(str(lesson_id or "")) or {}).get("retell"))
+
+
 def phrases(lesson_id):
     """Фразы урока в формате tasks_a2.json (ru / en / rule / why)."""
     return list((get(lesson_id) or {}).get("phrases") or [])
@@ -277,6 +291,11 @@ def tasks_count(lesson_id):
         # сколько вопросов выбрано из банка: рассказ услышал —
         # отвечаешь на вопросы по нему. Живого разговора тут нет.
         if has_quiz(lesson_id):
+            # §167: аудирование — сначала пересказ (одно задание), потом
+            # вопросы по деталям. Раньше здесь стоял только len(ask), и
+            # пересказ в счёт не попадал.
+            if retell_first(lesson_id):
+                return 1 + len(ask(lesson_id))
             return len(ask(lesson_id))
         # §144 (06.12.2026): фразы на перевод выключены — урок идёт диалогом.
         # Заданий столько же, сколько ВОПРОСОВ, плюс реплики разговора.

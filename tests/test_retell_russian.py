@@ -55,7 +55,10 @@ def load_story():
     path = os.path.join(ROOT, "data", "lessons_a0.json")
     with open(path, encoding="utf-8") as fh:
         data = json.load(fh)
-    return list(data["lessons"]["1.5"]["story"])
+    # 🔴 §167 (13.12.2026): урок «At the door» после перенумерации §158 —
+    # это 1.11, а не 1.5 (в 1.5 теперь урок-основа «I have a cat»). Тест
+    # искал рассказ про дверь в чужом уроке и падал ещё до правок §167.
+    return list(data["lessons"]["1.11"]["story"])
 
 
 STORY = load_story()
@@ -85,7 +88,11 @@ def make_app(tasks_done=0, story=True, active=True, has_tasks=True):
                           active=active)
     app.lesson = types.SimpleNamespace(current=lambda: session)
     app._credit_task = lambda *_a, **_k: (app.credited.append(1), True)[1]
-    app._story_words = App._story_words              # classmethod
+    app._story_words = App._story_words
+    # §167 (13.12.2026): пересказ судится ФРАЗОЙ, а не числом слов —
+    # заглушка обязана иметь новые методы (грабля «SimpleNamespace»).
+    app._retold_in_phrase = App._retold_in_phrase   # classmethod: уже привязан
+    app._story_retell_hint = lambda *a, **k: None              # classmethod
     app.teacher_name = "Verbot"
     app.messages = []
     app.said = []

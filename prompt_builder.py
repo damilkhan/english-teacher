@@ -362,6 +362,29 @@ and wait for a full sentence — then go on with the next question.
 """
 
 
+# 🔴 §167 (13.12.2026). УРОК-АУДИРОВАНИЕ (тип listening): первый разговор о
+# рассказе — ПЕРЕСКАЗ ученика, и только потом вопросы по деталям. Решение
+# ученика: «сначала перескажи своими словами, потом 3 вопроса — но суди
+# фразу, а не память». До этого у аудирования не было банка вопросов вовсе.
+STORY_RETELL_TEMPLATE = """
+\n\U0001F3A7 THIS IS A LISTENING LESSON. The story below is told by the
+application, word by word. Do NOT invent your own story, do NOT add facts and
+do NOT ask the student about his family, job, food or morning. The text below
+is for YOU only, to check his retelling:\n{story}
+\nFIRST TASK is the RETELLING: ask him to tell the story back in his own
+words (Russian or English is fine). Do not give questions yet.
+\nWhen he retells it: praise in ONE short line, do NOT nitpick. Judge the
+PHRASE, not the memory: he may use other words than the story, and "Nina has
+a phone" is as good as "her phone rings". If he only names single words, ask
+ONE short follow-up ("Tell me in a sentence.") and wait for a phrase.
+\nAFTER the retelling ask ONLY these questions, WORD FOR WORD, one per reply:
+{questions}
+{where}
+\nDo not invent other questions. If his answer is correct IN MEANING, praise
+it and do NOT correct it. Never write "You said X, but the story says Y".
+"""
+
+
 def _story_block(lesson):
     """Блок «готовый рассказ урока-аудирования» (§97.2).
 
@@ -439,6 +462,10 @@ def _scene_block(lesson):
         done = int(lesson.get("ask_done") or 0)
     except (TypeError, ValueError):
         done = 0
+    if lesson.get("retell"):
+        # §167: ПЕРВОЕ задание аудирования — пересказ, а не вопрос. Без
+        # сдвига модель считала вопрос 1 уже отвеченным и начинала со 2-го.
+        done = max(0, done - 1)
     done = max(0, min(len(questions), done))
     rows = []
     for i, q in enumerate(questions):
@@ -449,6 +476,10 @@ def _scene_block(lesson):
         else:
             rows.append("%d. %s" % (i + 1, q))
     numbered = "\r\n".join(rows)
+    # §167: подсказка для фазы ПЕРЕСКАЗА (аудирование): вопросы ещё не задаём.
+    where_quiz_first = ("The retelling is done: praise it in ONE short line, then ask number 1 and wait."
+                        if done < len(questions) else
+                        "All questions are answered. Do not ask anything.")
     # 🔴 §144 (06.12.2026): фаза ЖИВОГО РАЗГОВОРА. Вопросы из файла
     # прозвучали — дальше обычный разговор: бот спрашивает по СЛОВАМ ученика
     # и по теме урока. Никаких «Task 4/7. Say it in English».
@@ -478,6 +509,16 @@ def _scene_block(lesson):
     if lesson.get("quiz"):
         # 🔴 §146: урок-рассказ. Рассказ уже прозвучал от приложения,
         # вопросы выбраны из БАНКА — модель спрашивает только их.
+        # 🔴 §167: но у АУДИРОВАНИЯ первый ответ — ПЕРЕСКАЗ, вопросы идут
+        # после него. Пока пересказа нет, блок про вопросы только мешает:
+        # модель начинает опрос вместо «расскажи своими словами».
+        if lesson.get("retell") and not lesson.get("retold"):
+            story_rows = ["- %s" % str(row.get("en") if isinstance(row, dict)
+                                      else row).strip()
+                          for row in (lesson.get("story") or ())]
+            return STORY_RETELL_TEMPLATE.format(
+                story="\r\n".join([r for r in story_rows if r != "- "]) or "-",
+                questions=numbered or "-", where=where_quiz_first)
         if lesson.get("scene_answer_in"):
             where_quiz = ("The student has just answered the LAST question. "
                           "Confirm it in ONE short line and ask NOTHING: the "
@@ -685,6 +726,11 @@ def _task_cycle_block(lesson):
     # task...») на первом же ответе велел бы хвалить и ЗАМОЛЧАТЬ — до рассказа
     # дело не дошло бы. Поэтому здесь молчим.
     if lesson.get("story") and not lesson.get("ask"):
+        return ""
+    # §167: аудирование, пересказа ещё НЕТ — счётчик «Task 1 of 4» на первом
+    # же ответе велел бы хвалить и молчать. Задание («перескажи») ведёт блок
+    # рассказа, поэтому здесь молчим.
+    if lesson.get("retell") and not lesson.get("retold"):
         return ""
     # 🔴 §144 (06.12.2026): фаза ЖИВОГО РАЗГОВОРА. Счётчик «Task 4 of 6»
     # здесь только путал: ученик видел «Задание 4/7» тогда, когда разговор

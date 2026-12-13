@@ -551,7 +551,35 @@
     "Mark says: Thank you! See you on Monday."
    ],
    "ask": [],
-   "phrases": []
+   "phrases": [],
+   "quiz": [
+    "Where is Nina?",
+    "What rings at Nina's home?",
+    "Who asks for the email address?",
+    "What does Mark ask Nina?",
+    "What is Nina's email address?",
+    "What does Mark write?",
+    "Who gives the email address?",
+    "What does Nina say about the address?",
+    "What does Mark say to Nina?",
+    "When does Mark see Nina?",
+    "What does Nina's phone do?"
+   ],
+   "answers": {
+    "Where is Nina?": "She is at home.",
+    "What rings at Nina's home?": "Her phone rings.",
+    "Who asks for the email address?": "Mark asks for it.",
+    "What does Mark ask Nina?": "He asks for her email address.",
+    "What is Nina's email address?": "It is anna at mail dot com.",
+    "What does Mark write?": "He writes A, N, N, A.",
+    "Who gives the email address?": "Nina gives her email address.",
+    "What does Nina say about the address?": "She says that is right.",
+    "What does Mark say to Nina?": "He says thank you.",
+    "When does Mark see Nina?": "On Monday.",
+    "What does Nina's phone do?": "Her phone rings."
+   },
+   "retell": true,
+   "note": "§167 (13.12.2026): урок-АУДИРОВАНИЕ. Рассказ звучит голосом, текста на экране нет. Первое задание — пересказ своими словами, дальше 3 вопроса из банка по деталям. Поле retell=true говорит приложению, что пересказ идёт ПЕРВЫМ."
   },
   "3.5": {
    "topic": "Introducing Yourself",
@@ -575,7 +603,37 @@
     "John says: Great! We are friends now."
    ],
    "ask": [],
-   "phrases": []
+   "phrases": [],
+   "quiz": [
+    "Where are Emma and John?",
+    "Who is the girl at school?",
+    "What is the girl's name?",
+    "What is the boy's name?",
+    "What does Emma ask John?",
+    "Where is John from?",
+    "What is John's town like?",
+    "Where does Emma live?",
+    "What is near the sea?",
+    "What do Emma and John say first?",
+    "When are Emma and John friends?",
+    "What city does Emma live in?"
+   ],
+   "answers": {
+    "Where are Emma and John?": "They are at a new school.",
+    "Who is the girl at school?": "Emma is the girl.",
+    "What is the girl's name?": "Her name is Emma.",
+    "What is the boy's name?": "His name is John.",
+    "What does Emma ask John?": "She asks where he is from.",
+    "Where is John from?": "He is from a small town near the sea.",
+    "What is John's town like?": "It is small and near the sea.",
+    "Where does Emma live?": "She lives near the school.",
+    "What is near the sea?": "John's small town is near the sea.",
+    "What do Emma and John say first?": "They say hello.",
+    "When are Emma and John friends?": "They are friends now.",
+    "What city does Emma live in?": "She lives in this city."
+   },
+   "retell": true,
+   "note": "§167 (13.12.2026): урок-АУДИРОВАНИЕ. Рассказ звучит голосом, текста на экране нет. Первое задание — пересказ своими словами, дальше 3 вопроса из банка по деталям. Поле retell=true говорит приложению, что пересказ идёт ПЕРВЫМ."
   },
   "4.4": {
    "topic": "Numbers, Age & Phone",
@@ -599,7 +657,35 @@
     "Sara says: Good. See you!"
    ],
    "ask": [],
-   "phrases": []
+   "phrases": [],
+   "quiz": [
+    "Who wants to call Sara?",
+    "What does Sam ask Sara?",
+    "What number does Sara say?",
+    "When does Sam call Sara?",
+    "What does Sam say to Sara?",
+    "Who says the phone number?",
+    "What is Sara's phone number?",
+    "What does Sam want?",
+    "What does Sara say about the number?",
+    "Who calls Sara?",
+    "What will Sam do at seven?"
+   ],
+   "answers": {
+    "Who wants to call Sara?": "Sam wants to call her.",
+    "What does Sam ask Sara?": "He asks her phone number.",
+    "What number does Sara say?": "She says five, five, two, one, oh, nine.",
+    "When does Sam call Sara?": "At seven.",
+    "What does Sam say to Sara?": "He says thank you.",
+    "Who says the phone number?": "Sara says the number.",
+    "What is Sara's phone number?": "It is five, five, two, one, oh, nine.",
+    "What does Sam want?": "He wants to call Sara.",
+    "What does Sara say about the number?": "She says that is right.",
+    "Who calls Sara?": "Sam calls her.",
+    "What will Sam do at seven?": "He will call Sara."
+   },
+   "retell": true,
+   "note": "§167 (13.12.2026): урок-АУДИРОВАНИЕ. Рассказ звучит голосом, текста на экране нет. Первое задание — пересказ своими словами, дальше 3 вопроса из банка по деталям. Поле retell=true говорит приложению, что пересказ идёт ПЕРВЫМ."
   },
   "5.5": {
    "topic": "Colors & Objects",
