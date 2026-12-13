@@ -859,33 +859,44 @@
      "why": "Прилагательные после is: is small and old."
     }
    ],
-   "scene": [
-    {
-     "who": "John",
-     "en": "Where are you from?"
-    },
-    {
-     "who": "Emma",
-     "en": "I am from Russia. And you?"
-    },
-    {
-     "who": "John",
-     "en": "I am from Russia too. I live in a big city."
-    },
-    {
-     "who": "Emma",
-     "en": "My city is small. My home is old."
-    },
-    {
-     "who": "John",
-     "en": "My country is big and beautiful."
-    }
+   "ask": [],
+   "story": [
+    "John is from a small town in the north.",
+    "His town is old and quiet.",
+    "Emma lives in a big city near the sea.",
+    "Her city is big and noisy.",
+    "Their country is Russia, and it is very big.",
+    "Here at school John and Emma talk about home every day."
    ],
-   "ask": [
-    "Where are you from?",
-    "Where do you live?",
-    "What is your city like?"
-   ]
+   "quiz": [
+    "Where is John from?",
+    "What is John's town like?",
+    "Who is from a small town?",
+    "Where does Emma live?",
+    "What is Emma's city like?",
+    "Who lives in a big city?",
+    "What country are John and Emma from?",
+    "What is their country like?",
+    "Where do John and Emma talk about home?",
+    "When do John and Emma talk about home?",
+    "What does Emma talk about at school?",
+    "What is near Emma's city?"
+   ],
+   "note": "§146 (06.12.2026): урок-РАССКАЗ. Текст — повествование (НЕ диалог), читает ученик сам, голосом НЕ озвучиваем. Вопросы — из банка, 5 случайных за запуск.",
+   "answers": {
+    "Where is John from?": "He is from a small town in the north.",
+    "What is John's town like?": "It is old and quiet.",
+    "Who is from a small town?": "John is from a small town.",
+    "Where does Emma live?": "She lives in a big city near the sea.",
+    "What is Emma's city like?": "It is big and noisy.",
+    "Who lives in a big city?": "Emma lives in a big city.",
+    "What country are John and Emma from?": "They are from Russia.",
+    "What is their country like?": "It is very big.",
+    "Where do John and Emma talk about home?": "At school.",
+    "When do John and Emma talk about home?": "Every day.",
+    "What does Emma talk about at school?": "She talks about home.",
+    "What is near Emma's city?": "The sea is near her city."
+   }
   },
   "3.3": {
    "topic": "Nice to meet you",
@@ -931,33 +942,45 @@
      "why": "Перед language нужен the."
     }
    ],
-   "scene": [
-    {
-     "who": "John",
-     "en": "Hi! This is my friend Emma."
-    },
-    {
-     "who": "Emma",
-     "en": "Hello! Nice to meet you."
-    },
-    {
-     "who": "John",
-     "en": "Nice to meet you too. Emma is a student."
-    },
-    {
-     "who": "Emma",
-     "en": "I learn the English language. It is very interesting."
-    },
-    {
-     "who": "John",
-     "en": "Welcome! Here is my photo."
-    }
+   "ask": [],
+   "story": [
+    "A new student, Kate, comes to John's class today.",
+    "John introduces Kate to his friend Emma.",
+    "Emma is very glad to meet Kate, and Kate smiles.",
+    "Kate learns the English language at school.",
+    "Her lessons are interesting, and her English is good.",
+    "After class John shows a photo of the sea.",
+    "The photo is beautiful, and Emma welcomes Kate to the class."
    ],
-   "ask": [
-    "Why do you learn English?",
-    "What is your friend like?",
-    "What do you say to a new friend?"
-   ]
+   "quiz": [
+    "Who comes to John's class today?",
+    "Who is the new student?",
+    "Who does John introduce to Emma?",
+    "Why does Kate smile?",
+    "What does Kate learn at school?",
+    "What are Kate's lessons like?",
+    "What is Kate's English like?",
+    "Who shows a photo after class?",
+    "What is in the photo?",
+    "What is the photo like?",
+    "When does John show the photo?",
+    "Who welcomes Kate to the class?"
+   ],
+   "note": "§146 (06.12.2026): урок-РАССКАЗ. Текст — повествование (НЕ диалог), читает ученик сам, голосом НЕ озвучиваем. Вопросы — из банка, 5 случайных за запуск.",
+   "answers": {
+    "Who comes to John's class today?": "Kate comes to John's class.",
+    "Who is the new student?": "Kate is the new student.",
+    "Who does John introduce to Emma?": "John introduces Kate.",
+    "Why does Kate smile?": "Emma is glad to meet her, so Kate smiles.",
+    "What does Kate learn at school?": "She learns the English language.",
+    "What are Kate's lessons like?": "They are interesting.",
+    "What is Kate's English like?": "It is good.",
+    "Who shows a photo after class?": "John shows a photo.",
+    "What is in the photo?": "The sea is in the photo.",
+    "What is the photo like?": "The photo is beautiful.",
+    "When does John show the photo?": "After class.",
+    "Who welcomes Kate to the class?": "Emma welcomes Kate."
+   }
   },
   "3.4": {
    "topic": "I'm not / Are you…?",
@@ -1003,33 +1026,44 @@
      "why": "a little — «немного», стоит после English."
     }
    ],
-   "scene": [
-    {
-     "who": "John",
-     "en": "Are you a student?"
-    },
-    {
-     "who": "Emma",
-     "en": "Yes, I am a student. Are you a student too?"
-    },
-    {
-     "who": "John",
-     "en": "No, I am not a student. I work in a school."
-    },
-    {
-     "who": "Emma",
-     "en": "Do you speak English?"
-    },
-    {
-     "who": "John",
-     "en": "Yes. I speak English a little. I learn every day."
-    }
+   "ask": [],
+   "story": [
+    "John is not a student. He works in a big school.",
+    "Emma is a student, and she learns Russian at school.",
+    "John speaks English well, and he speaks Russian a little.",
+    "Emma speaks Russian well, but her English is not good.",
+    "Every day Emma learns ten new words.",
+    "John helps Emma after class, and they speak English together."
    ],
-   "ask": [
-    "Where do you work?",
-    "How well do you speak English?",
-    "What is your job?"
-   ]
+   "quiz": [
+    "Who works in a big school?",
+    "Where does John work?",
+    "What does John do at school?",
+    "What does Emma learn at school?",
+    "How well does John speak English?",
+    "How well does John speak Russian?",
+    "What is Emma's English like?",
+    "What does Emma speak well?",
+    "How many words does Emma learn every day?",
+    "When does John help Emma?",
+    "Who helps Emma after class?",
+    "What do John and Emma do together?"
+   ],
+   "note": "§146 (06.12.2026): урок-РАССКАЗ. Текст — повествование (НЕ диалог), читает ученик сам, голосом НЕ озвучиваем. Вопросы — из банка, 5 случайных за запуск.",
+   "answers": {
+    "Who works in a big school?": "John works in a big school.",
+    "Where does John work?": "He works in a big school.",
+    "What does John do at school?": "He works there.",
+    "What does Emma learn at school?": "She learns Russian.",
+    "How well does John speak English?": "He speaks English well.",
+    "How well does John speak Russian?": "He speaks Russian a little.",
+    "What is Emma's English like?": "It is not good.",
+    "What does Emma speak well?": "She speaks Russian well.",
+    "How many words does Emma learn every day?": "She learns ten new words.",
+    "When does John help Emma?": "He helps her after class.",
+    "Who helps Emma after class?": "John helps Emma.",
+    "What do John and Emma do together?": "They speak English together."
+   }
   },
   "4.1": {
    "topic": "0–10",

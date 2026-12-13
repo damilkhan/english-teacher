@@ -37,9 +37,21 @@ import lesson as lesson_mod                                    # noqa: E402
 import lesson_material                                         # noqa: E402
 
 FAILED = []
-# 🔴 §146 (06.12.2026): 3.1 стал уроком-РАССКАЗОМ (вопросы из банка).
-# Счёт вопросов по материалу проверяем на обычном уроке 3.2.
-LESSON = "3.2"
+def _scene_lesson():
+    """Первый урок, который ещё со СЦЕНОЙ (3 вопроса, без банка, не основа).
+
+    §164 (13.12.2026): 3.1 стал рассказом, теперь и 3.2-3.4 — тоже. Номер
+    урока в тесте ХАРДКОДИТЬ НЕЛЬЗЯ: он то и дело переезжает (грабля §119).
+    """
+    for _lid, _mat in sorted(lesson_material.load().items()):
+        if _mat.get("quiz") or _mat.get("kind") == "basics":
+            continue
+        if _mat.get("scene") and len(_mat.get("ask") or []) == 3:
+            return _lid
+    return ""
+
+
+LESSON = _scene_lesson()
 
 
 def check(name, ok, detail=""):
@@ -133,7 +145,7 @@ def main():
     check("пустой вопрос не судим",
           app._question_is_material(QuietSession(), ""), "пусто")
 
-    print("\n[2] Живой сценарий урока 3.2 — ответ на выдуманный вопрос")
+    print("\n[2] Живой сценарий урока %s — ответ на выдуманный вопрос" % LESSON)
     ses = QuietSession()
     app = build(ses)
     app._question_being_answered = "That is correct. What is your full name?"
