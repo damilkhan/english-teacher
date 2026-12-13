@@ -115,11 +115,26 @@ def main():
                   "про себя" in bridge.lower(), bridge)
             bridged += 1
     # 🔴 §164-165 (13.12.2026): уроки 3.2-3.4 и 4.1-4.3 стали уроками-РАССКАЗАМИ
-    # (вопросы из банка quiz, поле ask пустое). Уроков со сценой стало меньше:
-    # было 30 / 90 вопросов, стало 28 / 84. Порог — это только страховка от
-    # МАССОВОЙ потери материала, а не норма; каждая связка проверена выше.
-    check("связка есть у всех уроков с вопросами: %d" % bridged, bridged >= 25,
+    # (вопросы из банка quiz, поле ask пустое). Уроков со сценой стало меньше.
+    # 🔴 §169 (13.12.2026): то же с 5.1-5.4, дальше будет с каждым блоком —
+    # решение ученика «урок = рассказ + банк вопросов». Поэтому порог считает
+    # ВОПРОСЫ МАТЕРИАЛА ЦЕЛИКОМ: у урока со сценой — ask, у рассказа — quiz.
+    # Это по-прежнему только страховка от МАССОВОЙ потери, а не норма:
+    # каждая связка и каждый банк проверены выше.
+    bank_lessons = 0
+    bank_questions = 0
+    for path, level in FILES:
+        for _lid, mat in lessons_of(path).items():
+            if not isinstance(mat, dict):
+                continue
+            quiz = [str(q) for q in (mat.get("quiz") or ()) if str(q).strip()]
+            if quiz:
+                bank_lessons += 1
+                bank_questions += len(quiz)
+    check("связка есть у всех уроков со СЦЕНОЙ: %d" % bridged, bridged >= 10,
           bridged)
+    check("уроков с вопросами (сцена + банк): %d" % (bridged + bank_lessons),
+          bridged + bank_lessons >= 25, bridged + bank_lessons)
 
     block = prompt_builder._scene_block({
         "scene": [{"who": "Tom", "en": "My name is Tom."}],
@@ -131,7 +146,8 @@ def main():
           "Never ask about the student" not in block, "старый запрет на месте")
 
     print("\n[-] Итог")
-    check("вопросов проверено: %d" % total, total >= 80, total)
+    check("вопросов проверено: %d" % (total + bank_questions),
+          total + bank_questions >= 80, total + bank_questions)
     check("в старом материале не осталось вопросов про имя героя",
           not [q for q in seen if "anna" in q or "tom" in q], seen)
 

@@ -1447,33 +1447,45 @@
      "why": "dark + цвет: тёмный оттенок."
     }
    ],
-   "scene": [
-    {
-     "who": "Peter",
-     "en": "What is your favorite color?"
-    },
-    {
-     "who": "Kate",
-     "en": "My favorite color is blue. The sky is blue."
-    },
-    {
-     "who": "Peter",
-     "en": "I like green and yellow."
-    },
-    {
-     "who": "Kate",
-     "en": "My bag is dark brown."
-    },
-    {
-     "who": "Peter",
-     "en": "My phone is black and white."
-    }
+   "ask": [],
+   "story": [
+    "Kate and Peter paint their room on Sunday.",
+    "Kate likes light blue, and blue is her favorite color.",
+    "Peter takes a black brush and a white brush.",
+    "The wall is white now, and the door is dark brown.",
+    "Kate paints a green tree and a yellow sun on the wall.",
+    "Peter's hands are grey and red.",
+    "Kate laughs and gives him a clean brush."
    ],
-   "ask": [
-    "What is your favorite color?",
-    "What color is the sky today?",
-    "What color is your bag?"
-   ]
+   "quiz": [
+    "What is Kate's favorite color?",
+    "Which color does Kate like?",
+    "What do Kate and Peter paint?",
+    "When do they paint their room?",
+    "What color are Peter's hands?",
+    "Why are Peter's hands grey and red?",
+    "What does Kate paint on the wall?",
+    "What is dark brown?",
+    "What color is the sun?",
+    "What color is the tree?",
+    "What does Kate give Peter?",
+    "Why does Kate laugh?"
+   ],
+   "note": "§146 (06.12.2026): урок-РАССКАЗ. Текст — повествование (НЕ диалог), читает ученик сам, голосом НЕ озвучиваем. Вопросы — из банка, 5 случайных за запуск.",
+   "answers": {
+    "What is Kate's favorite color?": "Blue is her favorite color.",
+    "Which color does Kate like?": "Kate likes light blue.",
+    "What do Kate and Peter paint?": "They paint their room.",
+    "When do they paint their room?": "They paint it on Sunday.",
+    "What color are Peter's hands?": "His hands are grey and red.",
+    "Why are Peter's hands grey and red?": "Peter takes the black and white brushes.",
+    "What does Kate paint on the wall?": "She paints a green tree and a yellow sun.",
+    "What is dark brown?": "The door is dark brown.",
+    "What color is the sun?": "The sun is yellow.",
+    "What color is the tree?": "The tree is green.",
+    "What does Kate give Peter?": "She gives him a clean brush.",
+    "Why does Kate laugh?": "Peter's hands are grey and red."
+   }
   },
   "5.2": {
    "topic": "What color is it?",
@@ -1518,33 +1530,45 @@
      "why": "These + множественное число, дальше are."
     }
    ],
-   "scene": [
-    {
-     "who": "Peter",
-     "en": "What is this?"
-    },
-    {
-     "who": "Kate",
-     "en": "This is a pen. It is pink."
-    },
-    {
-     "who": "Peter",
-     "en": "What color is it?"
-    },
-    {
-     "who": "Kate",
-     "en": "It is pink. These things are white."
-    },
-    {
-     "who": "Peter",
-     "en": "This is a purple notebook."
-    }
+   "ask": [],
+   "story": [
+    "Peter gives Kate a big box full of small things.",
+    "Kate opens it and takes out a pink pencil and a purple pen.",
+    "There is an orange notebook and some white paper in the box too.",
+    "Peter asks about the color of each thing.",
+    "Kate puts the pink pencil and the purple pen on the table.",
+    "She shows Peter the orange notebook and the white paper.",
+    "Peter likes the pink pencil best, and Kate gives it to him."
    ],
-   "ask": [
-    "What color is your pen?",
-    "What color is your phone?",
-    "What color are your things?"
-   ]
+   "quiz": [
+    "What color is Kate's pencil?",
+    "What is purple?",
+    "What is orange in the box?",
+    "What is white?",
+    "What does Peter give Kate?",
+    "What does Kate take out of the box?",
+    "What does Peter ask about?",
+    "Which thing does Peter like best?",
+    "Who gives Kate the box?",
+    "Where does Kate put the pencil?",
+    "Why is the box full?",
+    "How many things does Kate show Peter?"
+   ],
+   "note": "§146 (06.12.2026): урок-РАССКАЗ. Текст — повествование (НЕ диалог), читает ученик сам, голосом НЕ озвучиваем. Вопросы — из банка, 5 случайных за запуск.",
+   "answers": {
+    "What color is Kate's pencil?": "A pink pencil.",
+    "What is purple?": "Kate's pen is purple.",
+    "What is orange in the box?": "The notebook is orange.",
+    "What is white?": "The paper is white.",
+    "What does Peter give Kate?": "A big box full of things.",
+    "What does Kate take out of the box?": "A pink pencil and a purple pen.",
+    "What does Peter ask about?": "He asks about the color of each thing.",
+    "Which thing does Peter like best?": "The pink pencil.",
+    "Who gives Kate the box?": "Peter gives her the box.",
+    "Where does Kate put the pencil?": "On the table.",
+    "Why is the box full?": "It has many things.",
+    "How many things does Kate show Peter?": "Four things."
+   }
   },
   "5.3": {
    "topic": "This is a pen",
@@ -1589,33 +1613,45 @@
      "why": "На стене — on the wall."
     }
    ],
-   "scene": [
-    {
-     "who": "Peter",
-     "en": "This is a cup. The cup is on the table."
-    },
-    {
-     "who": "Kate",
-     "en": "This is a bottle. Water is in the bottle."
-    },
-    {
-     "who": "Peter",
-     "en": "Is this tea?"
-    },
-    {
-     "who": "Kate",
-     "en": "No, this is not tea. This is coffee."
-    },
-    {
-     "who": "Peter",
-     "en": "The clock is on the wall, and the lamp is on the table."
-    }
+   "ask": [],
+   "story": [
+    "Kate stands near the window and looks at the clock.",
+    "It is eight o'clock in the morning.",
+    "Peter puts a cup, a bottle of water and a small lamp on the table.",
+    "The lamp is near the wall, next to a chair.",
+    "Kate takes the cup and drinks her tea.",
+    "Peter drinks hot coffee, and Kate drinks water.",
+    "The clock on the wall shows eight, and this is their morning."
    ],
-   "ask": [
-    "Where is your cup now?",
-    "What is in your cup now?",
-    "What is on your wall?"
-   ]
+   "quiz": [
+    "Where does Kate stand?",
+    "What does Kate look at?",
+    "What does the clock show?",
+    "What does Peter put on the table?",
+    "Where is the lamp?",
+    "What does Kate drink?",
+    "What does Peter drink?",
+    "What does Kate take?",
+    "What is on the wall?",
+    "Why does Kate take the cup?",
+    "Who puts the bottle on the table?",
+    "What is next to the chair?"
+   ],
+   "note": "§146 (06.12.2026): урок-РАССКАЗ. Текст — повествование (НЕ диалог), читает ученик сам, голосом НЕ озвучиваем. Вопросы — из банка, 5 случайных за запуск.",
+   "answers": {
+    "Where does Kate stand?": "Near the window.",
+    "What does Kate look at?": "The clock.",
+    "What does the clock show?": "It shows eight.",
+    "What does Peter put on the table?": "A cup, a bottle and a lamp.",
+    "Where is the lamp?": "Near the wall.",
+    "What does Kate drink?": "She drinks tea.",
+    "What does Peter drink?": "He drinks coffee.",
+    "What does Kate take?": "The cup.",
+    "What is on the wall?": "The clock is on the wall.",
+    "Why does Kate take the cup?": "She drinks her tea.",
+    "Who puts the bottle on the table?": "Peter puts the bottle on the table.",
+    "What is next to the chair?": "The lamp is next to the chair."
+   }
   },
   "5.4": {
    "topic": "My things",
@@ -1661,33 +1697,45 @@
      "why": "Open без to: глагол-команда."
     }
    ],
-   "scene": [
-    {
-     "who": "Peter",
-     "en": "My bag has a book, a key and my glasses."
-    },
-    {
-     "who": "Kate",
-     "en": "Is your computer in the bag too?"
-    },
-    {
-     "who": "Peter",
-     "en": "Yes. I carry my computer every day."
-    },
-    {
-     "who": "Kate",
-     "en": "Give me the book, please."
-    },
-    {
-     "who": "Peter",
-     "en": "Here it is. The key is in my pocket."
-    }
+   "ask": [],
+   "story": [
+    "Peter carries a big bag to school every day.",
+    "In his bag there is a book, a computer and a small picture.",
+    "The picture shows his favorite place.",
+    "His keys are not in the bag, they are in his pocket.",
+    "Kate opens her bag and takes out her glasses.",
+    "She closes the bag and gives Peter his book.",
+    "Peter opens the book and looks at the picture."
    ],
-   "ask": [
-    "What is in your bag?",
-    "Where do you keep your keys?",
-    "What do you keep in your bag?"
-   ]
+   "quiz": [
+    "What does Peter carry to school?",
+    "What is in Peter's bag?",
+    "What does the picture show?",
+    "Where are Peter's keys?",
+    "What does Kate take out of her bag?",
+    "Why does Kate open her bag?",
+    "What does Kate give Peter?",
+    "What does Peter do with the book?",
+    "Who carries a big bag?",
+    "What is in Peter's pocket?",
+    "Whose glasses are in the bag?",
+    "What does Peter look at?"
+   ],
+   "note": "§146 (06.12.2026): урок-РАССКАЗ. Текст — повествование (НЕ диалог), читает ученик сам, голосом НЕ озвучиваем. Вопросы — из банка, 5 случайных за запуск.",
+   "answers": {
+    "What does Peter carry to school?": "A big bag.",
+    "What is in Peter's bag?": "A book, a computer and a picture.",
+    "What does the picture show?": "His favorite place.",
+    "Where are Peter's keys?": "They are in his pocket.",
+    "What does Kate take out of her bag?": "Her glasses.",
+    "Why does Kate open her bag?": "She takes out her glasses.",
+    "What does Kate give Peter?": "His book.",
+    "What does Peter do with the book?": "He opens it and looks at the picture.",
+    "Who carries a big bag?": "Peter carries a big bag.",
+    "What is in Peter's pocket?": "His keys.",
+    "Whose glasses are in the bag?": "Kate's glasses are in the bag.",
+    "What does Peter look at?": "The picture."
+   }
   },
   "6.1": {
    "topic": "in / on / under",
