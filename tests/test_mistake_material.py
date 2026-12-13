@@ -124,10 +124,28 @@ def main():
     check("ошибка во ВТОРОМ предложении осталась",
           len(got.get("errors") or []) == 1, got.get("errors"))
 
-    print("\n[5] Вне фазы вопросов фильтр не мешает")
+    print("\n[5] Сторож не зависит от ФАЗЫ урока (§163.1)")
+    # §163.1: правка дословной фразы урока неверна в ЛЮБОЙ фазе — и в
+    # вопросах, и в разговоре, и на фразах. Материала нет — молчим.
+    for phase in (lesson_mod.TASK_ASK, lesson_mod.TASK_TALK,
+                  lesson_mod.TASK_TRANSLATE):
+        got = controller(phase=phase)._clean_analysis(
+            analysis([invent]), "Sam has the phone")
+        check("фаза %s: «the phone -> a phone» выброшена" % phase,
+              not (got.get("errors") or []), got.get("errors"))
+        got = controller(phase=phase)._clean_analysis(
+            analysis([poss]), "the key is in the sam's pocket")
+        check("фаза %s: настоящая ошибка осталась" % phase,
+              len(got.get("errors") or []) == 1, got.get("errors"))
+
+    print("\n[6] Правка НАСТОЯЩЕЙ ошибки в фразе урока не блокируется")
+    # ученик исказил фразу задания: «is» пропущено — правка не спор
     got = controller(phase=lesson_mod.TASK_TRANSLATE)._clean_analysis(
-        analysis([invent]), "Sam has the phone")
-    check("в фазе фраз артикль остаётся ошибкой",
+        analysis([{"wrong": "the key in his pocket",
+                  "correct": "The key is in his pocket.",
+                  "rule": "verb_form", "note": "missed the verb"}]),
+        "the key in his pocket")
+    check("правка искажённой фразы осталась",
           len(got.get("errors") or []) == 1, got.get("errors"))
 
     print("\n" + "=" * 62)

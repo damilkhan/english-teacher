@@ -1267,10 +1267,14 @@ class ChatController:
             # 🔴 §163 (12.12.2026, живой урок 1.4): у урока-РАССКАЗА
             # сцены нет, поэтому защита §90 выше не включается, и выдумки
             # Аналитика шли прямо в базу. Не пишем правку, которая
-            # спорит с рассказом: «the phone -> a phone», когда ученик
-            # ответил дословно как в рассказе («Sam has the phone»).
-            if quiz_ask and (self._contradicts_material(item)
-                             or self._said_matches_material(item, said)):
+            # спорит с материалом урока: «the phone -> a phone», когда
+            # ученик ответил дословно как в рассказе («Sam has the
+            # phone»).
+            # Привязки к ФАЗЕ нет нарочно: правка дословной фразы
+            # урока неверна в любой фазе и на любой карте. Если
+            # материала с рассказом нет, оба сторожа молчат.
+            if (self._contradicts_material(item)
+                    or self._said_matches_material(item, said)):
                 dropped.append(item)
                 continue
             keep.append(item)
