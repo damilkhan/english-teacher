@@ -1781,33 +1781,45 @@
      "why": "next to — «рядом с», два слова."
     }
    ],
-   "scene": [
-    {
-     "who": "Nick",
-     "en": "Where is the pen?"
-    },
-    {
-     "who": "Mary",
-     "en": "The pen is in the bag."
-    },
-    {
-     "who": "Nick",
-     "en": "And the book? Is it on the table?"
-    },
-    {
-     "who": "Mary",
-     "en": "No, the book is under the table."
-    },
-    {
-     "who": "Nick",
-     "en": "The chair is next to the table, and the box is behind it."
-    }
+   "ask": [],
+   "story": [
+    "Nick and Mary play a game in their room.",
+    "Nick puts a red ball on the table.",
+    "Mary puts her book under the chair, next to her bag.",
+    "The cat sits between the chair and the wall.",
+    "Mary looks behind the door and finds her pen.",
+    "Nick stands in front of the window and looks outside.",
+    "The clock is above the door, and the cat is inside the box."
    ],
-   "ask": [
-    "Where is your pen?",
-    "Where is your book?",
-    "Where is your chair?"
-   ]
+   "quiz": [
+    "Where do Nick and Mary play?",
+    "What does Nick put on the table?",
+    "What is under the chair?",
+    "What is next to Mary's bag?",
+    "Where does the cat sit?",
+    "What is between the chair and the wall?",
+    "Where is Mary's pen?",
+    "What does Mary find behind the door?",
+    "Where does Nick stand?",
+    "What is above the door?",
+    "What is inside the box?",
+    "Who puts the book under the chair?"
+   ],
+   "note": "§146 (06.12.2026): урок-РАССКАЗ. Текст — повествование (НЕ диалог), читает ученик сам, голосом НЕ озвучиваем. Вопросы — из банка, 5 случайных за запуск.",
+   "answers": {
+    "Where do Nick and Mary play?": "In their room.",
+    "What does Nick put on the table?": "A red ball.",
+    "What is under the chair?": "Mary's book is under the chair.",
+    "What is next to Mary's bag?": "The book is next to her bag.",
+    "Where does the cat sit?": "The cat sits between the chair and the wall.",
+    "What is between the chair and the wall?": "The cat.",
+    "Where is Mary's pen?": "It is behind the door.",
+    "What does Mary find behind the door?": "Her pen.",
+    "Where does Nick stand?": "In front of the window.",
+    "What is above the door?": "The clock is above the door.",
+    "What is inside the box?": "The cat is inside the box.",
+    "Who puts the book under the chair?": "Mary puts the book under the chair."
+   }
   },
   "6.2": {
    "topic": "Where is…?",
@@ -1854,33 +1866,45 @@
      "why": "lost — прошедшее время от lose."
     }
    ],
-   "scene": [
-    {
-     "who": "Nick",
-     "en": "Where is my phone?"
-    },
-    {
-     "who": "Mary",
-     "en": "I do not know. Look in the kitchen."
-    },
-    {
-     "who": "Nick",
-     "en": "I can not see it. I lost my phone."
-    },
-    {
-     "who": "Mary",
-     "en": "Where are your keys?"
-    },
-    {
-     "who": "Nick",
-     "en": "My keys are in the bedroom. My phone is somewhere here."
-    }
+   "ask": [],
+   "story": [
+    "Nick lives in a small flat with his sister Mary.",
+    "Nick can not find his phone in his bedroom.",
+    "He looks for it in the kitchen and in the bathroom.",
+    "Mary looks for the phone everywhere in the flat.",
+    "The phone is somewhere under the table in the kitchen.",
+    "Nick finds it, but he can not see the keys now.",
+    "Mary says the keys are on the shelf."
    ],
-   "ask": [
-    "Where are your keys?",
-    "Where is your phone now?",
-    "Where do you put your keys?"
-   ]
+   "quiz": [
+    "Where does Nick live?",
+    "Who lives with Nick?",
+    "What can not Nick find?",
+    "Where does Nick look for the phone?",
+    "Who looks for the phone everywhere?",
+    "Where is the phone?",
+    "What can not Nick see now?",
+    "Where are the keys?",
+    "Where is the table?",
+    "Why does Nick look everywhere?",
+    "Who finds the phone?",
+    "What does Mary say about the keys?"
+   ],
+   "note": "§146 (06.12.2026): урок-РАССКАЗ. Текст — повествование (НЕ диалог), читает ученик сам, голосом НЕ озвучиваем. Вопросы — из банка, 5 случайных за запуск.",
+   "answers": {
+    "Where does Nick live?": "In a small flat.",
+    "Who lives with Nick?": "His sister Mary.",
+    "What can not Nick find?": "His phone.",
+    "Where does Nick look for the phone?": "In the kitchen and in the bathroom.",
+    "Who looks for the phone everywhere?": "Mary looks everywhere.",
+    "Where is the phone?": "Somewhere under the table in the kitchen.",
+    "What can not Nick see now?": "The keys.",
+    "Where are the keys?": "On the shelf.",
+    "Where is the table?": "In the kitchen.",
+    "Why does Nick look everywhere?": "He can not find his phone.",
+    "Who finds the phone?": "Nick finds the phone.",
+    "What does Mary say about the keys?": "She says they are on the shelf."
+   }
   },
   "6.3": {
    "topic": "Here / there",
@@ -1927,33 +1951,45 @@
      "why": "over there — «вон там», дальше, чем there."
     }
    ],
-   "scene": [
-    {
-     "who": "Nick",
-     "en": "Put the book here, please."
-    },
-    {
-     "who": "Mary",
-     "en": "Here? On the floor?"
-    },
-    {
-     "who": "Nick",
-     "en": "No, on the shelf. Look over there."
-    },
-    {
-     "who": "Mary",
-     "en": "I see it. The shelf is in the corner."
-    },
-    {
-     "who": "Nick",
-     "en": "The shop is far, but my home is nearby."
-    }
+   "ask": [],
+   "story": [
+    "Mary puts a big box on the floor in the corner.",
+    "Nick looks at the box and sees a picture on it.",
+    "There is a shelf near the box, and a drawer next to the fridge.",
+    "Mary puts her cup on the shelf, over there.",
+    "Nick puts his book in the drawer nearby.",
+    "The shop is far from their flat, but the park is here.",
+    "Their favorite place is the corner near the window."
    ],
-   "ask": [
-    "How far is your home from here?",
-    "Where is the shop near your home?",
-    "What is on your table now?"
-   ]
+   "quiz": [
+    "Where does Mary put the box?",
+    "What does Nick see on the box?",
+    "Where is the shelf?",
+    "What is next to the fridge?",
+    "Where does Mary put her cup?",
+    "What does Nick put in the drawer?",
+    "What is far from their flat?",
+    "Where is the park?",
+    "Which place is their favorite?",
+    "What is near the window?",
+    "What is on the floor?",
+    "Who puts the box in the corner?"
+   ],
+   "note": "§146 (06.12.2026): урок-РАССКАЗ. Текст — повествование (НЕ диалог), читает ученик сам, голосом НЕ озвучиваем. Вопросы — из банка, 5 случайных за запуск.",
+   "answers": {
+    "Where does Mary put the box?": "On the floor in the corner.",
+    "What does Nick see on the box?": "A picture.",
+    "Where is the shelf?": "Near the box.",
+    "What is next to the fridge?": "The drawer.",
+    "Where does Mary put her cup?": "On the shelf, over there.",
+    "What does Nick put in the drawer?": "His book.",
+    "What is far from their flat?": "The shop.",
+    "Where is the park?": "It is here, near their flat.",
+    "Which place is their favorite?": "The corner near the window.",
+    "What is near the window?": "The corner is near the window.",
+    "What is on the floor?": "A big box.",
+    "Who puts the box in the corner?": "Mary puts the box in the corner."
+   }
   },
   "7.1": {
    "topic": "Family & People",
