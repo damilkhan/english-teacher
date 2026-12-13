@@ -124,9 +124,11 @@ def main():
     print("\n[4] Сцепка в коде: чистка идёт ДО записи и ДО показа")
     src = open(os.path.join(ROOT, "controllers", "chat_controller.py"),
                encoding="utf-8").read()
-    check("_finish чистит разбор", "analysis = self._clean_analysis(analysis)" in src,
-          "")
-    i_clean = src.find("analysis = self._clean_analysis(analysis)")
+    # §163: в чистку теперь передаётся РЕПЛИКА ученика (чтобы отличить
+    # правку от спора с рассказом) — ожидание обновлено по факту кода.
+    call = "analysis = self._clean_analysis(analysis, user_text)"
+    check("_finish чистит разбор", call in src, "")
+    i_clean = src.find(call)
     i_record = src.find("notes = self._record(user_text, response, analysis)")
     i_emit = src.find("self._emit(self.on_analysis, analysis)")
     check("чистка стоит раньше записи", 0 <= i_clean < i_record,

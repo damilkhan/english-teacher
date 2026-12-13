@@ -32,6 +32,7 @@ import llm_client
 import profile_store
 import exam as exam_mod
 import lesson as lesson_mod
+import lesson_material
 import praise
 import prompt_builder
 import reply_checks
@@ -1175,14 +1176,53 @@ class ChatController:
         words = [w for w in re.findall(r"[a-z']+", text) if len(w) > 1]
         return any(w in known for w in words)
 
-    def _drop_soft_errors(self, analysis):
+    def _said_matches_material(self, item, said=""):
+        """Реплика ученика дословно из урока — правку не пишем (§163).
+
+        Живой урок 1.4: «Sam has the phone» — точно как в рассказе. Любая
+        правка внутри такого предложения спорит с уроком.
+        """
+        lesson = self._lesson if isinstance(self._lesson, dict) else {}
+        lesson_id = str(lesson.get("lesson_id") or "")
+        if not lesson_id or not str(said or "").strip():
+            return False
+        try:
+            return bool(lesson_material.said_matches_material(
+                lesson_id, said, item.get("wrong")))
+        except Exception as exc:                   # noqa: BLE001
+            _log.debug("сверка реплики с рассказом: %s", exc)
+            return False
+
+    def _contradicts_material(self, item):
+        """Правка противоречит рассказу урока? (§163, живой урок 1.4).
+
+        Ученик верно ответил «Sam has the phone» (так в рассказе), а
+        Аналитик предложил «the phone -> a phone». В базу это писать
+        нельзя: следующее занятие дриллило бы несуществующую ошибку.
+        """
+        lesson = self._lesson if isinstance(self._lesson, dict) else {}
+        lesson_id = str(lesson.get("lesson_id") or "")
+        if not lesson_id:
+            return False
+        try:
+            return bool(lesson_material.contradicts_material(
+                lesson_id, item.get("wrong"), item.get("correct")))
+        except Exception as exc:                   # noqa: BLE001
+            _log.debug("сверка правки с рассказом: %s", exc)
+            return False
+
+    def _drop_soft_errors(self, analysis, said=""):
         """Убрать из разбора ПОДСКАЗКИ и всю ФОРМУ в фазе вопросов по сцене (§143)."""
+        # said — реплика ученика (§163): нужна, чтобы отличить правку от
+        # спора с материалом урока.
         errors = list((analysis or {}).get("errors") or [])
         if not errors:
             return analysis
         lesson = self._lesson if isinstance(self._lesson, dict) else {}
         phase = str(lesson.get("task_phase") or "").strip().lower()
         scene_ask = bool(lesson.get("scene")) and phase == lesson_mod.TASK_ASK
+        # §163: урок-РАССКАЗ — та же фаза вопросов, но без сцены.
+        quiz_ask = bool(lesson.get("quiz")) and phase == lesson_mod.TASK_ASK
         keep = []
         dropped = []
         for item in errors:
@@ -1224,6 +1264,15 @@ class ChatController:
                 else:
                     dropped.append(item)
                 continue
+            # 🔴 §163 (12.12.2026, живой урок 1.4): у урока-РАССКАЗА
+            # сцены нет, поэтому защита §90 выше не включается, и выдумки
+            # Аналитика шли прямо в базу. Не пишем правку, которая
+            # спорит с рассказом: «the phone -> a phone», когда ученик
+            # ответил дословно как в рассказе («Sam has the phone»).
+            if quiz_ask and (self._contradicts_material(item)
+                             or self._said_matches_material(item, said)):
+                dropped.append(item)
+                continue
             keep.append(item)
         if len(keep) == len(errors):
             return analysis
@@ -1235,7 +1284,7 @@ class ChatController:
         data["errors"] = keep
         return data
 
-    def _clean_analysis(self, analysis):
+    def _clean_analysis(self, analysis, said=""):
         """Разбор, готовый И для базы, И для итога урока (§143).
 
         🔴 06.12.2026, живой урок 3.1. Ученик ВЕРНО ответил на все вопросы, а
@@ -1253,7 +1302,7 @@ class ChatController:
             return analysis
         try:
             analysis = self._only_target_errors(analysis)
-            analysis = self._drop_soft_errors(analysis)
+            analysis = self._drop_soft_errors(analysis, said)
             # §90.1: промах по СЛОВУ пишем как vocabulary — его лечит
             # словарь, а не правило (иначе он идёт в пробелы по грамматике).
             analysis = lesson_mod.mark_word_misses(analysis, self._lesson)
@@ -1293,7 +1342,7 @@ class ChatController:
         # §143 (06.12.2026): чистка разбора ОДНА — и для базы, и для ИТОГА.
         # Раньше _record чистил разбор у себя, а итог получал оригинал и
         # считал подсказки ошибками: верные ответы давали «Ошибок: 3».
-        analysis = self._clean_analysis(analysis)
+        analysis = self._clean_analysis(analysis, user_text)
         notes = self._record(user_text, response, analysis)
         if notes:
             _log.debug("прогресс: %s", notes)

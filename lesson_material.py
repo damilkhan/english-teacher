@@ -371,3 +371,67 @@ def answer_matches(lesson_id, question, said, need=0.6):
         return False
     need_count = 1 if len(want) == 1 else max(1, int(round(len(want) * need)))
     return have >= need_count
+
+def contradicts_material(lesson_id, wrong, correct, min_chars=3):
+    """Правка ПРОТИВОРЕЧИТ тексту урока? (§163)
+
+    Живой урок 1.4 (12.12.2026). На вопрос «Who has the phone?» ученик верно
+    ответил «Sam has the phone» — ровно как в рассказе. Аналитик предложил
+    «the phone -> a phone» с пояснением «Needs an article before 'phone'».
+    Правка ушла в базу и в итог: у ученика «Ошибок: 4» на уроке, где он
+    ошибся дважды.
+
+    Проверка узкая и честная: если фрагмент, названный ОШИБКОЙ, есть в
+    материале урока буквально, а «исправление» — нет, значит Аналитик спорит
+    с уроком, а не с учеником. Смысл робот не судит — только это.
+    """
+    wrong = " ".join(str(wrong or "").lower().split())
+    correct = " ".join(str(correct or "").lower().split())
+    if len(wrong) < int(min_chars) or not correct:
+        return False
+    mat = get(lesson_id) or {}
+    if not (mat.get("story") or mat.get("answers")):
+        return False
+    parts = [str(line or "") for line in (mat.get("story") or ())]
+    parts.extend(str(value or "") for value in (mat.get("answers") or {}).values())
+    text = " ".join(" ".join(part.lower().split()) for part in parts)
+    if not text:
+        return False
+    return wrong in text and correct not in text
+
+def said_matches_material(lesson_id, said, phrase, min_words=2):
+    """Фрагмент правки лежит в предложении, которое ЕСТЬ в материале? (§163)
+
+    Живой урок 1.4 (12.12.2026): ученик ответил «Sam has the phone» — дословно
+    как в рассказе. Аналитик предложил «the phone -> a phone» («Needs an
+    article before 'phone'»), и это ушло в базу и в итог.
+
+    Если предложение ученика дословно взято из урока, то правка ВНУТРИ него —
+    спор с уроком, а не ошибка ученика. Ищем по предложениям, чтобы вторая,
+    ошибочная половина реплики не пряталась за первой, верной.
+    """
+    import re
+    phrase = " ".join(str(phrase or "").lower().split())
+    if not phrase:
+        return False
+    mat = get(lesson_id) or {}
+    if not (mat.get("story") or mat.get("answers")):
+        return False
+    parts = [str(line or "") for line in (mat.get("story") or ())]
+    parts.extend(str(value or "") for value in (mat.get("answers") or {}).values())
+    text = " ".join(" ".join(part.lower().split()) for part in parts)
+    # точки/запятые в материале мешают поиску: убираем знаки, оставляем слова
+    text = re.sub(r"[^a-z0-9' ]+", " ", text)
+    text = " ".join(text.split())
+    if not text:
+        return False
+    for sentence in re.split(r"[.!?;]+", str(said or "")):
+        clean = re.sub(r"[^a-z0-9' ]+", " ", sentence.lower())
+        clean = " ".join(clean.split())
+        if len(clean.split()) < int(min_words):
+            continue
+        if phrase not in clean:
+            continue
+        if clean in text:
+            return True
+    return False

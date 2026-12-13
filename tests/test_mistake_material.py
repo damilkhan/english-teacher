@@ -1,0 +1,144 @@
+# -*- coding: utf-8 -*-
+# =========================================================
+# TESTS/TEST_MISTAKE_MATERIAL.PY — правка не должна спорить с рассказом (§163)
+# =========================================================
+#   python tests\test_mistake_material.py     (без окна, без модели, ~1 с)
+#
+# ЖИВОЙ УРОК 1.4 (12.12.2026). В базу и в итог урока попали 4 «ошибки», хотя
+# рассказа (data/lessons_a0.json): «Sam has a key and a phone… Sam gives her
+# the key… The phone is on the table.»
+#
+#   gave -> give                    настоящая (в рассказе «Sam gives»)
+#   the sam's pocket -> Sam's pocket настоящая (с именем «the» не ставится)
+#   the phone -> a phone            ВЫДУМКА (в рассказе буквально «Sam has
+#                                   the phone»)
+#   in -> of                        ВЫДУМКА («The phone is in Sam's pocket»)
+#
+# Проверяем:
+#   1) предложение ученика дословно из рассказа — правки внутри него не пишем;
+#   2) настоящие ошибки в тех же репликах остаются;
+#   3) правка, которая ПЕРЕПИСЫВАЕТ слова рассказа, отбрасывается;
+#   4) в фазе не-вопросов фильтр не работает (там свои правила).
+# =========================================================
+
+import os
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+os.chdir(ROOT)
+
+for _stream in (sys.stdout, sys.stderr):
+    try:
+        if _stream.encoding and _stream.encoding.lower() != "utf-8":
+            _stream.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
+
+import lesson as lesson_mod                                    # noqa: E402
+import lesson_material                                         # noqa: E402
+from controllers.chat_controller import ChatController         # noqa: E402
+
+FAILED = []
+LESSON = "1.4"
+
+
+def check(name, ok, detail=""):
+    print(("  ✅ " if ok else "  ❌ ") + name + ("" if ok else "  ← " + str(detail)))
+    if not ok:
+        FAILED.append(name)
+    return ok
+
+
+def controller(phase=lesson_mod.TASK_ASK):
+    """Контроллер без модели: только чистка разбора (§143/§163)."""
+    ctl = object.__new__(ChatController)
+    mat = lesson_material.get(LESSON) or {}
+    ctl._lesson = {"lesson_id": LESSON, "quiz": True,
+                   "ask": list(mat.get("ask") or []),
+                   "story": list(mat.get("story") or []),
+                   "task_phase": phase,
+                   "words": list(mat.get("words") or [])}
+    return ctl
+
+
+def analysis(errors):
+    return {"ok": True, "answer_state": "correct", "question_ok": True,
+            "errors": list(errors), "move_type": "answer"}
+
+
+def main():
+    print("=" * 62)
+    print("Правка Аналитика не должна спорить с рассказом урока (§163)")
+    print("=" * 62)
+
+    lesson_material.clear_runs()
+    mat = lesson_material.get(LESSON) or {}
+    story = " ".join(mat.get("story") or ())
+    check("материал урока 1.4 на месте", bool(story), story[:60])
+    check("в рассказе есть «Sam has the phone»",
+          "sam has the phone" in story.lower(), story)
+
+    print("\n[1] Дословная реплика из рассказа — «правки» не принимаем")
+    check("«Sam has the phone» найдено в рассказе",
+          lesson_material.said_matches_material(
+              LESSON, "Sam has the phone", "the phone"))
+    check("«Sara gave the key» в рассказе НЕТ",
+          not lesson_material.said_matches_material(
+              LESSON, "Sara gave the key.", "gave"))
+    check("«the sam's pocket» в рассказе НЕТ",
+          not lesson_material.said_matches_material(
+              LESSON, "the key is in the sam's pocket", "the sam's pocket"))
+
+    print("\n[2] Контроллер: выдумка отброшена, настоящая ошибка осталась")
+    invent = {"wrong": "the phone", "correct": "a phone", "rule": "article",
+              "note": "Needs an article before 'phone'"}
+    ctl = controller()
+    got = ctl._clean_analysis(analysis([invent]), "Sam has the phone")
+    check("«the phone -> a phone» выброшена", not (got.get("errors") or []),
+          got.get("errors"))
+
+    real = {"wrong": "gave", "correct": "give", "rule": "verb_form",
+            "note": "Simple past tense is not needed here"}
+    got = controller()._clean_analysis(analysis([real]), "Sara gave the key.")
+    check("«gave -> give» осталась ошибкой",
+          len(got.get("errors") or []) == 1, got.get("errors"))
+
+    poss = {"wrong": "the sam's pocket", "correct": "Sam's pocket",
+            "rule": "article", "note": "no article before a name"}
+    got = controller()._clean_analysis(analysis([poss]),
+                                       "the key is in the sam's pocket")
+    check("«the sam's pocket -> Sam's pocket» осталась",
+          len(got.get("errors") or []) == 1, got.get("errors"))
+
+    print("\n[3] Правка, которая переписывает слова рассказа")
+    check("«his pocket -> the pocket» — спор с рассказом",
+          lesson_material.contradicts_material(LESSON, "his pocket",
+                                               "the pocket"))
+    check("«kitchen -> room» — не спор (такого в рассказе нет)",
+          not lesson_material.contradicts_material(LESSON, "kitchen", "room"))
+
+    print("\n[4] Две реплики в одном ходе: верная не прячет ошибочную")
+    got = controller()._clean_analysis(
+        analysis([real]), "Sam has the phone. Sara gave the key.")
+    check("ошибка во ВТОРОМ предложении осталась",
+          len(got.get("errors") or []) == 1, got.get("errors"))
+
+    print("\n[5] Вне фазы вопросов фильтр не мешает")
+    got = controller(phase=lesson_mod.TASK_TRANSLATE)._clean_analysis(
+        analysis([invent]), "Sam has the phone")
+    check("в фазе фраз артикль остаётся ошибкой",
+          len(got.get("errors") or []) == 1, got.get("errors"))
+
+    print("\n" + "=" * 62)
+    if FAILED:
+        print("ПРОВАЛЕНО:", len(FAILED))
+        for name in FAILED:
+            print("  -", name)
+        return 1
+    print("ВСЁ ЗЕЛЁНОЕ")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
