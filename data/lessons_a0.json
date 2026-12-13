@@ -2370,33 +2370,45 @@
      "why": "Конкретная неделя: the week."
     }
    ],
-   "scene": [
-    {
-     "who": "Max",
-     "en": "What day is it today?"
-    },
-    {
-     "who": "Lisa",
-     "en": "Today is Monday. It is a working day."
-    },
-    {
-     "who": "Max",
-     "en": "On Saturday I rest. Saturday is my day off."
-    },
-    {
-     "who": "Lisa",
-     "en": "My week is long: Monday, Tuesday, Wednesday, Thursday, Friday."
-    },
-    {
-     "who": "Max",
-     "en": "Sunday is a good day. I am free."
-    }
+   "ask": [],
+   "story": [
+    "Max and Lisa work in the same office.",
+    "Monday is a working day for both of them.",
+    "Their week is long: Monday, Tuesday, Wednesday, Thursday and Friday.",
+    "Saturday is Max's day off, and he rests at home.",
+    "Lisa works on Saturday too, but her Sunday is free.",
+    "There are four weeks in a month.",
+    "Sunday is a good day for both, and Max does not work."
    ],
-   "ask": [
-    "What day is it today?",
-    "What do you do on Saturday?",
-    "Which day is your day off?"
-   ]
+   "quiz": [
+    "Where do Max and Lisa work?",
+    "What day is a working day?",
+    "Which days are working days?",
+    "When does Max rest?",
+    "What is Max's day off?",
+    "Why is Saturday Max's day off?",
+    "Who works on Saturday too?",
+    "What is free for Lisa?",
+    "How many weeks are in a month?",
+    "What is a good day for Max?",
+    "What does Max do on Saturday?",
+    "Who has a long week?"
+   ],
+   "note": "§146 (06.12.2026): урок-РАССКАЗ. Текст — повествование (НЕ диалог), читает ученик сам, голосом НЕ озвучиваем. Вопросы — из банка, 5 случайных за запуск.",
+   "answers": {
+    "Where do Max and Lisa work?": "In the same office.",
+    "What day is a working day?": "Monday is a working day.",
+    "Which days are working days?": "Monday, Tuesday, Wednesday, Thursday and Friday.",
+    "When does Max rest?": "On Saturday.",
+    "What is Max's day off?": "Saturday is his day off.",
+    "Why is Saturday Max's day off?": "He rests at home.",
+    "Who works on Saturday too?": "Lisa works on Saturday.",
+    "What is free for Lisa?": "Her Sunday is free.",
+    "How many weeks are in a month?": "Four weeks.",
+    "What is a good day for Max?": "Sunday is a good day.",
+    "What does Max do on Saturday?": "He rests at home.",
+    "Who has a long week?": "Max and Lisa have a long week."
+   }
   },
   "8.2": {
    "topic": "What's the time?",
@@ -2442,33 +2454,45 @@
      "why": "Опоздал — I am late, не «I late»."
     }
    ],
-   "scene": [
-    {
-     "who": "Max",
-     "en": "What time is it?"
-    },
-    {
-     "who": "Lisa",
-     "en": "It is seven o'clock. It is early."
-    },
-    {
-     "who": "Max",
-     "en": "In the morning I drink coffee. At night I sleep."
-    },
-    {
-     "who": "Lisa",
-     "en": "It is half past eight. I am late!"
-    },
-    {
-     "who": "Max",
-     "en": "Come on time tomorrow, please."
-    }
+   "ask": [],
+   "story": [
+    "Max looks at his clock at seven o'clock in the morning.",
+    "It is early, and Max drinks his coffee.",
+    "Lisa comes at half past eight, and she is late.",
+    "Max wants her to come on time tomorrow.",
+    "At night Max sleeps, and in the afternoon Lisa works.",
+    "In the evening they drink tea together.",
+    "A phone call comes at quarter past ten, and Max answers it."
    ],
-   "ask": [
-    "What time is it now?",
-    "What do you drink in the morning?",
-    "What time do you have breakfast?"
-   ]
+   "quiz": [
+    "What time is it in the morning?",
+    "What does Max do in the morning?",
+    "When does Lisa come?",
+    "What does Max want?",
+    "When does Max sleep?",
+    "What does Lisa do in the afternoon?",
+    "What do they do in the evening?",
+    "When does the phone call come?",
+    "What does Max answer?",
+    "Who is late?",
+    "What does Lisa do at half past eight?",
+    "What is early for Max?"
+   ],
+   "note": "§146 (06.12.2026): урок-РАССКАЗ. Текст — повествование (НЕ диалог), читает ученик сам, голосом НЕ озвучиваем. Вопросы — из банка, 5 случайных за запуск.",
+   "answers": {
+    "What time is it in the morning?": "It is seven o'clock.",
+    "What does Max do in the morning?": "He drinks his coffee.",
+    "When does Lisa come?": "At half past eight.",
+    "What does Max want?": "Her to come on time tomorrow.",
+    "When does Max sleep?": "At night.",
+    "What does Lisa do in the afternoon?": "She works.",
+    "What do they do in the evening?": "They drink tea together.",
+    "When does the phone call come?": "At quarter past ten.",
+    "What does Max answer?": "The phone call.",
+    "Who is late?": "Lisa is late.",
+    "What does Lisa do at half past eight?": "She comes and she is late.",
+    "What is early for Max?": "Seven o'clock is early."
+   }
   },
   "8.3": {
    "topic": "On Monday, at 7",
@@ -2517,33 +2541,45 @@
      "why": "every day — «каждый день», два слова."
     }
    ],
-   "scene": [
-    {
-     "who": "Max",
-     "en": "My lesson starts at seven. I am usually on time."
-    },
-    {
-     "who": "Lisa",
-     "en": "What do you do after the lesson?"
-    },
-    {
-     "who": "Max",
-     "en": "After the lesson I have a break, then I go home."
-    },
-    {
-     "who": "Lisa",
-     "en": "Are you busy on Monday?"
-    },
-    {
-     "who": "Max",
-     "en": "Yes. Every day I have a plan and a meeting."
-    }
+   "ask": [],
+   "story": [
+    "Max's lesson starts at seven in the morning.",
+    "His timetable is on the wall, and he is usually on time.",
+    "At first he has breakfast, then he goes to work.",
+    "Before the lesson he reads his plan.",
+    "After the lesson he has a short break.",
+    "Every day Max has a meeting, and he is busy.",
+    "The lesson ends at nine, and then Lisa is free."
    ],
-   "ask": [
-    "When does your lesson start?",
-    "Where do you go after the lesson?",
-    "When do you read books?"
-   ]
+   "quiz": [
+    "When does Max's lesson start?",
+    "Where is the timetable?",
+    "What does Max do at first?",
+    "What does Max do before the lesson?",
+    "What does Max do after the lesson?",
+    "What does Max have every day?",
+    "Why is Max busy?",
+    "When does the lesson end?",
+    "Who is free after the lesson?",
+    "What does Max do then?",
+    "Who is usually on time?",
+    "What does Max read?"
+   ],
+   "note": "§146 (06.12.2026): урок-РАССКАЗ. Текст — повествование (НЕ диалог), читает ученик сам, голосом НЕ озвучиваем. Вопросы — из банка, 5 случайных за запуск.",
+   "answers": {
+    "When does Max's lesson start?": "At seven in the morning.",
+    "Where is the timetable?": "On the wall.",
+    "What does Max do at first?": "He has breakfast.",
+    "What does Max do before the lesson?": "He reads his plan.",
+    "What does Max do after the lesson?": "He has a short break.",
+    "What does Max have every day?": "A meeting.",
+    "Why is Max busy?": "He has a meeting every day.",
+    "When does the lesson end?": "At nine.",
+    "Who is free after the lesson?": "Lisa is free.",
+    "What does Max do then?": "He goes to work.",
+    "Who is usually on time?": "Max is usually on time.",
+    "What does Max read?": "His plan."
+   }
   },
   "9.1": {
    "topic": "Likes & My Day",

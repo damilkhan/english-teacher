@@ -168,7 +168,10 @@ def quiz_problems(quiz, answers, story, level="A0", basics=False):
         if not answer:
             out.append("нет готового ответа на вопрос %r" % q)
             continue
-        for word in [w.lower() for w in re.findall(r"[A-Za-z']+", answer)]:
+        # 🔴 §169 (13.12.2026): апостроф рвал слово на проверку целиком
+        # («o'clock» искали как «o'clo») и робот ругался на слово, которое
+        # в рассказе ЕСТЬ. Части слова проверяем по отдельности.
+        for word in [w.lower() for w in re.findall(r"[A-Za-z]+", answer)]:
             if len(word) < 4 or word in STOP:
                 continue
             if word in ("yes", "its", "like", "from", "with"):
