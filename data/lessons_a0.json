@@ -2625,33 +2625,45 @@
      "why": "apple начинается с гласной: an apple."
     }
    ],
-   "scene": [
-    {
-     "who": "Alex",
-     "en": "I like tea. I drink tea in the morning."
-    },
-    {
-     "who": "Olga",
-     "en": "I like coffee and milk."
-    },
-    {
-     "who": "Alex",
-     "en": "Do you like fish?"
-    },
-    {
-     "who": "Olga",
-     "en": "Yes, fish is delicious. I eat fish on Friday."
-    },
-    {
-     "who": "Alex",
-     "en": "I want bread and an apple."
-    }
+   "ask": [],
+   "story": [
+    "Alex likes tea, and he drinks tea every morning.",
+    "Olga likes coffee and milk.",
+    "In the morning Alex eats bread and an apple.",
+    "The apple is tasty, and the bread is delicious.",
+    "Olga eats fish on Friday, and she likes fish very much.",
+    "Alex does not want meat, and he wants fish.",
+    "Olga wants milk with her bread."
    ],
-   "ask": [
-    "What do you eat for breakfast?",
-    "What do you want now?",
-    "What fruit do you like?"
-   ]
+   "quiz": [
+    "What does Alex like?",
+    "When does Alex drink tea?",
+    "What does Olga like?",
+    "What does Alex eat in the morning?",
+    "What is tasty?",
+    "What is delicious?",
+    "What does Olga eat on Friday?",
+    "What does Alex want?",
+    "What does Alex not want?",
+    "What does Olga want with her bread?",
+    "Who eats fish on Friday?",
+    "What do Alex and Olga drink?"
+   ],
+   "note": "§146 (06.12.2026): урок-РАССКАЗ. Текст — повествование (НЕ диалог), читает ученик сам, голосом НЕ озвучиваем. Вопросы — из банка, 5 случайных за запуск.",
+   "answers": {
+    "What does Alex like?": "He likes tea.",
+    "When does Alex drink tea?": "Every morning.",
+    "What does Olga like?": "Coffee and milk.",
+    "What does Alex eat in the morning?": "Bread and an apple.",
+    "What is tasty?": "The apple is tasty.",
+    "What is delicious?": "The bread is delicious.",
+    "What does Olga eat on Friday?": "Fish.",
+    "What does Alex want?": "He wants fish.",
+    "What does Alex not want?": "He does not want meat.",
+    "What does Olga want with her bread?": "Milk.",
+    "Who eats fish on Friday?": "Olga eats fish on Friday.",
+    "What do Alex and Olga drink?": "Tea, coffee and milk."
+   }
   },
   "9.2": {
    "topic": "I don't like",
@@ -2696,33 +2708,45 @@
      "why": "«Не хочу есть» = I am not hungry."
     }
    ],
-   "scene": [
-    {
-     "who": "Alex",
-     "en": "I do not like coffee. I never drink it."
-    },
-    {
-     "who": "Olga",
-     "en": "I do not like meat. I eat fish."
-    },
-    {
-     "who": "Alex",
-     "en": "Are you hungry?"
-    },
-    {
-     "who": "Olga",
-     "en": "No, I am not hungry. I am tired but happy."
-    },
-    {
-     "who": "Alex",
-     "en": "Let us walk in the park. It is fun."
-    }
+   "ask": [],
+   "story": [
+    "Alex does not like coffee, and he never drinks it.",
+    "Olga does not like meat, and she eats fish.",
+    "Alex is hungry after school, and he buys bread in the shop.",
+    "Olga is tired, but she is happy.",
+    "They walk in the park after school.",
+    "The park is fun, and they walk there every day.",
+    "Olga does not drink milk, and she eats apples."
    ],
-   "ask": [
-    "What do you drink in the evening?",
-    "What do you want to eat now?",
-    "When are you tired?"
-   ]
+   "quiz": [
+    "What does Alex not like?",
+    "What does Alex never drink?",
+    "What does Olga not like?",
+    "What does Olga eat?",
+    "Why does Alex buy bread?",
+    "Where does Alex buy bread?",
+    "What is Olga like after school?",
+    "Who is tired but happy?",
+    "Where do they walk?",
+    "What is fun for them?",
+    "When do they walk in the park?",
+    "What does Olga not drink?"
+   ],
+   "note": "§146 (06.12.2026): урок-РАССКАЗ. Текст — повествование (НЕ диалог), читает ученик сам, голосом НЕ озвучиваем. Вопросы — из банка, 5 случайных за запуск.",
+   "answers": {
+    "What does Alex not like?": "He does not like coffee.",
+    "What does Alex never drink?": "He never drinks coffee.",
+    "What does Olga not like?": "She does not like meat.",
+    "What does Olga eat?": "She eats fish.",
+    "Why does Alex buy bread?": "He is hungry.",
+    "Where does Alex buy bread?": "In the shop.",
+    "What is Olga like after school?": "She is tired but happy.",
+    "Who is tired but happy?": "Olga is tired but happy.",
+    "Where do they walk?": "In the park.",
+    "What is fun for them?": "The park is fun.",
+    "When do they walk in the park?": "After school.",
+    "What does Olga not drink?": "She does not drink milk."
+   }
   },
   "9.3": {
    "topic": "Do you like…?",
@@ -2768,33 +2792,45 @@
      "why": "listen TO music — с предлогом to."
     }
    ],
-   "scene": [
-    {
-     "who": "Alex",
-     "en": "Do you like music?"
-    },
-    {
-     "who": "Olga",
-     "en": "Yes, I do. I listen to music in the evening."
-    },
-    {
-     "who": "Alex",
-     "en": "Does your brother like football?"
-    },
-    {
-     "who": "Olga",
-     "en": "No, he does not. He likes films."
-    },
-    {
-     "who": "Alex",
-     "en": "I like sport. I play football and I dance."
-    }
+   "ask": [],
+   "story": [
+    "Alex likes music, and he listens to music in the evening.",
+    "He sings in the morning, and he dances in the evening.",
+    "Olga likes films, and she watches them at home.",
+    "She does not like football, and she does not play it.",
+    "Alex likes sport, and he plays football with his friends every week.",
+    "Olga likes to cook, and she cooks fish for dinner.",
+    "In the evening they listen to music and talk about films."
    ],
-   "ask": [
-    "What music do you listen to?",
-    "When do you listen to music?",
-    "What sport does your friend like?"
-   ]
+   "quiz": [
+    "What does Alex listen to?",
+    "When does Alex listen to music?",
+    "Who sings in the morning?",
+    "What does Olga like?",
+    "Where does Olga watch films?",
+    "What does Olga not like?",
+    "What does Olga not play?",
+    "What does Alex play every week?",
+    "Who does Alex play football with?",
+    "What does Olga cook?",
+    "Why does Olga cook fish?",
+    "What do they talk about in the evening?"
+   ],
+   "note": "§146 (06.12.2026): урок-РАССКАЗ. Текст — повествование (НЕ диалог), читает ученик сам, голосом НЕ озвучиваем. Вопросы — из банка, 5 случайных за запуск.",
+   "answers": {
+    "What does Alex listen to?": "He listens to music.",
+    "When does Alex listen to music?": "In the evening.",
+    "Who sings in the morning?": "Alex sings in the morning.",
+    "What does Olga like?": "She likes films.",
+    "Where does Olga watch films?": "At home.",
+    "What does Olga not like?": "She does not like football.",
+    "What does Olga not play?": "She does not play football.",
+    "What does Alex play every week?": "He plays football.",
+    "Who does Alex play football with?": "With his friends.",
+    "What does Olga cook?": "She cooks fish.",
+    "Why does Olga cook fish?": "For dinner.",
+    "What do they talk about in the evening?": "They talk about films."
+   }
   },
   "9.4": {
    "topic": "My day",
@@ -2842,33 +2878,45 @@
      "why": "go to bed — без артикля."
     }
    ],
-   "scene": [
-    {
-     "who": "Alex",
-     "en": "I get up at seven. I take a shower and brush my teeth."
-    },
-    {
-     "who": "Olga",
-     "en": "I always have breakfast at home."
-    },
-    {
-     "who": "Alex",
-     "en": "I have lunch at work. Sometimes I watch TV after dinner."
-    },
-    {
-     "who": "Olga",
-     "en": "I read a book in the evening. I go to bed at eleven."
-    },
-    {
-     "who": "Alex",
-     "en": "My day is long. I rest on Sunday."
-    }
+   "ask": [],
+   "story": [
+    "Alex wakes up at seven and gets up.",
+    "He takes a shower and brushes his teeth.",
+    "Alex always has breakfast at home.",
+    "Olga usually wakes up early and reads a book.",
+    "Alex has lunch at work, and he often watches TV after dinner.",
+    "Sometimes Olga goes to bed at eleven.",
+    "On Sunday Alex rests, and his day is not long."
    ],
-   "ask": [
-    "What time do you get up?",
-    "Where do you have breakfast?",
-    "What do you do in the evening?"
-   ]
+   "quiz": [
+    "When does Alex wake up?",
+    "What does Alex do after he wakes up?",
+    "What does Alex always do at home?",
+    "Where does Alex have breakfast?",
+    "When does Olga usually wake up?",
+    "What does Olga usually read?",
+    "Where does Alex have lunch?",
+    "What does Alex often watch?",
+    "When does Alex watch TV?",
+    "When does Olga go to bed?",
+    "What does Alex do on Sunday?",
+    "What is not long?"
+   ],
+   "note": "§146 (06.12.2026): урок-РАССКАЗ. Текст — повествование (НЕ диалог), читает ученик сам, голосом НЕ озвучиваем. Вопросы — из банка, 5 случайных за запуск.",
+   "answers": {
+    "When does Alex wake up?": "At seven.",
+    "What does Alex do after he wakes up?": "He gets up and takes a shower.",
+    "What does Alex always do at home?": "He has breakfast at home.",
+    "Where does Alex have breakfast?": "At home.",
+    "When does Olga usually wake up?": "She usually wakes up early.",
+    "What does Olga usually read?": "She usually reads a book.",
+    "Where does Alex have lunch?": "At work.",
+    "What does Alex often watch?": "He often watches TV.",
+    "When does Alex watch TV?": "After dinner.",
+    "When does Olga go to bed?": "At eleven.",
+    "What does Alex do on Sunday?": "He rests.",
+    "What is not long?": "Alex's day is not long."
+   }
   },
   "1.1": {
    "kind": "basics",
