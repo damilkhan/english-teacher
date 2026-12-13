@@ -98,6 +98,7 @@ import progress_map
 import reactions
 import server_manager
 import translate
+import word_gate
 import word_drill
 import translate_task
 import lesson_material
@@ -1706,6 +1707,73 @@ class EnglishTeacherApp:
         except Exception:                      # noqa: BLE001 — карта битая
             return False
 
+    # -----------------------------------------------------
+    # §168 (13.12.2026): ВОРОТА СЛОВ внутри блока (вариант B)
+    # -----------------------------------------------------
+    def _gate_for(self, lesson_id, point_id=""):
+        """Ворота слов перед уроком: нужно ли и стоит ли (см. word_gate)."""
+        try:
+            lid = str(lesson_id or "")
+            point = str(point_id or "").strip()
+            if not point:
+                point = self.progress_map.point_of_lesson(lid) or ""
+            lessons = self.progress_map.lessons_of(point)
+            level = ""
+            try:
+                loc = self.progress_map.location_of(point)
+                level = str((self.progress_map.get_location(loc) or {}).get("level") or "")
+            except Exception:                       # noqa: BLE001
+                level = ""
+            return word_gate.gate_state(self._active_profile(), lessons, lid,
+                                        point, level)
+        except Exception as exc:                    # noqa: BLE001
+            print("Ворота слов не посчитались: %s" % exc)
+            return {"needed": False, "passed": True, "words": []}
+
+    def _start_word_gate(self, lesson_id, point_id="", state=None):
+        """Ворота слов на странице «Слова» вместо урока (§168).
+
+        Спрашиваем 5 «созревших» слов, верных нужно 4. Прошёл — урок начнётся
+        сам; не прошёл — урок остаётся закрытым, слова можно повторить ещё.
+        None — ворот нет ИЛИ страница не открылась: тогда урок идёт как обычно
+        (запирать ученика из-за своей поломки нельзя).
+        """
+        state = state or self._gate_for(lesson_id, point_id)
+        words = list(state.get("words") or [])
+        if not state.get("needed") or state.get("passed") or not words:
+            return None
+        if getattr(self, "vocab_tab", None) is None:
+            print("Ворота: вкладки «Слова» нет — урок не запираю")
+            return None
+        items = []
+        for card in words:
+            en = str(card.get("en") or "").strip()
+            if not en:
+                continue
+            items.append({"ru": str(card.get("word") or card.get("ru") or ""),
+                          "en": en,
+                          "context": str(card.get("example") or ""),
+                          "contexts": [],
+                          "show": False,
+                          "point": str(card.get("point") or point_id or "")})
+        if not items:
+            return None
+        session = lesson_mod.LessonSession(
+            str(lesson_id), point_id=point_id or None,
+            lesson_type=lesson_mod.WORDS_CHECK,
+            title="Слова перед уроком")
+        if not session.start_words(items, show=False):
+            return None
+        self.word_pass = int(round(100.0 * word_gate.GATE_PASS / len(items)))
+        self._gate_lesson = (str(lesson_id), str(point_id or ""))
+        if self._open_words_lesson_page(session):
+            print("Ворота: урок %s, слов %d, нужно %d"
+                  % (lesson_id, len(items), word_gate.GATE_PASS))
+            return session
+        self._gate_lesson = None
+        return None
+
+
     def _block_lesson_states(self, point, profile=None):
         """{id урока: completed/unlocked/locked} для окна блока."""
         profile = self._active_profile() if profile is None else profile
@@ -1719,9 +1787,16 @@ class EnglishTeacherApp:
             if not lid:
                 continue
             try:
-                out[lid] = self.progress_map.get_lesson_state(lid, profile)
+                state = self.progress_map.get_lesson_state(lid, profile)
             except Exception:                  # noqa: BLE001
                 continue
+            # §168: урок открыт, но перед ним ВОРОТА СЛОВ — кнопка «5 слов».
+            if state == progress_map.UNLOCKED:
+                gate = self._gate_for(lid, str((item or {}).get("point_id")
+                                               or point.get("id") or ""))
+                if gate.get("needed") and not gate.get("passed"):
+                    state = "words"
+            out[lid] = state
         return out
 
     def on_point_click(self, point_id):
@@ -1783,6 +1858,19 @@ class EnglishTeacherApp:
             self.add_message(self.teacher_name, "⚠️ Не нашёл этот урок в учебном плане.")
             return None
 
+        # §168 (13.12.2026): перед уроком могут стоять ВОРОТА СЛОВ (вариант B).
+        # Сначала 5 слов на странице «Слова», и только потом урок. Если слов
+        # не нашлось или страница не открылась — ворот нет, урок идёт как раньше.
+        gate = self._gate_for(data["id"], data.get("point_id"))
+        # ворота — только для урока, который и так открыт: закрытый урок
+        # сначала требует предыдущий, а не слова.
+        if (gate.get("needed") and not gate.get("passed")
+                and not self._lesson_is_locked(data["id"])):
+            print("Ворота слов перед уроком %s: %d слов"
+                  % (data["id"], gate.get("total") or 0))
+            if self._start_word_gate(data["id"], data.get("point_id"), gate) is not None:
+                return None
+        
         # закрытый урок (предыдущий не пройден) не начинаем — даже если
         # id пришёл не из окна блока (защита в глубине)
         if self._lesson_is_locked(data["id"]) and not self._test_tail_flag():
@@ -4651,6 +4739,12 @@ class EnglishTeacherApp:
         except Exception:
             pass
         print("🎯 Урок слов закрыт страницей: %s" % (summary or {}))
+        # §168: это могли быть ВОРОТА СЛОВ перед уроком — тогда записываем
+        # результат и, если сдано, ведём ученика в урок.
+        gate = getattr(self, "_gate_lesson", None)
+        if gate:
+            self._gate_lesson = None
+            self._finish_word_gate(gate, summary or {})
         try:
             self.tabs.set("Чат")
         except Exception as exc:                     # noqa: BLE001
@@ -4661,6 +4755,45 @@ class EnglishTeacherApp:
         # Итог уже сказан — можно вести ученика дальше по карте.
         self._apply_nav_pending()
         return True
+    def _finish_word_gate(self, gate, summary):
+        """Ворота слов сданы или нет (§168): записать и решить, что дальше.
+
+        Прошёл — урок начинается сразу (ученик уже здесь). Не прошёл — урок
+        остаётся за воротами, а слова можно повторить ещё раз: ворота не
+        «наказание», а просьба повторить то, чему пора на повтор.
+        """
+        lesson_id, point_id = (str(gate[0]), str(gate[1])) if gate else ("", "")
+        good = int((summary or {}).get("good") or 0)
+        miss = int((summary or {}).get("miss") or 0)
+        total = good + miss
+        user_id = (self.current_user or {}).get("id")
+        passed = False
+        try:
+            passed = word_gate.save_gate(lesson_id, good, total, user_id)
+        except Exception as exc:                    # noqa: BLE001
+            print("Ворота: результат не записался: %s" % exc)
+        if passed:
+            try:
+                self.add_message(self.teacher_name,
+                                 "✅ Слова вспомнил — начинаем урок.")
+            except Exception:                       # noqa: BLE001
+                pass
+            self.window.after(300, lambda: self.start_lesson(lesson_id, point_id))
+            return True
+        try:
+            self.add_message(
+                self.teacher_name,
+                "🔒 Вспомнил %d из %d — нужно %d. Урок подождёт: повтори слова "
+                "ещё раз, и он откроется."
+                % (good, total, word_gate.GATE_PASS))
+        except Exception:                           # noqa: BLE001
+            pass
+        try:
+            self._say("Let us repeat these words once more.")
+        except Exception:                           # noqa: BLE001
+            pass
+        return False
+
     def _words_ask(self, session):
         """Показать пункт урока слов: русское слово, фраза с пропуском."""
         if session is None or not getattr(session, "is_active", False):
@@ -7214,6 +7347,21 @@ class EnglishTeacherApp:
             lesson_id = self._viable_lesson()
         except Exception as exc:
             print("⚠️ Следующий урок не определён: %s" % exc)
+            return False
+        # §168: урок за воротами слов сам НЕ начинаем — сначала 5 слов из
+        # окна блока. Иначе автозапуск молча проскакивал ворота.
+        try:
+            gate = self._gate_for(lesson_id)
+        except Exception:                       # noqa: BLE001
+            gate = {"needed": False, "passed": True}
+        if gate.get("needed") and not gate.get("passed"):
+            self._auto_lesson_used = True
+            print("Ворота слов перед уроком %s — автозапуск не включаю"
+                  % lesson_id)
+            self.add_message(
+                self.teacher_name,
+                "🔒 Перед уроком %s — слова на повтор (%d). Открой блок на карте "
+                "и нажми «📚 5 слов»." % (lesson_id, gate.get("total") or 0))
             return False
         if not lesson_id:
             self._auto_lesson_used = True          # начинать нечего

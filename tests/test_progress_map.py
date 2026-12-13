@@ -145,9 +145,11 @@ def main():
     # ---------- 4. Всё пройдено ----------
     print("\n[4] Полное прохождение")
     all_lessons = [l["id"] for p in pts for l in pm.lessons_of(p["id"])]
-    # 77, а не 81: в чётных блоках 3 урока речи, в нечётных — 4
-    check("всего 77 уроков в локации (9 блоков: 5×9 + 4×8)",
-          len(all_lessons) == 77, len(all_lessons))
+    # 83: после §158 в блоке 1 пятнадцать уроков (было 9), остальные блоки
+    # без изменений: 15 + 8 + 9 + 8 + 9 + 8 + 9 + 8 + 9 = 83.
+    # Ожидание было 77 с §158 — тест падал ещё до правок §167/§168.
+    check("всего 83 урока в локации (блок 1 после §158 — 15)",
+          len(all_lessons) == 83, len(all_lessons))
     done = {"completed_lessons": all_lessons}
     check("все точки completed",
           all(pm.get_point_state(p["id"], done) == COMPLETED for p in pts))

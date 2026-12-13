@@ -65,6 +65,9 @@ LOCKED_TEXT = "закрыто"
 
 # Состояние урока, при котором начинать нельзя (см. progress_map).
 STATE_LOCKED = "locked"
+# §168 (13.12.2026): урок открыт, но перед ним ВОРОТА СЛОВ: 5 слов на повтор.
+STATE_WORDS = "words"
+WORDS_TEXT = "📚 5 слов"
 
 # Ширина колонки с номером урока («1.1») слева от названия.
 NUMBER_WIDTH = 30
@@ -252,13 +255,21 @@ class BlockPanel(ctk.CTkToplevel):
         row.pack(fill="x", padx=10, pady=3)
 
         locked = self.states.get(item["id"]) == STATE_LOCKED
+        # §168: перед уроком ворота слов — кнопка не «Начать», а «5 слов».
+        words = self.states.get(item["id"]) == STATE_WORDS and not locked
         blocked_by = str((prev or {}).get("number") or "").strip()
         if locked and blocked_by:
             locked_text = "сначала %s" % blocked_by
         else:
             locked_text = LOCKED_TEXT
+        if locked:
+            btn_text = locked_text
+        elif words:
+            btn_text = WORDS_TEXT            # §168: сначала 5 слов
+        else:
+            btn_text = "%s  Начать" % START_ICON
         start_btn = ctk.CTkButton(
-            row, text=locked_text if locked else ("%s  Начать" % START_ICON),
+            row, text=btn_text,
             width=104, height=28,
             fg_color=p["btn"] if locked else p["accent"],
             hover_color=p["btn_hover"] if locked else p["accent_hover"],
