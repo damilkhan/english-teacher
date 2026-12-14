@@ -710,7 +710,37 @@
     "Peter says: Your bag is full of things!"
    ],
    "ask": [],
-   "phrases": []
+   "phrases": [],
+   "quiz": [
+    "What does Kate open?",
+    "What is inside Kate's bag?",
+    "Which thing is red?",
+    "What is blue?",
+    "What is green?",
+    "Where is the phone?",
+    "What does Peter ask?",
+    "What does Kate say?",
+    "Who asks about the phone?",
+    "What is full of things?",
+    "What does Peter say?",
+    "Whose bag is full of things?"
+   ],
+   "answers": {
+    "What does Kate open?": "She opens her bag.",
+    "What is inside Kate's bag?": "A red book and a blue pen.",
+    "Which thing is red?": "The book is red.",
+    "What is blue?": "The pen is blue.",
+    "What is green?": "Kate's phone is green.",
+    "Where is the phone?": "It is in Kate's bag.",
+    "What does Peter ask?": "He asks if there is a phone in her bag.",
+    "What does Kate say?": "She says her phone is here.",
+    "Who asks about the phone?": "Peter asks.",
+    "What is full of things?": "Kate's bag is full of things.",
+    "What does Peter say?": "He says her bag is full of things.",
+    "Whose bag is full of things?": "Kate's bag is full of things."
+   },
+   "retell": true,
+   "note": "§167 (13.12.2026): урок-АУДИРОВАНИЕ. Рассказ звучит голосом, текста на экране нет. Первое задание — пересказ своими словами, дальше 3 вопроса из банка по деталям. Поле retell=true говорит приложению, что пересказ идёт ПЕРВЫМ."
   },
   "6.4": {
    "topic": "Where Is It?",
@@ -734,7 +764,37 @@
     "Mary says: Good. Now call your mother."
    ],
    "ask": [],
-   "phrases": []
+   "phrases": [],
+   "quiz": [
+    "What can not Nick find?",
+    "What does Nick ask?",
+    "Where does Mary say to look?",
+    "What is not on the table?",
+    "Where is the phone?",
+    "What is the phone under?",
+    "What does Nick say about the table?",
+    "Who says look on the table?",
+    "Who can not find the phone?",
+    "Who does Mary say to call?",
+    "What does Nick say?",
+    "What does Nick find in his bag?"
+   ],
+   "answers": {
+    "What can not Nick find?": "He cannot find his phone.",
+    "What does Nick ask?": "He asks where his phone is.",
+    "Where does Mary say to look?": "She says to look on the table.",
+    "What is not on the table?": "Nick's phone is not on the table.",
+    "Where is the phone?": "It is in Nick's bag, under the book.",
+    "What is the phone under?": "The phone is under the book.",
+    "What does Nick say about the table?": "He says the phone is not on the table.",
+    "Who says look on the table?": "Mary says to look on the table.",
+    "Who can not find the phone?": "Nick cannot find his phone.",
+    "Who does Mary say to call?": "She says to call his mother.",
+    "What does Nick say?": "He says the phone is in his bag.",
+    "What does Nick find in his bag?": "He finds his phone."
+   },
+   "retell": true,
+   "note": "§167 (13.12.2026): урок-АУДИРОВАНИЕ. Рассказ звучит голосом, текста на экране нет. Первое задание — пересказ своими словами, дальше 3 вопроса из банка по деталям. Поле retell=true говорит приложению, что пересказ идёт ПЕРВЫМ."
   },
   "7.5": {
    "topic": "Family & People",
@@ -750,15 +810,45 @@
    ],
    "story": [
     "Julia shows David a photo of her family.",
-    "She says: This is my mother. She is a teacher.",
-    "David asks: Who is this man?",
-    "Julia says: That is my father. He works in a shop.",
-    "David asks: And is this your sister?",
-    "Julia says: Yes, her name is Julia. She is ten.",
+    "She says: This is my mother and this is my father.",
+    "David asks: Who is this girl?",
+    "Julia says: That is my sister. Her name is Anna, and she is ten years old.",
+    "David asks: Who is this boy?",
+    "Julia says: That is my brother. He works in a shop, and he is not a teacher.",
     "David says: What a nice family!"
    ],
    "ask": [],
-   "phrases": []
+   "phrases": [],
+   "quiz": [
+    "What does Julia show David?",
+    "Whose family is in the photo?",
+    "What does Julia say about her mother?",
+    "Who is the girl in the photo?",
+    "What is the sister's name?",
+    "How old is Anna?",
+    "Who is the boy in the photo?",
+    "Who works in a shop?",
+    "Who is not a teacher?",
+    "Who is a teacher?",
+    "Who is in the photo?",
+    "What does David say?"
+   ],
+   "answers": {
+    "What does Julia show David?": "A photo of her family.",
+    "Whose family is in the photo?": "Julia's family is in the photo.",
+    "What does Julia say about her mother?": "She says this is her mother.",
+    "Who is the girl in the photo?": "Julia's sister.",
+    "What is the sister's name?": "Her name is Anna.",
+    "How old is Anna?": "She is ten years old.",
+    "Who is the boy in the photo?": "Julia's brother.",
+    "Who works in a shop?": "Julia's brother works in a shop.",
+    "Who is not a teacher?": "Julia's brother is not a teacher.",
+    "Who is a teacher?": "Julia's mother is a teacher.",
+    "Who is in the photo?": "Julia's mother, sister and brother.",
+    "What does David say?": "He says the family is nice."
+   },
+   "retell": true,
+   "note": "§167 (13.12.2026): урок-АУДИРОВАНИЕ. Рассказ звучит голосом, текста на экране нет. Первое задание — пересказ своими словами, дальше 3 вопроса из банка по деталям. Поле retell=true говорит приложению, что пересказ идёт ПЕРВЫМ."
   },
   "8.4": {
    "topic": "Days & Time",
@@ -776,14 +866,44 @@
    "story": [
     "Max tells Lisa about his week.",
     "He says: On Monday and Tuesday I work late.",
+    "On Wednesday Max goes home, has lunch and works in the evening.",
     "Lisa asks: And on Friday?",
     "Max says: On Friday I go to the cinema with my brother.",
-    "Lisa asks: What do you do on Saturday?",
-    "Max says: On Saturday I stay at home. I read and I sleep.",
+    "On Saturday Max stays at home, and he reads and sleeps.",
     "Lisa says: That is a good week!"
    ],
    "ask": [],
-   "phrases": []
+   "phrases": [],
+   "quiz": [
+    "Who tells Lisa about his week?",
+    "When does Max work late?",
+    "What does Max do on Wednesday?",
+    "What does Max do in the evening?",
+    "When does Max have lunch?",
+    "What does Max do on Friday?",
+    "Who does Max go to the cinema with?",
+    "When does Max go to the cinema?",
+    "What does Max do on Saturday?",
+    "Where does Max stay on Saturday?",
+    "What does Lisa say?",
+    "What is a good week?"
+   ],
+   "answers": {
+    "Who tells Lisa about his week?": "Max tells Lisa.",
+    "When does Max work late?": "On Monday and Tuesday.",
+    "What does Max do on Wednesday?": "He has lunch at home.",
+    "What does Max do in the evening?": "He works.",
+    "When does Max have lunch?": "On Wednesday.",
+    "What does Max do on Friday?": "He is in the cinema with his brother.",
+    "Who does Max go to the cinema with?": "With his brother.",
+    "When does Max go to the cinema?": "On Friday.",
+    "What does Max do on Saturday?": "He reads and sleeps.",
+    "Where does Max stay on Saturday?": "At home.",
+    "What does Lisa say?": "She says it is a good week.",
+    "What is a good week?": "Max's week is a good week."
+   },
+   "retell": true,
+   "note": "§167 (13.12.2026): урок-АУДИРОВАНИЕ. Рассказ звучит голосом, текста на экране нет. Первое задание — пересказ своими словами, дальше 3 вопроса из банка по деталям. Поле retell=true говорит приложению, что пересказ идёт ПЕРВЫМ."
   },
   "9.5": {
    "topic": "Likes & My Day",
@@ -803,12 +923,42 @@
     "She says: I get up at seven in the morning.",
     "Alex asks: Do you have coffee in the morning?",
     "Olga says: No, I don't like coffee. I drink tea.",
-    "She says: Then I go to work at nine.",
-    "Alex asks: And in the evening?",
+    "Then she goes to work at nine.",
+    "Alex asks: What do you do in the evening?",
     "Olga says: In the evening I go home, I eat and I sleep."
    ],
    "ask": [],
-   "phrases": []
+   "phrases": [],
+   "quiz": [
+    "Who tells Alex about her day?",
+    "When does Olga get up?",
+    "What does Olga do at seven?",
+    "What does Olga drink?",
+    "What does Olga not like?",
+    "When does Olga go to work?",
+    "What does Olga do at nine?",
+    "What does Olga do in the evening?",
+    "Where does Olga go at nine?",
+    "What does Olga do at home?",
+    "Who asks about coffee?",
+    "What does Alex ask?"
+   ],
+   "answers": {
+    "Who tells Alex about her day?": "Olga tells Alex.",
+    "When does Olga get up?": "At seven in the morning.",
+    "What does Olga do at seven?": "She gets up.",
+    "What does Olga drink?": "She drinks tea.",
+    "What does Olga not like?": "She does not like coffee.",
+    "When does Olga go to work?": "At nine.",
+    "What does Olga do at nine?": "She works.",
+    "What does Olga do in the evening?": "She goes home, eats and sleeps.",
+    "Where does Olga go at nine?": "To work.",
+    "What does Olga do at home?": "She eats and sleeps.",
+    "Who asks about coffee?": "Alex asks.",
+    "What does Alex ask?": "He asks if Olga drinks coffee."
+   },
+   "retell": true,
+   "note": "§167 (13.12.2026): урок-АУДИРОВАНИЕ. Рассказ звучит голосом, текста на экране нет. Первое задание — пересказ своими словами, дальше 3 вопроса из банка по деталям. Поле retell=true говорит приложению, что пересказ идёт ПЕРВЫМ."
   },
   "3.1": {
    "topic": "Introducing Yourself",
