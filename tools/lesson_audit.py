@@ -381,6 +381,9 @@ class FakeApp:
     _quiz_reask_state = app_mod.EnglishTeacherApp._quiz_reask_state
     _quiz_open_questions = app_mod.EnglishTeacherApp._quiz_open_questions
     _quiz_close_if_exhausted = app_mod.EnglishTeacherApp._quiz_close_if_exhausted
+    # §172 (14.12.2026): вопрос, заданный только что, не переспрашиваем.
+    # Заглушка обязана знать новый метод: его зовёт _quiz_close_if_exhausted.
+    _quiz_answer_pending = app_mod.EnglishTeacherApp._quiz_answer_pending
     # §167 (13.12.2026): аудирование — пересказ первым. Заглушка обязана
     # иметь этот метод, иначе `_quiz_*` падают с AttributeError
     # (старая грабля: новый вызов в старом методе + SimpleNamespace).

@@ -84,6 +84,9 @@ def make_app(session, asked_count=5):
     app._material_of = lambda lid: lesson_material.get(lid)
     app._answer_fits_material = EnglishTeacherApp._answer_fits_material.__get__(app)
     app._quiz_reask_state = EnglishTeacherApp._quiz_reask_state.__get__(app)
+    # §167: _quiz_reask_state спрашивает `_retell_pending` — в заглушке его не было,
+    # и тест падал с §167 (до §172 он не доходил).
+    app._retell_pending = EnglishTeacherApp._retell_pending.__get__(app)
     app._scene_asked_count = lambda s: asked_count
     app._credit_task = lambda s, t="", marked=False: (
         app.credited.append(marked) or ("credit", marked))

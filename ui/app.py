@@ -6127,6 +6127,36 @@ class EnglishTeacherApp:
                 out.append(item)
         return out
 
+    def _quiz_answer_pending(self, session, question):
+        """§172: этот вопрос задан ТОЛЬКО ЧТО и ответа на него ещё не было?
+
+        Живой урок 14.12.2026: учитель сказал «Right! Where is the shop?» —
+        то есть задал ПОСЛЕДНИЙ вопрос банка, — а `_quiz_close_if_exhausted`
+        уже считал «банк кончился, задание открыто» и добавлял вторым
+        пузырём «🔁 One more try, please: "Where is the shop?"». Ученик ещё
+        не успел ответить, а бот уже просил повторить.
+
+        Смотрим, на КАКОЙ вопрос отвечал ученик (`_question_being_answered`
+        — снимок `_last_question` до ухода в модель). Он НЕ совпадает с
+        открытым вопросом — значит открытый прозвучал ПОСЛЕ ответа и ждёт
+        ответа. Такой вопрос не переспрашиваем и урок из-за него не
+        закрываем.
+        """
+        try:
+            import scene_material
+        except Exception:                       # noqa: BLE001
+            return False
+        answered = str(getattr(self, "_question_being_answered",
+                               "") or "").strip()
+        asked = str(question or "").strip()
+        if not answered or not asked:
+            return False
+        try:
+            return (scene_material.norm_question(answered)
+                    != scene_material.norm_question(asked))
+        except Exception:                       # noqa: BLE001
+            return False
+
     def _quiz_close_if_exhausted(self):
         """§160: спросить больше нечего — урок ЗАКРЫВАЕМ, а не ждём.
 
@@ -6155,6 +6185,11 @@ class EnglishTeacherApp:
         if not open_questions:
             return False                   # всё зачтено — закроет зачёт
         question = open_questions[0]
+        # 🔴 §172 (14.12.2026): вопрос только что задан — ЖДЁМ ответ.
+        # Иначе бот добавлял второй пузырь «One more try, please: "…"» на
+        # вопрос, который сам же и задал секунду назад.
+        if self._quiz_answer_pending(session, question):
+            return False
         if self._quiz_reask_state(session, question) == "new":
             return True                    # задали ещё раз, ждём ответ
         # Вопрос уже повторяли (или повторять нечего) — закрываем честно:
