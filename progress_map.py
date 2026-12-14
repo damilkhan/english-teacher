@@ -493,14 +493,18 @@ class ProgressMap:
             return False
         if not isinstance(profile, dict):
             return False
+        # 🔴 §173 (14.12.2026): выключатель — ПЕРВЫМ. Раньше правило «здесь уже
+        # учились» стояло выше, и Город (15 пройденных уроков) оставался
+        # открытым даже с выключенным доступом по уровню — жалоба ученика
+        # («ещё не начатые карты зелёные») не закрывалась.
+        if not _open_up_to_level():
+            return False
         # 1) здесь уже учились — дверь открыта всегда
         done = self.completed_lessons(profile)
         for lesson_id in self._location_lessons.get(location_id, []):
             if lesson_id in done:
                 return True
         # 2) уровень локации не выше уровня ученика
-        if not _open_up_to_level():
-            return False
         rank = self.level_rank(profile.get("level"))
         if rank < 0:
             return False
