@@ -5799,7 +5799,48 @@ class EnglishTeacherApp:
         gives let lets thank thanks need needs wait waits talk talks play plays
         eat eats drink drinks read reads open opens watch watches look looks
         put puts take takes call calls get gets make makes know knows think
+
+        find finds sleep sleeps stay stays wake wakes brush brushes paint paints
+        dry dries wash washes wear wears buy buys sell sells cook cooks
+        dance dances sing sings swim swims run runs jump jumps walk walks
+        drive drives ride rides fly flies carry carries bring brings
+        answer answers finish finishes start starts stop stops close closes
+        visit visits travel travels listen listens rest rests turn turns
+        move moves hate hates try tries use uses cut cuts hold holds keep keeps
+        send sends pay pays spend spends build builds break breaks choose
+        chooses forget forgets remember remembers understand understands
+        begin begins leave leaves arrive arrives return returns dream dreams
+        cry cries laugh laughs draw draws teach teaches study studies
+        feel feels hear hears notice notices promise promises invite invites
+        stand stands fall falls happen happens die dies grow grows
+        change changes push pushes pull pulls pick picks drop drops
+        throw throws catch catches climb climbs cross crosses follow follows
+        join joins share shares taste tastes smell smells order orders
+        repeat repeats spell spells explain explains cannot
         """.split())
+
+    # 🔴 §170 (13.12.2026): живой аудит 6.4 — пересказ «Nick cannot find his
+    # phone.» не получил зачёта: «фраза: нет». Четыре слова и глагол в фразе
+    # были, а в списке STORY_VERBS не было ни find, ни cannot. Смысл робот не
+    # судит, но список «что считается глаголом» обязан быть шире: теперь он
+    # дополнен, а форма слова (opens / painted / sleeping) ищется по основе.
+    @classmethod
+    def _verb_like(cls, word):
+        """Слово похоже на глагол: сам глагол или его форма (-s/-ed/-ing)."""
+        w = str(word or "").lower().strip("'")
+        if not w:
+            return False
+        if w in cls.STORY_VERBS:
+            return True
+        for suffix in ("ing", "es", "ed", "s", "d"):
+            if not w.endswith(suffix):
+                continue
+            base = w[:-len(suffix)]
+            if len(base) < 3:
+                continue
+            if base in cls.STORY_VERBS or (base + "e") in cls.STORY_VERBS:
+                return True
+        return False
 
     @classmethod
     def _retold_in_phrase(cls, said, story_words, ru_heard=()):
@@ -5821,7 +5862,7 @@ class EnglishTeacherApp:
         if len(tokens) < 4:
             return False
         low = [word.lower() for word in tokens]
-        if not any(word in cls.STORY_VERBS for word in low):
+        if not any(cls._verb_like(word) for word in low):
             return False
         return any(word in story_words for word in low)
 
