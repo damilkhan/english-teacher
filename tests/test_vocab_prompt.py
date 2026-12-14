@@ -195,7 +195,15 @@ def test_controller():
 
         class FakeLLM:
             def complete(self, messages, **kwargs):
-                captured["system"] = messages[0]["content"]
+                # §04.11.2026: промпт идёт ДВУМЯ частями — постоянная в первом
+                # system-сообщении, меняющийся хвост (время, задание, RAG,
+                # СЛОВА) — отдельным system перед репликой ученика. Раньше
+                # тест смотрел только messages[0] и слов в промпте не видел.
+                systems = [m.get("content") or "" for m in messages
+                           if m.get("role") == "system"]
+                captured["system"] = "\n".join(systems)
+                captured["tail"] = systems[-1] if len(systems) > 1 else ""
+                captured["roles"] = [m.get("role") for m in messages]
                 return True, "Ok!"
 
         ctrl = ChatController(llm=FakeLLM(), dispatch=lambda fn: fn())
@@ -208,8 +216,14 @@ def test_controller():
             config.RAG_ENABLED = real_rag
         system = captured.get("system", "")
         check("ответ получен", ok and reply == "Ok!", (ok, reply))
+        tail = captured.get("tail", "")
         check("в промпте запроса есть слово ученика", "дверь — door" in system,
               system[-200:] if system else "пусто")
+        check("блок слов — в меняющемся хвосте (отдельное system)",
+              "дверь — door" in tail, tail[-200:] if tail else "пусто")
+        check("хвост стоит перед репликой ученика",
+              captured.get("roles", [])[-2:] == ["system", "user"],
+              captured.get("roles"))
         check("и блок стоит в самом конце",
               system.rstrip().endswith("what to practise."),
               system[-80:])
