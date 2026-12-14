@@ -46,7 +46,9 @@ NAMES = {
 
 NOTES = {
     "empty": "Your last reply was empty. Say ONE short sentence to the student.",
-    "not_english": "Answer in ENGLISH only: the student spoke English.",
+    "not_english": "Answer in ENGLISH only — ALWAYS, even if the student"
+                " wrote in Russian. Never write Russian: use very simple"
+                " English instead.",
     "label": "Do NOT start your reply with a label like \"Praising:\" or "
              "\"Feedback:\". Just talk to the student.",
     "two_questions": "Ask ONE question only. Drop the other question and end "
@@ -117,6 +119,15 @@ def tasks_in(text):
     return out
 
 
+def _english_only():
+    """§176: включён ли режим «модель отвечает только по-английски»."""
+    try:
+        import config
+        return bool(getattr(config, "ENGLISH_ONLY", True))
+    except Exception:                            # noqa: BLE001
+        return False
+
+
 def build_context(lesson=None, last_question="", lang="en"):
     """Контекст проверок из словаря урока (как его видит контроллер).
 
@@ -147,7 +158,12 @@ def check(text, ctx):
     found = []
     if not value:
         return ["empty"]
-    if CYRILLIC.search(value) and ctx.get("student_lang", "en") == "en":
+    # §176 (14.12.2026): при config.ENGLISH_ONLY модель обязана отвечать
+    # ПО-АНГЛИЙСКИ и на русскую реплику тоже. Раньше проверка
+    # срабатывала только при student_lang == "en", и русский ответ
+    # на русский вопрос считался нормой.
+    if CYRILLIC.search(value) and (ctx.get("student_lang", "en") == "en"
+                                   or _english_only()):
         found.append("not_english")
     if LABEL_RE.match(value):
         found.append("label")

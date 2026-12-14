@@ -16,6 +16,7 @@ for stream in (sys.stdout, sys.stderr):
     except Exception:
         pass
 
+import config
 import reply_checks as rc
 
 FAILS = []
@@ -47,8 +48,15 @@ check("короткое 'Nice!' чистое", run("Nice!") == [])
 print("[2] не по-английски")
 check("кириллица -> not_english",
       "not_english" in run("\u041e\u0442\u043b\u0438\u0447\u043d\u043e, \u0414\u0430\u043c\u0438\u043b\u044c! What next?"))
-check("ученик говорил по-русски -> не нарушение",
-      "not_english" not in run("\u041e\u0442\u043b\u0438\u0447\u043d\u043e!", student_lang="ru"))
+# §176 (14.12.2026): модель НЕ говорит по-русски НИКОГДА — и на русскую
+# реплику ученика тоже. Раньше русский ответ на русский вопрос был нормой.
+check("§176: русский ответ на русскую реплику — тоже нарушение",
+      "not_english" in run("Отлично!", student_lang="ru"))
+_real_english_only = config.ENGLISH_ONLY
+config.ENGLISH_ONLY = False
+check("выключатель снят: русский ответ на русскую реплику — норма",
+      "not_english" not in run("Отлично!", student_lang="ru"))
+config.ENGLISH_ONLY = _real_english_only
 
 
 print("[3] метка-раздел (живой случай Qwen, замер §73)")

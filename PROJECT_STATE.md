@@ -10482,3 +10482,57 @@ sentences; no past tenses.»
 
 Итог: в дереве изменён только `tests/test_vocab_prompt.py`. `audit_all` —
 0 ошибок, 1 старое предупреждение.
+
+### §176. МОДЕЛЬ В ЧАТЕ НЕ ГОВОРИТ ПО-РУССКИ (14.12.2026)
+Ученик: «не надо чтобы в чате модель говорила на русском. Текста на русском
+если он есть — достаточно».
+
+ЧТО БЫЛО. В промпте стояли ДВА противоположных правила:
+  * `LANGUAGE_POLICY` (в начале): «Reply in the same language the student is
+    using right now: English for English, **Russian for Russian**…»;
+  * `ENGLISH_ONLY_BLOCK` (в конце, при config.ENGLISH_ONLY = True): «ALWAYS
+    ANSWER IN ENGLISH…».
+Плюс `cloud_chat.FREE_PROMPT`: «If the student writes in Russian, answer that
+one line in Russian», и строка «Respond naturally in the same language as the
+student.» в локальном промпте свободного общения. Плюс проверка `not_english`
+в reply_checks срабатывала ТОЛЬКО при `student_lang == "en"` — русский ответ
+на русскую реплику считался нормой и не переспрашивался.
+
+ПРАВКА (`logs/_patch181.py`, бэкапы `logs/_pb_before181.py`,
+`_cloud_before181.py`, `_rc_before181.py`):
+  * `prompt_builder`: новый `ENGLISH_ONLY_POLICY` («ALWAYS reply in ENGLISH…
+    Never write Russian…») и `language_instruction(lang)` отдаёт ЕГО, пока
+    `config.ENGLISH_ONLY` включён; выключатель снят — прежняя политика-зеркало.
+    `ENGLISH_ONLY_BLOCK` остался (тот же смысл, подкрепление);
+  * строка локального промпта свободного общения → «Respond naturally in
+    simple English (never in Russian).»;
+  * `cloud_chat.FREE_PROMPT`: «Reply in ENGLISH only, in every message, even if
+    the student writes in Russian…» вместо «answer that one line in Russian»;
+  * `reply_checks`: `not_english` теперь и при русской реплике ученика, пока
+    ENGLISH_ONLY включён (добавлен `_english_only()`); NOTE — «…ALWAYS, even if
+    the student wrote in Russian…». Русский ответ → ОДИН повторный запрос с
+    этой добавкой (механизм §74 прежний).
+
+РУССКИЕ ТЕКСТЫ ПРИЛОЖЕНИЯ ОСТАЮТСЯ: подсказка переводчика, подсказки поля,
+итог урока, карточки правил, разбор сцены — их пишет КОД, а не модель.
+
+ПРОВЕРЕНО: живой зонд `logs/_probe_176_live.py` (свободное общение, реплики
+по-русски) — модель отвечает ПО-АНГЛИЙСКИ, в промпте «ALWAYS reply in
+ENGLISH», «Russian for Russian» нет; живой `lesson_audit --live --lessons 3.3
+--chars russian` (робот отвечает по-русски) — все реплики учителя английские.
+⚠️ Честно: и ДО правки в этом же зонде и в логе `logs/app.log` реплики
+учителя были английскими (в логе `💬 Учитель:` с кириллицей — 0 строк);
+правка убирает РАЗРЕШЕНИЕ говорить по-русски и включает сторож.
+
+Тесты: изменены ожидания `tests/smoke_test.py` (политика берётся
+`language_instruction(lang)`; добавлена намеренная правка про
+«same language»; проверка «модель НЕ говорит по-русски») и
+`tests/test_reply_checks.py` (русский ответ на русскую реплику — нарушение;
+со снятым ENGLISH_ONLY — снова норма). Зелёные: smoke_test,
+test_reply_checks, test_translate, test_cloud_chat, test_prompt_exam,
+test_prompt_student, test_identity_and_flow, test_vocab_prompt,
+test_praise_variety, test_lesson_tail_order, test_greeting, test_logic_prompt,
+test_hesitation_prompt, test_analyst, test_planner, test_exam_lesson,
+test_scene_review, test_prompt_exam_one_question, test_question_clean.
+`audit_all` — 0 ошибок, 1 старое предупреждение; база 170 / 10.
+⚠️ Живьём в окне НЕ смотрено (нужен перезапуск приложения).

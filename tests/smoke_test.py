@@ -75,7 +75,10 @@ OLD_TEACHER_COUNT = 3
 
 def _expected_system(old_prompt, lang):
     """Старый промпт с ДВУМЯ разрешёнными правками: язык и имя преподавателя."""
-    text = old_prompt.replace(OLD_LANGUAGE_LINES[lang], prompt_builder.LANGUAGE_POLICY, 1)
+    # §176 (14.12.2026): политика языка теперь ЗАВИСИТ от config.ENGLISH_ONLY
+    # (при включённом — «только английский»), поэтому берём её функцией.
+    text = old_prompt.replace(OLD_LANGUAGE_LINES[lang],
+                              prompt_builder.language_instruction(lang), 1)
     count = text.count(OLD_TEACHER_REF)
     if count != OLD_TEACHER_COUNT:
         print(f"  ⚠️ в старом промпте {count} вхождений «{OLD_TEACHER_REF}», "
@@ -166,10 +169,16 @@ def test_prompt_unchanged():
 
     sys_ru = prompt_builder.build_system_prompt("lesson", profiles[0], "ru")
     sys_en = prompt_builder.build_system_prompt("lesson", profiles[0], "en")
-    check("мягкая политика языка на месте (ru и en)",
-          prompt_builder.LANGUAGE_POLICY in sys_ru and prompt_builder.LANGUAGE_POLICY in sys_en)
-    check("жёсткого приказа языка больше нет",
-          "ТОЛЬКО НА РУССКОМ" not in sys_ru and "Answer ONLY in English" not in sys_en)
+    policy = prompt_builder.language_instruction("ru")
+    check("политика языка на месте (ru и en)",
+          policy in sys_ru and policy in sys_en, policy[:60])
+    check("§176: модель НЕ говорит по-русски (ENGLISH_ONLY включён)",
+          "Russian for Russian" not in sys_en
+          and "Never write Russian" in sys_en, sys_en[:80])
+    check("жёсткого приказа языка на месте (ENGLISH_ONLY_BLOCK)",
+          "ALWAYS ANSWER IN ENGLISH" in
+          prompt_builder.build_system_prompt("lesson", profiles[0], "en",
+                                             english_only=True))
 
     # Полный промпт: теперь СПИСОК СООБЩЕНИЙ (OpenAI-формат). Разметку под
     # конкретную модель применяет САМ сервер llama.cpp, поэтому теги Gemma
@@ -668,6 +677,11 @@ KNOWN_EDITS = (
     ("    The student is Russian-speaking, but respond in the language they"
      " use.\n", ""),
     ("    Keep responses short (2-3 sentences). ", "    "),
+    # §176 (14.12.2026): модель НЕ говорит по-русски — в промпте свободного
+    # общения строка «Respond naturally in the same language as the student.»
+    # заменена на «…in simple English (never in Russian).»
+    ("    Respond naturally in the same language as the student.\n",
+     "    Respond naturally in simple English (never in Russian).\n"),
 )
 
 

@@ -1050,12 +1050,37 @@ LANGUAGE_POLICY = (
 )
 
 
-def language_instruction(lang):
-    """Политика языка ответа. Язык выбирает МОДЕЛЬ (мягкое зеркалирование).
+# ---------- §176 (14.12.2026): модель в чате НЕ говорит по-русски ----------
+# Решение ученика: «не надо чтобы в чате модель говорила на русском. Текста
+# на русском если он есть — достаточно». Раньше здесь была политика «зеркаль»
+# (English for English, Russian for Russian), а ниже в промпте стоял ещё блок
+# ENGLISH_ONLY_BLOCK — два противоположных правила, и модель отвечала
+# по-русски. Теперь при config.ENGLISH_ONLY (включён) политика ОДНА.
+# Русские тексты приложения (подсказка переводчика, подсказки поля, итог
+# урока, карточки правил) остаются — их пишет код, а не модель.
+ENGLISH_ONLY_POLICY = (
+    "ALWAYS reply in ENGLISH, in every message, even if the student writes in "
+    "Russian. Never write Russian: the student needs English input. If the "
+    "student wrote in Russian, answer in very simple English with one short "
+    "example they can repeat. Never announce or explain which language you "
+    "use — just speak English."
+)
 
-    Параметр lang сохранён для совместимости, но политика от него не зависит:
-    живой преподаватель подстраивается под собеседника, а не под флаг.
+
+def language_instruction(lang):
+    """Политика языка ответа.
+
+    §176 (14.12.2026): при config.ENGLISH_ONLY (по умолчанию ВКЛ) — ТОЛЬКО
+    английский, даже если ученик пишет по-русски. Выключатель снят — прежняя
+    мягкая политика LANGUAGE_POLICY (зеркалить язык собеседника).
+    Параметр lang оставлен для совместимости: политика от него не зависит.
     """
+    try:
+        import config
+        if bool(getattr(config, "ENGLISH_ONLY", True)):
+            return ENGLISH_ONLY_POLICY
+    except Exception:                            # noqa: BLE001
+        pass
     return LANGUAGE_POLICY
 
 
@@ -1260,7 +1285,7 @@ def build_system_prompt(mode, profile, lang="en", level=None, student=None, cont
         prompt = f"""You are {name}, a friendly AI companion.
     {language_rule}
     {female_identity(teacher)}
-    Respond naturally in the same language as the student.
+    Respond naturally in simple English (never in Russian).
     The student has completed {total_lessons} lessons.
     Be supportive and helpful. Use emojis freely: {EMOJIS}
     """
