@@ -10406,3 +10406,54 @@ test_start_tab_map, test_map_vocab; audit_all — 0 ошибок, 1 старое
 3.1–3.3, 4.1–4.3) — их он проходил раньше, когда Город был открыт по
 уровню. Теперь Город закрыт, как и просят. Когда Пустыня будет пройдена,
 откроется Лес (A1), потом Река (A1), потом Город.
+
+### §174. УРОВЕНЬ УЧЕНИКА — ПО КАРТЕ, А НЕ ИЗ СТАРОГО ТЕСТА (14.12.2026)
+Жалоба ученика: «почему в профиле указано уровень А2 у меня? Я разрабатываю
+приложение и тестирую его с самого начала, поэтому мой уровень должен
+соответствовать тому уровню, до куда я прошёл».
+
+ОТКУДА A2: вводный тест 22.10.2026 (8 из 15) записал A2 в
+`profiles/user_1.json` (`level` + `level_test`). Больше уровень НИЧЕГО не
+меняло — ни пройденные уроки, ни смена локации. Ученик идёт по Пустыне (A0),
+а в профиле и в промпте для Джейн стоял «STUDENT ENGLISH LEVEL: A2».
+С §173 карта линейная, доступ по уровню выключен — тест ничего не решает.
+
+ПРАВКА (скрипты `logs/_patch179.py`, `logs/_patch180.py`; бэкапы
+`logs/_*_before179.py`, `logs/_up_before180.py`, `logs/_app_before180.py`):
+  * `progress_map.ProgressMap.level_by_progress(profile)` — уровень локации,
+    где ученик СЕЙЧАС: урок = `next_lesson`, его локация → её уровень.
+    Ни одного пройденного урока → "" (решает тест: иначе у нового ученика
+    уровень стал бы A0 ещё до первого урока, а тест был бы бессмыслен).
+    Все уроки пройдены → уровень последней локации.
+    Модульные `default_map()`, `level_by_progress()`, `student_level()`;
+  * `user_manager.LEVELS` += "A0" (иначе `level_label("A0")` → «не определён»);
+  * `prompt_builder.CEFR_GUIDANCE` += "A0" (иначе блок уровня пропадал бы);
+  * `controllers/chat_controller.py`: `_student_level(user)` и 4 места —
+    промпт урока, промпт свободного общения, план, Аналитик;
+  * `ui/app.py`: `_student_level(user, profile)` — приветствие, подпись шапки,
+    `profile_summary` (строка «Уровень»), `_active_profile`, запасной уровень
+    фото и разбора сцены; `_panel_level` для панели «Пользователи»;
+  * `ui/panels/users_panel.py`: `_shown_level(user)` — список и шапка страницы
+    профиля показывают тот же уровень (необязательный обработчик `level_of`).
+
+ЗАМЕР (logs/_probe_level174.py, _probe_summary174.py, _probe_prompt174.py):
+профиль user_1 → `level` в анкете A2, по карте **A0**, next_lesson 3.3;
+сводка профиля: «Уровень → A0»; промпт, ушедший модели: «📈 STUDENT ENGLISH
+LEVEL: A0 … use only the simplest words, am/is/are and have; two-to-five-word
+sentences; no past tenses.»
+
+⚠️ В анкете (`profiles/user_1.json`) `level` = A2 остаётся как ИСТОРИЯ теста
+(вместе с `level_test`); показывается и в промпт идёт уровень по карте.
+⚠️ Вводный тест теперь на уровень не влияет (карта линейная). Убирать ли его
+при первом запуске — решение ученика, не принято.
+⚠️ Живьём в окне НЕ проверено (нужен перезапуск приложения).
+
+Тесты: зелёные `test_greeting`, `test_users_profile`, `test_user_recreate`,
+`test_level_lessons`, `test_progress_map`, `test_locations`, `smoke_test`,
+`test_prompt_student`, `test_logic_prompt`, `test_planner`, `test_analyst`,
+`test_hesitation_prompt`, `test_exam_lesson`, `test_cloud_chat`,
+`test_prompt_exam`, `test_vocab_theme`, `test_word_gates`. `audit_all` —
+0 ошибок, 1 старое предупреждение; база 170 / 10.
+⚠️ Две СТАРЫЕ поломки (не от §174, проверено через git stash):
+`test_vocab_prompt.py` (2 проверки) и `test_context_limit.py` (4 ошибки
+сервера в заглушке).

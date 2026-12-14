@@ -34,6 +34,7 @@ import exam as exam_mod
 import lesson as lesson_mod
 import lesson_material
 import praise
+import progress_map
 import prompt_builder
 import reply_checks
 import scene_material
@@ -279,6 +280,25 @@ class ChatController:
             analysis = self._safe_analyze(user_text, payload)
         self._dispatch(lambda: self._finish(user_text, payload, analysis))
 
+    def _student_level(self, user=None):
+        """§174: уровень ученика — ПО КАРТЕ (локация, где он сейчас).
+
+        Раньше в промпт шёл уровень из вводного теста (у ученика 22.10.2026 —
+        A2), и Джейн говорила с ним как с A2, хотя он 46 дней идёт по Пустыне
+        (A0). Теперь главный — уровень карты. Карты/профиля нет — уровень из
+        профиля ученика (как было).
+        """
+        try:
+            user = (user if user is not None
+                    else (user_manager.get_user(self.user_id) or {}))
+            level = progress_map.student_level(
+                profile_store.load(self.user_id), user)
+            if level:
+                return level
+        except Exception as exc:                 # noqa: BLE001
+            _log.debug("уровень по карте не посчитан: %s", exc)
+        return str((user or {}).get("level") or "").strip().upper()
+
     def _student_names(self):
         """Имена активного ученика (русское и латинское) — для чистки «Damil,»."""
         try:
@@ -328,7 +348,7 @@ class ChatController:
         # грамматический род ученика со своим (женским)
         user = user_manager.get_user(self.user_id) or {}
         self.teacher = user_manager.teacher_name(user)   # имя из профиля
-        level = user.get("level")
+        level = self._student_level(user)        # §174: уровень ПО КАРТЕ
         # 05.12.2026: цель/интересы из профиля тоже идут в промпт. Раньше их
         # не было вовсе — ученик заполнял поле, а модель о нём не знала.
         student = {"name": user.get("name"),
@@ -509,7 +529,7 @@ class ChatController:
             return ""
         try:
             user = user_manager.get_user(self.user_id) or {}
-            level = str(user.get("level") or "").strip().upper()
+            level = str(self._student_level(user) or "").strip().upper()
             if "{" in base:
                 import cloud_chat
                 return cloud_chat.free_prompt(level)
@@ -636,7 +656,8 @@ class ChatController:
             user = user_manager.get_user(self.user_id) or {}
             context = self._rag_context("lesson design task cycle feedback scaffolding")
             plan = self.planner.plan(profile_store.load(self.user_id),
-                                     level=user.get("level"), mode="lesson",
+                                     level=self._student_level(user),
+                                     mode="lesson",
                                      context=context,
                                      gaps_line=self._gaps_block())
             self._plan_text = self.planner.format_plan(plan)
@@ -1085,7 +1106,7 @@ class ChatController:
         if self.analyst is None or self.mode != "lesson":
             return None
         try:
-            level = (user_manager.get_user(self.user_id) or {}).get("level")
+            level = self._student_level()     # §174: уровень по карте
             # §36: что преподаватель попросил повторить — без этого Аналитик
             # не отличит верный повтор от новой ошибки (вариант Б).
             expected = str((self._lesson or {}).get("repeat_expected") or "")

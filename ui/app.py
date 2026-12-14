@@ -235,7 +235,13 @@ def profile_summary(user, profile, map_progress=(0, 0), location_title=""):
     name = str(user.get("name") or "").strip() or "Ученик"
     avatar = user_manager.display_avatar(user.get("avatar"))
     out.append(("Ученик", "%s %s" % (avatar, name)))
-    out.append(("Уровень", user_manager.level_label(user.get("level"))))
+    # §174: уровень — ПО КАРТЕ (где ученик сейчас), тест — запасной путь.
+    level = user.get("level")
+    try:
+        level = progress_map.student_level(profile, user) or level
+    except Exception:                        # noqa: BLE001
+        pass
+    out.append(("Уровень", user_manager.level_label(level)))
     try:
         done, total = int(map_progress[0]), int(map_progress[1])
     except Exception:
@@ -833,7 +839,7 @@ class EnglishTeacherApp:
         lines = ["%s Привет, %s! Я %s, твой преподаватель английского."
                  % (user_manager.display_avatar(u.get("avatar")),
                     u.get("name") or "друг", self.teacher_name)]
-        level = u.get("level")
+        level = self._student_level(u)          # §174: уровень по карте
         if level:
             lines.append("🎯 Твой уровень: %s — задания подберу под него." % level)
         else:
@@ -856,7 +862,8 @@ class EnglishTeacherApp:
         if not name:
             return subtitle_text(self.teacher_name)
         sub = "%s %s" % (user_manager.display_avatar(u.get("avatar")), name)
-        sub += " · уровень %s" % user_manager.level_label(u.get("level"))
+        sub += " · уровень %s" % user_manager.level_label(
+            self._student_level(u))
         return sub
 
     def _refresh_hero(self):
@@ -1195,6 +1202,12 @@ class EnglishTeacherApp:
                                       on_close=self.close_panel,
                                       on_test=self.run_level_test,
                                       on_profile=self._show_user_profile)
+        # §174: уровень в списке и в шапке страницы профиля — ПО КАРТЕ
+        # (тот же, что в сводке), а не только из вводного теста.
+        try:
+            self.users_panel.level_of = self._panel_level
+        except Exception:
+            pass
         # Профиль рисуется в боксе панели «Пользователи» (вкладки больше нет).
         self.profile_box = self.users_panel.profile_box
 
@@ -1447,6 +1460,15 @@ class EnglishTeacherApp:
         except Exception:
             pass
 
+    def _panel_level(self, user):
+        """§174: уровень для панели «Пользователи» — как в сводке (по карте)."""
+        user = user or {}
+        try:
+            profile = profile_store.load(user.get("id"))
+        except Exception:                        # noqa: BLE001
+            profile = {}
+        return self._student_level(user, profile=profile)
+
     def _show_user_profile(self, user):
         """Клик по имени в «Пользователях» -> сводка ЭТОГО ученика.
 
@@ -1475,6 +1497,28 @@ class EnglishTeacherApp:
         return True
 
 
+    def _student_level(self, user=None, profile=None):
+        """§174: уровень ученика — ПО КАРТЕ (локация, где он сейчас).
+
+        Жалоба ученика 14.12.2026: «мой уровень должен соответствовать тому
+        уровню, до куда я прошёл». Уровень из вводного теста (22.10.2026 — A2)
+        остаётся в профиле как история, а показываем и в промпт отдаём уровень
+        карты: Пустыня → A0.
+        Карты нет (заглушки в тестах) — честный запасной путь: профиль ученика.
+        """
+        user = (self.current_user if user is None else user) or {}
+        if getattr(self, "progress_map", None) is not None:
+            try:
+                if profile is None:
+                    profile = profile_store.load(user.get("id"))
+                level = progress_map.student_level(
+                    profile, user, map_obj=self.progress_map)
+                if level:
+                    return level
+            except Exception as exc:             # noqa: BLE001
+                print("⚠️ Уровень по карте не посчитан: %s" % exc)
+        return str(user.get("level") or "").strip().upper()
+
     def _active_profile(self):
         """Прогресс активного ученика. Ошибки наружу не пробрасываем."""
         try:
@@ -1487,7 +1531,7 @@ class EnglishTeacherApp:
         # чтения — файл прогресса не меняется.
         if isinstance(profile, dict):
             profile = dict(profile)
-            profile["level"] = (self.current_user or {}).get("level")
+            profile["level"] = self._student_level(profile=profile)
         return profile
 
     def _profile_tab_visible(self):
@@ -3009,7 +3053,7 @@ class EnglishTeacherApp:
             except Exception as exc:
                 print("⚠️ Уровень локации не прочитан: %s" % exc)
         if not level:
-            level = (self.current_user or {}).get("level") or ""
+            level = self._student_level() or ""
         return level
 
     def _picture_block_number(self):
@@ -5697,7 +5741,7 @@ class EnglishTeacherApp:
 
     def _scene_review_worker(self, session, rows):
         """Фон: ОДИН короткий запрос к модели за разбором всей сцены."""
-        level = (self.current_user or {}).get("level") or "A2"
+        level = self._student_level() or "A2"
         try:
             import scene_review as review_mod
             ok, raw = self.llm.complete(

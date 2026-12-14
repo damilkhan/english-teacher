@@ -543,6 +543,43 @@ class ProgressMap:
                 return lesson_id
         return None
 
+    def level_by_progress(self, profile: Optional[Dict[str, Any]]) -> str:
+        """§174: уровень ученика ПО ПРОГРЕССУ — локация, где он сейчас.
+
+        Жалоба ученика 14.12.2026: «почему в профиле указано уровень А2?
+        Я разрабатываю приложение и тестирую его с самого начала, поэтому мой
+        уровень должен соответствовать тому уровню, до куда я прошёл».
+
+        Берём урок, который ученик проходит СЕЙЧАС (первый непройденный по
+        порядку карты), и отдаём уровень его локации: Пустыня → A0, Лес и
+        Река → A1, Город и Гора → A2 и так далее. Всё пройдено — уровень
+        последней локации. Карта пустая/битая — "" (тогда решает профиль).
+        """
+        # 🔴 Пока НИ ОДНОГО урока не пройдено — уровень даёт вводный тест:
+        # карта ещё не начата, и «уровень по карте» ничего не значил бы
+        # (у нового ученика он сразу стал бы A0 ещё до первого урока).
+        try:
+            if not self.completed_lessons(profile):
+                return ""
+        except Exception:                        # noqa: BLE001
+            return ""
+        lesson_id = None
+        try:
+            lesson_id = self.next_lesson(profile)
+        except Exception:                        # noqa: BLE001
+            lesson_id = None
+        loc_id = ""
+        if lesson_id:
+            point_id = self._lesson_point.get(str(lesson_id)) or ""
+            loc_id = self._point_location.get(point_id) or ""
+        elif self._location_order:
+            loc_id = self._location_order[-1]    # всё пройдено — последняя карта
+        if not loc_id:
+            return ""
+        return str((self._locations.get(loc_id) or {}).get("level")
+                   or "").strip().upper()
+
+
     def get_point_progress(self, point_id: str,
                            profile: Optional[Dict[str, Any]]) -> Tuple[int, int]:
         """(пройдено уроков, всего уроков) внутри точки."""
@@ -561,6 +598,38 @@ class ProgressMap:
         done = sum(1 for pid in order
                    if self.get_point_state(pid, profile) == COMPLETED)
         return (done, len(order))
+
+
+_DEFAULT_MAP = None
+
+
+def default_map():
+    """§174: одна карта на процесс — она нужна и там, где окна нет (промпт)."""
+    global _DEFAULT_MAP
+    if _DEFAULT_MAP is None:
+        _DEFAULT_MAP = ProgressMap()
+    return _DEFAULT_MAP
+
+
+def level_by_progress(profile, map_obj=None):
+    """§174: уровень ученика ПО КАРТЕ (см. ProgressMap.level_by_progress)."""
+    try:
+        return (map_obj or default_map()).level_by_progress(profile)
+    except Exception:                            # noqa: BLE001
+        return ""
+
+
+def student_level(profile, user=None, map_obj=None):
+    """§174: уровень ученика — по карте; из профиля — только если карты нет."""
+    level = level_by_progress(profile, map_obj)
+    if level:
+        return level
+    for src in (user, profile):
+        if isinstance(src, dict):
+            value = str(src.get("level") or "").strip().upper()
+            if value:
+                return value
+    return ""
 
 
 def _as_int(value: Any) -> Optional[int]:

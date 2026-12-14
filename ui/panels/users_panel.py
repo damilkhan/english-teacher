@@ -176,6 +176,22 @@ class UsersPanel(ctk.CTkFrame):
                 pass
         return True
 
+    def _shown_level(self, user):
+        """§174: уровень для панели — ТОТ ЖЕ, что в сводке профиля.
+
+        Приложение ставит сюда обработчик `level_of(user)` (уровень по карте,
+        где ученик сейчас). Обработчика нет — берём уровень из профиля, как
+        было (результат вводного теста).
+        """
+        level = (user or {}).get("level")
+        fn = getattr(self, "level_of", None)
+        if callable(fn):
+            try:
+                level = fn(user) or level
+            except Exception:                        # noqa: BLE001
+                pass
+        return level
+
     def open_profile(self, user):
         """Показать профиль ученика ВМЕСТО списка (та же панель).
 
@@ -189,7 +205,7 @@ class UsersPanel(ctk.CTkFrame):
         try:
             self.profile_who.configure(text="%s · %s"
                                        % (name, user_manager.level_label(
-                                           user.get("level"))))
+                                           self._shown_level(user))))
         except Exception:
             pass
         try:
@@ -279,7 +295,7 @@ class UsersPanel(ctk.CTkFrame):
         name.bind("<Enter>", lambda _e, w=name: self._name_hover(w, True))
         name.bind("<Leave>", lambda _e, w=name: self._name_hover(w, False))
         # в одну строку «не определён» не помещается — показываем «—»
-        level_text = user_manager.level_label(user.get("level"))
+        level_text = user_manager.level_label(self._shown_level(user))
         if level_text not in user_manager.LEVELS:
             level_text = "—"
         meta_text = "· " + level_text

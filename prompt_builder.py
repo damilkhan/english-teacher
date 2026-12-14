@@ -55,6 +55,8 @@ FALLBACK_EN = "Sorry, I can't respond."
 # ВАЖНО: при level=None ничего не добавляется, поэтому старый вывод
 # build_system_prompt не меняется (см. tests/smoke_test.test_prompt_unchanged).
 CEFR_GUIDANCE = {
+    # §174: уровень по карте может быть A0 (Пустыня).
+    "A0": "use only the simplest words, am/is/are and have; two-to-five-word sentences; no past tenses.",
     "A1": "use only the most basic words and Present Simple; very short sentences (3-6 words).",
     "A2": "use everyday vocabulary and basic past/future; short, simple sentences.",
     "B1": "use intermediate vocabulary, common phrasal verbs and mixed tenses.",
