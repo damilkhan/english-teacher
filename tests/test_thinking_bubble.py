@@ -18,7 +18,9 @@
 #   4) «думает» → облачко, ответ пришёл → убрать;
 #   5) РАЗНЫЕ процессы — РАЗНЫЕ тексты (итог, урок, пробуждение модели);
 #   6) конец ответа модели НЕ стирает чужое облачко (итог урока);
-#   7) облачко снимает себя по таймеру (страховка от зависания).
+#   7) облачко снимает себя по таймеру (страховка от зависания);
+#   8) §171 (14.12.2026): облачко — БЕЛЫЙ прямоугольник со скруглёнными
+#      углами и ЧЁРНЫМ текстом, ширина ПО ТЕКСТУ, холст робота растёт влево.
 # =========================================================
 
 import os
@@ -55,6 +57,10 @@ class FakeCanvas:
         self.bg = bg
         self.created = []
         self.deleted = []
+        self.items = []            # §171: (вид, позиционные аргументы, именованные)
+        self.width = None          # §171: какую ширину просили у Canvas
+        self.coords_calls = []
+        self.lifted = False
 
     def cget(self, key):
         if key == "bg":
@@ -64,20 +70,34 @@ class FakeCanvas:
     def delete(self, tag):
         self.deleted.append(tag)
 
-    def _add(self, kind, kwargs):
+    def _add(self, kind, args, kwargs):
         self.created.append((kind, kwargs))
+        self.items.append((kind, args, kwargs))
 
     def create_polygon(self, *args, **kwargs):
-        self._add("polygon", kwargs)
+        self._add("polygon", args, kwargs)
 
     def create_oval(self, *args, **kwargs):
-        self._add("oval", kwargs)
+        self._add("oval", args, kwargs)
 
     def create_text(self, *args, **kwargs):
-        self._add("text", kwargs)
+        self._add("text", args, kwargs)
 
     def create_image(self, *args, **kwargs):
-        self._add("image", kwargs)
+        self._add("image", args, kwargs)
+
+    # --- §171: холст подгоняет ширину, робот переставляется, облачко поверх ---
+    def configure(self, **kwargs):
+        if "width" in kwargs:
+            self.width = int(kwargs["width"])
+            return
+        raise KeyError(kwargs)
+
+    def coords(self, *args, **kwargs):
+        self.coords_calls.append((args, kwargs))
+
+    def lift(self):
+        self.lifted = True
 
     def itemconfigure(self, *args, **kwargs):
         pass
@@ -95,6 +115,8 @@ def make_character(bg="#1A1E2A"):
     char._inset_right = 0
     char.width = 170
     char.height = 160
+    char._item = None            # §171: робота ещё не нарисовали
+    char._base_cw = 170.0        # §171: обычная ширина холста (см. _build_canvas)
     return char
 
 
@@ -260,6 +282,46 @@ def main():
     app5._bubble_expire(token)                # старый таймер сработал позже
     check("старый таймер не стирает новое облачко",
           app5.character.text == BUBBLE_THINKING, app5.character.text)
+
+    print("\n[8] §171: белый прямоугольник со скруглением, ширина ПО ТЕКСТУ")
+    long_text = "One moment, I'm writing your results..."
+    ch8 = make_character()
+    ch8.show_bubble(long_text)
+    polys = [kw for kind, args, kw in ch8.canvas.items if kind == "polygon"]
+    txts = [kw for kind, args, kw in ch8.canvas.items if kind == "text"]
+    check("фон облачка БЕЛЫЙ",
+          polys and polys[0].get("fill") == character.BUBBLE_FILL == "#FFFFFF",
+          polys[:1])
+    check("текст ЧЁРНЫЙ",
+          txts and txts[0].get("fill") == character.BUBBLE_INK == "#111111",
+          txts[:1])
+    check("углы скруглены, но НЕ «яйцо» (smooth выключен)",
+          polys and polys[0].get("smooth") in (False, 0), polys[:1])
+    pts = [args[0] for kind, args, kw in ch8.canvas.items
+           if kind == "polygon" and args][0]
+    body_w = max(pts[0::2]) - min(pts[0::2])
+    tw, th = ch8._bubble_measure(long_text)
+    check("ширина тела = ширина текста + отступы",
+          abs(body_w - (tw + 2 * character.BUBBLE_PAD_X)) < 2.0,
+          (body_w, tw, character.BUBBLE_PAD_X))
+    check("длинный текст расширил холст влево (было 170)",
+          ch8.canvas.width is not None and ch8.canvas.width > 170,
+          ch8.canvas.width)
+    check("холст расширен ровно под облачко",
+          ch8.canvas.width is not None
+          and abs(ch8.canvas.width - (body_w + 6)) <= 1.0, ch8.canvas.width)
+    ch8.hide_bubble()
+    check("после скрытия холст вернулся к 170",
+          ch8.canvas.width == 170, ch8.canvas.width)
+
+    # короткий текст — холст НЕ растягиваем
+    ch9 = make_character()
+    ch9.show_bubble("Wait, I'm waking up...")
+    tw9, _ = ch9._bubble_measure("Wait, I'm waking up...")
+    check("короткий текст влезает в родной холст",
+          ch9.canvas.width is None, ch9.canvas.width)
+    check("ширина облачка зависит от текста",
+          tw9 < tw, (tw9, tw))
 
     print("\n" + "=" * 62)
     if FAILED:

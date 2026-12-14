@@ -48,10 +48,38 @@ IDLE_STATE = "idle"
 # всегда (пустая), иначе окно дёргалось бы каждый раз, когда бот думает.
 BUBBLE_ROOM = 34                 # высота полосы, px
 BUBBLE_TEXT = "Wait, I'm thinking..."
+# §171 (14.12.2026): облачко — БЕЛЫЙ прямоугольник со скруглёнными углами и
+# ЧЁРНЫМ текстом. Размер по тексту; холст робота растёт влево, если не влезает.
+BUBBLE_FONT = ("Segoe UI", 9)    # шрифт надписи (им же меряем ширину)
+BUBBLE_PAD_X = 9                 # внутренний отступ текста слева/справа, px
+BUBBLE_PAD_Y = 3                 # внутренний отступ сверху/снизу, px
+BUBBLE_RADIUS = 8                # скругление углов, px
+BUBBLE_MIN_W = 60                # уже не рисуем (некрасиво)
+BUBBLE_MAX_W = 520               # шире не растягиваем (край окна)
+BUBBLE_FILL = "#FFFFFF"          # белый фон
+BUBBLE_INK = "#111111"           # чёрный текст
+BUBBLE_OUTLINE = "#9AA0B4"       # серая обводка (видно на тёмной теме)
+_PIL_FONTS = {}                  # кэш шрифта Pillow для замера без Tk
 KNOWN_STATES = ("idle", "listening", "thinking", "speaking", "happy", "smile",
                 "sad", "surprised", "scorn", "angry", "speak_happy",
                 "speak_sad", "speak_surprised", "speak_thinking", "speak_story",
                 "story_end")
+
+
+def bubble_round_rect(x0, y0, x1, y1, r, steps=5):
+    """Точки прямоугольника со скруглёнными углами для Canvas polygon (§171)."""
+    import math
+    r = max(0.0, min(float(r), (x1 - x0) / 2.0, (y1 - y0) / 2.0))
+    pts = []
+    corners = ((x1 - r, y0 + r, -90.0, 0.0),        # правый верх
+               (x1 - r, y1 - r, 0.0, 90.0),         # правый низ
+               (x0 + r, y1 - r, 90.0, 180.0),       # левый низ
+               (x0 + r, y0 + r, 180.0, 270.0))      # левый верх
+    for cx, cy, a0, a1 in corners:
+        for i in range(steps + 1):
+            a = math.radians(a0 + (a1 - a0) * i / float(steps))
+            pts.extend((cx + r * math.cos(a), cy + r * math.sin(a)))
+    return pts
 
 
 class Character:
@@ -208,6 +236,7 @@ class Character:
         self._bubble_room = BUBBLE_ROOM if int(BUBBLE_ROOM) > 0 else 0
         ch += self._bubble_room
         self._canvas_size = (cw, ch)
+        self._base_cw = float(cw)      # §171: обычная ширина холста
         try:
             self.canvas = tk.Canvas(self.parent, width=cw, height=ch,
                                     highlightthickness=0, bd=0, bg=bg)
@@ -244,8 +273,10 @@ class Character:
 
     @property
     def reserve(self):
+        """Место, что робот просит у окна. Облачко его НЕ увеличивает (§171)."""
         cw, ch = self._canvas_size
-        return (cw + self.gap, ch + self.gap)
+        base = float(getattr(self, "_base_cw", cw))
+        return (base + self.gap, ch + self.gap)
 
     @property
     def state(self):
@@ -349,6 +380,7 @@ class Character:
             self.canvas.delete("bubble")
         except Exception:                            # noqa: BLE001
             return False
+        self._restore_canvas_width()                 # §171: холст — как был
         return True
 
     @property
@@ -356,42 +388,145 @@ class Character:
         return bool(self._bubble_on)
 
     def _bubble_colors(self):
-        """Цвета облачка: светлый фон → светлая тема, тёмный → тёмная."""
-        dark = "#1A1E2A"
+        """Цвета облачка (§171): БЕЛЫЙ фон, ЧЁРНЫЙ текст — в любой теме."""
+        return (BUBBLE_FILL, BUBBLE_OUTLINE, BUBBLE_INK)
+
+    # -----------------------------------------------------
+    # Облачко: размер по тексту и расширение холста (§171)
+    # -----------------------------------------------------
+    def _bubble_measure(self, text):
+        """Ширина и высота надписи в пикселях (§171).
+
+        Меряем ТЕМ ЖЕ шрифтом, которым рисуем (font measure в Tk). Если Tk
+        нет (заглушка в тесте) — через Pillow, в крайнем случае — оценка.
+        """
+        text = str(text or "")
         try:
-            import theme
-            bg = str(self.canvas.cget("bg") or "")
-            palette = theme.DARK
-            if (len(bg) == 7 and bg.startswith("#")):
-                rgb = (int(bg[1:3], 16), int(bg[3:5], 16), int(bg[5:7], 16))
-                if sum(rgb) / 3.0 > 128:
-                    palette = theme.LIGHT
-            return (palette.get("accent_soft") or "#241E3F",
-                    palette.get("accent") or "#7C5CFF",
-                    palette.get("text") or "#E7E9F0")
+            tk = getattr(self.canvas, "tk", None)
+            if tk is not None:
+                w = int(tk.call("font", "measure", list(BUBBLE_FONT), text))
+                h = int(tk.call("font", "metrics", list(BUBBLE_FONT),
+                                "-linespace"))
+                return max(1, w), max(1, h)
         except Exception:                            # noqa: BLE001
-            return ("#241E3F", "#7C5CFF", "#E7E9F0")
+            pass
+        try:
+            from PIL import ImageFont
+            font = _PIL_FONTS.get(12)
+            if font is None:
+                path = os.path.join(os.environ.get("WINDIR", "C:/Windows"),
+                                    "Fonts", "segoeui.ttf")
+                font = ImageFont.truetype(path, 12)
+                _PIL_FONTS[12] = font
+            box = font.getbbox(text)
+            return max(1, int(box[2] - box[0])), max(1, int(box[3] - box[1]))
+        except Exception:                            # noqa: BLE001
+            pass
+        return max(1, int(len(text) * 5.6)), 15
+
+    def _robot_center(self, cw):
+        """Где центр робота при ширине холста cw (§171): прижат К ПРАВУ."""
+        base = float(getattr(self, "_base_cw", cw))
+        return float(cw) - base / 2.0
+
+    def _place_robot(self):
+        """Переставить картинку робота к правому краю холста (§171)."""
+        if getattr(self, "_item", None) is None or self.canvas is None:
+            return
+        try:
+            self.canvas.coords(self._item,
+                               self._robot_center(self._canvas_size[0]),
+                               float(self._canvas_size[1]))
+        except Exception:                            # noqa: BLE001
+            pass
+
+    def _fit_bubble_width(self, need):
+        """Подогнать ширину холста под облачко (§171). Возвращает ширину.
+
+        Холст прижат к правому краю (place anchor="se"), поэтому его width
+        растит его ВЛЕВО — робот остаётся на месте. Нет Tk (заглушка) —
+        просто возвращаем, что есть.
+        """
+        cur = float(self._canvas_size[0])
+        base = float(getattr(self, "_base_cw", cur))
+        target = max(base, min(float(need), float(BUBBLE_MAX_W) + 6.0))
+        if abs(target - cur) < 0.5:
+            return cur
+        try:
+            self.canvas.configure(width=int(round(target)))
+        except Exception:                            # noqa: BLE001
+            return cur
+        self._canvas_size = (int(round(target)), self._canvas_size[1])
+        self._place_robot()
+        return float(self._canvas_size[0])
+
+    def _restore_canvas_width(self):
+        """Вернуть холст к обычной ширине (облачко убрано) — §171."""
+        base = getattr(self, "_base_cw", None)
+        if base is None:
+            return False
+        if float(self._canvas_size[0]) <= float(base) + 0.5:
+            return False
+        try:
+            self.canvas.configure(width=int(base))
+        except Exception:                            # noqa: BLE001
+            return False
+        self._canvas_size = (int(base), self._canvas_size[1])
+        self._place_robot()
+        return True
+
+    def _raise_bubble(self):
+        """Облачко ПОВЕРХ соседних виджетов (§171).
+
+        Холст — потомок robot_host, а панель ввода создана позже. Широкое
+        облачко иначе ушло бы ПОД панель. В Tk поднятие родителя поднимает
+        всё его поддерево.
+        """
+        try:
+            self.canvas.lift()
+        except Exception:                            # noqa: BLE001
+            pass
+        try:
+            parent = getattr(self.canvas, "master", None)
+            if parent is not None:
+                parent.lift()
+        except Exception:                            # noqa: BLE001
+            pass
 
     def _draw_bubble(self):
-        """Нарисовать облачко: скруглённый контур, точки-хвостик, текст."""
+        """Нарисовать облачко: белый прямоугольник со скруглением + хвостик.
+
+        §171 (14.12.2026): раньше облачко было «яйцом» во всю ширину холста
+        робота (174 px), и длинные надписи («One moment, I'm writing your
+        results...» — 207 px) обрезались. Теперь: ширина ПО ТЕКСТУ, углы
+        скруглены радиусом BUBBLE_RADIUS, фон белый, текст чёрный, а холст
+        при нехватке места расширяется влево (робот на месте). Перекрывать
+        интерфейс можно — облачко временное.
+        """
         canvas = self.canvas
         if canvas is None:
             return
         canvas.delete("bubble")
-        cw = float(self._canvas_size[0])
         room = float(getattr(self, "_bubble_room", BUBBLE_ROOM) or BUBBLE_ROOM)
         if room <= 0:
             return
         fill, outline, ink = self._bubble_colors()
-        x0, x1 = 3.0, max(24.0, cw - 3.0)
-        y0, y1 = 2.0, room - 12.0          # тело облачка
-        r = max(4.0, min((y1 - y0) / 2.0, (x1 - x0) / 2.0))
-        points = [x0 + r, y0, x1 - r, y0, x1, y0 + r, x1, y1 - r,
-                  x1 - r, y1, x0 + r, y1, x0, y1 - r, x0, y0 + r]
-        canvas.create_polygon(points, smooth=True, fill=fill,
-                              outline=outline, width=1, tags="bubble")
-        # хвостик к голове: две точки одна под другой, по центру
-        cx = (x0 + x1) / 2.0 + (x1 - x0) * 0.10
+        text_w, text_h = self._bubble_measure(self._bubble_text)
+        body_w = max(float(BUBBLE_MIN_W), text_w + 2.0 * BUBBLE_PAD_X)
+        body_w = min(body_w, float(BUBBLE_MAX_W))
+        body_h = max(20.0, text_h + 2.0 * BUBBLE_PAD_Y)
+        y1 = room - 12.0                                  # низ тела
+        y0 = max(0.0, y1 - body_h)                        # верх тела
+        cw = self._fit_bubble_width(body_w + 6.0)         # холст растёт влево
+        x1 = max(24.0, cw - 3.0)
+        x0 = x1 - body_w
+        r = min(float(BUBBLE_RADIUS), body_h / 2.0, body_w / 2.0)
+        canvas.create_polygon(bubble_round_rect(x0, y0, x1, y1, r),
+                              smooth=False, fill=fill, outline=outline,
+                              width=1, tags="bubble")
+        # хвостик к голове: две точки одна под другой, над центром робота
+        cx = self._robot_center(cw)
+        cx = max(x0 + 12.0, min(cx, x1 - 12.0))
         canvas.create_oval(cx - 3.5, y1 + 1.0, cx + 3.5, y1 + 8.0,
                            fill=fill, outline=outline, width=1,
                            tags="bubble")
@@ -400,7 +535,8 @@ class Character:
                            tags="bubble")
         canvas.create_text((x0 + x1) / 2.0, (y0 + y1) / 2.0,
                            text=self._bubble_text, fill=ink,
-                           font=("Segoe UI", 9), tags="bubble")
+                           font=BUBBLE_FONT, tags="bubble")
+        self._raise_bubble()
 
     def apply_theme(self, bg):
         if self.canvas is not None:
@@ -471,7 +607,7 @@ class Character:
             if self._item is None:
                 # §161: anchor="s" и упор в НИЗ — над головой остаётся
                 # полоса под облачко, и робот не съезжает, когда оно есть.
-                cx = self._canvas_size[0] / 2.0
+                cx = self._robot_center(self._canvas_size[0])
                 cy = self._canvas_size[1]
                 self._item = self.canvas.create_image(cx, cy, anchor="s",
                                                       image=self._photo)
