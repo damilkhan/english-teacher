@@ -77,8 +77,11 @@ def main():
                if str(p.get("kind") or "") == "basics"])
     check("вводный блок 1 стал больше (15 уроков)",
           len(wm.lessons_of(BLOCK)) == 15, len(wm.lessons_of(BLOCK)))
-    check("блок открыт ученику",
-          wm.get_point_state(BLOCK, profile) == progress_map.UNLOCKED,
+    # §178 (15.12.2026): тест читает ЖИВОЙ профиль ученика, а блок 1 он уже
+    # ПРОШЁЛ (state == COMPLETED). Проверяем главное: блок НЕ закрыт.
+    check("блок открыт ученику (не закрыт)",
+          wm.get_point_state(BLOCK, profile)
+          in (progress_map.UNLOCKED, progress_map.COMPLETED),
           wm.get_point_state(BLOCK, profile))
 
     print("\n[2] Материал каждого урока")

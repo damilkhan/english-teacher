@@ -1,8 +1,8 @@
 {
  "level": "a2",
  "english": "american",
- "status": "пилот 16.11.2026 — блок city/4, тексты пишет ассистент, ученик просматривает",
- "note": "Материал урока для модели: мини-сцена (4-6 реплик), вопросы ТОЛЬКО по сцене, фразы, которые ученик должен уметь сказать сам. Модель этот текст НЕ сочиняет и НЕ меняет (решение 67). id совпадает с knowledge_base/curriculum.json. Вопросы в ask — про то, что было в сцене, а не про жизнь ученика. Пустой/отсутствующий урок — прежнее поведение промпта.",
+ "status": "пилот 16.11.2026 — блок city/4; 15.12.2026 сцены переписаны в рассказы + банк вопросов (§178)",
+ "note": "§178 (15.12.2026): блок city/4 — уроки-РАССКАЗЫ: story (повествование, читает ученик) + банк quiz (12 вопросов про героев) + ответы. Модель текст НЕ сочиняет и НЕ меняет (решение 67). id совпадает с knowledge_base/curriculum.json. Пустой/отсутствующий урок — прежнее поведение промпта.",
  "lessons": {
   "city/4.1": {
    "topic": "Comparing Things",
@@ -53,33 +53,45 @@
      "why": "the best — превосходная степень от good."
     }
    ],
-   "scene": [
-    {
-     "who": "Ann",
-     "en": "Look at these two houses. The blue one is bigger."
-    },
-    {
-     "who": "Ben",
-     "en": "Yes, but the yellow one is newer."
-    },
-    {
-     "who": "Ann",
-     "en": "And the blue house has the biggest garden on the street."
-    },
-    {
-     "who": "Ben",
-     "en": "But it is more expensive than the yellow one."
-    },
-    {
-     "who": "Ann",
-     "en": "So which house is better for a family?"
-    }
+   "ask": [],
+   "story": [
+    "Ann and Ben look at two houses on one street.",
+    "The blue house is bigger than the yellow house.",
+    "But the yellow house is newer, and its garden is small.",
+    "The blue house has the biggest garden on the street.",
+    "It is also more expensive than the yellow one.",
+    "Ann likes the blue house, and Ben likes the yellow one.",
+    "In the end, the yellow house is the best choice for them."
    ],
-   "ask": [
-    "How big is your flat?",
-    "What is the biggest thing in your home?",
-    "Which house would you take and why?"
+   "quiz": [
+    "What do Ann and Ben look at?",
+    "Which house is bigger?",
+    "Which house is newer?",
+    "Which house has the biggest garden?",
+    "Where is the biggest garden?",
+    "Which house is more expensive?",
+    "What does Ann like?",
+    "What does Ben like?",
+    "What is the best choice for them?",
+    "Whose garden is small?",
+    "Who looks at two houses?",
+    "Which house is the best choice in the end?"
    ],
+   "note": "§146 (06.12.2026): урок-РАССКАЗ. Текст — повествование (НЕ диалог), читает ученик сам, голосом НЕ озвучиваем. Вопросы — из банка, 5 случайных за запуск. §178 (15.12.2026): бывшая сцена city/4.x переписана в рассказ, вопросы — про героев, а не про ученика.",
+   "answers": {
+    "What do Ann and Ben look at?": "They look at two houses.",
+    "Which house is bigger?": "The blue house is bigger.",
+    "Which house is newer?": "The yellow house is newer.",
+    "Which house has the biggest garden?": "The blue house has the biggest garden.",
+    "Where is the biggest garden?": "It is on the street.",
+    "Which house is more expensive?": "The blue house is more expensive.",
+    "What does Ann like?": "Ann likes the blue house.",
+    "What does Ben like?": "Ben likes the yellow house.",
+    "What is the best choice for them?": "The yellow house is the best choice.",
+    "Whose garden is small?": "The garden of the yellow house is small.",
+    "Who looks at two houses?": "Ann and Ben look at two houses.",
+    "Which house is the best choice in the end?": "The yellow house is the best choice."
+   },
    "picture": "a2/mountain-village"
   },
   "city/4.2": {
@@ -131,37 +143,45 @@
      "why": "good enough — «достаточно хороший», без сравнения."
     }
    ],
-   "scene": [
-    {
-     "who": "Ann",
-     "en": "Look, two phones! This one is cheaper."
-    },
-    {
-     "who": "Jack",
-     "en": "But that one is better. And it is smaller."
-    },
-    {
-     "who": "Ann",
-     "en": "My old phone was worse than both of them."
-    },
-    {
-     "who": "Jack",
-     "en": "This one takes better photos, but the battery is worse."
-    },
-    {
-     "who": "Ann",
-     "en": "So the cheap one is good enough for me."
-    },
-    {
-     "who": "Jack",
-     "en": "And which one do you like more?"
-    }
+   "ask": [],
+   "story": [
+    "Ann and Jack look at two phones in a shop.",
+    "The black phone is cheaper, but it is smaller.",
+    "The white phone is better and takes better photos.",
+    "Its battery is worse than the battery of the old phone.",
+    "Ann says her old phone was worse than both of them.",
+    "The cheap phone is good enough for Ann.",
+    "Jack likes the better phone, and Ann takes the cheap one."
    ],
-   "ask": [
-    "What is better about your phone?",
-    "What is worse about your phone?",
-    "Which phone do you like more and why?"
+   "quiz": [
+    "What do Ann and Jack look at?",
+    "Which phone is cheaper?",
+    "Which phone is smaller?",
+    "Which phone is better?",
+    "What does the white phone take?",
+    "What is worse about the white phone?",
+    "Whose old phone was worse?",
+    "What is good enough for Ann?",
+    "Which phone does Jack like?",
+    "Which phone does Ann take?",
+    "Where do Ann and Jack look at two phones?",
+    "Who looks at two phones?"
    ],
+   "note": "§146 (06.12.2026): урок-РАССКАЗ. Текст — повествование (НЕ диалог), читает ученик сам, голосом НЕ озвучиваем. Вопросы — из банка, 5 случайных за запуск. §178 (15.12.2026): бывшая сцена city/4.x переписана в рассказ, вопросы — про героев, а не про ученика.",
+   "answers": {
+    "What do Ann and Jack look at?": "They look at two phones.",
+    "Which phone is cheaper?": "The black phone is cheaper.",
+    "Which phone is smaller?": "The black phone is smaller.",
+    "Which phone is better?": "The white phone is better.",
+    "What does the white phone take?": "It takes better photos.",
+    "What is worse about the white phone?": "Its battery is worse.",
+    "Whose old phone was worse?": "Ann's old phone was worse.",
+    "What is good enough for Ann?": "The cheap phone is good enough for Ann.",
+    "Which phone does Jack like?": "Jack likes the better phone.",
+    "Which phone does Ann take?": "Ann takes the cheap one.",
+    "Where do Ann and Jack look at two phones?": "In a shop.",
+    "Who looks at two phones?": "Ann and Jack."
+   },
    "picture": "a2/store-inside"
   },
   "city/4.3": {
@@ -213,37 +233,45 @@
      "why": "This one has a better camera — better перед словом."
     }
    ],
-   "scene": [
-    {
-     "who": "Assistant",
-     "en": "Can I help you?"
-    },
-    {
-     "who": "Ann",
-     "en": "Yes, I need a phone. Which one is better?"
-    },
-    {
-     "who": "Assistant",
-     "en": "This one is more expensive, but the camera is better."
-    },
-    {
-     "who": "Ann",
-     "en": "And the small one? It is cheaper."
-    },
-    {
-     "who": "Assistant",
-     "en": "It is cheaper, but the battery is worse."
-    },
-    {
-     "who": "Ann",
-     "en": "OK, I will take the black one."
-    }
+   "ask": [],
+   "story": [
+    "Ann is in a phone shop, and she needs a new phone.",
+    "The shop assistant shows her two phones.",
+    "The black phone is more expensive, but the camera is better.",
+    "The small phone is cheaper, but the battery is worse.",
+    "Ann asks about a cheaper phone.",
+    "In the end, Ann takes the black phone.",
+    "The assistant smiles and says the black phone is a good choice."
    ],
-   "ask": [
-    "Which phone would you take, the expensive one or the cheap one?",
-    "What is important for you in a phone?",
-    "Which phone is cheaper, yours or your friend's?"
+   "quiz": [
+    "Where is Ann?",
+    "What does Ann need?",
+    "Who shows Ann two phones?",
+    "Which phone is more expensive?",
+    "What is better in the black phone?",
+    "Which phone has a worse battery?",
+    "What is worse about the small phone?",
+    "What does Ann ask about?",
+    "What does Ann take in the end?",
+    "Who smiles?",
+    "What does the assistant say?",
+    "What does the assistant show Ann?"
    ],
+   "note": "§146 (06.12.2026): урок-РАССКАЗ. Текст — повествование (НЕ диалог), читает ученик сам, голосом НЕ озвучиваем. Вопросы — из банка, 5 случайных за запуск. §178 (15.12.2026): бывшая сцена city/4.x переписана в рассказ, вопросы — про героев, а не про ученика.",
+   "answers": {
+    "Where is Ann?": "She is in a phone shop.",
+    "What does Ann need?": "She needs a new phone.",
+    "Who shows Ann two phones?": "The shop assistant.",
+    "Which phone is more expensive?": "The black phone is more expensive.",
+    "What is better in the black phone?": "The camera is better.",
+    "Which phone has a worse battery?": "The small phone has a worse battery.",
+    "What is worse about the small phone?": "The battery is worse.",
+    "What does Ann ask about?": "She asks about a cheaper phone.",
+    "What does Ann take in the end?": "She takes the black phone.",
+    "Who smiles?": "The assistant smiles.",
+    "What does the assistant say?": "He says the black phone is a good choice.",
+    "What does the assistant show Ann?": "He shows her two phones."
+   },
    "picture": "a2/phones-shop"
   }
  }

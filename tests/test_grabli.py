@@ -239,15 +239,18 @@ def test_questions():
     block = point("p1", "Saying Hi", [lesson("1.1", "speaking", "Hello")])
     install([("desert", block)], {"1.1": material(
         scene=scene,
-        ask=["How is Anna today?",          # нормальный
+        ask=["How are you today?",          # нормальный (§138: про ученика)
              "Who says hello first?",       # двое говорящих -> предупреждение
              "Does Maria say hello?"])})    # имени нет в сцене
     grabli.check_questions()
     errs = errors_for("1.1")
     check("вопрос про отсутствующее имя — ошибка",
           any("Мария" in t or "Maria" in t for t in errs), errs)
+    # 🔴 §138/§155 (06-08.12.2026): вопросы урока — УЧЕНИКУ. Старое ожидание
+    # («How is Anna today?» — нормальный вопрос по сцене) устарело: теперь
+    # это ошибка «вопрос про героя сцены». Нормальный — тот, что про ученика.
     check("нормальный вопрос не ругается",
-          not any("How is Anna today" in t for t in errs), errs)
+          not any("How are you today" in t for t in errs), errs)
     warns = [t for row, t in grabli.WARNINGS if row == "1.1"]
     check("«Who…?» при двух говорящих — предупреждение (Б1-40)",
           any("Б1-40" in t for t in warns), warns)

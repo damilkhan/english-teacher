@@ -80,9 +80,16 @@ def main():
             continue
         with_ask = {lid: mat for lid, mat in lessons.items()
                     if isinstance(mat, dict) and mat.get("ask")}
-        print("\n[%s] %s: уроков с вопросами %d" % (level, path, len(with_ask)))
-        check("%s: вопросы есть хоть у одного урока" % level, bool(with_ask),
-              len(with_ask))
+        # 🔴 §178 (15.12.2026): city/4.1-4.3 стали рассказами (вопросы в банке
+        # quiz, поле ask пустое) — у файла A2 «уроков с ask» больше нет.
+        # Как и в §164-169, считаем ВОПРОСЫ МАТЕРИАЛА ЦЕЛИКОМ: ask + quiz.
+        with_q = {lid: mat for lid, mat in lessons.items()
+                  if isinstance(mat, dict)
+                  and (mat.get("ask") or mat.get("quiz"))}
+        print("\n[%s] %s: уроков с вопросами %d (из них с ask: %d)"
+              % (level, path, len(with_q), len(with_ask)))
+        check("%s: вопросы есть хоть у одного урока" % level, bool(with_q),
+              len(with_q))
         for lid in sorted(with_ask):
             mat = with_ask[lid]
             speakers = [str((row or {}).get("who") or "")
@@ -131,7 +138,12 @@ def main():
             if quiz:
                 bank_lessons += 1
                 bank_questions += len(quiz)
-    check("связка есть у всех уроков со СЦЕНОЙ: %d" % bridged, bridged >= 10,
+    # 🔴 §178 (15.12.2026): city/4.1-4.3 тоже стали рассказами (решение
+    # ученика 15.12.2026: «единообразия не хочу»). Уроков со сценой осталось
+    # СЕМЬ: 1.7-1.10 и 2.1-2.3 — там вопрос «про тебя» и есть тема урока
+    # (How are you? What is your name?), их оставили сценой нарочно.
+    # Порог — страховка от МАССОВОЙ потери связок, а не норма.
+    check("связка есть у всех уроков со СЦЕНОЙ: %d" % bridged, bridged >= 7,
           bridged)
     check("уроков с вопросами (сцена + банк): %d" % (bridged + bank_lessons),
           bridged + bank_lessons >= 25, bridged + bank_lessons)

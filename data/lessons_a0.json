@@ -306,7 +306,37 @@
     "Tom says: Thank you!"
    ],
    "ask": [],
-   "phrases": []
+   "phrases": [],
+   "quiz": [
+    "Where is Anna?",
+    "Who is at the door?",
+    "When is Anna at home?",
+    "How is Anna?",
+    "How is Tom?",
+    "What does Tom say?",
+    "Who says hello?",
+    "What does Anna say to Tom?",
+    "What does Tom say to Anna?",
+    "What opens?",
+    "Who is fine?",
+    "Who is at home in the morning?"
+   ],
+   "answers": {
+    "Where is Anna?": "Anna is at home.",
+    "Who is at the door?": "Tom is at the door.",
+    "When is Anna at home?": "It is morning.",
+    "How is Anna?": "Anna is fine, thanks.",
+    "How is Tom?": "Tom is OK, thanks.",
+    "What does Tom say?": "Tom says hello.",
+    "Who says hello?": "Tom says hello.",
+    "What does Anna say to Tom?": "She says come in, please.",
+    "What does Tom say to Anna?": "He says thank you.",
+    "What opens?": "The door opens.",
+    "Who is fine?": "Anna is fine.",
+    "Who is at home in the morning?": "Anna is at home."
+   },
+   "retell": true,
+   "note": "§167 (13.12.2026): урок-АУДИРОВАНИЕ. Рассказ звучит голосом, текста на экране нет. Первое задание — пересказ своими словами, дальше 3 вопроса из банка по деталям. Поле retell=true говорит приложению, что пересказ идёт ПЕРВЫМ."
   },
   "2.1": {
    "topic": "The Alphabet & Spelling",
