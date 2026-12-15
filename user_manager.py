@@ -189,6 +189,11 @@ def _normalize(profile, user_id):
     # и в заголовки: это имя, а не поле для заметок.
     profile["teacher_name"] = str(profile.get("teacher_name") or "").strip()[:32]
 
+    # 🔴 §177 (15.12.2026): РЕЖИМ РАЗРАБОТКИ. Галочка в профиле ученика:
+    # «открыть все карты, блоки и уроки». Нужна, чтобы проверять отдельные
+    # уроки и карты, не проходя полкарты. У обычных профилей — False.
+    profile["dev"] = bool(profile.get("dev", False))
+
     # Заполнен ли профиль формой (имя/пол заданы человеком). Старые профили
     # поля не имеют → False, значит потребуют формы при следующем запуске.
     profile["complete"] = bool(profile.get("complete", False))
@@ -283,7 +288,7 @@ def save_user(user_id, data):
 
 
 def create_user(name, gender="other", age=None, level=None, goal="", avatar=AVATARS[0],
-                complete=True, name_latin=None, teacher_name=""):
+                complete=True, name_latin=None, teacher_name="", dev=False):
     """Создаёт новый профиль в первом свободном слоте 1..MAX_USERS.
 
     Возвращает профиль или None, если лимит исчерпан / имя пустое.
@@ -316,7 +321,7 @@ def create_user(name, gender="other", age=None, level=None, goal="", avatar=AVAT
         {"name": name, "name_latin": name_latin or "",
          "gender": gender, "age": age, "level": level,
          "goal": goal, "avatar": avatar, "complete": complete,
-         "teacher_name": teacher_name,
+         "teacher_name": teacher_name, "dev": bool(dev),
          "created": datetime.now().isoformat()},
         user_id,
     )

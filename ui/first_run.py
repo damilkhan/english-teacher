@@ -124,6 +124,19 @@ class FirstRunForm(ctk.CTkToplevel):
         self._avatar_grid(body)
         self.custom_avatar = self._entry(body, self.avatar_var, "или впиши свой эмодзи")
 
+        # §177 (15.12.2026): РЕЖИМ РАЗРАБОТКИ. Галочка в профиле: «открыть все
+        # карты, блоки и уроки». Нужна, чтобы проверять отдельные уроки и
+        # карты, не проходя полкарты (просьба ученика).
+        self._section(body, "РЕЖИМ РАЗРАБОТКИ")
+        self.dev_var = ctk.BooleanVar(value=bool((user or {}).get("dev")))
+        self.dev_check = ctk.CTkCheckBox(
+            body, text="Открыть все карты, блоки и уроки (проверка)",
+            variable=self.dev_var, onvalue=True, offvalue=False,
+            font=theme.FONT_SMALL, text_color=palette["text"],
+            fg_color=palette["accent"], hover_color=palette["accent_hover"],
+            border_color=palette["muted"], cursor="hand2")
+        self.dev_check.pack(anchor="w", pady=(6, 0))
+
         # ---------- низ: ошибка + кнопка ----------
         self.error_lbl = ctk.CTkLabel(self, text="", font=theme.FONT_SMALL,
                                       text_color=p["err"])
@@ -283,6 +296,8 @@ class FirstRunForm(ctk.CTkToplevel):
             "avatar": self.avatar_var.get().strip(),
             # пустое поле — значит «зови как обычно» (config.TEACHER_NAME)
             "teacher_name": self.teacher_var.get().strip(),
+            # §177: режим разработки (все карты и уроки открыты)
+            "dev": bool(self.dev_var.get()),
         }
         self._close()
 

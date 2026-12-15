@@ -823,6 +823,8 @@ class EnglishTeacherApp:
             "goal": data.get("goal", ""), "avatar": data.get("avatar"),
             # как ученик называет преподавателя (пусто → config.TEACHER_NAME)
             "teacher_name": data.get("teacher_name") or "",
+            # §177: галочка «режим разработки» из формы (все карты открыты)
+            "dev": bool(data.get("dev")),
         }
 
     def _greeting(self):
@@ -1486,6 +1488,7 @@ class EnglishTeacherApp:
         if isinstance(profile, dict):
             profile = dict(profile)
             profile["level"] = user.get("level")
+            profile["dev"] = bool(user.get("dev"))      # §177: режим разработки
         # сводка строится по self.current_user: подставляем выбранного,
         # чтобы цифры были его, и возвращаем как было.
         saved = self.current_user
@@ -1532,6 +1535,9 @@ class EnglishTeacherApp:
         if isinstance(profile, dict):
             profile = dict(profile)
             profile["level"] = self._student_level(profile=profile)
+            # §177: режим разработки (галочка в профиле ученика) — карта
+            # открыта целиком. Тоже копия для чтения.
+            profile["dev"] = bool((self.current_user or {}).get("dev"))
         return profile
 
     def _profile_tab_visible(self):

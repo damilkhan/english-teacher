@@ -10536,3 +10536,45 @@ test_hesitation_prompt, test_analyst, test_planner, test_exam_lesson,
 test_scene_review, test_prompt_exam_one_question, test_question_clean.
 `audit_all` — 0 ошибок, 1 старое предупреждение; база 170 / 10.
 ⚠️ Живьём в окне НЕ смотрено (нужен перезапуск приложения).
+
+### §177. РЕЖИМ РАЗРАБОТКИ: ВСЯ КАРТА ОТКРЫТА ПО ГАЛОЧКЕ В ПРОФИЛЕ (15.12.2026)
+Просьба ученика: «во время разработки дай мне доступ ко всем уровням, может
+специальный профиль добавить для этого с именем "тест", чтобы я мог
+проверять отдельные блоки, карты и уроки».
+
+СДЕЛАНО ФЛАГОМ В ПРОФИЛЕ (поле `dev`, галочка «Открыть все карты, блоки и
+уроки (проверка)» в форме редактирования профиля — ✏️ в панели
+«Пользователи»). Скрипт `logs/_patch182.py`, бэкапы `logs/_um_before182.py`,
+`_pm_before182.py`, `_wg_before182.py`, `_app_before182.py`,
+`_fr_before182.py`.
+
+При `dev=True`:
+  * `progress_map`: `get_location_state` / `get_point_state` /
+    `get_lesson_state` отдают UNLOCKED для ВСЕГО (кроме уже пройденного —
+    оно остаётся COMPLETED). Хелпер `_dev_access(profile)`;
+  * `word_gate.gate_state`: ворот слов нет (`needed: False`);
+  * `ui/app.py`: `_active_profile` кладёт `profile["dev"]` из профиля ученика,
+    `_show_user_profile` тоже (копия для чтения, файл прогресса не меняется);
+  * `_form_profile` передаёт `"dev"` в `create_user` (там новый параметр
+    `dev=False`, стоит последним); `user_manager._normalize` хранит
+    `profile["dev"]` (по умолчанию False);
+  * в списке «Пользователи» у такого профиля метка **🔧** рядом с уровнем.
+
+Обычные профили ведут себя как раньше: правило §173 («карта открывается
+только после предыдущей») не тронуто. Автозапуск (`next_lesson`) флаг НЕ
+меняет — идёт обычный план.
+
+ПРОФИЛЬ «ТЕСТ» СОЗДАН: `profiles/user_2.json`, id 2, `dev: true`, уровень
+пуст, прогресс пуст (скрипт `logs/_make_test_profile.py`). Активный ученик
+(`last_user.txt` = 1, Дамиль) не менялся. ⚠️ `profiles/` в .gitignore —
+профиль лежит только локально.
+
+ЗАМЕР (`logs/_probe_dev177.py`): без флага Лес закрыт; с флагом все 13
+локаций / все блоки / все уроки — unlocked; пройденный 1.1 — completed;
+ворота 1.6: needed True → False; next_lesson == 3.3 в обоих случаях.
+
+Тест `tests/test_dev_access.py` (новый, 22 проверки) — зелёный. Прочие
+зелёные: test_users_profile, test_user_recreate, test_level_lessons,
+test_word_gates, test_greeting, test_progress_map, test_map_view;
+`audit_all` — 0 ошибок, 1 старое предупреждение.
+⚠️ В живом окне глазами НЕ смотрено (приложение надо перезапустить).

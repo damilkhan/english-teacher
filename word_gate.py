@@ -324,6 +324,10 @@ def gate_state(profile, lessons, lesson_id, point_id="", level=None,
       need   — сколько верных нужно (4).
     """
     lid = str(lesson_id or "").strip()
+    # §177: режим разработки — ворота слов НЕ мешают смотреть уроки.
+    if isinstance(profile, dict) and profile.get("dev"):
+        return {"lesson": lid, "needed": False, "passed": True, "words": [],
+                "total": 0, "need": int(GATE_PASS)}
     needed = gate_needed(lid, lessons)
     words = gate_words(profile, point_id, level, today=today) if needed else []
     needed = needed and bool(words)

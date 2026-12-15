@@ -57,6 +57,16 @@ def _open_up_to_level() -> bool:
         return True
 
 
+def _dev_access(profile) -> bool:
+    """§177 (15.12.2026): включён ли РЕЖИМ РАЗРАБОТКИ у этого профиля.
+
+    Ученик-разработчик просил «доступ ко всем уровням», чтобы проверять
+    отдельные блоки, карты и уроки. Флаг живёт в профиле ученика (`dev`) и
+    приходит сюда копией в словаре прогресса. Обычные профили его не имеют.
+    """
+    return bool(isinstance(profile, dict) and profile.get("dev"))
+
+
 def _skip_below_level() -> bool:
     """Пропускать ли локации НИЖЕ уровня ученика (настройка config).
 
@@ -333,6 +343,8 @@ class ProgressMap:
             return COMPLETED
         if lesson_id not in self._lesson_point:
             return LOCKED
+        if _dev_access(profile):
+            return UNLOCKED              # §177: режим разработки — всё открыто
         # локация закрыта — в ней закрыто всё, даже первый урок
         loc_id = self._point_location.get(self._lesson_point.get(lesson_id))
         if loc_id and not self.is_location_unlocked(loc_id, profile):
@@ -371,6 +383,8 @@ class ProgressMap:
         if lessons and all(lid in done for lid in lessons):
             return COMPLETED
 
+        if _dev_access(profile):
+            return UNLOCKED              # §177: режим разработки — всё открыто
         loc_id = self._point_location.get(point_id)
         # локация закрыта — все её блоки закрыты (иначе на карте чужого
         # мира горел зелёный «открытый» жетон, см. get_location_state)
@@ -457,6 +471,8 @@ class ProgressMap:
             return LOCKED
         if self.is_location_completed(location_id, profile):
             return COMPLETED
+        if _dev_access(profile):
+            return UNLOCKED              # §177: режим разработки — всё открыто
         order = self._location_order
         if location_id not in order:
             return LOCKED

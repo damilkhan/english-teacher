@@ -298,7 +298,8 @@ class UsersPanel(ctk.CTkFrame):
         level_text = user_manager.level_label(self._shown_level(user))
         if level_text not in user_manager.LEVELS:
             level_text = "—"
-        meta_text = "· " + level_text
+        # §177: у профиля с «режимом разработки» — метка 🔧, чтобы было видно.
+        meta_text = "· " + level_text + ("  🔧" if user.get("dev") else "")
         meta = ctk.CTkLabel(info, text=meta_text, anchor="w",
                             font=theme.FONT_SMALL, text_color=p["muted"])
         meta.pack(side="left", padx=(3, 0))
