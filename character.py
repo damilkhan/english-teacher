@@ -376,12 +376,14 @@ class Character:
         self._bubble_on = False
         if self.canvas is None:
             return False
+        ok = True
         try:
             self.canvas.delete("bubble")
         except Exception:                            # noqa: BLE001
-            return False
+            ok = False
+        self._bubble_overlay_close()                 # §180: накладку — прочь
         self._restore_canvas_width()                 # §171: холст — как был
-        return True
+        return ok
 
     @property
     def bubble_visible(self):
@@ -482,6 +484,13 @@ class Character:
         облачко иначе ушло бы ПОД панель. В Tk поднятие родителя поднимает
         всё его поддерево.
         """
+        ov = getattr(self, "_bubble_overlay", None)
+        if ov is not None:                           # §180: накладка выше всех
+            try:
+                ov.tk.call("raise", str(ov))
+            except Exception:                        # noqa: BLE001
+                pass
+            return
         try:
             self.canvas.lift()
         except Exception:                            # noqa: BLE001
@@ -493,20 +502,83 @@ class Character:
         except Exception:                            # noqa: BLE001
             pass
 
+    # -----------------------------------------------------
+    # §180 (16.12.2026): облачко — НАКЛАДКА поверх окна
+    # -----------------------------------------------------
+    def _bubble_overlay_close(self):
+        """Убрать холст-накладку облачка (§180). True — была и убрана."""
+        ov = getattr(self, "_bubble_overlay", None)
+        self._bubble_overlay = None
+        if ov is None:
+            return False
+        try:
+            ov.destroy()
+        except Exception:                            # noqa: BLE001
+            return False
+        return True
+
+    def _bubble_overlay_open(self, body_w):
+        """Холст-накладка под облачко (§180). None — не получилось.
+
+        Почему не на холсте робота: тот лежит в рамке ФИКСИРОВАННОЙ ширины
+        (`robot_host`, pack_propagate(False)), и Tk режет всё, что вылезло
+        влево. Живой скриншот 16.12.2026: «…ment, I'm writing your results…».
+
+        Накладка — сестра рамки робота (её родитель — широкая строка ввода),
+        поэтому её не режет никто, а `lift()` кладёт её поверх соседей.
+        """
+        base = self.canvas
+        if base is None:
+            return None
+        host = getattr(base, "master", None)
+        wide = getattr(host, "master", None)
+        if wide is None or not hasattr(base, "winfo_rootx"):
+            return None                      # заглушка в тесте — старый путь
+        room = float(getattr(self, "_bubble_room", BUBBLE_ROOM) or BUBBLE_ROOM)
+        w = int(body_w) + 6
+        h = int(room) + 2
+        if w <= 0 or h <= 0:
+            return None
+        try:
+            base.update_idletasks()
+            bw = int(base.winfo_width())
+            if bw <= 1:
+                return None                  # окно ещё не разложено
+            bg = base.cget("bg")
+        except Exception:                            # noqa: BLE001
+            return None
+        self._bubble_overlay_close()
+        try:
+            import tkinter as tk
+            ov = tk.Canvas(wide, width=w, height=h, highlightthickness=0,
+                           bd=0, bg=bg)
+            # правый край накладки = правый край холста робота: дальше
+            # облачко растёт ВЛЕВО от робота, как и было (§171)
+            x = (int(base.winfo_rootx()) + bw - w
+                 - int(wide.winfo_rootx()))
+            y = int(base.winfo_rooty()) - int(wide.winfo_rooty())
+            ov.place(x=max(0, x), y=max(0, y), width=w, height=h)
+            tk.Misc.tkraise(ov)
+            self._bubble_overlay = ov
+            return ov
+        except Exception as exc:                     # noqa: BLE001
+            print("⚠️ Робот: накладка облачка не создалась (%s)" % exc)
+            return None
+
     def _draw_bubble(self):
         """Нарисовать облачко: белый прямоугольник со скруглением + хвостик.
 
-        §171 (14.12.2026): раньше облачко было «яйцом» во всю ширину холста
-        робота (174 px), и длинные надписи («One moment, I'm writing your
-        results...» — 207 px) обрезались. Теперь: ширина ПО ТЕКСТУ, углы
-        скруглены радиусом BUBBLE_RADIUS, фон белый, текст чёрный, а холст
-        при нехватке места расширяется влево (робот на месте). Перекрывать
-        интерфейс можно — облачко временное.
+        §171 (14.12.2026): облачко — белый прямоугольник со скруглёнными
+        углами, ширина ПО ТЕКСТУ («One moment, I'm writing your results...» —
+        207 px, а холст робота 174 px).
+        §180 (16.12.2026): рисуем на НАКЛАДКЕ поверх окна — холст робота
+        лежит в рамке фиксированной ширины, и Tk режет облачко по её левому
+        краю (живой скриншот: «…ment, I'm writing your results…»). Нет Tk
+        (заглушка в тесте) — прежний путь: холст робота растёт влево.
         """
         canvas = self.canvas
         if canvas is None:
             return
-        canvas.delete("bubble")
         room = float(getattr(self, "_bubble_room", BUBBLE_ROOM) or BUBBLE_ROOM)
         if room <= 0:
             return
@@ -517,23 +589,29 @@ class Character:
         body_h = max(20.0, text_h + 2.0 * BUBBLE_PAD_Y)
         y1 = room - 12.0                                  # низ тела
         y0 = max(0.0, y1 - body_h)                        # верх тела
-        cw = self._fit_bubble_width(body_w + 6.0)         # холст растёт влево
+        target = self._bubble_overlay_open(body_w)        # §180: поверх окна
+        if target is not None:
+            cw = float(int(body_w) + 6)                   # ширина накладки
+        else:
+            target = canvas
+            cw = self._fit_bubble_width(body_w + 6.0)     # холст растёт влево
+        target.delete("bubble")
         x1 = max(24.0, cw - 3.0)
         x0 = x1 - body_w
         r = min(float(BUBBLE_RADIUS), body_h / 2.0, body_w / 2.0)
-        canvas.create_polygon(bubble_round_rect(x0, y0, x1, y1, r),
+        target.create_polygon(bubble_round_rect(x0, y0, x1, y1, r),
                               smooth=False, fill=fill, outline=outline,
                               width=1, tags="bubble")
         # хвостик к голове: две точки одна под другой, над центром робота
         cx = self._robot_center(cw)
         cx = max(x0 + 12.0, min(cx, x1 - 12.0))
-        canvas.create_oval(cx - 3.5, y1 + 1.0, cx + 3.5, y1 + 8.0,
+        target.create_oval(cx - 3.5, y1 + 1.0, cx + 3.5, y1 + 8.0,
                            fill=fill, outline=outline, width=1,
                            tags="bubble")
-        canvas.create_oval(cx - 1.8, y1 + 9.0, cx + 1.8, y1 + 12.6,
+        target.create_oval(cx - 1.8, y1 + 9.0, cx + 1.8, y1 + 12.6,
                            fill=fill, outline=outline, width=1,
                            tags="bubble")
-        canvas.create_text((x0 + x1) / 2.0, (y0 + y1) / 2.0,
+        target.create_text((x0 + x1) / 2.0, (y0 + y1) / 2.0,
                            text=self._bubble_text, fill=ink,
                            font=BUBBLE_FONT, tags="bubble")
         self._raise_bubble()
@@ -552,6 +630,7 @@ class Character:
 
     def destroy(self):
         self.stop_idle()
+        self._bubble_overlay_close()                 # §180: накладку — прочь
         if self.canvas is not None:
             try:
                 self.canvas.destroy()

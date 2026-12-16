@@ -153,6 +153,36 @@ def main():
     check("тот же вопрос — не ждёт (можно переспросить)", pending2 is False,
           pending2)
 
+    print("\n[5] §179: открытый вопрос — НЕ последний заданный (живой урок 3.3)")
+    app, session, lesson = make_app(asked, 3, answered=asked[-1])
+    # 4 из 5: зачтено всё, КРОМЕ второго вопроса (так было в живом уроке 3.3)
+    app._ask_credited = set(scene_material.norm_question(q)
+                            for i, q in enumerate(asked) if i != 1)
+    # последняя реплика учителя — «Well done.», вопроса в ней нет
+    app.chat = types.SimpleNamespace(_last_question="")
+    out = app._quiz_close_if_exhausted()
+    check("урок НЕ закрыт — сначала повтор открытого вопроса",
+          lesson.finished == 0 and lesson.credited_finished == 0,
+          (lesson.finished, lesson.credited_finished))
+    check("переспрошен именно ОТКРЫТЫЙ (второй) вопрос",
+          bool(app.said) and asked[1].strip("?").lower() in app.said[0].lower(),
+          (asked[1], app.said))
+    check("вернулось True (вопрос задан снова)", out is True, out)
+    check("запомнили, что ждём ответ на этот вопрос",
+          app.chat._last_question == asked[1], app.chat._last_question)
+
+    print("\n[6] §172/§179: решает ПОСЛЕДНЯЯ реплика учителя")
+    app2, _, _ = make_app(asked, 4, answered=asked[-2])
+    app2.chat = types.SimpleNamespace(_last_question=asked[-1])
+    check("§172 цел: вопрос прозвучал только что — ждём ответ",
+          app2._quiz_answer_pending(session, asked[-1]) is True)
+    app2.chat._last_question = ""
+    check("§179: реплика без вопроса — не ждём, можно переспросить",
+          app2._quiz_answer_pending(session, asked[-1]) is False)
+    app2.chat._last_question = asked[-2]
+    check("последний вопрос — другой, значит открытый не только что задан",
+          app2._quiz_answer_pending(session, asked[-1]) is False)
+
     print("\n" + "=" * 62)
     if FAILED:
         print("ПРОВАЛЕНО:", len(FAILED))

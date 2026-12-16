@@ -391,7 +391,14 @@ class ChatController:
                            if self.uses_cloud() else None))
         system_prompt, tail = parts["stable"], parts["dynamic"]
 
-        print(f"📤 Язык ответа: {'РУССКИЙ' if lang == 'ru' else 'ENGLISH'}")
+        # §181 (16.12.2026): при ENGLISH_ONLY язык реплики ученика на ответ
+        # НЕ влияет — политика одна, только английский (§176). Раньше здесь
+        # печаталось «РУССКИЙ» на русскую реплику, и лог выглядел так, будто
+        # правило §176 не работает (живой урок 3.5, пересказ по-русски).
+        if bool(getattr(config, "ENGLISH_ONLY", False)):
+            print("📤 Язык ответа: ENGLISH (ENGLISH_ONLY)")
+        else:
+            print(f"📤 Язык ответа: {'РУССКИЙ' if lang == 'ru' else 'ENGLISH'}")
 
         ok, raw = self._ask_model(system_prompt, user_text, tail=tail)
         if not ok and llm_client.is_context_error(raw):

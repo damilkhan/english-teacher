@@ -323,6 +323,20 @@ def main():
     check("ширина облачка зависит от текста",
           tw9 < tw, (tw9, tw))
 
+    print("\n[9] §180: без Tk облачко рисуется на холсте робота (накладка — когда окно есть)")
+    ch10 = make_character()
+    check("накладка без Tk не создаётся",
+          ch10._bubble_overlay_open(200.0) is None)
+    ch10.show_bubble(long_text)
+    check("облачко нарисовано на холсте робота",
+          bool(ch10.canvas.items), ch10.canvas.items[:2])
+    check("холст вырос, как в §171 (заглушка идёт старым путём)",
+          ch10.canvas.width is not None and ch10.canvas.width > 170,
+          ch10.canvas.width)
+    check("hide_bubble без накладки не падает", ch10.hide_bubble() is True)
+    check("после скрытия холст вернулся к 170", ch10.canvas.width == 170,
+          ch10.canvas.width)
+
     print("\n" + "=" * 62)
     if FAILED:
         print("ПРОВАЛЕНО:", len(FAILED))

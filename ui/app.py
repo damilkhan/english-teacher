@@ -6151,6 +6151,14 @@ class EnglishTeacherApp:
               % question)
         line = '🔁 One more try, please: "%s"' % question
         mark = self.add_message(self.teacher_name, line)
+        # 🔴 §179: теперь ждём ответ ИМЕННО на этот вопрос. Без этого снимок
+        # «на какой вопрос отвечал ученик» (`_last_question` до ухода в
+        # модель) оставался от ПРОШЛОГО вопроса — и зачёт за верный ответ
+        # уходил не тому вопросу.
+        try:
+            self.chat._last_question = question
+        except Exception:                        # noqa: BLE001
+            pass
         self._say_after_current(question, mark=mark)
         return "new"
 
@@ -6178,28 +6186,47 @@ class EnglishTeacherApp:
         return out
 
     def _quiz_answer_pending(self, session, question):
-        """§172: этот вопрос задан ТОЛЬКО ЧТО и ответа на него ещё не было?
+        """§172/§179: этот вопрос прозвучал ТОЛЬКО ЧТО и ждёт ответа?
 
-        Живой урок 14.12.2026: учитель сказал «Right! Where is the shop?» —
-        то есть задал ПОСЛЕДНИЙ вопрос банка, — а `_quiz_close_if_exhausted`
-        уже считал «банк кончился, задание открыто» и добавлял вторым
-        пузырём «🔁 One more try, please: "Where is the shop?"». Ученик ещё
-        не успел ответить, а бот уже просил повторить.
+        §172 (14.12.2026, живой урок): учитель сказал «Right! Where is the
+        shop?» — задал ПОСЛЕДНИЙ вопрос банка, — а `_quiz_close_if_exhausted`
+        уже считал «банк кончился, задание открыто» и добавлял вторым пузырём
+        «🔁 One more try, please: "Where is the shop?"». Ученик ещё не успел
+        ответить, а бот уже просил повторить.
 
-        Смотрим, на КАКОЙ вопрос отвечал ученик (`_question_being_answered`
-        — снимок `_last_question` до ухода в модель). Он НЕ совпадает с
-        открытым вопросом — значит открытый прозвучал ПОСЛЕ ответа и ждёт
-        ответа. Такой вопрос не переспрашиваем и урок из-за него не
-        закрываем.
+        🔴 §179 (16.12.2026, живой урок 3.3 «Nice to meet you»): ученик
+        ответил МИМО второго вопроса, потом верно на 3-й, 4-й и 5-й —
+        «Задание засчитано: 4/5», учитель сказал «Well done.» и всё: ни
+        вопроса, ни итога — урок стоял. Открытым остался вопрос №2, а снимок
+        «на какой вопрос отвечал ученик» (`_question_being_answered`) —
+        вопрос №5. Старая проверка «вопросы не совпали» решала, что вопрос
+        №2 прозвучал только что, и ждала ответа вечно.
+
+        Теперь смотрим, какой вопрос задала ПОСЛЕДНЯЯ реплика учителя
+        (`chat._last_question`): это он — ждём ответ; реплика без вопроса
+        («Well done.») — можно переспрашивать (§160).
         """
         try:
             import scene_material
         except Exception:                       # noqa: BLE001
             return False
+        asked = str(question or "").strip()
+        if not asked:
+            return False
+        chat = getattr(self, "chat", None)
+        latest = str(getattr(chat, "_last_question", "") or "").strip()
+        try:
+            if chat is not None and hasattr(chat, "_last_question"):
+                if not latest:
+                    return False        # последняя реплика — без вопроса
+                return (scene_material.norm_question(latest)
+                        == scene_material.norm_question(asked))
+        except Exception:                       # noqa: BLE001
+            return False
+        # Заглушки в тестах (§172): чата нет — прежний способ, по снимку.
         answered = str(getattr(self, "_question_being_answered",
                                "") or "").strip()
-        asked = str(question or "").strip()
-        if not answered or not asked:
+        if not answered:
             return False
         try:
             return (scene_material.norm_question(answered)
