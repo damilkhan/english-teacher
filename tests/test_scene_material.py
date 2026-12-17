@@ -282,7 +282,10 @@ from ui import app as app_mod    # noqa: E402
 
 
 class _Session:
-    lesson_id = "city/4.3"
+    # §186 (17.12.2026): был «city/4.3» — урок СО СЦЕНОЙ на 3 вопроса. После
+    # §178 city/4.3 стал рассказом (ask пустой), и счёт «осталось вопросов»
+    # честно давал 0. Берём 1.7 — он со сценой и тремя вопросами остался.
+    lesson_id = "1.7"
     tasks_done = 2
 
 
@@ -419,21 +422,42 @@ check("рассказ из 5-7 фраз", 5 <= len(story_mat.get("story") or [])
       len(story_mat.get("story") or []))
 check("сцены у 1.5 нет (иначе станет обычным уроком по сцене)",
       not story_mat.get("scene"))
-# §102 (01.12.2026, решение ученика «Б»): задание у 1.5 — ПЕРЕСКАЗ.
-# С нулём заданий урок не мог закончиться никогда (Б1-20).
-check("у 1.5 ровно одно задание — пересказ",
-      lesson_material.tasks_count("1.11") == 1,
-      lesson_material.tasks_count("1.11"))
+# 🔴 §184 (17.12.2026): пересказа в аудировании БОЛЬШЕ НЕТ — «слушаем по
+# фразе»: по вопросу на каждую фразу рассказа плюс последний. Заданий
+# столько, сколько вопросов в банке (их выбирает new_run — все, по порядку).
+lesson_material.clear_runs()
+run_111 = lesson_material.new_run("1.11")
+check("у 1.11 заданий столько же, сколько вопросов (%d)" % len(run_111),
+      lesson_material.tasks_count("1.11") == len(run_111) and len(run_111) > 0,
+      (lesson_material.tasks_count("1.11"), len(run_111)))
+check("пересказа у 1.11 больше нет", not story_mat.get("retell"),
+      story_mat.get("retell"))
+check("у 1.11 «слушаем по фразе» (listen_steps)", story_mat.get("listen_steps") is True)
 # 🔴 §144 (06.12.2026): фразы на перевод выключены — заданий столько же,
 # сколько вопросов, плюс реплики разговора (ожидание было из старой схемы).
 count_17 = len(lesson_material.ask("1.7")) + int(getattr(config, "LESSON_TALK_TURNS", 0) or 0)
 check("у урока со сценой счёт по вопросам + разговор (%d)" % count_17,
       lesson_material.tasks_count("1.7") == count_17,
       lesson_material.tasks_count("1.7"))
-block = prompt_builder._story_block(story_mat)
-check("блок рассказа попал в промпт", bool(block) and "Anna is at home" in block)
-check("в блоке запрет допрашивать ученика",
-      "do not ask" in block.lower(), block.lower()[-200:])
+# 🔴 §146/§184 (17.12.2026): у урока С БАНКОМ вопросов рассказ в промпт
+# отдаёт `_scene_block` (прежний `_story_block` просил пересказ — ?146 его
+# выключил для таких уроков). Собираем payload как приложение: рассказ +
+# вопросы, выбранные на запуск.
+payload_111 = {
+    "title": story_mat.get("title"), "topic": story_mat.get("topic"),
+    "story": list(story_mat.get("story") or []),
+    "quiz": True, "listen_steps": True,
+    "ask": list(run_111), "ask_done": 0, "task_phase": "ask",
+}
+block = prompt_builder._scene_block(payload_111)
+check("рассказ попал в промпт", bool(block) and "Anna is at home" in block,
+      block[:120])
+check("в блоке запрет спрашивать про жизнь ученика",
+      "do not ask" in block.lower(), block.lower()[-260:])
+check("модель знает, что рассказ читается ПО ФРАЗЕ (§184)",
+      "one line at a time" in block.lower(), block.lower()[-260:])
+check("прежний _story_block для урока с банком молчит (§146)",
+      prompt_builder._story_block(dict(story_mat, quiz=True)) == "")
 check("у урока без рассказа блока нет (промпт байт-в-байт)",
       prompt_builder._story_block(lesson_material.get("1.7")) == "")
 check("урок 1.7 не сломан: сцена на месте",

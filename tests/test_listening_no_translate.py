@@ -48,12 +48,18 @@ def check(name, ok, detail=""):
     return ok
 
 
+# §186 (17.12.2026): id «1.5» больше НЕ урок-аудирование. После §158 урок 1.5
+# переехал в ОСНОВЫ («I have a cat»), да ещё и попал в уроки перевода фраз
+# (translate_task) — перевод в нём законный, и проверка «перевода нет» падала
+# на 1.5 при живом коде. Настоящие уроки-аудирования (рассказ + listen_steps):
+# 1.11, 2.4, 3.5, 4.4, 5.5, 6.4, 7.5, 8.4, 9.5. Берём 1.11.
+LISTEN_ID = "1.11"
 with open(os.path.join(ROOT, "data", "lessons_a0.json"), encoding="utf-8") as fh:
-    STORY = list(json.load(fh)["lessons"]["1.5"]["story"])
+    STORY = list(json.load(fh)["lessons"][LISTEN_ID]["story"])
 
 
 class FakeSession(object):
-    def __init__(self, lesson_id="1.5", lesson_type="listening",
+    def __init__(self, lesson_id=LISTEN_ID, lesson_type="listening",
                  tasks_done=0, active=True, has_tasks=True):
         self.lesson_id = lesson_id
         self.lesson_type = lesson_type
@@ -100,7 +106,8 @@ app = make_app(FakeSession(lesson_id="1.3", lesson_type="speaking"), story=False
 check("обычный урок — переводчик работает", app._translation_off() is False)
 check("русская фраза идёт в переводчик", app._wants_translation(RU) is True)
 
-app = make_app(FakeSession(lesson_id="1.5", lesson_type="listening"), story=False)
+app = make_app(FakeSession(lesson_id=LISTEN_ID, lesson_type="listening"),
+                story=False)
 check("listening без рассказа — правило по типу всё равно работает",
       app._translation_off() is True)
 
