@@ -2144,6 +2144,9 @@ class EnglishTeacherApp:
             # §167: аудирование — пересказ первым, вопросы после
             if material.get("retell"):
                 lesson_payload["retell"] = True
+            # §184 (17.12.2026): аудирование «слушаем по фразе»
+            if material.get("listen_steps"):
+                lesson_payload["listen_steps"] = True
             # §90.1: слова темы — фильтр «промах по слову или выдумка модели»
             lesson_payload["words"] = material.get("words")
         # §97.2 (30.11.2026): урок-аудирование идёт по ГОТОВОМУ рассказу из
@@ -2163,7 +2166,11 @@ class EnglishTeacherApp:
             session.label(), lesson_mod.type_label(session.lesson_type))
         if auto:
             opening += "\n📚 По плану дальше — этот урок. Поехали!"
-        if data.get("story"):
+        if (material or {}).get("listen_steps"):
+            # §184 (17.12.2026): пересказа больше нет — фраза и сразу вопрос
+            opening += ("\n🎧 Слушаем по фразе: одна фраза рассказа — "
+                        "сразу вопрос по ней.")
+        elif data.get("story"):
             opening += "\n🎧 Слушай историю, а потом перескажи её — по-русски или по-английски."
         if data.get("check"):
             opening += ("\n🎯 Это ЭКЗАМЕН по блоку: %s, подсказок нет "
@@ -8193,6 +8200,9 @@ class EnglishTeacherApp:
         bar = getattr(self, "story_bar", None)
         if bar is None:
             return
+        if (getattr(self, "_lesson_payload", None) or {}).get("listen_steps"):
+            bar.hide()         # §184: фраза уже прозвучала перед вопросом
+            return
         ready = bool(self._story_lines())
         ready = ready and bool(getattr(self, "_story_narrated", False))
         ready = ready and not bool(getattr(self, "_story_retold", False))
@@ -8229,6 +8239,23 @@ class EnglishTeacherApp:
 
         self._say("\n\n".join(lines), on_done=_done)
 
+    def _listen_step_line(self):
+        """§184: фраза рассказа для аудирования «слушаем по фразе».
+
+        Номер фразы = сколько заданий уже зачтено: 0 -> фраза 1, 1 -> фраза 2.
+        Фраз больше нет (последний вопрос «О чём рассказ?») — пусто.
+        """
+        lines = self._story_lines()
+        if not lines:
+            return ""
+        session = self.lesson.current()
+        done = int(getattr(session, "tasks_done", 0) or 0)
+        if done >= len(lines):
+            return ""
+        print("🎧 §184: фраза %d из %d — перед вопросом" % (done + 1,
+                                                           len(lines)))
+        return lines[done]
+
     def _story_narration(self, response):
         """Текст рассказа урока-аудирования — когда модель его не сказала.
 
@@ -8248,6 +8275,11 @@ class EnglishTeacherApp:
                     if session_now is not None else None) or {}
         # §167: у АУДИРОВАНИЯ рассказ есть, и пересказ — задание, поэтому
         # блок «рассказ уже рассказан, спрашивай вопросы» здесь не работает.
+        # §184 (17.12.2026): «слушаем по фразе» — одна фраза перед своим вопросом
+        # (пересказа всего рассказа нет, памяти не нужно). Проверка СТОИТ
+        # ПЕРВОЙ: ниже «урок-рассказ — не наш случай» отдал бы пустоту.
+        if _mat_now.get("listen_steps"):
+            return self._listen_step_line()
         if _mat_now.get("quiz") and not _mat_now.get("retell"):
             return ""
         lines = self._story_lines()
@@ -8305,7 +8337,12 @@ class EnglishTeacherApp:
         # Сказал «сейчас» — рассказываем СРАЗУ и САМИ: текст есть в материале.
         narration = self._story_narration(response)
         if narration:
-            response = ((response + "\n\n") if response else "") + narration
+            if (self._lesson_payload or {}).get("listen_steps"):
+                # §184: фраза звучит ПЕРЕД вопросом учителя
+                response = ((narration + "\n\n" + response) if response
+                            else narration)
+            else:
+                response = ((response + "\n\n") if response else "") + narration
         # «актёрская игра»: настроение её собственного текста
         self._start_mood_play(response)
         # «конец рассказа» — ТОЛЬКО в контексте рассказа (не любой длинный ответ)

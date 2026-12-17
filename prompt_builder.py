@@ -534,6 +534,14 @@ def _scene_block(lesson):
         story_rows = ["- %s" % str(row.get("en") if isinstance(row, dict)
                                   else row).strip()
                       for row in (lesson.get("story") or ())]
+        if lesson.get("listen_steps"):
+            # §184 (17.12.2026): аудирование «слушаем по фразе». Приложение
+            # читает рассказ ПО ФРАЗЕ: одна фраза звучит прямо перед вопросом.
+            where_quiz += (" The application reads the story ONE LINE at a "
+                           "time: the line sounds right before your question "
+                           "about it. Do NOT retell the whole story, do NOT "
+                           "add facts and do NOT ask about the student's own "
+                           "life.")
         return STORY_QUIZ_TEMPLATE.format(
             story="\r\n".join([r for r in story_rows if r != "- "]) or "-",
             questions=numbered or "-", where=where_quiz)

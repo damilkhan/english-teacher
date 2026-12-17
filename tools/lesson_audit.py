@@ -195,6 +195,8 @@ def make_payload(lesson_id):
         "quiz": bool(material.get("quiz")),
         # §167: аудирование — пересказ первым, вопросы после
         "retell": bool(material.get("retell")), "retold": False,
+        # §184: аудирование «слушаем по фразе»
+        "listen_steps": bool(material.get("listen_steps")),
         "story": material.get("story"),
         "ask_done": 0, "task_phase": "ask",
     }
@@ -312,6 +314,8 @@ class ScriptLLM:
         self.ask = [str(x) for x in (ask or [])] or ["Which one?"]
         self.calls = 0
         self.last = ""
+        # §185 (17.12.2026): номер СЛЕДУЮЩЕГО вопроса по списку
+        self.next = 0
 
     def complete(self, messages, max_tokens=None, **kwargs):
         if max_tokens is not None and int(max_tokens) <= 4:
@@ -324,7 +328,12 @@ class ScriptLLM:
             return True, "That is correct."
         if kind == "offmaterial":
             return True, "That is correct. What colour is it?"
-        question = self.ask[(self.calls - 1) % len(self.ask)]
+        # §185 (17.12.2026): вопрос — СЛЕДУЮЩИЙ по списку, а не «по номеру
+        # вызова». Со счётчиком вызовов часть вызовов уходила на «повтор» и
+        # «молчание», и на уроке с 8 вопросами один не прозвучал вовсе
+        # (живой аудит 1.11: «прозвучало вопросов 7 из 8»).
+        question = self.ask[self.next % len(self.ask)]
+        self.next += 1
         self.last = question
         return True, "Good. " + question
 
@@ -505,6 +514,9 @@ def _driver(app, ctl, session, lesson_id, char, ask, replies, payload, send=None
     seen = []
     credited_keys = set()
     turns = 0
+    # §183 (17.12.2026): сколько раз робот уже отвечал на ПЕРЕСПРОШЕННЫЙ
+    # вопрос (§160) — ограничение, чтобы прогон не зациклился.
+    reask_tries = {}
     student_text = "Hello!"
 
     # 🔴 §167 (13.12.2026): у урока-АУДИРОВАНИЯ первое задание — ПЕРЕСКАЗ,
@@ -638,6 +650,24 @@ def _driver(app, ctl, session, lesson_id, char, ask, replies, payload, send=None
                     out["problems"].append(
                         "ответ НЕ на вопрос засчитан (ход %d, попытка %d)"
                         % (turns, tries_before + 1))
+            # 🔴 §183 (17.12.2026): приложение могло ПЕРЕСПРОСИТЬ открытый
+            # вопрос (§160) — тогда робот отвечает на него. Живой прогон 3.4
+            # «отличник»: 4/5, банк кончился, вопрос переспрошен, а водитель
+            # решил, что вопросов больше нет, и написал FAIL «урок НЕ
+            # закрылся». Это ошибка аудита, а не приложения.
+            if not credited and getattr(session, "is_active", False):
+                try:
+                    open_now = [str(q) for q in
+                                (app._quiz_open_questions(session) or [])]
+                except Exception:                     # noqa: BLE001
+                    open_now = []
+                if len(open_now) == 1 and reask_tries.get(open_now[0], 0) < 3:
+                    reask_tries[open_now[0]] = reask_tries.get(open_now[0], 0) + 1
+                    again_key = sm.norm_question(open_now[0])
+                    reask_answer = scene_answer(char, turns, again_key,
+                                                lesson_id)
+                    student_text = reask_answer["text"]
+                    continue
         else:
             if analyses is not None:
                 wait_analysis(analyses, turns)

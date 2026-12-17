@@ -44,6 +44,11 @@ def new_run(lesson_id):
     if not bank:
         _runs.pop(lid, None)
         return []
+    if material.get("listen_steps"):
+        # §184 (17.12.2026): «слушаем по фразе» — вопросы идут ПО ПОРЯДКУ
+        # рассказа и ВСЕ: пропустишь один — фраза не прозвучит.
+        _runs[lid] = list(bank)
+        return list(bank)
     try:
         count = int(getattr(_config, "LESSON_QUIZ_COUNT", 0) or 0)
     except (TypeError, ValueError):
@@ -149,6 +154,9 @@ def _parse_file(path):
             # после него. Без этого поля поля не хватало: материал проходил
             # через разбор, а retell терялся, и урок вёл себя как рассказ.
             "retell": bool(item.get("retell")),
+            # §184 (17.12.2026): аудирование «слушаем по фразе» — фраза
+            # рассказа звучит перед своим вопросом, вопросы идут по порядку.
+            "listen_steps": bool(item.get("listen_steps")),
             "picture": str(item.get("picture") or "").strip(),
         }
     return out
@@ -234,6 +242,11 @@ def retell_first(lesson_id):
     считается уроком-рассказом: пересказа нет вовсе.
     """
     return bool((load().get(str(lesson_id or "")) or {}).get("retell"))
+
+
+def listen_steps(lesson_id):
+    """§184: аудирование «слушаем по фразе» (вопрос на каждую фразу)."""
+    return bool((load().get(str(lesson_id or "")) or {}).get("listen_steps"))
 
 
 def phrases(lesson_id):

@@ -308,35 +308,27 @@
    "ask": [],
    "phrases": [],
    "quiz": [
-    "Where is Anna?",
+    "Who is at home?",
     "Who is at the door?",
-    "When is Anna at home?",
-    "How is Anna?",
-    "How is Tom?",
     "What does Tom say?",
-    "Who says hello?",
-    "What does Anna say to Tom?",
-    "What does Tom say to Anna?",
-    "What opens?",
     "Who is fine?",
-    "Who is at home in the morning?"
+    "Who is OK?",
+    "What does Anna say?",
+    "What does Tom say at the end?",
+    "Who says hello?"
    ],
    "answers": {
-    "Where is Anna?": "Anna is at home.",
+    "Who is at home?": "Anna is at home.",
     "Who is at the door?": "Tom is at the door.",
-    "When is Anna at home?": "It is morning.",
-    "How is Anna?": "Anna is fine, thanks.",
-    "How is Tom?": "Tom is OK, thanks.",
-    "What does Tom say?": "Tom says hello.",
-    "Who says hello?": "Tom says hello.",
-    "What does Anna say to Tom?": "She says come in, please.",
-    "What does Tom say to Anna?": "He says thank you.",
-    "What opens?": "The door opens.",
+    "What does Tom say?": "He says: Hello! How are you?",
     "Who is fine?": "Anna is fine.",
-    "Who is at home in the morning?": "Anna is at home."
+    "Who is OK?": "Tom is OK.",
+    "What does Anna say?": "She says: Come in, please!",
+    "What does Tom say at the end?": "He says thank you.",
+    "Who says hello?": "Tom says hello."
    },
-   "retell": true,
-   "note": "§167 (13.12.2026): урок-АУДИРОВАНИЕ. Рассказ звучит голосом, текста на экране нет. Первое задание — пересказ своими словами, дальше 3 вопроса из банка по деталям. Поле retell=true говорит приложению, что пересказ идёт ПЕРВЫМ."
+   "note": "§184 (17.12.2026): урок-АУДИРОВАНИЕ «слушаем по фразе». Голос читает ОДНУ фразу рассказа, сразу вопрос по ней. Пересказа всего рассказа нет: проверяем понимание, а не память. Поле listen_steps=true — вопросы идут по порядку рассказа, фраза i звучит перед вопросом i; последний вопрос — обо всём рассказе.",
+   "listen_steps": true
   },
   "2.1": {
    "topic": "The Alphabet & Spelling",
@@ -583,33 +575,25 @@
    "ask": [],
    "phrases": [],
    "quiz": [
-    "Where is Nina?",
-    "What rings at Nina's home?",
-    "Who asks for the email address?",
-    "What does Mark ask Nina?",
+    "Whose phone rings at home?",
+    "What does Mark ask for?",
     "What is Nina's email address?",
     "What does Mark write?",
-    "Who gives the email address?",
-    "What does Nina say about the address?",
-    "What does Mark say to Nina?",
-    "When does Mark see Nina?",
-    "What does Nina's phone do?"
+    "What does Nina say to Mark?",
+    "When will Mark see Nina?",
+    "Who is at home?"
    ],
    "answers": {
-    "Where is Nina?": "She is at home.",
-    "What rings at Nina's home?": "Her phone rings.",
-    "Who asks for the email address?": "Mark asks for it.",
-    "What does Mark ask Nina?": "He asks for her email address.",
+    "Whose phone rings at home?": "Nina's phone rings.",
+    "What does Mark ask for?": "He asks for Nina's email address.",
     "What is Nina's email address?": "It is anna at mail dot com.",
-    "What does Mark write?": "He writes A, N, N, A.",
-    "Who gives the email address?": "Nina gives her email address.",
-    "What does Nina say about the address?": "She says that is right.",
-    "What does Mark say to Nina?": "He says thank you.",
-    "When does Mark see Nina?": "On Monday.",
-    "What does Nina's phone do?": "Her phone rings."
+    "What does Mark write?": "He says: A, N, N, A at mail dot com.",
+    "What does Nina say to Mark?": "She says: Yes, that is right.",
+    "When will Mark see Nina?": "On Monday.",
+    "Who is at home?": "Nina is at home."
    },
-   "retell": true,
-   "note": "§167 (13.12.2026): урок-АУДИРОВАНИЕ. Рассказ звучит голосом, текста на экране нет. Первое задание — пересказ своими словами, дальше 3 вопроса из банка по деталям. Поле retell=true говорит приложению, что пересказ идёт ПЕРВЫМ."
+   "note": "§184 (17.12.2026): урок-АУДИРОВАНИЕ «слушаем по фразе». Голос читает ОДНУ фразу рассказа, сразу вопрос по ней. Пересказа всего рассказа нет: проверяем понимание, а не память. Поле listen_steps=true — вопросы идут по порядку рассказа, фраза i звучит перед вопросом i; последний вопрос — обо всём рассказе.",
+   "listen_steps": true
   },
   "3.5": {
    "topic": "Introducing Yourself",
@@ -635,35 +619,27 @@
    "ask": [],
    "phrases": [],
    "quiz": [
-    "Where are Emma and John?",
-    "Who is the girl at school?",
+    "What day is it?",
     "What is the girl's name?",
     "What is the boy's name?",
     "What does Emma ask John?",
     "Where is John from?",
-    "What is John's town like?",
     "Where does Emma live?",
-    "What is near the sea?",
-    "What do Emma and John say first?",
-    "When are Emma and John friends?",
-    "What city does Emma live in?"
+    "What does John say at the end?",
+    "Who are friends now?"
    ],
    "answers": {
-    "Where are Emma and John?": "They are at a new school.",
-    "Who is the girl at school?": "Emma is the girl.",
+    "What day is it?": "It is the first day at a new school.",
     "What is the girl's name?": "Her name is Emma.",
     "What is the boy's name?": "His name is John.",
     "What does Emma ask John?": "She asks where he is from.",
     "Where is John from?": "He is from a small town near the sea.",
-    "What is John's town like?": "It is small and near the sea.",
     "Where does Emma live?": "She lives near the school.",
-    "What is near the sea?": "John's small town is near the sea.",
-    "What do Emma and John say first?": "They say hello.",
-    "When are Emma and John friends?": "They are friends now.",
-    "What city does Emma live in?": "She lives in this city."
+    "What does John say at the end?": "He says they are friends now.",
+    "Who are friends now?": "Emma and John are friends now."
    },
-   "retell": true,
-   "note": "§167 (13.12.2026): урок-АУДИРОВАНИЕ. Рассказ звучит голосом, текста на экране нет. Первое задание — пересказ своими словами, дальше 3 вопроса из банка по деталям. Поле retell=true говорит приложению, что пересказ идёт ПЕРВЫМ."
+   "note": "§184 (17.12.2026): урок-АУДИРОВАНИЕ «слушаем по фразе». Голос читает ОДНУ фразу рассказа, сразу вопрос по ней. Пересказа всего рассказа нет: проверяем понимание, а не память. Поле listen_steps=true — вопросы идут по порядку рассказа, фраза i звучит перед вопросом i; последний вопрос — обо всём рассказе.",
+   "listen_steps": true
   },
   "4.4": {
    "topic": "Numbers, Age & Phone",
@@ -689,33 +665,27 @@
    "ask": [],
    "phrases": [],
    "quiz": [
-    "Who wants to call Sara?",
-    "What does Sam ask Sara?",
-    "What number does Sara say?",
-    "When does Sam call Sara?",
-    "What does Sam say to Sara?",
-    "Who says the phone number?",
+    "Who does Sam want to call?",
+    "What does Sam ask?",
     "What is Sara's phone number?",
-    "What does Sam want?",
+    "What does Sam say?",
     "What does Sara say about the number?",
-    "Who calls Sara?",
-    "What will Sam do at seven?"
+    "When will Sam call Sara?",
+    "What does Sara say at the end?",
+    "Who does Sam call?"
    ],
    "answers": {
-    "Who wants to call Sara?": "Sam wants to call her.",
-    "What does Sam ask Sara?": "He asks her phone number.",
-    "What number does Sara say?": "She says five, five, two, one, oh, nine.",
-    "When does Sam call Sara?": "At seven.",
-    "What does Sam say to Sara?": "He says thank you.",
-    "Who says the phone number?": "Sara says the number.",
+    "Who does Sam want to call?": "He wants to call Sara.",
+    "What does Sam ask?": "He asks for her phone number.",
     "What is Sara's phone number?": "It is five, five, two, one, oh, nine.",
-    "What does Sam want?": "He wants to call Sara.",
-    "What does Sara say about the number?": "She says that is right.",
-    "Who calls Sara?": "Sam calls her.",
-    "What will Sam do at seven?": "He will call Sara."
+    "What does Sam say?": "He says: Wait. Five, five, two, one, oh, nine?",
+    "What does Sara say about the number?": "She says it is right.",
+    "When will Sam call Sara?": "He will call her at seven.",
+    "What does Sara say at the end?": "She says see you.",
+    "Who does Sam call?": "Sam will call Sara at seven."
    },
-   "retell": true,
-   "note": "§167 (13.12.2026): урок-АУДИРОВАНИЕ. Рассказ звучит голосом, текста на экране нет. Первое задание — пересказ своими словами, дальше 3 вопроса из банка по деталям. Поле retell=true говорит приложению, что пересказ идёт ПЕРВЫМ."
+   "note": "§184 (17.12.2026): урок-АУДИРОВАНИЕ «слушаем по фразе». Голос читает ОДНУ фразу рассказа, сразу вопрос по ней. Пересказа всего рассказа нет: проверяем понимание, а не память. Поле listen_steps=true — вопросы идут по порядку рассказа, фраза i звучит перед вопросом i; последний вопрос — обо всём рассказе.",
+   "listen_steps": true
   },
   "5.5": {
    "topic": "Colors & Objects",
@@ -743,34 +713,26 @@
    "phrases": [],
    "quiz": [
     "What does Kate open?",
-    "What is inside Kate's bag?",
-    "Which thing is red?",
-    "What is blue?",
-    "What is green?",
-    "Where is the phone?",
+    "What is in the bag?",
     "What does Peter ask?",
-    "What does Kate say?",
-    "Who asks about the phone?",
-    "What is full of things?",
+    "What is green?",
     "What does Peter say?",
-    "Whose bag is full of things?"
+    "What are those?",
+    "What does Peter say about the bag?",
+    "What is in Kate's bag?"
    ],
    "answers": {
     "What does Kate open?": "She opens her bag.",
-    "What is inside Kate's bag?": "A red book and a blue pen.",
-    "Which thing is red?": "The book is red.",
-    "What is blue?": "The pen is blue.",
-    "What is green?": "Kate's phone is green.",
-    "Where is the phone?": "It is in Kate's bag.",
-    "What does Peter ask?": "He asks if there is a phone in her bag.",
-    "What does Kate say?": "She says her phone is here.",
-    "Who asks about the phone?": "Peter asks.",
-    "What is full of things?": "Kate's bag is full of things.",
-    "What does Peter say?": "He says her bag is full of things.",
-    "Whose bag is full of things?": "Kate's bag is full of things."
+    "What is in the bag?": "A red book and a blue pen.",
+    "What does Peter ask?": "He asks: Is there a phone in your bag?",
+    "What is green?": "The phone is green.",
+    "What does Peter say?": "He asks: And what is that?",
+    "What are those?": "They are her keys.",
+    "What does Peter say about the bag?": "He says it is full of things.",
+    "What is in Kate's bag?": "A red book, a blue pen, a phone and keys."
    },
-   "retell": true,
-   "note": "§167 (13.12.2026): урок-АУДИРОВАНИЕ. Рассказ звучит голосом, текста на экране нет. Первое задание — пересказ своими словами, дальше 3 вопроса из банка по деталям. Поле retell=true говорит приложению, что пересказ идёт ПЕРВЫМ."
+   "note": "§184 (17.12.2026): урок-АУДИРОВАНИЕ «слушаем по фразе». Голос читает ОДНУ фразу рассказа, сразу вопрос по ней. Пересказа всего рассказа нет: проверяем понимание, а не память. Поле listen_steps=true — вопросы идут по порядку рассказа, фраза i звучит перед вопросом i; последний вопрос — обо всём рассказе.",
+   "listen_steps": true
   },
   "6.4": {
    "topic": "Where Is It?",
@@ -796,35 +758,27 @@
    "ask": [],
    "phrases": [],
    "quiz": [
-    "What can not Nick find?",
+    "What cannot Nick find?",
     "What does Nick ask?",
     "Where does Mary say to look?",
-    "What is not on the table?",
-    "Where is the phone?",
-    "What is the phone under?",
     "What does Nick say about the table?",
-    "Who says look on the table?",
-    "Who can not find the phone?",
+    "What does Mary ask?",
+    "Where is the phone?",
     "Who does Mary say to call?",
-    "What does Nick say?",
-    "What does Nick find in his bag?"
+    "Where is Nick's phone?"
    ],
    "answers": {
-    "What can not Nick find?": "He cannot find his phone.",
+    "What cannot Nick find?": "He cannot find his phone.",
     "What does Nick ask?": "He asks where his phone is.",
     "Where does Mary say to look?": "She says to look on the table.",
-    "What is not on the table?": "Nick's phone is not on the table.",
-    "Where is the phone?": "It is in Nick's bag, under the book.",
-    "What is the phone under?": "The phone is under the book.",
     "What does Nick say about the table?": "He says the phone is not on the table.",
-    "Who says look on the table?": "Mary says to look on the table.",
-    "Who can not find the phone?": "Nick cannot find his phone.",
+    "What does Mary ask?": "She asks if the phone is in his bag.",
+    "Where is the phone?": "It is in his bag, under the book.",
     "Who does Mary say to call?": "She says to call his mother.",
-    "What does Nick say?": "He says the phone is in his bag.",
-    "What does Nick find in his bag?": "He finds his phone."
+    "Where is Nick's phone?": "It is in his bag, under the book."
    },
-   "retell": true,
-   "note": "§167 (13.12.2026): урок-АУДИРОВАНИЕ. Рассказ звучит голосом, текста на экране нет. Первое задание — пересказ своими словами, дальше 3 вопроса из банка по деталям. Поле retell=true говорит приложению, что пересказ идёт ПЕРВЫМ."
+   "note": "§184 (17.12.2026): урок-АУДИРОВАНИЕ «слушаем по фразе». Голос читает ОДНУ фразу рассказа, сразу вопрос по ней. Пересказа всего рассказа нет: проверяем понимание, а не память. Поле listen_steps=true — вопросы идут по порядку рассказа, фраза i звучит перед вопросом i; последний вопрос — обо всём рассказе.",
+   "listen_steps": true
   },
   "7.5": {
    "topic": "Family & People",
@@ -851,34 +805,26 @@
    "phrases": [],
    "quiz": [
     "What does Julia show David?",
-    "Whose family is in the photo?",
-    "What does Julia say about her mother?",
-    "Who is the girl in the photo?",
-    "What is the sister's name?",
-    "How old is Anna?",
-    "Who is the boy in the photo?",
-    "Who works in a shop?",
-    "Who is not a teacher?",
-    "Who is a teacher?",
-    "Who is in the photo?",
-    "What does David say?"
+    "Who does Julia show first?",
+    "What does David ask?",
+    "Who is the girl?",
+    "And who is the boy?",
+    "Where does Julia's brother work?",
+    "What does David say about the family?",
+    "Who is in the photo?"
    ],
    "answers": {
     "What does Julia show David?": "A photo of her family.",
-    "Whose family is in the photo?": "Julia's family is in the photo.",
-    "What does Julia say about her mother?": "She says this is her mother.",
-    "Who is the girl in the photo?": "Julia's sister.",
-    "What is the sister's name?": "Her name is Anna.",
-    "How old is Anna?": "She is ten years old.",
-    "Who is the boy in the photo?": "Julia's brother.",
-    "Who works in a shop?": "Julia's brother works in a shop.",
-    "Who is not a teacher?": "Julia's brother is not a teacher.",
-    "Who is a teacher?": "Julia's mother is a teacher.",
-    "Who is in the photo?": "Julia's mother, sister and brother.",
-    "What does David say?": "He says the family is nice."
+    "Who does Julia show first?": "Her mother and her father.",
+    "What does David ask?": "He asks who the girl is.",
+    "Who is the girl?": "She is Anna, Julia's sister.",
+    "And who is the boy?": "He is Julia's brother.",
+    "Where does Julia's brother work?": "He works in a shop.",
+    "What does David say about the family?": "He says it is a nice family.",
+    "Who is in the photo?": "Her mother, her father, her sister and her brother."
    },
-   "retell": true,
-   "note": "§167 (13.12.2026): урок-АУДИРОВАНИЕ. Рассказ звучит голосом, текста на экране нет. Первое задание — пересказ своими словами, дальше 3 вопроса из банка по деталям. Поле retell=true говорит приложению, что пересказ идёт ПЕРВЫМ."
+   "note": "§184 (17.12.2026): урок-АУДИРОВАНИЕ «слушаем по фразе». Голос читает ОДНУ фразу рассказа, сразу вопрос по ней. Пересказа всего рассказа нет: проверяем понимание, а не память. Поле listen_steps=true — вопросы идут по порядку рассказа, фраза i звучит перед вопросом i; последний вопрос — обо всём рассказе.",
+   "listen_steps": true
   },
   "8.4": {
    "topic": "Days & Time",
@@ -905,35 +851,27 @@
    "ask": [],
    "phrases": [],
    "quiz": [
-    "Who tells Lisa about his week?",
+    "What does Max tell Lisa about?",
     "When does Max work late?",
-    "What does Max do on Wednesday?",
-    "What does Max do in the evening?",
-    "When does Max have lunch?",
-    "What does Max do on Friday?",
-    "Who does Max go to the cinema with?",
-    "When does Max go to the cinema?",
+    "What does Max do on Wednesday evening?",
+    "What does Lisa ask about?",
+    "Where does Max go on Friday?",
     "What does Max do on Saturday?",
-    "Where does Max stay on Saturday?",
-    "What does Lisa say?",
-    "What is a good week?"
+    "What does Lisa say about his week?",
+    "Who tells Lisa about his week?"
    ],
    "answers": {
-    "Who tells Lisa about his week?": "Max tells Lisa.",
+    "What does Max tell Lisa about?": "He tells her about his week.",
     "When does Max work late?": "On Monday and Tuesday.",
-    "What does Max do on Wednesday?": "He has lunch at home.",
-    "What does Max do in the evening?": "He works.",
-    "When does Max have lunch?": "On Wednesday.",
-    "What does Max do on Friday?": "He is in the cinema with his brother.",
-    "Who does Max go to the cinema with?": "With his brother.",
-    "When does Max go to the cinema?": "On Friday.",
-    "What does Max do on Saturday?": "He reads and sleeps.",
-    "Where does Max stay on Saturday?": "At home.",
-    "What does Lisa say?": "She says it is a good week.",
-    "What is a good week?": "Max's week is a good week."
+    "What does Max do on Wednesday evening?": "He works in the evening.",
+    "What does Lisa ask about?": "She asks about Friday.",
+    "Where does Max go on Friday?": "He goes to the cinema with his brother.",
+    "What does Max do on Saturday?": "He stays at home, reads and sleeps.",
+    "What does Lisa say about his week?": "She says it is a good week.",
+    "Who tells Lisa about his week?": "Max tells Lisa about his week."
    },
-   "retell": true,
-   "note": "§167 (13.12.2026): урок-АУДИРОВАНИЕ. Рассказ звучит голосом, текста на экране нет. Первое задание — пересказ своими словами, дальше 3 вопроса из банка по деталям. Поле retell=true говорит приложению, что пересказ идёт ПЕРВЫМ."
+   "note": "§184 (17.12.2026): урок-АУДИРОВАНИЕ «слушаем по фразе». Голос читает ОДНУ фразу рассказа, сразу вопрос по ней. Пересказа всего рассказа нет: проверяем понимание, а не память. Поле listen_steps=true — вопросы идут по порядку рассказа, фраза i звучит перед вопросом i; последний вопрос — обо всём рассказе.",
+   "listen_steps": true
   },
   "9.5": {
    "topic": "Likes & My Day",
@@ -960,35 +898,27 @@
    "ask": [],
    "phrases": [],
    "quiz": [
-    "Who tells Alex about her day?",
+    "What does Olga tell Alex about?",
     "When does Olga get up?",
-    "What does Olga do at seven?",
+    "What does Alex ask about?",
     "What does Olga drink?",
-    "What does Olga not like?",
     "When does Olga go to work?",
-    "What does Olga do at nine?",
+    "What does Alex ask about the evening?",
     "What does Olga do in the evening?",
-    "Where does Olga go at nine?",
-    "What does Olga do at home?",
-    "Who asks about coffee?",
-    "What does Alex ask?"
+    "What does Olga do at nine?"
    ],
    "answers": {
-    "Who tells Alex about her day?": "Olga tells Alex.",
-    "When does Olga get up?": "At seven in the morning.",
-    "What does Olga do at seven?": "She gets up.",
+    "What does Olga tell Alex about?": "She tells him about her day.",
+    "When does Olga get up?": "She gets up at seven in the morning.",
+    "What does Alex ask about?": "He asks if she has coffee in the morning.",
     "What does Olga drink?": "She drinks tea.",
-    "What does Olga not like?": "She does not like coffee.",
-    "When does Olga go to work?": "At nine.",
-    "What does Olga do at nine?": "She works.",
+    "When does Olga go to work?": "She goes to work at nine.",
+    "What does Alex ask about the evening?": "He asks what she does in the evening.",
     "What does Olga do in the evening?": "She goes home, eats and sleeps.",
-    "Where does Olga go at nine?": "To work.",
-    "What does Olga do at home?": "She eats and sleeps.",
-    "Who asks about coffee?": "Alex asks.",
-    "What does Alex ask?": "He asks if Olga drinks coffee."
+    "What does Olga do at nine?": "She goes to work."
    },
-   "retell": true,
-   "note": "§167 (13.12.2026): урок-АУДИРОВАНИЕ. Рассказ звучит голосом, текста на экране нет. Первое задание — пересказ своими словами, дальше 3 вопроса из банка по деталям. Поле retell=true говорит приложению, что пересказ идёт ПЕРВЫМ."
+   "note": "§184 (17.12.2026): урок-АУДИРОВАНИЕ «слушаем по фразе». Голос читает ОДНУ фразу рассказа, сразу вопрос по ней. Пересказа всего рассказа нет: проверяем понимание, а не память. Поле listen_steps=true — вопросы идут по порядку рассказа, фраза i звучит перед вопросом i; последний вопрос — обо всём рассказе.",
+   "listen_steps": true
   },
   "3.1": {
    "topic": "Introducing Yourself",
