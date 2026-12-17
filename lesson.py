@@ -834,6 +834,34 @@ def answer_needs_check(said: Any) -> bool:
     return any(len(word) >= 2 and word.isalpha() for word in words)
 
 
+# §182 (17.12.2026). Живой урок 3.5: ученик ответил «я не знаю» — приложение
+# засчитало это как ответ (4/6), а учитель похвалил. «Не знаю» — не ответ:
+# это отказ. Слова ловим регуляркой по русской и английской речи.
+_DONT_KNOW_RE = re.compile(
+    r"(?:^|\s)(?:я\s+)?не\s+знаю(?:\s|$)"
+    r"|(?:^|\s)не\s+помню(?:\s|$)"
+    r"|(?:^|\s)не\s+могу\s+вспомнить(?:\s|$)"
+    r"|(?:^|\s)без\s+понятия(?:\s|$)"
+    r"|(?:^|\s)не\s+уверен[а]?(?:\s|$)"
+    r"|(?:^|\s)забыл[а]?(?:\s|$)"
+    r"|(?:^|\s)i\s+(?:do\s+not|don'?t|dont)\s+know(?:\s|$)"
+    r"|(?:^|\s)don'?t\s+know(?:\s|$)"
+    r"|(?:^|\s)(?:i\s+)?(?:have\s+)?no\s+idea(?:\s|$)"
+    r"|(?:^|\s)i\s+(?:do\s+not|don'?t|dont)\s+remember(?:\s|$)"
+    r"|(?:^|\s)i\s+(?:can'?t|cannot)\s+remember(?:\s|$)"
+    r"|(?:^|\s)i\s+forgot(?:\s|$)"
+)
+
+
+def says_dont_know(said: Any) -> bool:
+    """Ученик сказал, что НЕ ЗНАЕТ ответа (§182). True — это не ответ.
+
+    «Я не знаю», «не помню», «не могу вспомнить», «I don't know»,
+    «no idea», «I don't remember» — отказ, а не ответ на вопрос урока.
+    """
+    return bool(_DONT_KNOW_RE.search(_flat(said)))
+
+
 def answer_or_confirmed(said: Any, question_ok: Any = None) -> bool:
     """Ответ по заданию? Короткий ответ тоже, если Аналитик подтвердил.
 

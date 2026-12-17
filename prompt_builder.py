@@ -647,6 +647,30 @@ def yes_no_verdict(raw):
     return None
 
 
+# §182 (17.12.2026). Ученик сказал «не знаю». Живой урок 3.5: бот похвалил
+# такую реплику («That is right»), хотя ответа не было. Теперь учитель сам
+# говорит правильный ответ (он есть в рассказе) и спрашивает дальше.
+DONT_KNOW_TEMPLATE = """
+\U0001F914 THE STUDENT DOES NOT KNOW. He said: "{said}" to your question
+"{question}". He did NOT answer, so NEVER say "correct", "that is right",
+"well done", "great" or "good" about this message.
+For THIS single reply, in TWO short lines:
+1) give the right answer in ONE simple sentence (see the story above);
+2) then go on: ask the next question from the list.
+"""
+
+
+def _dont_know_block(check):
+    """Блок «ученик не знает» (§182). Пусто — обычная реплика."""
+    if not isinstance(check, dict) or not check.get("dontknow"):
+        return ""
+    said = str(check.get("said") or "").strip()
+    question = str(check.get("question") or "").strip()
+    return DONT_KNOW_TEMPLATE.format(said=said[:120] or "-",
+                                     question=question[:160] or "-")
+
+
+
 def _check_block(check):
     """Блок «в реплике ученика есть ошибка» (§87).
 
@@ -655,6 +679,10 @@ def _check_block(check):
     """
     if not isinstance(check, dict):
         return ""
+    # §182: «не знаю» — СИЛЬНЕЕ всего: ученик не ответил, правки не нужны.
+    dk = _dont_know_block(check)
+    if dk:
+        return dk
     # §89: ответ не на вопрос — этот блок СИЛЬНЕЕ правки. Повторять
     # ученику нечего (он ответил про другое), поэтому CORRECTION FIRST
     # в такой реплике не печатаем: два разных требования запутают модель.

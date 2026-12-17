@@ -769,6 +769,13 @@ class ChatController:
             check.setdefault("said", user_text)
             check.setdefault("errors", [])
             self.last_prechecked = True
+        # §182 (17.12.2026): «я не знаю» — сильнее любой правки: он не
+        # ответил. Блок промпта велит учителю сказать ответ и идти дальше.
+        if pre.get("dontknow"):
+            check = {"said": user_text, "errors": [],
+                     "question": pre.get("question") or "",
+                     "dontknow": True}
+            self.last_prechecked = True
         return check
 
     def _show_reply(self, user_text, response):
@@ -821,6 +828,18 @@ class ChatController:
         # в части «вопросы по сцене», где иначе засчитывалась любая реплика.
         data = dict(analysis)
         data["said"] = str(user_text or "")
+        # §182 (17.12.2026): «я не знаю» — не ответ. Судью (§89) не зовём, а
+        # учителю отдаём факт: сказать правильный ответ и идти дальше.
+        try:
+            dontknow = bool(lesson_mod.says_dont_know(user_text))
+        except Exception:                            # noqa: BLE001
+            dontknow = False
+        if dontknow:
+            data["dontknow"] = True
+            data["question"] = self._asked_question(lesson) or ""
+            print("🤷 §182: ученик сказал «не знаю» — ответ говорит учитель, "
+                  "судью не зовём")
+            return data, True
         data.update(self._question_check(user_text, lesson, data))
         return data, True
 

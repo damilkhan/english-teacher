@@ -610,6 +610,7 @@ def _driver(app, ctl, session, lesson_id, char, ask, replies, payload, send=None
             if question:
                 app._question_being_answered = question
             before_done = int(session.tasks_done or 0)
+            before_marked = int(getattr(session, "tasks_marked", 0) or 0)
             tries_before = int(session.task_attempts or 0)
             app._reask_done_this_turn = False
             app._task_from_analysis(
@@ -619,11 +620,20 @@ def _driver(app, ctl, session, lesson_id, char, ask, replies, payload, send=None
             if not getattr(app, "_reask_done_this_turn", False):
                 app._quiz_close_if_exhausted()
             credited = int(session.tasks_done or 0) > before_done
+            marked_now = (int(getattr(session, "tasks_marked", 0) or 0)
+                          > before_marked)
+            # 🔴 §182 (17.12.2026): «я не знаю» — НЕ ответ. Живой урок 3.5:
+            # такое засчитали как верный ответ, а учитель похвалил. Зачёт
+            # с пометкой — законный путь (урок не встаёт), чистый — ошибка.
+            dontknow = bool(lesson_mod.says_dont_know(student_text))
+            if credited and dontknow and not marked_now:
+                out["problems"].append(
+                    "«не знаю» засчитано как верный ответ (ход %d)" % turns)
             if credited and key:
                 credited_keys.add(key)      # §153: на этот вопрос ответили
             on_topic = (bool(key) and not answer["clarify"]
                         and char in ("excellent", "average", "provoker"))
-            if credited and not on_topic:
+            if credited and not on_topic and not dontknow:
                 if tries_before + 1 < lesson_mod.MAX_TASK_ATTEMPTS:
                     out["problems"].append(
                         "ответ НЕ на вопрос засчитан (ход %d, попытка %d)"
