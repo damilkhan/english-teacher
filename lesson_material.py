@@ -404,6 +404,24 @@ def answer_matches(lesson_id, question, said, need=0.6):
     need_count = 1 if len(want) == 1 else max(1, int(round(len(want) * need)))
     return have >= need_count
 
+def _material_parts(lesson_id):
+    """Тексты урока, с которыми не должна спорить правка (§163, §188).
+
+    Рассказ + готовые ответы + РЕПЛИКИ СЦЕНЫ. У уроков СО СЦЕНОЙ
+    (1.7–1.10, 2.1–2.3) рассказа нет вовсе, и сторож §163 молчал —
+    сверять было не с чем. Сцена — тот же образец речи урока (§138).
+    """
+    mat = get(lesson_id) or {}
+    parts = [str(line or "") for line in (mat.get("story") or ())]
+    parts.extend(str(value or "") for value in (mat.get("answers") or {}).values())
+    for line in (mat.get("scene") or ()):
+        if isinstance(line, dict):
+            parts.append(str(line.get("en") or ""))
+        else:
+            parts.append(str(line or ""))
+    return [part for part in parts if str(part).strip()]
+
+
 def contradicts_material(lesson_id, wrong, correct, min_chars=3):
     """Правка ПРОТИВОРЕЧИТ тексту урока? (§163)
 
@@ -421,11 +439,9 @@ def contradicts_material(lesson_id, wrong, correct, min_chars=3):
     correct = " ".join(str(correct or "").lower().split())
     if len(wrong) < int(min_chars) or not correct:
         return False
-    mat = get(lesson_id) or {}
-    if not (mat.get("story") or mat.get("answers")):
+    parts = _material_parts(lesson_id)
+    if not parts:
         return False
-    parts = [str(line or "") for line in (mat.get("story") or ())]
-    parts.extend(str(value or "") for value in (mat.get("answers") or {}).values())
     text = " ".join(" ".join(part.lower().split()) for part in parts)
     if not text:
         return False
@@ -446,11 +462,9 @@ def said_matches_material(lesson_id, said, phrase, min_words=2):
     phrase = " ".join(str(phrase or "").lower().split())
     if not phrase:
         return False
-    mat = get(lesson_id) or {}
-    if not (mat.get("story") or mat.get("answers")):
+    parts = _material_parts(lesson_id)
+    if not parts:
         return False
-    parts = [str(line or "") for line in (mat.get("story") or ())]
-    parts.extend(str(value or "") for value in (mat.get("answers") or {}).values())
     text = " ".join(" ".join(part.lower().split()) for part in parts)
     # точки/запятые в материале мешают поиску: убираем знаки, оставляем слова
     text = re.sub(r"[^a-z0-9' ]+", " ", text)

@@ -62,6 +62,18 @@ def controller(phase=lesson_mod.TASK_ASK):
     return ctl
 
 
+def scene_controller(lesson_id="1.9", phase=lesson_mod.TASK_ASK):
+    """Контроллер УРОКА СО СЦЕНОЙ (§188): сверка со сценой, а не с рассказом."""
+    ctl = object.__new__(ChatController)
+    mat = lesson_material.get(lesson_id) or {}
+    ctl._lesson = {"lesson_id": lesson_id,
+                   "scene": list(mat.get("scene") or []),
+                   "ask": list(mat.get("ask") or []),
+                   "words": list(mat.get("words") or []),
+                   "task_phase": phase}
+    return ctl
+
+
 def analysis(errors):
     return {"ok": True, "answer_state": "correct", "question_ok": True,
             "errors": list(errors), "move_type": "answer"}
@@ -146,6 +158,37 @@ def main():
                   "rule": "verb_form", "note": "missed the verb"}]),
         "the key in his pocket")
     check("правка искажённой фразы осталась",
+          len(got.get("errors") or []) == 1, got.get("errors"))
+
+    print("\n[7] Уроки СО СЦЕНОЙ (1.7–1.10, 2.1–2.3): сверка СО СЦЕНОЙ (§188)")
+    SCENE = "1.9"
+    smat = lesson_material.get(SCENE) or {}
+    sline = " ".join(str(x.get("en") or "") for x in (smat.get("scene") or []))
+    check("у 1.9 есть сцена и НЕТ рассказа/answers",
+          bool(sline) and not (smat.get("story") or smat.get("answers")),
+          sline[:60])
+    check("«I am fine, thanks» — дословно из сцены",
+          lesson_material.said_matches_material(
+              SCENE, "I am fine, thanks.", "thanks"))
+    check("«I am fine, thank you» из сцены НЕ берётся",
+          not lesson_material.said_matches_material(
+              SCENE, "I am fine, thank you.", "thanks"))
+    check("«thanks -> thank you» — спор со сценой",
+          lesson_material.contradicts_material(SCENE, "thanks",
+                                               "thank you"))
+    check("«kitchen -> room» — не спор (в сцене такого нет)",
+          not lesson_material.contradicts_material(SCENE, "kitchen", "room"))
+    thanks = {"wrong": "thanks", "correct": "thank you",
+              "rule": "word_choice", "note": "More polite"}
+    got = scene_controller()._clean_analysis(analysis([thanks]),
+                                             "I am fine, thanks.")
+    check("фаза вопросов: «thanks -> thank you» выброшена",
+          not (got.get("errors") or []), got.get("errors"))
+    missed = {"wrong": "I fine", "correct": "I am fine", "rule": "verb_form",
+              "note": "Missed the verb"}
+    got = scene_controller()._clean_analysis(analysis([missed]),
+                                             "I fine, thanks.")
+    check("настоящая ошибка (пропущено am) осталась",
           len(got.get("errors") or []) == 1, got.get("errors"))
 
     print("\n" + "=" * 62)

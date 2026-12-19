@@ -10826,3 +10826,29 @@ completed 3.4–3.7). Что показал:
 `test_words_rotation`, `test_words_material`, `test_word_gate`,
 `test_word_gates`, `test_lesson_drill` — зелёные; `audit_all` — 0 ошибок,
 1 предупреждение (`city/point_4`). В живом окне НЕ смотрено.
+
+### §188. СТОРОЖ §163 — ТЕПЕРЬ И ДЛЯ УРОКОВ СО СЦЕНОЙ (19.12.2026)
+Долг из §163.1: у 7 уроков со сценой (1.7–1.10, 2.1–2.3) нет ни рассказа, ни
+`answers`, и обе функции `lesson_material` (`contradicts_material`,
+`said_matches_material`) выходили на первой же строке
+`if not (mat.get("story") or mat.get("answers"))`. В фазе вопросов их
+прикрывал §90/§143, но он ОСТАВЛЯЛ «структурные» правки (verb_form,
+preposition, word_order…) даже на реплике, дословно взятой из сцены.
+
+СДЕЛАНО:
+* `lesson_material._material_parts(lesson_id)` — рассказ + `answers` +
+  РЕПЛИКИ СЦЕНЫ (`scene[].en`); обе функции берут текст урока через неё
+  (сцена — тот же образец речи, §138);
+* `controllers/chat_controller.py`: в ветке `scene_ask` (фаза вопросов по
+  сцене) ПЕРЕД §90 стоит тот же сторож §163 — реплика дословно из сцены →
+  правка не пишется;
+* `tests/test_mistake_material.py`, раздел [7] — урок 1.9 (сцена):
+  «I am fine, thanks» из сцены; «thanks -> thank you» — спор со сценой;
+  «I fine, thanks» — настоящая ошибка, осталась.
+
+ПРАВКА: `logs/_patch194.py`; бэкапы `logs/_lesson_material_before194.py`,
+`_chat_controller_before194.py`, `_test_mistake_material_before194.py`.
+ПРОВЕРЕНО: `test_mistake_material`, `test_scene_material`, `test_reply_checks`,
+`test_quiz_no_extra_phrase`, `test_dont_know` — зелёные; робот по 7 сценным
+урокам × (excellent, average) = 14 прогонов, 0 замечаний
+(`logs/_audit_20261219_134632.txt`); `audit_all` — 0 ошибок; база 170 / 10.
