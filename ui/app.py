@@ -634,7 +634,7 @@ class EnglishTeacherApp:
         # реплика ученика начнёт следующий урок по карте (решение §14.5).
         self._auto_lesson_armed = False
         self._auto_lesson_used = False   # одна попытка за запуск
-        self._excursion = None           # §205: экскурс-гид
+        self._excursion = None           # §201: экскурс-гид
         # Чат-диспетчер (05.12.2026): таймер паузы и ожидающий урок
         self._dispatch_job = None
         self._dispatch_lesson = ""
@@ -910,7 +910,7 @@ class EnglishTeacherApp:
             pass
         self._story_context = False
         self._vocab_wanted = False
-        self._close_excursion()   # §205: экскурс прежнего ученика — прочь
+        self._close_excursion()   # §201: экскурс прежнего ученика — прочь
         self._arm_after_vocab = False
         self._auto_lesson_armed = False   # у нового ученика свой автозапуск
         self._auto_lesson_used = False
@@ -7497,7 +7497,7 @@ class EnglishTeacherApp:
         self._arm_auto_lesson()
 
     # =====================================================
-    # Экскурс-гид при первом запуске (§205)
+    # Экскурс-гид при первом запуске (§201)
     # =====================================================
     def _excursion_targets(self):
         """Что подсветить на каждом шаге экскурса."""
@@ -7540,7 +7540,7 @@ class EnglishTeacherApp:
         return self._excursion_targets().get(anchor)
 
     def _excursion_demo_bar(self, on):
-        """Показать/убрать ОБРАЗЕЦ полосы урока для экскурса (§205).
+        """Показать/убрать ОБРАЗЕЦ полосы урока для экскурса (§201).
 
         Показываем только если занятия нет: у идущего урока своя полоса, и
         подменять её текстом экскурса нельзя.
@@ -7617,7 +7617,7 @@ class EnglishTeacherApp:
         Условия: профиль полон, модель готова, урок не идёт, окно повторения
         закрыто, есть непройденный урок. Одна попытка за запуск.
         """
-        # §205: при первом запуске сначала экскурс-гид по окну,
+        # §201: при первом запуске сначала экскурс-гид по окну,
         # потом урок (иначе первая же реплика начнёт занятие).
         if self._maybe_start_excursion():
             return False

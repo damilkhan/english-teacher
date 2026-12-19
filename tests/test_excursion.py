@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # =========================================================
-# TESTS/TEST_EXCURSION.PY — экскурс-гид при первом запуске (§205)
+# TESTS/TEST_EXCURSION.PY — экскурс-гид при первом запуске (§201)
 # =========================================================
 #   python tests\test_excursion.py        (нужно окно Windows: раздел [4])
 #
@@ -282,7 +282,7 @@ def test_app():
             check("второй запуск: экскурса нет",
                   app._maybe_start_excursion() is False)
 
-            # шаги 9–10: полоса урока показывается ОБРАЗЦОМ (§205, снимок)
+            # шаги 9–10: полоса урока показывается ОБРАЗЦОМ (§201, снимок)
             third = user_manager.create_user(name="Третий", gender="male",
                                              complete=True)
             profile_store.ensure_profile(third["id"])
@@ -518,7 +518,7 @@ def test_geometry():
 
 def main():
     print("=" * 62)
-    print("Экскурс-гид при первом запуске (§205)")
+    print("Экскурс-гид при первом запуске (§201)")
     print("=" * 62)
     test_steps()
     test_flag()
