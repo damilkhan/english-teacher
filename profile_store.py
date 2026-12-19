@@ -118,6 +118,7 @@ def default_profile():
         "exams": {},             # итоги экзаменов: {id урока: {score,passed}}
         "pictures_used": [],     # ключи показанных фото (круг по 9 картинкам)
         "loop_carry": 0,         # §111: перенос процента в следующую петлю
+        "excursion_done": False,  # §205: экскурс-гид по окну уже показан
     }
 
 
@@ -742,6 +743,17 @@ def mark_loop_done(key, user_id=None):
     profile["loop_done"] = rows[-int(LOOP_DONE_KEEP):]
     _write(profile, progress_path(user_id))
     return profile["loop_done"]
+
+
+def excursion_done(user_id=None):
+    """§205: экскурс-гид по окну ЭТОТ ученик уже проходил (или пропустил)?
+
+    Решение ученика 05.12.2026: «при первом запуске ЭКСКУРС». Флаг живёт в
+    профиле ученика (profiles/user_N_progress.json) — у каждого свой: новый
+    профиль получит экскурс заново. Ставит его excursion.mark_done().
+    """
+    profile = load(user_id)
+    return bool(profile.get("excursion_done"))
 
 
 def loop_carry(user_id=None):

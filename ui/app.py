@@ -38,6 +38,7 @@ import commands
 import cloud_chat
 import config
 import exam as exam_mod
+import excursion
 import gaps
 import glossary
 import intent_router
@@ -134,6 +135,7 @@ from ui.panels.settings_panel import SettingsPanel
 from ui.panels.users_panel import UsersPanel
 from ui.panels.vocab_panel import VocabPanel
 from ui.widgets.chat_view import ChatView
+from ui.widgets.excursion import ExcursionGuide
 from ui.widgets.control_bar import ControlBar
 from ui.widgets.info_bar import InfoBar
 from ui.widgets.input_bar import InputBar
@@ -632,6 +634,7 @@ class EnglishTeacherApp:
         # реплика ученика начнёт следующий урок по карте (решение §14.5).
         self._auto_lesson_armed = False
         self._auto_lesson_used = False   # одна попытка за запуск
+        self._excursion = None           # §205: экскурс-гид
         # Чат-диспетчер (05.12.2026): таймер паузы и ожидающий урок
         self._dispatch_job = None
         self._dispatch_lesson = ""
@@ -907,6 +910,7 @@ class EnglishTeacherApp:
             pass
         self._story_context = False
         self._vocab_wanted = False
+        self._close_excursion()   # §205: экскурс прежнего ученика — прочь
         self._arm_after_vocab = False
         self._auto_lesson_armed = False   # у нового ученика свой автозапуск
         self._auto_lesson_used = False
@@ -7492,6 +7496,119 @@ class EnglishTeacherApp:
             return
         self._arm_auto_lesson()
 
+    # =====================================================
+    # Экскурс-гид при первом запуске (§205)
+    # =====================================================
+    def _excursion_targets(self):
+        """Что подсветить на каждом шаге экскурса."""
+        bar = self.lesson_bar
+        bar_shown = bool(getattr(bar, "visible", False))
+        return {
+            "chat": self.chat_view,
+            "input": self.input_bar,
+            "record": self.control_bar.record_btn,
+            "clear": self.control_bar.clear_btn,
+            "users": self.control_bar.users_btn,
+            "settings": self.control_bar.settings_btn,
+            "map": self.map_view,
+            "vocab": getattr(self, "vocab_home", None),
+            "lesson_bar": bar if bar_shown else None,
+            "exit": (getattr(bar, "exit_btn", None)
+                     if bar_shown else None),
+        }
+
+    def _excursion_step(self, anchor):
+        """Экскурс: открыть нужную вкладку и вернуть, что подсветить.
+
+        На шагах про полосу урока и «Выйти» полоса показывается ОБРАЗЦОМ
+        (`_excursion_demo_bar`): урока ещё нет, и говорить было бы не о чем.
+        """
+        anchor = str(anchor or "")
+        try:
+            if anchor == "map":
+                self.tabs.set("Карта")
+            elif anchor == "vocab":
+                self.tabs.set("Слова")
+            else:
+                self.tabs.set("Чат")
+        except Exception as exc:                       # noqa: BLE001
+            print("⚠️ Экскурс: вкладка не переключилась: %s" % exc)
+        if anchor in ("lesson_bar", "exit"):
+            self._excursion_demo_bar(True)
+        else:
+            self._excursion_demo_bar(False)
+        return self._excursion_targets().get(anchor)
+
+    def _excursion_demo_bar(self, on):
+        """Показать/убрать ОБРАЗЕЦ полосы урока для экскурса (§205).
+
+        Показываем только если занятия нет: у идущего урока своя полоса, и
+        подменять её текстом экскурса нельзя.
+        """
+        bar = getattr(self, "lesson_bar", None)
+        if bar is None:
+            return False
+        try:
+            if getattr(self.lesson, "is_active", False):
+                return False
+            if on:
+                bar.set_lesson("Урок 1.1", "говорение", "Задание 1/5")
+                self._excursion_bar_demo = True
+            elif getattr(self, "_excursion_bar_demo", False):
+                bar.clear()
+                self._excursion_bar_demo = False
+        except Exception as exc:                       # noqa: BLE001
+            print("⚠️ Экскурс: образец полосы урока не показан: %s" % exc)
+            return False
+        return True
+
+    def _maybe_start_excursion(self):
+        """Экскурс-гид: один раз на профиль (флаг excursion_done).
+
+        Возвращает True, если экскурс сейчас показан — тогда автозапуск
+        урока не взводим: сначала знакомство с окном.
+        """
+        if getattr(self, "_excursion", None) is not None:
+            return True
+        if not self.profile_ready or self.lesson.is_active:
+            return False
+        user_id = (self.current_user or {}).get("id")
+        try:
+            if not excursion.should_show(user_id):
+                return False
+        except Exception as exc:                       # noqa: BLE001
+            print("⚠️ Экскурс: флаг не прочитался: %s" % exc)
+            return False
+        self._excursion = ExcursionGuide(
+            self.window, self.palette,
+            targets=self._excursion_targets(),
+            on_step=self._excursion_step,
+            on_finish=lambda: self._excursion_finished(user_id))
+        print("🧭 Экскурс-гид: шагов %d" % excursion.count())
+        return True
+
+    def _excursion_finished(self, user_id=None):
+        """Экскурс пройден или пропущен: ставим флаг и взводим урок."""
+        self._excursion = None
+        self._excursion_demo_bar(False)      # образец полосы урока — прочь
+        excursion.mark_done(user_id)
+        try:
+            self.window.after(200, self._arm_auto_lesson)
+        except Exception:                              # noqa: BLE001
+            pass
+
+    def _close_excursion(self):
+        """Закрыть экскурс без взвода урока (сменился ученик)."""
+        guide = getattr(self, "_excursion", None)
+        self._excursion = None
+        self._excursion_demo_bar(False)      # образец полосы урока — прочь
+        if guide is not None:
+            try:
+                guide.on_finish = None
+                guide.finish()
+            except Exception:                          # noqa: BLE001
+                pass
+
     def _arm_auto_lesson(self):
         """Взвести автозапуск: урок начнётся с ПЕРВОЙ реплики ученика.
 
@@ -7500,6 +7617,10 @@ class EnglishTeacherApp:
         Условия: профиль полон, модель готова, урок не идёт, окно повторения
         закрыто, есть непройденный урок. Одна попытка за запуск.
         """
+        # §205: при первом запуске сначала экскурс-гид по окну,
+        # потом урок (иначе первая же реплика начнёт занятие).
+        if self._maybe_start_excursion():
+            return False
         if not getattr(config, "LESSON_AUTO_START", True):
             return False
         if self._auto_lesson_used or self._auto_lesson_armed:
