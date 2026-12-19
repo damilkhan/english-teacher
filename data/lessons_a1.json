@@ -1006,6 +1006,508 @@
     "What is clean?": "The shirt is clean.",
     "What do Daniel and Sophie talk about?": "They talk about clothes."
    }
+  },
+  "forest/5.1": {
+   "topic": "House & Rooms",
+   "title": "There is / There are",
+   "words": [
+    "there is",
+    "there are",
+    "kitchen",
+    "living room",
+    "bedroom",
+    "bathroom",
+    "hall",
+    "sofa",
+    "armchair",
+    "table",
+    "chair",
+    "lamp",
+    "mirror"
+   ],
+   "phrases": [
+    {
+     "ru": "В комнате есть диван.",
+     "en": "There is a sofa in the room.",
+     "rule": "word_order",
+     "why": "there is — «есть»: сначала there is, потом предмет."
+    },
+    {
+     "ru": "В доме две спальни.",
+     "en": "There are two bedrooms in the house.",
+     "rule": "word_order",
+     "why": "there are — когда предметов много."
+    },
+    {
+     "ru": "Лампа на столе.",
+     "en": "The lamp is on the table.",
+     "rule": "preposition",
+     "why": "on the table — на столе: предлог on."
+    },
+    {
+     "ru": "Зеркало в прихожей.",
+     "en": "The mirror is in the hall.",
+     "rule": "preposition",
+     "why": "in the hall — в прихожей: предлог in."
+    }
+   ],
+   "ask": [],
+   "story": [
+    "Lucas has a new flat in a big house near the forest.",
+    "There is a kitchen, a living room and two bedrooms.",
+    "There is a big sofa and an old armchair in the living room.",
+    "There is a table and four chairs in the kitchen.",
+    "There are two lamps in the bedroom.",
+    "There is a mirror in the hall.",
+    "There is a bathroom next to the bedroom.",
+    "Lucas likes his flat: it is small but very cosy."
+   ],
+   "quiz": [
+    "Where is Lucas's flat?",
+    "What rooms are in the flat?",
+    "What is in the living room?",
+    "What is in the kitchen?",
+    "How many lamps are in the bedroom?",
+    "Where is the mirror?",
+    "What is next to the bedroom?",
+    "What is the flat like?",
+    "How many bedrooms are in the flat?",
+    "Who has a new flat?",
+    "Where does Lucas live?",
+    "What does Lucas like?"
+   ],
+   "note": "§146 (06.12.2026): урок-РАССКАЗ. Текст — повествование (НЕ диалог), читает ученик сам, голосом НЕ озвучиваем. Вопросы — из банка, 5 случайных за запуск.",
+   "answers": {
+    "Where is Lucas's flat?": "It is in a big house near the forest.",
+    "What rooms are in the flat?": "There is a kitchen, a living room and two bedrooms.",
+    "What is in the living room?": "There is a big sofa and an old armchair.",
+    "What is in the kitchen?": "There is a table and four chairs.",
+    "How many lamps are in the bedroom?": "There are two lamps.",
+    "Where is the mirror?": "It is in the hall.",
+    "What is next to the bedroom?": "There is a bathroom next to the bedroom.",
+    "What is the flat like?": "It is small but very cosy.",
+    "How many bedrooms are in the flat?": "There are two bedrooms.",
+    "Who has a new flat?": "Lucas has a new flat.",
+    "Where does Lucas live?": "He lives in a big house near the forest.",
+    "What does Lucas like?": "He likes his flat."
+   }
+  },
+  "forest/5.2": {
+   "topic": "House & Rooms",
+   "title": "Where is the kitchen?",
+   "words": [
+    "floor",
+    "stairs",
+    "door",
+    "window",
+    "wall",
+    "entrance",
+    "ceiling",
+    "cupboard",
+    "shelf",
+    "fridge",
+    "cooker",
+    "sink",
+    "tap"
+   ],
+   "phrases": [
+    {
+     "ru": "Где кухня?",
+     "en": "Where is the kitchen?",
+     "rule": "word_order",
+     "why": "Вопрос: Where + is + the kitchen."
+    },
+    {
+     "ru": "Кухня на втором этаже.",
+     "en": "The kitchen is on the second floor.",
+     "rule": "preposition",
+     "why": "on the floor — на этаже: предлог on."
+    },
+    {
+     "ru": "Чашки в шкафу.",
+     "en": "The cups are in the cupboard.",
+     "rule": "preposition",
+     "why": "in the cupboard — в шкафу: предлог in."
+    },
+    {
+     "ru": "Окно большое.",
+     "en": "The window is big.",
+     "rule": "article",
+     "why": "Об одном окне — the window."
+    }
+   ],
+   "ask": [],
+   "story": [
+    "Molly lives on the second floor of a big house.",
+    "The entrance is on the first floor, and the stairs go up.",
+    "In the kitchen there is a fridge and a cooker.",
+    "The sink and the tap are near the window.",
+    "Molly puts the plates in the cupboard.",
+    "The color of the door in the living room is white.",
+    "There is a big lamp on the ceiling.",
+    "The walls in the hall are light and clean.",
+    "Molly likes her kitchen: it is big and light."
+   ],
+   "quiz": [
+    "Where does Molly live?",
+    "Where is the entrance?",
+    "Where do the stairs go?",
+    "What is there in the kitchen?",
+    "Where are the sink and the tap?",
+    "What does Molly put in the cupboard?",
+    "What color is the door?",
+    "Where is the big lamp?",
+    "What is light and clean?",
+    "What is the kitchen like?",
+    "Who lives on the second floor?",
+    "What does Molly like?"
+   ],
+   "note": "§146 (06.12.2026): урок-РАССКАЗ. Текст — повествование (НЕ диалог), читает ученик сам, голосом НЕ озвучиваем. Вопросы — из банка, 5 случайных за запуск.",
+   "answers": {
+    "Where does Molly live?": "She lives on the second floor.",
+    "Where is the entrance?": "It is on the first floor.",
+    "Where do the stairs go?": "The stairs go up.",
+    "What is there in the kitchen?": "There is a fridge and a cooker.",
+    "Where are the sink and the tap?": "They are near the window.",
+    "What does Molly put in the cupboard?": "She puts the plates in the cupboard.",
+    "What color is the door?": "It is white.",
+    "Where is the big lamp?": "It is on the ceiling.",
+    "What is light and clean?": "The walls in the hall are light and clean.",
+    "What is the kitchen like?": "It is big and light.",
+    "Who lives on the second floor?": "Molly lives on the second floor.",
+    "What does Molly like?": "She likes her kitchen."
+   }
+  },
+  "forest/5.3": {
+   "topic": "House & Rooms",
+   "title": "Describe your home",
+   "words": [
+    "bed",
+    "carpet",
+    "rubbish",
+    "clean",
+    "tidy",
+    "mess",
+    "light",
+    "cosy",
+    "balcony"
+   ],
+   "phrases": [
+    {
+     "ru": "Мой дом уютный.",
+     "en": "My home is cosy.",
+     "rule": "word_choice",
+     "why": "cosy — «уютный»: с глаголом be."
+    },
+    {
+     "ru": "В моей комнате есть ковёр.",
+     "en": "There is a carpet in my room.",
+     "rule": "word_order",
+     "why": "there is — «есть»: сначала there is, потом предмет."
+    },
+    {
+     "ru": "В комнате беспорядок.",
+     "en": "There is a mess in the room.",
+     "rule": "word_choice",
+     "why": "mess — беспорядок, всегда с a: a mess."
+    },
+    {
+     "ru": "Я убираю комнату в субботу.",
+     "en": "I clean my room on Saturday.",
+     "rule": "preposition",
+     "why": "on Saturday — с днями недели предлог on."
+    }
+   ],
+   "ask": [],
+   "story": [
+    "Lucas and Molly live in the same house near the forest.",
+    "Lucas has a big balcony, and Molly has a small one.",
+    "Molly is tidy: her room is always clean.",
+    "There is a soft carpet on the floor in her room.",
+    "Lucas is not tidy, so there is a mess in his room.",
+    "There is rubbish on the floor near his bed.",
+    "The room is light and cosy when the lamp is on.",
+    "On Sunday Lucas cleans his room."
+   ],
+   "quiz": [
+    "Where do Lucas and Molly live?",
+    "Who has a big balcony?",
+    "What is Molly like?",
+    "What is always clean?",
+    "What is on the floor in Molly's room?",
+    "What is there in Lucas's room?",
+    "Where is the rubbish?",
+    "What is the room like when the lamp is on?",
+    "Who is not tidy?",
+    "When does Lucas clean his room?",
+    "Who has a small balcony?",
+    "Where is the soft carpet?"
+   ],
+   "note": "§146 (06.12.2026): урок-РАССКАЗ. Текст — повествование (НЕ диалог), читает ученик сам, голосом НЕ озвучиваем. Вопросы — из банка, 5 случайных за запуск. §195 (19.12.2026): Лес A1 — третий урок речи блока идёт типом chat (текст, без голоса).",
+   "answers": {
+    "Where do Lucas and Molly live?": "They live in the same house near the forest.",
+    "Who has a big balcony?": "Lucas has a big balcony.",
+    "What is Molly like?": "She is tidy.",
+    "What is always clean?": "Molly's room is always clean.",
+    "What is on the floor in Molly's room?": "There is a soft carpet.",
+    "What is there in Lucas's room?": "There is a mess.",
+    "Where is the rubbish?": "It is on the floor near his bed.",
+    "What is the room like when the lamp is on?": "The room is light and cosy.",
+    "Who is not tidy?": "Lucas is not tidy.",
+    "When does Lucas clean his room?": "He cleans his room on Sunday.",
+    "Who has a small balcony?": "Molly has a small balcony.",
+    "Where is the soft carpet?": "It is on the floor in Molly's room."
+   }
+  },
+  "forest/6.1": {
+   "topic": "Weather & Seasons",
+   "title": "It's sunny today",
+   "words": [
+    "weather",
+    "sunny",
+    "rainy",
+    "cloudy",
+    "windy",
+    "snowy",
+    "hot",
+    "snow",
+    "sky",
+    "warm"
+   ],
+   "phrases": [
+    {
+     "ru": "Сегодня солнечно.",
+     "en": "It is sunny today.",
+     "rule": "word_choice",
+     "why": "О погоде говорим it: it is sunny."
+    },
+    {
+     "ru": "Небо облачное.",
+     "en": "The sky is cloudy.",
+     "rule": "article",
+     "why": "Небо одно — the sky."
+    },
+    {
+     "ru": "В лесу снег.",
+     "en": "There is snow in the forest.",
+     "rule": "word_order",
+     "why": "there is — «есть»: сначала there is, потом предмет."
+    },
+    {
+     "ru": "Какая погода?",
+     "en": "What is the weather like?",
+     "rule": "word_order",
+     "why": "Вопрос о погоде: What + is + the weather + like."
+    }
+   ],
+   "ask": [],
+   "story": [
+    "It is Monday morning, and Carl looks at the sky.",
+    "The weather is sunny and warm today.",
+    "On Tuesday it is rainy and cold.",
+    "On Wednesday the sky is cloudy and it is windy.",
+    "In the forest there is snow on Thursday.",
+    "It is snowy, and Carl plays with his dog in the snow.",
+    "On Friday it is hot, and Carl goes to the river.",
+    "Carl likes warm and sunny weather."
+   ],
+   "quiz": [
+    "What does Carl look at on Monday morning?",
+    "What is the weather like today?",
+    "When is the weather rainy?",
+    "When is the sky cloudy?",
+    "Where is the snow?",
+    "Who plays in the snow?",
+    "When is the weather hot?",
+    "Where does Carl go when it is hot?",
+    "What weather does Carl like?",
+    "When is the weather windy?",
+    "What does Carl play with?",
+    "When is it snowy?"
+   ],
+   "note": "§146 (06.12.2026): урок-РАССКАЗ. Текст — повествование (НЕ диалог), читает ученик сам, голосом НЕ озвучиваем. Вопросы — из банка, 5 случайных за запуск.",
+   "answers": {
+    "What does Carl look at on Monday morning?": "He looks at the sky.",
+    "What is the weather like today?": "The weather is sunny and warm.",
+    "When is the weather rainy?": "It is rainy on Tuesday.",
+    "When is the sky cloudy?": "The sky is cloudy on Wednesday.",
+    "Where is the snow?": "There is snow in the forest.",
+    "Who plays in the snow?": "Carl plays with his dog.",
+    "When is the weather hot?": "It is hot on Friday.",
+    "Where does Carl go when it is hot?": "He goes to the river.",
+    "What weather does Carl like?": "He likes warm and sunny weather.",
+    "When is the weather windy?": "It is windy on Wednesday.",
+    "What does Carl play with?": "He plays with his dog.",
+    "When is it snowy?": "It is snowy on Thursday."
+   }
+  },
+  "forest/6.2": {
+   "topic": "Weather & Seasons",
+   "title": "Seasons and months",
+   "words": [
+    "season",
+    "spring",
+    "summer",
+    "autumn",
+    "winter",
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December"
+   ],
+   "phrases": [
+    {
+     "ru": "В году четыре времени года.",
+     "en": "There are four seasons in a year.",
+     "rule": "word_order",
+     "why": "there are — предметов много: seasons."
+    },
+    {
+     "ru": "Весной тепло.",
+     "en": "It is warm in spring.",
+     "rule": "preposition",
+     "why": "in spring — весной: со временем года предлог in."
+    },
+    {
+     "ru": "Летом жарко.",
+     "en": "It is hot in summer.",
+     "rule": "preposition",
+     "why": "in summer — летом: предлог in."
+    },
+    {
+     "ru": "Мой день рождения в мае.",
+     "en": "My birthday is in May.",
+     "rule": "preposition",
+     "why": "in May — в мае: с месяцем предлог in."
+    }
+   ],
+   "ask": [],
+   "story": [
+    "There are four seasons in a year: spring, summer, autumn and winter.",
+    "Ivy likes spring, because it is warm and the birds sing.",
+    "In summer it is hot, and Ivy swims in the river.",
+    "In autumn the leaves are yellow, and the weather is rainy.",
+    "In winter it is cold, and there is snow in the forest.",
+    "Ivy's birthday is in March, and her sister's birthday is in July.",
+    "In June Ivy has a long holiday.",
+    "The school year starts in September."
+   ],
+   "quiz": [
+    "How many seasons are in a year?",
+    "What are the four seasons?",
+    "What season does Ivy like?",
+    "Why does Ivy like spring?",
+    "What is the weather like in summer?",
+    "What does Ivy do in summer?",
+    "What is the weather like in autumn?",
+    "What color are the leaves in autumn?",
+    "What is in the forest in winter?",
+    "When is Ivy's birthday?",
+    "When is her sister's birthday?",
+    "When does the school year start?"
+   ],
+   "note": "§146 (06.12.2026): урок-РАССКАЗ. Текст — повествование (НЕ диалог), читает ученик сам, голосом НЕ озвучиваем. Вопросы — из банка, 5 случайных за запуск.",
+   "answers": {
+    "How many seasons are in a year?": "There are four seasons in a year.",
+    "What are the four seasons?": "They are spring, summer, autumn and winter.",
+    "What season does Ivy like?": "She likes spring.",
+    "Why does Ivy like spring?": "It is warm and the birds sing.",
+    "What is the weather like in summer?": "It is hot in summer.",
+    "What does Ivy do in summer?": "She swims in the river.",
+    "What is the weather like in autumn?": "It is rainy in autumn.",
+    "What color are the leaves in autumn?": "The leaves are yellow.",
+    "What is in the forest in winter?": "There is snow in the forest.",
+    "When is Ivy's birthday?": "It is in March.",
+    "When is her sister's birthday?": "It is in July.",
+    "When does the school year start?": "The school year starts in September."
+   }
+  },
+  "forest/6.3": {
+   "topic": "Weather & Seasons",
+   "title": "Weather in my city",
+   "words": [
+    "frost",
+    "degree",
+    "weather forecast",
+    "rain",
+    "wind",
+    "sun",
+    "cold"
+   ],
+   "phrases": [
+    {
+     "ru": "Сегодня пять градусов.",
+     "en": "It is five degrees today.",
+     "rule": "word_choice",
+     "why": "О градусах: it is five degrees."
+    },
+    {
+     "ru": "Ветер сильный.",
+     "en": "The wind is strong.",
+     "rule": "article",
+     "why": "О ветре — the wind."
+    },
+    {
+     "ru": "Я не люблю холодную погоду.",
+     "en": "I do not like cold weather.",
+     "rule": "aux_verb",
+     "why": "Отрицание: do + not + глагол."
+    },
+    {
+     "ru": "Солнце выходит в пятницу.",
+     "en": "The sun comes out on Friday.",
+     "rule": "preposition",
+     "why": "on Friday — с днями недели предлог on."
+    }
+   ],
+   "ask": [],
+   "story": [
+    "Carl and Ivy look at the weather forecast on the phone.",
+    "In the morning it is cold: only five degrees.",
+    "The wind is strong, and there is rain in the afternoon.",
+    "In the evening there is frost on the windows.",
+    "The sun comes out on Friday.",
+    "It is warm in the sun, and Carl is happy.",
+    "Ivy does not like cold weather, and she wants no rain.",
+    "In the evening they walk in the forest and look at the sky."
+   ],
+   "quiz": [
+    "What do Carl and Ivy look at?",
+    "Where do they look at the weather forecast?",
+    "What is the weather like in the morning?",
+    "How many degrees are there in the morning?",
+    "What is the wind like in the morning?",
+    "When is there rain?",
+    "What is on the windows in the evening?",
+    "When does the sun come out?",
+    "What is warm?",
+    "Who does not like cold weather?",
+    "What does Ivy want?",
+    "Where do they walk in the evening?"
+   ],
+   "note": "§146 (06.12.2026): урок-РАССКАЗ. Текст — повествование (НЕ диалог), читает ученик сам, голосом НЕ озвучиваем. Вопросы — из банка, 5 случайных за запуск. §195 (19.12.2026): Лес A1 — третий урок речи блока идёт типом chat (текст, без голоса).",
+   "answers": {
+    "What do Carl and Ivy look at?": "They look at the weather forecast.",
+    "Where do they look at the weather forecast?": "On the phone.",
+    "What is the weather like in the morning?": "It is cold.",
+    "How many degrees are there in the morning?": "Five degrees.",
+    "What is the wind like in the morning?": "The wind is strong.",
+    "When is there rain?": "There is rain in the afternoon.",
+    "What is on the windows in the evening?": "There is frost.",
+    "When does the sun come out?": "The sun comes out on Friday.",
+    "What is warm?": "It is warm in the sun.",
+    "Who does not like cold weather?": "Ivy does not like cold weather.",
+    "What does Ivy want?": "She wants no rain.",
+    "Where do they walk in the evening?": "They walk in the forest."
+   }
   }
  }
 }
