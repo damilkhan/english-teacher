@@ -2008,6 +2008,257 @@
     "What does the driver do again?": "He turns right again.",
     "Where is the petrol station?": "It is near the corner."
    }
+  },
+  "forest/9.1": {
+   "topic": "My Weekend (Past Simple)",
+   "title": "What did you do?",
+   "words": [
+    "yesterday",
+    "last week",
+    "last year",
+    "was",
+    "were",
+    "went",
+    "went to",
+    "saw",
+    "ate",
+    "drank",
+    "did"
+   ],
+   "phrases": [
+    {
+     "ru": "Вчера я был дома.",
+     "en": "Yesterday I was at home.",
+     "rule": "past_simple",
+     "why": "was — прошедшее от is (для I, he, she, it)."
+    },
+    {
+     "ru": "Мы были в лесу.",
+     "en": "We were in the forest.",
+     "rule": "past_simple",
+     "why": "were — прошедшее от are (для we, you, they)."
+    },
+    {
+     "ru": "Я ходил в магазин.",
+     "en": "I went to the shop.",
+     "rule": "past_simple",
+     "why": "go → went: прошедшее время меняет слово целиком."
+    },
+    {
+     "ru": "Я видел друга.",
+     "en": "I saw my friend.",
+     "rule": "past_simple",
+     "why": "see → saw: запоминаем форму."
+    }
+   ],
+   "ask": [],
+   "story": [
+    "Yesterday Adam was at home with his family.",
+    "In the morning he went to the shop near the forest.",
+    "He saw his friend there, and they were happy.",
+    "Adam ate an apple and drank a cup of tea.",
+    "In the evening he did his homework.",
+    "Last week Adam went to the lake with his father.",
+    "They were on the lake for three hours.",
+    "Last year Adam was in a big city, and he saw the sea."
+   ],
+   "quiz": [
+    "Where was Adam yesterday?",
+    "Where did Adam go in the morning?",
+    "Who did Adam see?",
+    "What did Adam eat?",
+    "What did Adam have in his cup?",
+    "What did Adam do in the evening?",
+    "When did Adam go to the lake?",
+    "Who went to the lake with him?",
+    "How many hours were they on the lake?",
+    "Where was Adam last year?",
+    "What did Adam see last year?",
+    "Who was happy?"
+   ],
+   "note": "§146 (06.12.2026): урок-РАССКАЗ. Текст — повествование (НЕ диалог), читает ученик сам, голосом НЕ озвучиваем. Вопросы — из банка, 5 случайных за запуск.",
+   "answers": {
+    "Where was Adam yesterday?": "He was at home with his family.",
+    "Where did Adam go in the morning?": "He went to the shop near the forest.",
+    "Who did Adam see?": "He saw his friend.",
+    "What did Adam eat?": "He ate an apple.",
+    "What did Adam have in his cup?": "He drank a cup of tea.",
+    "What did Adam do in the evening?": "He did his homework.",
+    "When did Adam go to the lake?": "He went to the lake last week.",
+    "Who went to the lake with him?": "His father went to the lake with him.",
+    "How many hours were they on the lake?": "They were on the lake for three hours.",
+    "Where was Adam last year?": "He was in a big city.",
+    "What did Adam see last year?": "He saw the sea.",
+    "Who was happy?": "Adam and his friend were happy."
+   }
+  },
+  "forest/9.2": {
+   "topic": "My Weekend (Past Simple)",
+   "title": "Yesterday I went…",
+   "words": [
+    "met",
+    "bought",
+    "read",
+    "wrote",
+    "said",
+    "slept",
+    "got up",
+    "went home",
+    "went for a walk",
+    "then",
+    "at first"
+   ],
+   "phrases": [
+    {
+     "ru": "Я встал в семь.",
+     "en": "I got up at seven.",
+     "rule": "past_simple",
+     "why": "get up → got up: прошедшее меняет слово."
+    },
+    {
+     "ru": "Она купила хлеб.",
+     "en": "She bought bread.",
+     "rule": "past_simple",
+     "why": "buy → bought: запоминаем форму."
+    },
+    {
+     "ru": "Мы пошли гулять в лес.",
+     "en": "We went for a walk in the forest.",
+     "rule": "past_simple",
+     "why": "go → went; go for a walk — «идти гулять»."
+    },
+    {
+     "ru": "Я прочитал книгу.",
+     "en": "I read a book.",
+     "rule": "past_simple",
+     "why": "read в прошедшем пишется так же, а звучит «рэд»."
+    }
+   ],
+   "ask": [],
+   "story": [
+    "Yesterday Leah got up at seven and read a book.",
+    "At first she wrote a list for the shop.",
+    "Then she went to the market and bought bread and milk.",
+    "She met her friend there and said hello.",
+    "They went for a walk in the forest.",
+    "Then Leah went home and slept for an hour.",
+    "In the evening she wrote a letter to her friend.",
+    "Leah said that her day was good."
+   ],
+   "quiz": [
+    "When did Leah get up?",
+    "What did Leah read?",
+    "What did Leah do at first?",
+    "Where did Leah go then?",
+    "What did Leah buy?",
+    "Who did Leah say hello to?",
+    "What did Leah say?",
+    "Where did they go for a walk?",
+    "What did Leah do in the evening?",
+    "What did Leah do at home?",
+    "What did Leah say about her day?",
+    "Who got up at seven?"
+   ],
+   "note": "§146 (06.12.2026): урок-РАССКАЗ. Текст — повествование (НЕ диалог), читает ученик сам, голосом НЕ озвучиваем. Вопросы — из банка, 5 случайных за запуск.",
+   "answers": {
+    "When did Leah get up?": "She got up at seven.",
+    "What did Leah read?": "She read a book.",
+    "What did Leah do at first?": "She wrote a list for the shop.",
+    "Where did Leah go then?": "She went to the market.",
+    "What did Leah buy?": "She bought bread and milk.",
+    "Who did Leah say hello to?": "She said hello to her friend.",
+    "What did Leah say?": "She said hello.",
+    "Where did they go for a walk?": "They went for a walk in the forest.",
+    "What did Leah do in the evening?": "She wrote a letter to her friend.",
+    "What did Leah do at home?": "She slept for an hour.",
+    "What did Leah say about her day?": "She said that her day was good.",
+    "Who got up at seven?": "Leah got up at seven."
+   }
+  },
+  "forest/9.3": {
+   "topic": "My Weekend (Past Simple)",
+   "title": "My last weekend",
+   "words": [
+    "the day before yesterday",
+    "was fun",
+    "was boring",
+    "had a good time",
+    "last night",
+    "yesterday morning",
+    "yesterday afternoon",
+    "cooked",
+    "watched",
+    "played",
+    "walked",
+    "tired",
+    "came back late"
+   ],
+   "phrases": [
+    {
+     "ru": "Вчера утром я готовил завтрак.",
+     "en": "Yesterday morning I cooked breakfast.",
+     "rule": "past_simple",
+     "why": "cook + ed — правильный глагол в прошедшем."
+    },
+    {
+     "ru": "Мы хорошо провели время.",
+     "en": "We had a good time.",
+     "rule": "past_simple",
+     "why": "have → had: запоминаем форму."
+    },
+    {
+     "ru": "Было весело.",
+     "en": "It was fun.",
+     "rule": "past_simple",
+     "why": "was — прошедшее от is."
+    },
+    {
+     "ru": "Я поздно вернулся.",
+     "en": "I came back late.",
+     "rule": "past_simple",
+     "why": "come → came: прошедшее меняет слово."
+    }
+   ],
+   "ask": [],
+   "story": [
+    "Adam and Leah talk about last weekend.",
+    "Yesterday morning Adam cooked breakfast for his family.",
+    "Yesterday afternoon he played football with his friends.",
+    "In the evening he watched a film, and then he walked home.",
+    "Adam came back late, and he was very tired.",
+    "The weekend was fun, and Adam had a good time.",
+    "The day before yesterday Leah was at home, and the day was boring.",
+    "Last night she watched a film with her sister and read a book."
+   ],
+   "quiz": [
+    "What do Adam and Leah talk about?",
+    "When did Adam cook breakfast?",
+    "When did Adam play football?",
+    "What did Adam watch in the evening?",
+    "What did Adam do then?",
+    "Why was Adam tired?",
+    "What was fun?",
+    "Who had a good time?",
+    "When was Leah at home?",
+    "What was boring?",
+    "What did Leah do last night?",
+    "Who watched a film with her?"
+   ],
+   "note": "§146 (06.12.2026): урок-РАССКАЗ. Текст — повествование (НЕ диалог), читает ученик сам, голосом НЕ озвучиваем. Вопросы — из банка, 5 случайных за запуск. §195 (19.12.2026): Лес A1 — третий урок речи блока идёт типом chat (текст, без голоса).",
+   "answers": {
+    "What do Adam and Leah talk about?": "They talk about last weekend.",
+    "When did Adam cook breakfast?": "He cooked breakfast yesterday morning.",
+    "When did Adam play football?": "He played football yesterday afternoon.",
+    "What did Adam watch in the evening?": "He watched a film.",
+    "What did Adam do then?": "He walked home.",
+    "Why was Adam tired?": "He came back late.",
+    "What was fun?": "The weekend was fun.",
+    "Who had a good time?": "Adam had a good time.",
+    "When was Leah at home?": "She was at home the day before yesterday.",
+    "What was boring?": "The day was boring.",
+    "What did Leah do last night?": "She watched a film and read a book.",
+    "Who watched a film with her?": "Her sister."
+   }
   }
  }
 }
