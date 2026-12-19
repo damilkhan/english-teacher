@@ -1,19 +1,23 @@
 # -*- coding: utf-8 -*-
 # =========================================================
-# TESTS/TEST_QUICK_ACTIONS.PY — три кнопки на старте чата
+# TESTS/TEST_QUICK_ACTIONS.PY — стартовая кнопка в чате
 # =========================================================
 #   python tests\test_quick_actions.py   (нужно окно Windows, модель не нужна)
 #
 # Решение ученика 27.10.2026: при запуске в чате висят кнопки
 #   «🎓 Провести урок»  «📚 Слова»  «💬 Свободное общение»
 # и пропадают, как только ученик что-то сделал сам.
+# Потом кнопок стало меньше: «📚 Слова» убрана 05.12.2026 (§122 — есть
+# вкладка «Слова»), «🎓 Провести урок» — 19.12.2026 (§203): «мы можем бота
+# и так попросить его начать, сказав ему». Осталась ОДНА — «💬 Свободное
+# общение».
 #
 # Что проверяем:
-#   1) кнопки есть в окне и подписаны как договорились;
+#   1) кнопка есть в окне, подписана как договорились, и она одна;
 #   2) «Слова» и «Прогресс/Карта» лишнего не обещают (кнопок прогресса нет);
 #   3) «Свободное общение» гасит автозапуск урока и говорит по-английски;
-#   4) «Провести урок» начинает СЛЕДУЮЩИЙ урок по карте;
-#   5) первое действие ученика убирает кнопки, «Очистить» возвращает;
+#   4) урок начинается ПРОСЬБОЙ СЛОВАМИ (кнопки «Провести урок» нет);
+#   5) первое действие ученика убирает кнопку, «Очистить» возвращает;
 #   6) «Слова» без материала НЕ открывает пустое окно (фраза голосом);
 #   7) после окна слов ряд кнопок возвращается (в уроке — нет).
 # =========================================================
@@ -111,18 +115,20 @@ def main():
     app = None
     try:
         app = build_app(tmp)
-        print("\n[1] Кнопки есть и подписаны")
+        print("\n[1] Кнопка есть и подписана")
         texts = all_texts(app.quick_row)
         check("ряд кнопок создан", app.quick_row is not None)
-        check("«Провести урок» есть",
-              any("Провести урок" in t for t in texts), texts)
+        # 🔴 19.12.2026 (§203): кнопку «🎓 Провести урок» убрали — урок
+        # начинается просьбой словами, с карты или сам (автозапуск).
+        check("кнопки «Провести урок» больше нет",
+              not any("Провести урок" in t for t in texts), texts)
         # 05.12.2026: кнопку «Слова» убрали — есть вкладка «Слова».
         check("кнопки «Слова» внизу больше нет",
               not any(t.strip().endswith("Слова") for t in texts), texts)
         check("«Свободное общение» есть",
               any("Свободное общение" in t for t in texts), texts)
         # подпись CTkButton живёт дважды (кнопка + её внутренняя метка)
-        check("кнопок ровно две", len(set(texts)) == 2, sorted(set(texts)))
+        check("кнопка ровно одна", len(set(texts)) == 1, sorted(set(texts)))
         check("ряда нет на вкладках «Карта»/«Профиль»",
               app.quick_row.master is app.chat_tab, app.quick_row.master)
 
@@ -162,17 +168,34 @@ def main():
               app.quick_row.winfo_manager())
         check("чат снова с приветствием", len(app.chat_view.get_text()) > 0)
 
-        print("\n[6] «Провести урок» начинает следующий урок по карте")
+        print("\n[6] Урок — по просьбе словами (кнопки «Провести урок» нет)")
         started = []
         app.start_lesson = lambda lid, *a, **k: started.append(lid)
         app._auto_lesson_armed = True
-        app._quick_lesson()
+        app._show_quick()
+        for _ in range(5):
+            app.window.update()
+        check("в ряду нет кнопки «Провести урок»",
+              not any("Провести урок" in t for t in all_texts(app.quick_row)),
+              all_texts(app.quick_row))
+        check("метода-кнопки _quick_lesson тоже нет",
+              not hasattr(app, "_quick_lesson"))
+        taken = app._route_request("давай начнём учиться")
         for _ in range(10):
             app.window.update()
         expect = app.progress_map.next_lesson(app._active_profile())
-        check("урок выбран по карте", started == [expect], (started, expect))
-        check("автозапуск больше не ждёт реплики", app._auto_lesson_armed is False)
-        check("кнопки убрались", not app.quick_row.winfo_manager())
+        check("просьба словами принята", bool(taken), taken)
+        check("урок объявлен и ждёт паузы",
+              str(getattr(app, "_dispatch_lesson", "") or "") == expect,
+              (getattr(app, "_dispatch_lesson", None), expect))
+        check("появилась кнопка «Начать сейчас»",
+              any("Начать сейчас" in t for t in all_texts(app.quick_row)),
+              all_texts(app.quick_row))
+        check("урок ещё НЕ начался (идёт пауза)", started == [], started)
+        app._dispatch_cancel()          # «Позже»: пауза снята, урок не начат
+        for _ in range(10):
+            app.window.update()
+        check("после «Позже» урок не начался", started == [], started)
 
         print("\n[7] «Слова» без материала: окна НЕТ, фраза голосом")
         import vocab_lines
@@ -212,8 +235,8 @@ def main():
             app.window.update()
         check("после слов ряд вернулся", bool(app.quick_row.winfo_manager()),
               app.quick_row.winfo_manager())
-        check("кнопка «Провести урок» снова доступна",
-              any("Провести урок" in t for t in all_texts(app.quick_row)),
+        check("кнопка «Свободное общение» снова доступна",
+              any("Свободное общение" in t for t in all_texts(app.quick_row)),
               all_texts(app.quick_row))
 
         print("\n[10] В уроке ряд НЕ возвращаем")
