@@ -516,6 +516,64 @@ def test_geometry():
             pass
 
 
+# =========================================================
+# 6. Цвет уголков панели (замечание ученика 19.12.2026)
+# =========================================================
+def test_corners():
+    print("\n[6] Уголки панели — цвет того, что ПОД ней, а не фон окна")
+    import customtkinter as ctk
+    import theme
+    from ui.widgets.excursion import ExcursionGuide
+
+    palette = theme.palette("dark")
+    root = ctk.CTk()
+    root.configure(fg_color=palette["window"])
+    root.geometry("900x560+80+80")
+    try:
+        # карточка чата (как left_frame в приложении) и чат внутри неё
+        card = ctk.CTkFrame(root, fg_color=palette["surface"], width=640,
+                            height=500, corner_radius=theme.R["card"],
+                            border_width=1, border_color=palette["border"])
+        card.place(x=20, y=20)
+        chat = ctk.CTkFrame(card, fg_color=palette["chat_bg"], width=600,
+                            height=200, corner_radius=theme.R["block"])
+        chat.place(x=16, y=16)
+        button = ctk.CTkButton(card, text="Настройки", width=124, height=42,
+                               fg_color=palette["btn"],
+                               hover_color=palette["btn_hover"],
+                               border_width=1, border_color=palette["border"])
+        button.place(x=460, y=440)
+        raw = ExcursionGuide(root, palette, targets={"settings": button},
+                             steps=[{"id": "settings", "anchor": "settings",
+                                     "title": "Настройки", "text": "Про кнопку."}])
+        root.update()
+        raw.place()                     # окно разложилось — панель встала
+        root.update()
+        corners = raw.frame.cget("background_corner_colors")
+        check("уголки панели заданы", bool(corners), corners)
+        check("уголки — цвет карточки под панелью",
+              bool(corners) and all(str(c).lower() == palette["surface"].lower()
+                                    for c in corners), corners)
+        check("ни один уголок не фон окна",
+              bool(corners) and all(str(c).lower() != palette["window"].lower()
+                                    for c in corners), corners)
+        # под левым верхним углом оказался чат — уголок берёт ЕГО цвет
+        chat.configure(height=460)
+        root.update()
+        raw.show(0)
+        root.update()
+        corners = raw.frame.cget("background_corner_colors")
+        check("над чатом уголок — цвет чата",
+              bool(corners) and str(corners[0]).lower() == palette["chat_bg"].lower(),
+              corners)
+        raw.finish()
+    finally:
+        try:
+            root.destroy()
+        except Exception:
+            pass
+
+
 def main():
     print("=" * 62)
     print("Экскурс-гид при первом запуске (§201)")
@@ -525,6 +583,7 @@ def main():
     test_app()
     test_window()
     test_geometry()
+    test_corners()
     print("\n" + "=" * 62)
     if FAILED:
         print("ПРОВАЛЕНО: %d → %s" % (len(FAILED), FAILED[:10]))

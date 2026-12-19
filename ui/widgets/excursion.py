@@ -31,6 +31,56 @@ LAST_LABEL = "Готово"
 SKIP_LABEL = "Пропустить"
 
 
+# ---------------------------------------------------------
+# Цвет уголков панели (§201, 19.12.2026)
+# ---------------------------------------------------------
+# 🔴 Замечание ученика: «в рамках подсказок в гиде радиус сделал, а фон
+# оставил — и получились затемнённые уголки». У скруглённой панели четыре
+# уголка ВНЕ скругления закрашиваются фоном окна (#0E1017), а под панелью
+# лежит карточка чата (#1A1E2A) — вот и тёмные квадратики. Теперь уголок
+# берёт цвет того, что под ним (background_corner_colors у CTkFrame).
+
+CORNER_SAMPLE = 3           # на сколько пикселей внутрь от угла смотрим
+
+
+def _as_color(raw):
+    """Цвет строкой «#rrggbb» (пару «светлый/тёмный» берём по теме окна)."""
+    if isinstance(raw, (list, tuple)):
+        if not raw:
+            return None
+        if len(raw) == 1:
+            return str(raw[0])
+        try:
+            dark = str(ctk.get_appearance_mode()) != "Light"
+        except Exception:                              # noqa: BLE001
+            dark = True
+        return str(raw[1] if dark else raw[0])
+    if isinstance(raw, str) and raw.strip():
+        return raw.strip()
+    return None
+
+
+def widget_color(widget):
+    """Цвет фона виджета: CTk — fg_color, tk — bg. «transparent» → None."""
+    if widget is None:
+        return None
+    try:
+        raw = widget.cget("fg_color")
+    except Exception:                                  # noqa: BLE001
+        raw = None
+    if raw is not None and raw != "transparent":
+        color = _as_color(raw)
+        if color:
+            return color
+    try:
+        raw = widget.cget("bg")
+    except Exception:                                  # noqa: BLE001
+        raw = None
+    if isinstance(raw, str) and raw.startswith("#"):
+        return raw
+    return None
+
+
 class ExcursionGuide:
     """Панель-подсказка и подсветка: ведёт ученика по шагам экскурса."""
 
@@ -201,10 +251,76 @@ class ExcursionGuide:
                     y = ay + ah + 12
             x = max(8, min(x, ww - pw - 8))
             y = max(8, min(y, wh - ph - 8))
+            # 🔴 19.12.2026: уголки скруглённой панели — цветом того, что
+            # под ней (иначе они красились фоном окна и темнели).
+            corners = self._corner_colors(x, y, pw, ph)
+            if corners:
+                try:
+                    self.frame.configure(background_corner_colors=corners)
+                except Exception as exc:               # noqa: BLE001
+                    print("⚠️ Экскурс: уголки панели не подкрасились: %s" % exc)
             self.frame.place(x=x, y=y, relx=0, rely=0, anchor="nw")
             self.frame.lift()
         except Exception as exc:                          # noqa: BLE001
             print("⚠️ Экскурс: панель не встала: %s" % exc)
+
+    # ---------- цвет уголков (19.12.2026) ----------
+    def _behind_widget(self, x, y):
+        """Самый глубокий виджет ПОД точкой (x, y) окна — без нашей панели.
+
+        Через winfo_containing не годится: точка занята самой панелью, а
+        прятать её (place_forget) — панель мигала бы на каждом шаге.
+        """
+        found = None
+        try:
+            wx = int(self.window.winfo_rootx() or 0)
+            wy = int(self.window.winfo_rooty() or 0)
+        except Exception:                              # noqa: BLE001
+            return None
+        queue = [self.window]
+        while queue:
+            widget = queue.pop(0)
+            if widget is self.frame:
+                continue                 # панель и всё, что в ней, — мимо
+            try:
+                if not widget.winfo_ismapped():
+                    continue
+                rx = int(widget.winfo_rootx()) - wx
+                ry = int(widget.winfo_rooty()) - wy
+                ww = int(widget.winfo_width())
+                wh = int(widget.winfo_height())
+            except Exception:                          # noqa: BLE001
+                continue
+            if not (rx <= x < rx + ww and ry <= y < ry + wh):
+                continue
+            found = widget
+            try:
+                queue.extend(widget.winfo_children())
+            except Exception:                          # noqa: BLE001
+                pass
+        return found
+
+    def _corner_color(self, x, y):
+        """Цвет того, что лежит под точкой (x, y) окна."""
+        widget = self._behind_widget(x, y)
+        while widget is not None and widget is not self.window:
+            color = widget_color(widget)
+            if color:
+                return color
+            widget = getattr(widget, "master", None)
+        return None
+
+    def _corner_colors(self, x, y, pw, ph):
+        """Цвета четырёх уголков панели (порядок CTk: ЛВ, ПВ, ПН, ЛН)."""
+        points = ((x + CORNER_SAMPLE, y + CORNER_SAMPLE),
+                  (x + pw - CORNER_SAMPLE, y + CORNER_SAMPLE),
+                  (x + pw - CORNER_SAMPLE, y + ph - CORNER_SAMPLE),
+                  (x + CORNER_SAMPLE, y + ph - CORNER_SAMPLE))
+        colors = [self._corner_color(px, py) for px, py in points]
+        if not any(colors):
+            return None
+        fallback = str(self.palette.get("surface") or "#1A1E2A")
+        return tuple(color or fallback for color in colors)
 
     # ---------- подсветка ----------
     def light(self, widget):
