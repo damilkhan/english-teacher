@@ -254,6 +254,256 @@
     "What does Ella check in the evening?": "She checks her phone.",
     "How does Ella get to school?": "She walks there every day."
    }
+  },
+  "forest/2.1": {
+   "topic": "Food & Drinks",
+   "title": "I eat…",
+   "words": [
+    "cook",
+    "hungry",
+    "salad",
+    "cucumber",
+    "tomato",
+    "potato",
+    "chicken",
+    "soup",
+    "tasty",
+    "fresh",
+    "dish",
+    "food",
+    "vegetables"
+   ],
+   "phrases": [
+    {
+     "ru": "Я голоден.",
+     "en": "I am hungry.",
+     "rule": "word_choice",
+     "why": "hungry — с глаголом be: I am hungry."
+    },
+    {
+     "ru": "Суп очень вкусный.",
+     "en": "The soup is very tasty.",
+     "rule": "article",
+     "why": "О супе говорим the soup: он один."
+    },
+    {
+     "ru": "Овощи свежие.",
+     "en": "The vegetables are fresh.",
+     "rule": "plural",
+     "why": "vegetables — много, поэтому are, а не is."
+    },
+    {
+     "ru": "Где салат?",
+     "en": "Where is the salad?",
+     "rule": "word_order",
+     "why": "Вопрос: Where + is + предмет."
+    }
+   ],
+   "ask": [],
+   "story": [
+    "Grace comes home after a long walk in the forest.",
+    "She is very hungry, so she cooks dinner.",
+    "Grace makes a big salad: a cucumber, a tomato and a potato.",
+    "She also cooks chicken and hot soup.",
+    "The salad is fresh, and the soup is very tasty.",
+    "Grace puts the food on a big dish.",
+    "She eats all the vegetables and drinks a glass of juice.",
+    "Now Grace is not hungry, and her dish is empty."
+   ],
+   "quiz": [
+    "When is Grace hungry?",
+    "Why does Grace cook dinner?",
+    "What does Grace make?",
+    "What is in the salad?",
+    "What does Grace cook with the salad?",
+    "What is the salad like?",
+    "What is the soup like?",
+    "Where does Grace put the food?",
+    "What does Grace drink?",
+    "What does Grace eat?",
+    "Where does Grace come after a long walk?",
+    "Who is not hungry now?"
+   ],
+   "note": "§146 (06.12.2026): урок-РАССКАЗ. Текст — повествование (НЕ диалог), читает ученик сам, голосом НЕ озвучиваем. Вопросы — из банка, 5 случайных за запуск.",
+   "answers": {
+    "When is Grace hungry?": "She is hungry after a long walk in the forest.",
+    "Why does Grace cook dinner?": "She is very hungry.",
+    "What does Grace make?": "She makes a big salad and hot soup.",
+    "What is in the salad?": "A cucumber, a tomato and a potato.",
+    "What does Grace cook with the salad?": "She cooks chicken and hot soup.",
+    "What is the salad like?": "The salad is fresh.",
+    "What is the soup like?": "The soup is very tasty.",
+    "Where does Grace put the food?": "She puts the food on a big dish.",
+    "What does Grace drink?": "She drinks a glass of juice.",
+    "What does Grace eat?": "She eats all the vegetables.",
+    "Where does Grace come after a long walk?": "She comes home.",
+    "Who is not hungry now?": "Grace is not hungry now."
+   }
+  },
+  "forest/2.2": {
+   "topic": "Food & Drinks",
+   "title": "At breakfast",
+   "words": [
+    "breakfast",
+    "bread",
+    "butter",
+    "cheese",
+    "egg",
+    "omelette",
+    "porridge",
+    "juice",
+    "cup",
+    "sugar",
+    "sugar bowl"
+   ],
+   "phrases": [
+    {
+     "ru": "Я завтракаю в восемь.",
+     "en": "I have breakfast at eight.",
+     "rule": "preposition",
+     "why": "Со временем — at: at eight (в восемь часов)."
+    },
+    {
+     "ru": "Он пьёт сок.",
+     "en": "He drinks juice.",
+     "rule": "article",
+     "why": "juice — без артикля: говорим о соке вообще."
+    },
+    {
+     "ru": "На столе есть сахарница.",
+     "en": "There is a sugar bowl on the table.",
+     "rule": "word_order",
+     "why": "there is — «есть, находится»: сначала there is, потом предмет."
+    },
+    {
+     "ru": "Яйца горячие.",
+     "en": "The eggs are hot.",
+     "rule": "plural",
+     "why": "eggs — много, поэтому are."
+    }
+   ],
+   "ask": [],
+   "story": [
+    "Owen gets up early and makes breakfast for his family.",
+    "He puts bread, butter and cheese on the big table.",
+    "His sister likes hot porridge with sugar.",
+    "There is a sugar bowl on the table too.",
+    "Owen makes a cheese omelette and two eggs.",
+    "He drinks a glass of fresh juice.",
+    "At the end of breakfast Owen has a cup of tea.",
+    "The family says breakfast is good."
+   ],
+   "quiz": [
+    "When does Owen make breakfast?",
+    "Who does Owen make breakfast for?",
+    "What does Owen put on the table?",
+    "Who likes hot porridge with sugar?",
+    "Where is the sugar bowl?",
+    "What does Owen make?",
+    "What does Owen drink?",
+    "What does Owen have at the end of breakfast?",
+    "Who gets up early?",
+    "What does the family say about the breakfast?",
+    "What does Owen's sister like?",
+    "What is hot?"
+   ],
+   "note": "§146 (06.12.2026): урок-РАССКАЗ. Текст — повествование (НЕ диалог), читает ученик сам, голосом НЕ озвучиваем. Вопросы — из банка, 5 случайных за запуск.",
+   "answers": {
+    "When does Owen make breakfast?": "He makes breakfast early.",
+    "Who does Owen make breakfast for?": "He makes breakfast for his family.",
+    "What does Owen put on the table?": "He puts bread, butter and cheese on the table.",
+    "Who likes hot porridge with sugar?": "Owen's sister likes hot porridge with sugar.",
+    "Where is the sugar bowl?": "It is on the table.",
+    "What does Owen make?": "He makes a cheese omelette and two eggs.",
+    "What does Owen drink?": "He drinks a glass of fresh juice.",
+    "What does Owen have at the end of breakfast?": "He has a cup of tea.",
+    "Who gets up early?": "Owen gets up early.",
+    "What does the family say about the breakfast?": "The family says breakfast is good.",
+    "What does Owen's sister like?": "She likes hot porridge with sugar.",
+    "What is hot?": "The porridge is hot."
+   }
+  },
+  "forest/2.3": {
+   "topic": "Food & Drinks",
+   "title": "What do you like to eat?",
+   "words": [
+    "lunch",
+    "dinner",
+    "fruit",
+    "meat",
+    "salt",
+    "pepper",
+    "sweet",
+    "salty",
+    "hot",
+    "cold"
+   ],
+   "phrases": [
+    {
+     "ru": "Что ты любишь есть?",
+     "en": "What do you like to eat?",
+     "rule": "word_order",
+     "why": "Вопрос: What + do + you + like to eat."
+    },
+    {
+     "ru": "Я не люблю соль.",
+     "en": "I do not like salt.",
+     "rule": "aux_verb",
+     "why": "Отрицание: do + not + глагол (does not — для he, she, it)."
+    },
+    {
+     "ru": "Мясо горячее и вкусное.",
+     "en": "The meat is hot and tasty.",
+     "rule": "article",
+     "why": "О мясе говорим the meat."
+    },
+    {
+     "ru": "Они любят сладкие фрукты.",
+     "en": "They like sweet fruit.",
+     "rule": "plural",
+     "why": "fruit — слово-исключение: множественное без -s."
+    }
+   ],
+   "ask": [],
+   "story": [
+    "Grace and Owen have dinner at home on Sunday.",
+    "They cook meat with potatoes, and Grace makes a salad.",
+    "Owen likes salty food, so he puts salt on his meat.",
+    "Grace does not like salt. She likes sweet fruit.",
+    "She puts a little pepper on her salad.",
+    "For lunch they eat sandwiches and drink cold juice.",
+    "The meat is hot and tasty, and the salad is fresh.",
+    "After dinner they have sweet fruit, and then they relax."
+   ],
+   "quiz": [
+    "What do Grace and Owen have at home?",
+    "What do they cook?",
+    "Who makes a salad?",
+    "What does Owen like?",
+    "Why does Owen put salt on his meat?",
+    "What does Grace not like?",
+    "What does Grace like?",
+    "What does Grace put on her salad?",
+    "What do they eat for lunch?",
+    "What do they drink for lunch?",
+    "What is the meat like?",
+    "What do they have after dinner?"
+   ],
+   "note": "§146 (06.12.2026): урок-РАССКАЗ. Текст — повествование (НЕ диалог), читает ученик сам, голосом НЕ озвучиваем. Вопросы — из банка, 5 случайных за запуск. §195 (19.12.2026): Лес A1 — третий урок речи блока идёт типом chat (текст, без голоса).",
+   "answers": {
+    "What do Grace and Owen have at home?": "They have dinner at home.",
+    "What do they cook?": "They cook meat with potatoes.",
+    "Who makes a salad?": "Grace makes a salad.",
+    "What does Owen like?": "He likes salty food.",
+    "Why does Owen put salt on his meat?": "He likes salty food.",
+    "What does Grace not like?": "She does not like salt.",
+    "What does Grace like?": "She likes sweet fruit.",
+    "What does Grace put on her salad?": "She puts a little pepper on her salad.",
+    "What do they eat for lunch?": "They eat sandwiches.",
+    "What do they drink for lunch?": "They drink cold juice.",
+    "What is the meat like?": "The meat is hot and tasty.",
+    "What do they have after dinner?": "They have sweet fruit."
+   }
   }
  }
 }
