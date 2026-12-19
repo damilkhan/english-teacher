@@ -1508,6 +1508,506 @@
     "What does Ivy want?": "She wants no rain.",
     "Where do they walk in the evening?": "They walk in the forest."
    }
+  },
+  "forest/7.1": {
+   "topic": "Hobbies & Free Time",
+   "title": "I like playing…",
+   "words": [
+    "free time",
+    "hobby",
+    "play",
+    "guitar",
+    "play the guitar",
+    "piano",
+    "sing",
+    "dance",
+    "draw",
+    "swim",
+    "run",
+    "bike",
+    "ride a bike"
+   ],
+   "phrases": [
+    {
+     "ru": "Я люблю играть на гитаре.",
+     "en": "I like to play the guitar.",
+     "rule": "article",
+     "why": "Играем на инструменте: play the guitar, the обязателен."
+    },
+    {
+     "ru": "Он хорошо рисует.",
+     "en": "He draws very well.",
+     "rule": "verb_form",
+     "why": "draw → draws: с he, she, it добавляем -s."
+    },
+    {
+     "ru": "Я умею плавать.",
+     "en": "I can swim.",
+     "rule": "word_choice",
+     "why": "can + глагол без to: I can swim."
+    },
+    {
+     "ru": "Я катаюсь на велосипеде.",
+     "en": "I ride a bike.",
+     "rule": "word_choice",
+     "why": "ride a bike — «кататься на велосипеде», без the."
+    }
+   ],
+   "ask": [],
+   "story": [
+    "Felix has a lot of free time on Sunday.",
+    "His hobby is music: he can play the guitar and the piano.",
+    "Felix also likes to sing and dance.",
+    "His sister Nora can draw very well.",
+    "In summer Felix swims in the river and runs in the forest.",
+    "He has a new bike, and he likes to ride a bike.",
+    "On Saturday he rides his bike to the lake.",
+    "Felix is happy because his hobby is fun."
+   ],
+   "quiz": [
+    "When does Felix have a lot of free time?",
+    "What is Felix's hobby?",
+    "What can Felix play?",
+    "What does Felix also like to do?",
+    "Who can draw very well?",
+    "What does Felix do in summer?",
+    "What does Felix have?",
+    "What does Felix like to ride?",
+    "Where does Felix go by bike?",
+    "Why is Felix happy?",
+    "Who is Felix's sister?",
+    "Where does Felix run in summer?"
+   ],
+   "note": "§146 (06.12.2026): урок-РАССКАЗ. Текст — повествование (НЕ диалог), читает ученик сам, голосом НЕ озвучиваем. Вопросы — из банка, 5 случайных за запуск.",
+   "answers": {
+    "When does Felix have a lot of free time?": "He has a lot of free time on Sunday.",
+    "What is Felix's hobby?": "His hobby is music.",
+    "What can Felix play?": "He can play the guitar and the piano.",
+    "What does Felix also like to do?": "He also likes to sing and dance.",
+    "Who can draw very well?": "His sister Nora can draw very well.",
+    "What does Felix do in summer?": "He swims in the river and runs in the forest.",
+    "What does Felix have?": "He has a new bike.",
+    "What does Felix like to ride?": "He likes to ride a bike.",
+    "Where does Felix go by bike?": "He rides his bike to the lake.",
+    "Why is Felix happy?": "His hobby is fun.",
+    "Who is Felix's sister?": "Nora is his sister.",
+    "Where does Felix run in summer?": "He runs in the forest."
+   }
+  },
+  "forest/7.2": {
+   "topic": "Hobbies & Free Time",
+   "title": "Free time questions",
+   "words": [
+    "fishing",
+    "cook",
+    "read",
+    "photos",
+    "computer game",
+    "music",
+    "film",
+    "book",
+    "sport",
+    "team",
+    "match"
+   ],
+   "phrases": [
+    {
+     "ru": "Я люблю читать книги.",
+     "en": "I like to read books.",
+     "rule": "word_choice",
+     "why": "like to read — «нравится читать»: после like ставим to и глагол."
+    },
+    {
+     "ru": "У нашей команды матч в пятницу.",
+     "en": "Our team has a match on Friday.",
+     "rule": "preposition",
+     "why": "on Friday — день недели берёт предлог on."
+    },
+    {
+     "ru": "Она не любит компьютерные игры.",
+     "en": "She does not like computer games.",
+     "rule": "aux_verb",
+     "why": "Отрицание с she: does + not + глагол."
+    },
+    {
+     "ru": "Я смотрю фильм вечером.",
+     "en": "I watch a film in the evening.",
+     "rule": "preposition",
+     "why": "in the evening — вечером: часть дня берёт in."
+    }
+   ],
+   "ask": [],
+   "story": [
+    "Nora has many hobbies: she likes to cook, read and take photos.",
+    "Every Sunday she reads a book about the forest.",
+    "Her brother Felix likes computer games and music.",
+    "Nora does not like computer games. She likes sport.",
+    "She plays on a team, and the team has a match on Friday.",
+    "In summer Nora goes fishing with her father.",
+    "In the evening the family watches a film together.",
+    "Nora says that her hobbies are fun."
+   ],
+   "quiz": [
+    "What does Nora like to do?",
+    "When does Nora read a book?",
+    "What is the book about?",
+    "What does Felix like?",
+    "What does Nora not like?",
+    "What does Nora like?",
+    "When does the team have a match?",
+    "What does Nora do with her father?",
+    "When does Nora go fishing?",
+    "What does the family watch in the evening?",
+    "What does Nora say about her hobbies?",
+    "Who has many hobbies?"
+   ],
+   "note": "§146 (06.12.2026): урок-РАССКАЗ. Текст — повествование (НЕ диалог), читает ученик сам, голосом НЕ озвучиваем. Вопросы — из банка, 5 случайных за запуск.",
+   "answers": {
+    "What does Nora like to do?": "She likes to cook, read and take photos.",
+    "When does Nora read a book?": "Every Sunday she reads a book.",
+    "What is the book about?": "It is about the forest.",
+    "What does Felix like?": "He likes computer games and music.",
+    "What does Nora not like?": "She does not like computer games.",
+    "What does Nora like?": "She likes sport.",
+    "When does the team have a match?": "It has a match on Friday.",
+    "What does Nora do with her father?": "She goes fishing with her father.",
+    "When does Nora go fishing?": "In summer she goes fishing with her father.",
+    "What does the family watch in the evening?": "The family watches a film.",
+    "What does Nora say about her hobbies?": "She says that her hobbies are fun.",
+    "Who has many hobbies?": "Nora has many hobbies."
+   }
+  },
+  "forest/7.3": {
+   "topic": "Hobbies & Free Time",
+   "title": "My hobby",
+   "words": [
+    "go out",
+    "go for a walk",
+    "meet friends",
+    "interesting",
+    "boring",
+    "fun",
+    "because",
+    "often",
+    "rarely",
+    "sometimes"
+   ],
+   "phrases": [
+    {
+     "ru": "Я часто хожу гулять.",
+     "en": "I often go for a walk.",
+     "rule": "word_order",
+     "why": "often стоит перед глаголом: I often go."
+    },
+    {
+     "ru": "Я иногда читаю дома.",
+     "en": "I sometimes read at home.",
+     "rule": "word_order",
+     "why": "sometimes — тоже перед глаголом: I sometimes read."
+    },
+    {
+     "ru": "Она редко выходит из дома.",
+     "en": "She rarely goes out.",
+     "rule": "verb_form",
+     "why": "go → goes: с she добавляем -es."
+    },
+    {
+     "ru": "Компьютерные игры скучные.",
+     "en": "Computer games are boring.",
+     "rule": "plural",
+     "why": "games — много, поэтому are."
+    }
+   ],
+   "ask": [],
+   "story": [
+    "Felix and Nora talk about their free time.",
+    "Felix often goes out, and he likes to go for a walk in the forest.",
+    "On Saturday he meets his friends near the lake.",
+    "Nora rarely goes out. She sometimes reads a book at home.",
+    "Felix says that fishing is interesting and fun.",
+    "Nora says that computer games are boring.",
+    "She likes books because they are interesting.",
+    "Felix likes sport because a match is always fun."
+   ],
+   "quiz": [
+    "What do Felix and Nora talk about?",
+    "Who often goes out?",
+    "What does Felix like to do?",
+    "When does Felix meet his friends?",
+    "Where does Felix meet his friends?",
+    "What does Nora sometimes do?",
+    "What does Felix say about fishing?",
+    "What does Nora say about computer games?",
+    "Why does Nora like books?",
+    "Why does Felix like sport?",
+    "What is boring?",
+    "What is interesting and fun?"
+   ],
+   "note": "§146 (06.12.2026): урок-РАССКАЗ. Текст — повествование (НЕ диалог), читает ученик сам, голосом НЕ озвучиваем. Вопросы — из банка, 5 случайных за запуск. §195 (19.12.2026): Лес A1 — третий урок речи блока идёт типом chat (текст, без голоса).",
+   "answers": {
+    "What do Felix and Nora talk about?": "They talk about their free time.",
+    "Who often goes out?": "Felix often goes out.",
+    "What does Felix like to do?": "He likes to go for a walk in the forest.",
+    "When does Felix meet his friends?": "He meets his friends on Saturday.",
+    "Where does Felix meet his friends?": "He meets his friends near the lake.",
+    "What does Nora sometimes do?": "She sometimes reads a book at home.",
+    "What does Felix say about fishing?": "He says that fishing is interesting and fun.",
+    "What does Nora say about computer games?": "She says that computer games are boring.",
+    "Why does Nora like books?": "She likes books because they are interesting.",
+    "Why does Felix like sport?": "He likes sport because a match is always fun.",
+    "What is boring?": "Computer games are boring.",
+    "What is interesting and fun?": "Fishing is interesting and fun."
+   }
+  },
+  "forest/8.1": {
+   "topic": "Transport",
+   "title": "By bus or by car?",
+   "words": [
+    "bus",
+    "car",
+    "train",
+    "underground",
+    "bike",
+    "on foot",
+    "by bus",
+    "by car",
+    "bus stop",
+    "station",
+    "ticket",
+    "fare"
+   ],
+   "phrases": [
+    {
+     "ru": "Я езжу на автобусе.",
+     "en": "I go by bus.",
+     "rule": "word_choice",
+     "why": "by bus — «на автобусе»: предлог by, без the."
+    },
+    {
+     "ru": "Остановка рядом с домом.",
+     "en": "The bus stop is near my house.",
+     "rule": "preposition",
+     "why": "near — «рядом с»: предлог to не нужен."
+    },
+    {
+     "ru": "Где станция?",
+     "en": "Where is the station?",
+     "rule": "word_order",
+     "why": "Вопрос: Where + is + the station."
+    },
+    {
+     "ru": "Я покупаю билет.",
+     "en": "I buy a ticket.",
+     "rule": "article",
+     "why": "a ticket — один билет, любой: с a."
+    }
+   ],
+   "ask": [],
+   "story": [
+    "Hugo goes to work every day in the city centre.",
+    "He goes by bus, because the bus stop is near his house.",
+    "The bus is cheap, and the fare is one dollar.",
+    "Hugo buys a ticket at the bus stop.",
+    "His brother goes by car to the station.",
+    "The train is fast, and the underground is fast too.",
+    "Hugo's friend goes on foot or by bike.",
+    "Hugo likes the bus: he is a passenger and looks at the streets."
+   ],
+   "quiz": [
+    "Where does Hugo go every day?",
+    "How does Hugo go to work?",
+    "Why does Hugo go by bus?",
+    "What is the fare?",
+    "Where does Hugo buy a ticket?",
+    "How does Hugo's brother go to the station?",
+    "What is the train like?",
+    "How does Hugo's friend go?",
+    "Who is a passenger?",
+    "What does Hugo look at?",
+    "What does Hugo like?",
+    "What is near Hugo's house?"
+   ],
+   "note": "§146 (06.12.2026): урок-РАССКАЗ. Текст — повествование (НЕ диалог), читает ученик сам, голосом НЕ озвучиваем. Вопросы — из банка, 5 случайных за запуск.",
+   "answers": {
+    "Where does Hugo go every day?": "He goes to work in the city centre.",
+    "How does Hugo go to work?": "He goes by bus.",
+    "Why does Hugo go by bus?": "The bus stop is near his house.",
+    "What is the fare?": "The fare is one dollar.",
+    "Where does Hugo buy a ticket?": "At the bus stop.",
+    "How does Hugo's brother go to the station?": "He goes by car.",
+    "What is the train like?": "The train is fast.",
+    "How does Hugo's friend go?": "He goes on foot or by bike.",
+    "Who is a passenger?": "Hugo is a passenger.",
+    "What does Hugo look at?": "He looks at the streets.",
+    "What does Hugo like?": "He likes the bus.",
+    "What is near Hugo's house?": "The bus stop is near his house."
+   }
+  },
+  "forest/8.2": {
+   "topic": "Transport",
+   "title": "How do you get to school?",
+   "words": [
+    "timetable",
+    "late",
+    "in time",
+    "get to",
+    "take",
+    "minute",
+    "far",
+    "near"
+   ],
+   "phrases": [
+    {
+     "ru": "Как ты добираешься до школы?",
+     "en": "How do you get to school?",
+     "rule": "word_order",
+     "why": "Вопрос: How + do + you + get to."
+    },
+    {
+     "ru": "Я никогда не опаздываю.",
+     "en": "I am never late.",
+     "rule": "word_choice",
+     "why": "never late — «никогда не опаздываю»: be + never + late."
+    },
+    {
+     "ru": "Дорога занимает двадцать минут.",
+     "en": "The road takes twenty minutes.",
+     "rule": "verb_form",
+     "why": "take → takes: с it добавляем -s."
+    },
+    {
+     "ru": "Школа далеко от дома.",
+     "en": "The school is far from home.",
+     "rule": "preposition",
+     "why": "far from — «далеко от»: предлог from."
+    }
+   ],
+   "ask": [],
+   "story": [
+    "Tessa gets to school by bus every morning.",
+    "She looks at the timetable at the bus stop.",
+    "The bus comes at ten minutes past eight.",
+    "The road takes twenty minutes.",
+    "Tessa is never late: she is always in time.",
+    "Her school is not far from home, but it is not near.",
+    "On Monday the bus is late, and Tessa runs to school.",
+    "She gets to school in time."
+   ],
+   "quiz": [
+    "How does Tessa get to school?",
+    "What does Tessa look at?",
+    "What is at the bus stop?",
+    "When does the bus come?",
+    "What takes twenty minutes?",
+    "When is Tessa in time?",
+    "What is far from home?",
+    "When is the bus late?",
+    "What does Tessa do when the bus is late?",
+    "What is not near?",
+    "Who gets to school by bus?",
+    "How many minutes does the road take?"
+   ],
+   "note": "§146 (06.12.2026): урок-РАССКАЗ. Текст — повествование (НЕ диалог), читает ученик сам, голосом НЕ озвучиваем. Вопросы — из банка, 5 случайных за запуск.",
+   "answers": {
+    "How does Tessa get to school?": "She gets to school by bus.",
+    "What does Tessa look at?": "She looks at the timetable.",
+    "What is at the bus stop?": "The timetable is at the bus stop.",
+    "When does the bus come?": "It comes at ten minutes past eight.",
+    "What takes twenty minutes?": "The road takes twenty minutes.",
+    "When is Tessa in time?": "She is always in time.",
+    "What is far from home?": "Her school is not far from home.",
+    "When is the bus late?": "On Monday the bus is late.",
+    "What does Tessa do when the bus is late?": "She runs to school.",
+    "What is not near?": "Her school is not near.",
+    "Who gets to school by bus?": "Tessa gets to school by bus.",
+    "How many minutes does the road take?": "It takes twenty minutes."
+   }
+  },
+  "forest/8.3": {
+   "topic": "Transport",
+   "title": "Getting around town",
+   "words": [
+    "turn",
+    "right",
+    "left",
+    "straight",
+    "crossroads",
+    "traffic lights",
+    "road",
+    "street",
+    "corner",
+    "centre",
+    "traffic jam",
+    "petrol",
+    "driver",
+    "passenger"
+   ],
+   "phrases": [
+    {
+     "ru": "Идите прямо.",
+     "en": "Go straight.",
+     "rule": "word_choice",
+     "why": "straight — «прямо»: идём, не сворачивая."
+    },
+    {
+     "ru": "Поверните налево на перекрёстке.",
+     "en": "Turn left at the crossroads.",
+     "rule": "preposition",
+     "why": "at the crossroads — НА перекрёстке: предлог at."
+    },
+    {
+     "ru": "В центре пробка.",
+     "en": "There is a traffic jam in the centre.",
+     "rule": "word_order",
+     "why": "there is — «есть»: сначала there is, потом предмет."
+    },
+    {
+     "ru": "Машина на углу.",
+     "en": "The car is on the corner.",
+     "rule": "preposition",
+     "why": "on the corner — на углу: предлог on."
+    }
+   ],
+   "ask": [],
+   "story": [
+    "Hugo and Tessa go to the city centre by car.",
+    "Their driver stops at the traffic lights.",
+    "At the crossroads he turns left.",
+    "Then he goes straight and turns right into a small street.",
+    "There is a traffic jam in the centre, and the car stops.",
+    "The driver looks at the road and turns right again.",
+    "The car stops on the corner near the petrol station.",
+    "Now the traffic jam is over, and it is easy to drive."
+   ],
+   "quiz": [
+    "Where do Hugo and Tessa go?",
+    "How do they go to the centre?",
+    "Who stops at the traffic lights?",
+    "What does the driver do at the crossroads?",
+    "Where does the driver turn right?",
+    "What is in the centre?",
+    "What does the driver look at?",
+    "Where does the car stop?",
+    "What is easy now?",
+    "What is over?",
+    "What does the driver do again?",
+    "Where is the petrol station?"
+   ],
+   "note": "§146 (06.12.2026): урок-РАССКАЗ. Текст — повествование (НЕ диалог), читает ученик сам, голосом НЕ озвучиваем. Вопросы — из банка, 5 случайных за запуск. §195 (19.12.2026): Лес A1 — третий урок речи блока идёт типом chat (текст, без голоса).",
+   "answers": {
+    "Where do Hugo and Tessa go?": "They go to the city centre.",
+    "How do they go to the centre?": "They go by car.",
+    "Who stops at the traffic lights?": "Their driver stops at the traffic lights.",
+    "What does the driver do at the crossroads?": "He turns left.",
+    "Where does the driver turn right?": "He turns right into a small street.",
+    "What is in the centre?": "There is a traffic jam.",
+    "What does the driver look at?": "He looks at the road.",
+    "Where does the car stop?": "It stops on the corner near the petrol station.",
+    "What is easy now?": "It is easy to drive now.",
+    "What is over?": "The traffic jam is over.",
+    "What does the driver do again?": "He turns right again.",
+    "Where is the petrol station?": "It is near the corner."
+   }
   }
  }
 }
