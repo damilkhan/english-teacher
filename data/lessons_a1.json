@@ -504,6 +504,508 @@
     "What is the meat like?": "The meat is hot and tasty.",
     "What do they have after dinner?": "They have sweet fruit."
    }
+  },
+  "forest/3.1": {
+   "topic": "At the Store",
+   "title": "How much is it?",
+   "words": [
+    "how much",
+    "price",
+    "expensive",
+    "cheap",
+    "cost",
+    "dollar",
+    "rouble",
+    "money",
+    "pay",
+    "cash",
+    "card",
+    "change"
+   ],
+   "phrases": [
+    {
+     "ru": "Сколько это стоит?",
+     "en": "How much is it?",
+     "rule": "word_order",
+     "why": "Вопрос о цене: How much + is + it."
+    },
+    {
+     "ru": "Я плачу картой.",
+     "en": "I pay with a card.",
+     "rule": "preposition",
+     "why": "pay with a card — платим картой: предлог with."
+    },
+    {
+     "ru": "Яблоки дешёвые.",
+     "en": "The apples are cheap.",
+     "rule": "plural",
+     "why": "apples — много, поэтому are."
+    },
+    {
+     "ru": "У меня нет наличных.",
+     "en": "I do not have cash.",
+     "rule": "aux_verb",
+     "why": "Отрицание: do + not + глагол."
+    }
+   ],
+   "ask": [],
+   "story": [
+    "Liam is at the market near the forest on Saturday.",
+    "He wants a kilo of apples and a bottle of water.",
+    "Liam looks at the price: the apples cost two dollars.",
+    "The apples are cheap, but the water is expensive.",
+    "Liam has money in his pocket: two banknotes and a coin.",
+    "He does not have cash, so he pays with a card.",
+    "The change is small: one rouble and a coin.",
+    "Liam is happy: the market is cheap today."
+   ],
+   "quiz": [
+    "Where is Liam today?",
+    "What does Liam want?",
+    "How much do the apples cost?",
+    "What is cheap?",
+    "What is expensive?",
+    "What does Liam have in his pocket?",
+    "Why does Liam pay with a card?",
+    "How does Liam pay?",
+    "What is the change?",
+    "When is the market cheap?",
+    "What does Liam look at?",
+    "Who wants a kilo of apples?"
+   ],
+   "note": "§146 (06.12.2026): урок-РАССКАЗ. Текст — повествование (НЕ диалог), читает ученик сам, голосом НЕ озвучиваем. Вопросы — из банка, 5 случайных за запуск.",
+   "answers": {
+    "Where is Liam today?": "He is at the market near the forest.",
+    "What does Liam want?": "He wants a kilo of apples and a bottle of water.",
+    "How much do the apples cost?": "They cost two dollars.",
+    "What is cheap?": "The apples are cheap.",
+    "What is expensive?": "The water is expensive.",
+    "What does Liam have in his pocket?": "He has money: two banknotes and a coin.",
+    "Why does Liam pay with a card?": "He does not have cash.",
+    "How does Liam pay?": "He pays with a card.",
+    "What is the change?": "One rouble and a coin.",
+    "When is the market cheap?": "The market is cheap today.",
+    "What does Liam look at?": "He looks at the price.",
+    "Who wants a kilo of apples?": "Liam wants a kilo of apples."
+   }
+  },
+  "forest/3.2": {
+   "topic": "At the Store",
+   "title": "I'd like…",
+   "words": [
+    "I would like",
+    "please",
+    "kilo",
+    "bottle",
+    "packet",
+    "jar",
+    "shop",
+    "supermarket",
+    "market",
+    "checkout",
+    "receipt"
+   ],
+   "phrases": [
+    {
+     "ru": "Я хотел бы килограмм сахара.",
+     "en": "I would like a kilo of sugar.",
+     "rule": "word_choice",
+     "why": "I would like — вежливое «я хочу», так говорят в магазине."
+    },
+    {
+     "ru": "Дайте, пожалуйста, банку мёда.",
+     "en": "A jar of honey, please.",
+     "rule": "word_order",
+     "why": "Сначала предмет, потом please в конце."
+    },
+    {
+     "ru": "Бутылка молока, пожалуйста.",
+     "en": "A bottle of milk, please.",
+     "rule": "word_choice",
+     "why": "a bottle of milk — «бутылка чего-то»: of + продукт."
+    },
+    {
+     "ru": "Я плачу на кассе.",
+     "en": "I pay at the checkout.",
+     "rule": "preposition",
+     "why": "at the checkout — на кассе (место — at)."
+    }
+   ],
+   "ask": [],
+   "story": [
+    "Chloe goes to the supermarket after school.",
+    "She stands at the checkout with a shopping list in her hand.",
+    "Chloe would like a kilo of sugar and a packet of tea, please.",
+    "She also wants a jar of honey and a bottle of milk.",
+    "The shop assistant helps her and asks about the list.",
+    "Chloe pays at the checkout and gets a receipt.",
+    "The supermarket is near the market and the forest, and it is not expensive.",
+    "Chloe puts the milk and the sugar in her bag."
+   ],
+   "quiz": [
+    "Where does Chloe go after school?",
+    "Where does Chloe stand?",
+    "What does Chloe have in her hand?",
+    "What would Chloe like?",
+    "What does Chloe also want?",
+    "Who helps her?",
+    "What does the shop assistant ask about?",
+    "What does Chloe get at the checkout?",
+    "Where is the supermarket?",
+    "What does Chloe put in her bag?",
+    "Who pays at the checkout?",
+    "What is not expensive?"
+   ],
+   "note": "§146 (06.12.2026): урок-РАССКАЗ. Текст — повествование (НЕ диалог), читает ученик сам, голосом НЕ озвучиваем. Вопросы — из банка, 5 случайных за запуск.",
+   "answers": {
+    "Where does Chloe go after school?": "She goes to the supermarket.",
+    "Where does Chloe stand?": "She stands at the checkout.",
+    "What does Chloe have in her hand?": "She has a shopping list.",
+    "What would Chloe like?": "She would like a kilo of sugar and a packet of tea.",
+    "What does Chloe also want?": "She wants a jar of honey and a bottle of milk.",
+    "Who helps her?": "The shop assistant helps her.",
+    "What does the shop assistant ask about?": "She asks about the list.",
+    "What does Chloe get at the checkout?": "She gets a receipt.",
+    "Where is the supermarket?": "It is near the market and the forest.",
+    "What does Chloe put in her bag?": "She puts the milk and the sugar in her bag.",
+    "Who pays at the checkout?": "Chloe pays at the checkout.",
+    "What is not expensive?": "The supermarket is not expensive."
+   }
+  },
+  "forest/3.3": {
+   "topic": "At the Store",
+   "title": "Shopping list",
+   "words": [
+    "discount",
+    "shopping bag",
+    "customer",
+    "shop assistant",
+    "open",
+    "closed",
+    "else",
+    "total",
+    "banknote",
+    "coin",
+    "as well"
+   ],
+   "phrases": [
+    {
+     "ru": "Магазин закрыт.",
+     "en": "The shop is closed.",
+     "rule": "word_choice",
+     "why": "closed — «закрыт»: не глагол, а с be: is closed."
+    },
+    {
+     "ru": "Что ещё?",
+     "en": "What else?",
+     "rule": "word_order",
+     "why": "else — «ещё»: ставим после what."
+    },
+    {
+     "ru": "На сыр есть скидка.",
+     "en": "There is a discount on cheese.",
+     "rule": "preposition",
+     "why": "discount on — скидка на что-то: предлог on."
+    },
+    {
+     "ru": "Итого три доллара.",
+     "en": "The total is three dollars.",
+     "rule": "plural",
+     "why": "three dollars — много, поэтому dollars."
+    }
+   ],
+   "ask": [],
+   "story": [
+    "Liam and Chloe go to the shop on Sunday morning.",
+    "The shop is open from nine o'clock.",
+    "A shop assistant asks the customers about their shopping list.",
+    "Chloe wants bread, milk and cheese. Liam wants tea and sugar as well.",
+    "They do not want anything else.",
+    "Today there is a discount on cheese, so it is cheap.",
+    "The total is three dollars. Liam pays with a banknote.",
+    "The shop assistant gives him a coin, and they put the food in a big shopping bag.",
+    "At six o'clock the shop is closed."
+   ],
+   "quiz": [
+    "When do Liam and Chloe go to the shop?",
+    "When is the shop open?",
+    "Who asks the customers about their shopping list?",
+    "What does Chloe want?",
+    "What does Liam want from the shopping list?",
+    "What else do they want?",
+    "What is cheap today?",
+    "What is the total?",
+    "What is there on cheese today?",
+    "What does the shop assistant give?",
+    "Where do they put the food?",
+    "When is the shop closed?"
+   ],
+   "note": "§146 (06.12.2026): урок-РАССКАЗ. Текст — повествование (НЕ диалог), читает ученик сам, голосом НЕ озвучиваем. Вопросы — из банка, 5 случайных за запуск. §195 (19.12.2026): Лес A1 — третий урок речи блока идёт типом chat (текст, без голоса).",
+   "answers": {
+    "When do Liam and Chloe go to the shop?": "They go to the shop on Sunday morning.",
+    "When is the shop open?": "It is open from nine o'clock.",
+    "Who asks the customers about their shopping list?": "A shop assistant asks the customers about their list.",
+    "What does Chloe want?": "She wants bread, milk and cheese.",
+    "What does Liam want from the shopping list?": "He wants tea and sugar.",
+    "What else do they want?": "They do not want anything else.",
+    "What is cheap today?": "The cheese is cheap.",
+    "What is the total?": "The total is three dollars.",
+    "What is there on cheese today?": "There is a discount on cheese.",
+    "What does the shop assistant give?": "She gives him a coin.",
+    "Where do they put the food?": "They put the food in a big shopping bag.",
+    "When is the shop closed?": "It is closed at six o'clock."
+   }
+  },
+  "forest/4.1": {
+   "topic": "Clothes",
+   "title": "What are you wearing?",
+   "words": [
+    "wear",
+    "shirt",
+    "jeans",
+    "jacket",
+    "boots",
+    "hat",
+    "scarf",
+    "gloves",
+    "put on",
+    "take off",
+    "warm"
+   ],
+   "phrases": [
+    {
+     "ru": "На улице холодно.",
+     "en": "It is cold outside.",
+     "rule": "word_choice",
+     "why": "О погоде говорим it: it is cold."
+    },
+    {
+     "ru": "Я надеваю куртку.",
+     "en": "I put on a jacket.",
+     "rule": "word_choice",
+     "why": "put on — надеваем, take off — снимаем."
+    },
+    {
+     "ru": "Он носит шарф.",
+     "en": "He wears a scarf.",
+     "rule": "verb_form",
+     "why": "wear → wears: с he, she, it добавляем -s."
+    },
+    {
+     "ru": "Мои джинсы синие.",
+     "en": "My jeans are blue.",
+     "rule": "plural",
+     "why": "jeans — слово всегда во множественном: are, а не is."
+    }
+   ],
+   "ask": [],
+   "story": [
+    "It is cold outside, so Daniel gets dressed quickly.",
+    "He puts on a warm jacket, a hat and gloves.",
+    "Daniel also wears a scarf and his old jeans.",
+    "The color of his jeans is blue, and his shirt is white.",
+    "Daniel wears boots on his way to school.",
+    "After school he comes home and takes off his boots.",
+    "The boots are dirty after the walk in the forest.",
+    "Daniel likes warm clothes in winter."
+   ],
+   "quiz": [
+    "Why does Daniel get dressed quickly?",
+    "What does Daniel put on?",
+    "What does Daniel wear in winter?",
+    "What color are Daniel's jeans?",
+    "What color is Daniel's shirt?",
+    "What does Daniel wear on his way to school?",
+    "When does Daniel take off his boots?",
+    "Why are the boots dirty?",
+    "Where does Daniel walk?",
+    "What does Daniel do after school?",
+    "Who gets dressed quickly?",
+    "What clothes does Daniel like?"
+   ],
+   "note": "§146 (06.12.2026): урок-РАССКАЗ. Текст — повествование (НЕ диалог), читает ученик сам, голосом НЕ озвучиваем. Вопросы — из банка, 5 случайных за запуск.",
+   "answers": {
+    "Why does Daniel get dressed quickly?": "It is cold outside.",
+    "What does Daniel put on?": "He puts on a warm jacket, a hat and gloves.",
+    "What does Daniel wear in winter?": "He wears a warm jacket, a hat, a scarf and gloves.",
+    "What color are Daniel's jeans?": "They are blue.",
+    "What color is Daniel's shirt?": "It is white.",
+    "What does Daniel wear on his way to school?": "He wears boots.",
+    "When does Daniel take off his boots?": "He takes off his boots after school.",
+    "Why are the boots dirty?": "They are dirty after the walk in the forest.",
+    "Where does Daniel walk?": "He walks in the forest.",
+    "What does Daniel do after school?": "He comes home and takes off his boots.",
+    "Who gets dressed quickly?": "Daniel gets dressed quickly.",
+    "What clothes does Daniel like?": "He likes warm clothes."
+   }
+  },
+  "forest/4.2": {
+   "topic": "Clothes",
+   "title": "This shirt is blue",
+   "words": [
+    "T-shirt",
+    "dress",
+    "skirt",
+    "trousers",
+    "shoes",
+    "trainers",
+    "size",
+    "small",
+    "big",
+    "color",
+    "try on",
+    "fit"
+   ],
+   "phrases": [
+    {
+     "ru": "Эта рубашка синяя.",
+     "en": "This shirt is blue.",
+     "rule": "word_order",
+     "why": "this + предмет: this shirt — эта рубашка."
+    },
+    {
+     "ru": "Я примеряю платье.",
+     "en": "I try on the dress.",
+     "rule": "word_choice",
+     "why": "try on — примерять: предлог on не теряем."
+    },
+    {
+     "ru": "Платье мне подходит.",
+     "en": "The dress fits me.",
+     "rule": "verb_form",
+     "why": "fit → fits: с he, she, it добавляем -s."
+    },
+    {
+     "ru": "Какой у тебя размер?",
+     "en": "What size are you?",
+     "rule": "word_order",
+     "why": "Вопрос: What size + are + you."
+    }
+   ],
+   "ask": [],
+   "story": [
+    "Sophie wants to buy a new dress.",
+    "She goes to the shop near the supermarket.",
+    "Sophie takes a blue dress, a red skirt and a white T-shirt.",
+    "The blue color is very nice.",
+    "Sophie tries on the dress in the shop.",
+    "The dress is size small, and it does not fit.",
+    "She takes a big size, and the dress fits.",
+    "Sophie also looks at black trousers and white shoes.",
+    "The trainers are too big, so she does not buy them."
+   ],
+   "quiz": [
+    "Where does Sophie go?",
+    "What does Sophie want to buy?",
+    "What does she take in the shop?",
+    "What is very nice?",
+    "What does Sophie try on?",
+    "What size is the dress?",
+    "Why does the dress not fit?",
+    "What size does Sophie take?",
+    "What does Sophie look at in the shop?",
+    "What color are the trousers?",
+    "Why does Sophie not buy the trainers?",
+    "Who tries on a dress?"
+   ],
+   "note": "§146 (06.12.2026): урок-РАССКАЗ. Текст — повествование (НЕ диалог), читает ученик сам, голосом НЕ озвучиваем. Вопросы — из банка, 5 случайных за запуск.",
+   "answers": {
+    "Where does Sophie go?": "She goes to the shop.",
+    "What does Sophie want to buy?": "She wants to buy a new dress.",
+    "What does she take in the shop?": "She takes a blue dress, a red skirt and a white T-shirt.",
+    "What is very nice?": "The blue color is very nice.",
+    "What does Sophie try on?": "She tries on the dress.",
+    "What size is the dress?": "The dress is size small.",
+    "Why does the dress not fit?": "The dress is size small.",
+    "What size does Sophie take?": "She takes a big size.",
+    "What does Sophie look at in the shop?": "She looks at black trousers and white shoes.",
+    "What color are the trousers?": "They are black.",
+    "Why does Sophie not buy the trainers?": "They are too big.",
+    "Who tries on a dress?": "Sophie tries on a dress."
+   }
+  },
+  "forest/4.3": {
+   "topic": "Clothes",
+   "title": "My favorite clothes",
+   "words": [
+    "short sleeve",
+    "looks good",
+    "striped",
+    "checked",
+    "plain",
+    "light",
+    "dirty",
+    "clean",
+    "wash",
+    "iron",
+    "coat"
+   ],
+   "phrases": [
+    {
+     "ru": "Моя любимая рубашка однотонная.",
+     "en": "My favorite shirt is plain.",
+     "rule": "word_choice",
+     "why": "plain — однотонный, без узора."
+    },
+    {
+     "ru": "Я не ношу грязную одежду.",
+     "en": "I do not wear dirty clothes.",
+     "rule": "aux_verb",
+     "why": "Отрицание: do + not + глагол."
+    },
+    {
+     "ru": "Эта футболка полосатая.",
+     "en": "This T-shirt is striped.",
+     "rule": "word_choice",
+     "why": "striped — полосатый, checked — в клетку."
+    },
+    {
+     "ru": "Юбка выглядит хорошо.",
+     "en": "The skirt looks good.",
+     "rule": "verb_form",
+     "why": "look → looks: с he, she, it добавляем -s."
+    }
+   ],
+   "ask": [],
+   "story": [
+    "Daniel and Sophie talk about clothes at home.",
+    "Daniel has a big coat for winter: it is warm and light.",
+    "His favorite shirt is plain and clean.",
+    "Sophie likes a short sleeve T-shirt, and it is striped.",
+    "She also has a checked skirt.",
+    "Sophie does not wear dirty clothes.",
+    "On Sunday she washes her clothes in the morning.",
+    "After the wash she irons the skirt, and it looks good."
+   ],
+   "quiz": [
+    "What does Daniel have for winter?",
+    "What is the coat like?",
+    "What is Daniel's favorite shirt like?",
+    "What does Sophie like?",
+    "What is striped?",
+    "What does Sophie also have?",
+    "What does Sophie not wear?",
+    "When does Sophie wash her clothes?",
+    "What does Sophie do after the wash?",
+    "What looks good after the iron?",
+    "What is clean?",
+    "What do Daniel and Sophie talk about?"
+   ],
+   "note": "§146 (06.12.2026): урок-РАССКАЗ. Текст — повествование (НЕ диалог), читает ученик сам, голосом НЕ озвучиваем. Вопросы — из банка, 5 случайных за запуск. §195 (19.12.2026): Лес A1 — третий урок речи блока идёт типом chat (текст, без голоса).",
+   "answers": {
+    "What does Daniel have for winter?": "He has a big coat.",
+    "What is the coat like?": "It is warm and light.",
+    "What is Daniel's favorite shirt like?": "It is plain and clean.",
+    "What does Sophie like?": "She likes a short sleeve T-shirt.",
+    "What is striped?": "The short sleeve T-shirt is striped.",
+    "What does Sophie also have?": "She has a checked skirt.",
+    "What does Sophie not wear?": "She does not wear dirty clothes.",
+    "When does Sophie wash her clothes?": "She washes her clothes on Sunday morning.",
+    "What does Sophie do after the wash?": "She irons the skirt.",
+    "What looks good after the iron?": "The skirt looks good.",
+    "What is clean?": "The shirt is clean.",
+    "What do Daniel and Sophie talk about?": "They talk about clothes."
+   }
   }
  }
 }
