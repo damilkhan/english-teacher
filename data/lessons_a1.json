@@ -1,0 +1,259 @@
+{
+ "version": 1,
+ "level": "A1",
+ "english": "american",
+ "status": "19.12.2026 — Лес (A1), блоки 1–9 пишутся с нуля: урок = рассказ + банк вопросов (§146)",
+ "note": "Материал урока A1: рассказ (повествование, читает ученик) + банк quiz (12 вопросов про персонажей) + answers + words + phrases (4). id совпадает с knowledge_base/curriculum.json: forest/1.1 … forest/9.3. Имена — у каждого блока своя пара (§154).",
+ "lessons": {
+  "forest/1.1": {
+   "topic": "Daily Routine",
+   "title": "My morning",
+   "words": [
+    "wake up",
+    "alarm clock",
+    "ring",
+    "awake",
+    "brush my teeth",
+    "have a shower",
+    "have breakfast",
+    "first",
+    "then",
+    "after that",
+    "get dressed",
+    "quickly",
+    "leave home",
+    "usually",
+    "early",
+    "half past",
+    "twenty to",
+    "sleep eight hours",
+    "relax"
+   ],
+   "phrases": [
+    {
+     "ru": "Я встаю в половине седьмого.",
+     "en": "I wake up at half past six.",
+     "rule": "preposition",
+     "why": "Со временем — at: at half past six (в половине седьмого)."
+    },
+    {
+     "ru": "Я чищу зубы утром.",
+     "en": "I brush my teeth in the morning.",
+     "rule": "preposition",
+     "why": "Часть дня — in: in the morning (утром)."
+    },
+    {
+     "ru": "После завтрака я одеваюсь.",
+     "en": "After breakfast I get dressed.",
+     "rule": "word_order",
+     "why": "after breakfast — без предлога, потом подлежащее и глагол."
+    },
+    {
+     "ru": "Я выхожу из дома без двадцати восемь.",
+     "en": "I leave home at twenty to eight.",
+     "rule": "word_choice",
+     "why": "leave home — «выходить из дома» без предлога from."
+    }
+   ],
+   "ask": [],
+   "story": [
+    "Ella wakes up at half past six in the morning.",
+    "Her alarm clock rings at six, so she is awake early.",
+    "First she brushes her teeth, then she has a shower.",
+    "Ella has breakfast in the kitchen: porridge and a cup of tea.",
+    "After breakfast she gets dressed and checks her phone.",
+    "At twenty to eight Ella leaves home and goes to work.",
+    "She usually walks to work, and the walk is short.",
+    "On Sunday Ella sleeps eight hours and relaxes at home."
+   ],
+   "quiz": [
+    "When does Ella wake up?",
+    "When does her alarm clock ring?",
+    "Why is Ella awake early?",
+    "What does Ella do first in the morning?",
+    "When does Ella have a shower?",
+    "Where does Ella have breakfast?",
+    "What does Ella have for breakfast?",
+    "What does Ella do after breakfast?",
+    "When does Ella leave home?",
+    "How does Ella usually go to work?",
+    "When does Ella sleep eight hours?",
+    "Who is awake early in the morning?"
+   ],
+   "note": "§146 (06.12.2026): урок-РАССКАЗ. Текст — повествование (НЕ диалог), читает ученик сам, голосом НЕ озвучиваем. Вопросы — из банка, 5 случайных за запуск.",
+   "answers": {
+    "When does Ella wake up?": "She wakes up at half past six.",
+    "When does her alarm clock ring?": "It rings at six.",
+    "Why is Ella awake early?": "Her alarm clock rings at six.",
+    "What does Ella do first in the morning?": "First she brushes her teeth.",
+    "When does Ella have a shower?": "She has a shower after she brushes her teeth.",
+    "Where does Ella have breakfast?": "She has breakfast in the kitchen.",
+    "What does Ella have for breakfast?": "She has porridge and a cup of tea.",
+    "What does Ella do after breakfast?": "She gets dressed and checks her phone.",
+    "When does Ella leave home?": "She leaves home at twenty to eight.",
+    "How does Ella usually go to work?": "She usually walks to work.",
+    "When does Ella sleep eight hours?": "She sleeps eight hours on Sunday.",
+    "Who is awake early in the morning?": "Ella is awake early."
+   }
+  },
+  "forest/1.2": {
+   "topic": "Daily Routine",
+   "title": "What time do you…?",
+   "words": [
+    "get up",
+    "make breakfast",
+    "coffee with milk",
+    "glass",
+    "quarter to",
+    "to work",
+    "morning",
+    "slowly"
+   ],
+   "phrases": [
+    {
+     "ru": "Во сколько ты встаёшь?",
+     "en": "What time do you get up?",
+     "rule": "word_order",
+     "why": "Вопрос: What time + do + you + глагол."
+    },
+    {
+     "ru": "Я встаю в шесть.",
+     "en": "I get up at six o'clock.",
+     "rule": "preposition",
+     "why": "Со временем — at: at six o'clock (в шесть часов)."
+    },
+    {
+     "ru": "Он завтракает в семь.",
+     "en": "He has breakfast at seven.",
+     "rule": "verb_form",
+     "why": "have → has: с he, she, it добавляем -s."
+    },
+    {
+     "ru": "Я ложусь спать рано.",
+     "en": "I go to bed early.",
+     "rule": "word_choice",
+     "why": "go to bed — «ложиться спать» без артикля."
+    }
+   ],
+   "ask": [],
+   "story": [
+    "Ryan works in a small cafe near the forest.",
+    "He gets up at six o'clock in the morning.",
+    "First he makes breakfast for his family, and he eats slowly.",
+    "He has a cup of coffee with milk and a glass of juice.",
+    "At quarter to eight Ryan leaves home and goes to the cafe.",
+    "The cafe is small, but it is busy in the morning.",
+    "Ryan makes soup and sandwiches for the customers.",
+    "After work he relaxes at home, and then he goes to bed early."
+   ],
+   "quiz": [
+    "Where does Ryan work?",
+    "When does Ryan get up?",
+    "Who does Ryan make breakfast for?",
+    "What does Ryan have in the morning?",
+    "When does Ryan leave home?",
+    "Where does Ryan go at quarter to eight?",
+    "What is the cafe like in the morning?",
+    "What does Ryan make for the customers?",
+    "What does Ryan do after work?",
+    "When does Ryan go to bed?",
+    "Where does Ryan relax after work?",
+    "Who makes breakfast for the family?"
+   ],
+   "note": "§146 (06.12.2026): урок-РАССКАЗ. Текст — повествование (НЕ диалог), читает ученик сам, голосом НЕ озвучиваем. Вопросы — из банка, 5 случайных за запуск.",
+   "answers": {
+    "Where does Ryan work?": "He works in a small cafe near the forest.",
+    "When does Ryan get up?": "He gets up at six o'clock.",
+    "Who does Ryan make breakfast for?": "He makes breakfast for his family.",
+    "What does Ryan have in the morning?": "He has a cup of coffee with milk and a glass of juice.",
+    "When does Ryan leave home?": "He leaves home at quarter to eight.",
+    "Where does Ryan go at quarter to eight?": "He goes to the cafe.",
+    "What is the cafe like in the morning?": "It is small and busy in the morning.",
+    "What does Ryan make for the customers?": "He makes soup and sandwiches.",
+    "What does Ryan do after work?": "He relaxes at home.",
+    "When does Ryan go to bed?": "He goes to bed early.",
+    "Where does Ryan relax after work?": "He relaxes at home.",
+    "Who makes breakfast for the family?": "Ryan makes breakfast for his family."
+   }
+  },
+  "forest/1.3": {
+   "topic": "Daily Routine",
+   "title": "My usual day",
+   "words": [
+    "in",
+    "late",
+    "go to bed late",
+    "exercise",
+    "schedule",
+    "free time",
+    "check my phone"
+   ],
+   "phrases": [
+    {
+     "ru": "Я обычно встаю в семь.",
+     "en": "I usually get up at seven.",
+     "rule": "word_order",
+     "why": "usually ставим перед глаголом: I usually get up."
+    },
+    {
+     "ru": "Она учится в школе.",
+     "en": "She studies at school.",
+     "rule": "verb_form",
+     "why": "study → studies: с he, she, it добавляем -es."
+    },
+    {
+     "ru": "Вечером у меня свободное время.",
+     "en": "I have free time in the evening.",
+     "rule": "preposition",
+     "why": "in the evening — вечером (часть дня — in)."
+    },
+    {
+     "ru": "Я слушаю музыку.",
+     "en": "I listen to music.",
+     "rule": "word_choice",
+     "why": "listen to — предлог to обязателен: listen to music."
+    }
+   ],
+   "ask": [],
+   "story": [
+    "Ella is a student, and she usually gets up at seven.",
+    "She has breakfast at home, and at eight o'clock she leaves for school.",
+    "The school is near the forest, so Ella walks there every day.",
+    "At school she studies English and reads books.",
+    "After school Ella goes home and has lunch.",
+    "In the evening she does her exercise and then has free time.",
+    "She listens to music and makes a schedule for the next day.",
+    "Then Ella checks her phone and goes to bed late."
+   ],
+   "quiz": [
+    "Where does Ella walk every day?",
+    "When does Ella leave for school?",
+    "What does Ella study at school?",
+    "What does Ella read at school?",
+    "Where is the school?",
+    "What does Ella have after school?",
+    "What does Ella do in the evening?",
+    "What does Ella make for the next day?",
+    "Who studies English at school?",
+    "When does Ella go to bed?",
+    "What does Ella check in the evening?",
+    "How does Ella get to school?"
+   ],
+   "note": "§146 (06.12.2026): урок-РАССКАЗ. Текст — повествование (НЕ диалог), читает ученик сам, голосом НЕ озвучиваем. Вопросы — из банка, 5 случайных за запуск. §195 (19.12.2026): Лес A1 — третий урок речи блока идёт типом chat (текст, без голоса).",
+   "answers": {
+    "Where does Ella walk every day?": "She walks to school.",
+    "When does Ella leave for school?": "She leaves for school at eight o'clock.",
+    "What does Ella study at school?": "She studies English.",
+    "What does Ella read at school?": "She reads books.",
+    "Where is the school?": "It is near the forest.",
+    "What does Ella have after school?": "She has lunch at home.",
+    "What does Ella do in the evening?": "She listens to music and makes a schedule.",
+    "What does Ella make for the next day?": "She makes a schedule.",
+    "Who studies English at school?": "Ella studies English.",
+    "When does Ella go to bed?": "She goes to bed late.",
+    "What does Ella check in the evening?": "She checks her phone.",
+    "How does Ella get to school?": "She walks there every day."
+   }
+  }
+ }
+}
