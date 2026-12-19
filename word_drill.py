@@ -129,15 +129,19 @@ def block_words(point_id, level=None):
 def earlier_points(point_id, level=None):
     """Блоки ЭТОЙ ЖЕ локации, которые идут СТРОГО раньше: откуда брать повтор."""
     point = str(point_id or "")
+    # §187 (19.12.2026): у Пустыни (A0) ключи словаря БЕЗ локации
+    # (point_1 … point_9), и старый разбор «loc = до слеша» возвращал [] —
+    # в уроке «помню» 3.8 пропадал повтор прошлых блоков (в Лесу и Городе
+    # он есть, 10 слов). Свои блоки для ключей без «/» — ключи без «/».
     loc = point.split("/")[0] if "/" in point else ""
-    if not loc:
-        return []
+    prefix = (loc + "/") if loc else ""
     order = []
     for _one, path in files(level):
         themes = (_read(path) or {}).get("themes") or {}
         for key in themes:
             key = str(key)
-            if key.startswith(loc + "/") and key not in order:
+            same = key.startswith(prefix) if prefix else ("/" not in key)
+            if same and key not in order:
                 order.append(key)
     if point not in order:
         return []
